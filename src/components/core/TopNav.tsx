@@ -231,7 +231,7 @@ export function TopNav() {
 
     const pages: SearchItem[] = [
       { id: 'page:ds', group: 'Pages', icon: faList, title: 'Design System', jumpLabel: 'ds', keywords: ['design system', 'components', 'ui'], onSelect: () => closeAndNavigate('/components') },
-      { id: 'page:dashboard', group: 'Pages', icon: faList, title: 'Dashboard', jumpLabel: 'dashboard', keywords: ['home'], onSelect: () => closeAndNavigate('/dashboard') },
+      { id: 'page:home', group: 'Pages', icon: faList, title: 'Home', jumpLabel: 'home', keywords: ['dashboard'], onSelect: () => closeAndNavigate('/home') },
       { id: 'page:tasks', group: 'Pages', icon: faList, title: 'Tasks', jumpLabel: 'tasks', keywords: ['todo', 'to do'], onSelect: () => closeAndNavigate('/tasks') },
       { id: 'page:transactions', group: 'Pages', icon: faList, title: 'Transactions', jumpLabel: 'transactions', keywords: ['payments'], onSelect: () => closeAndNavigate('/transactions') },
       { id: 'page:cards', group: 'Pages', icon: faList, title: 'Cards', jumpLabel: 'cards', keywords: ['credit', 'debit'], onSelect: () => closeAndNavigate('/cards') },

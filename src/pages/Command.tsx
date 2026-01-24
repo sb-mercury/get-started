@@ -3,15 +3,6 @@ import { Icon } from '@/components/ui/icon';
 import { DSButton } from '@/components/ui/ds-button';
 import { faPlus, faMicrophone, faArrowUp } from '@/icons';
 
-// Shortcut card labels
-const SHORTCUT_CARDS = [
-  'Move Money',
-  'Balances',
-  'Accounts',
-  'Recent',
-  'Upcoming',
-] as const;
-
 export function Command() {
   const [inputValue, setInputValue] = useState('');
   const [isFocused, setIsFocused] = useState(false);
@@ -122,20 +113,6 @@ export function Command() {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Bottom shortcut cards */}
-      <div className="command-shortcuts">
-        {SHORTCUT_CARDS.map((label) => (
-          <button key={label} className="command-shortcut-card">
-            <span
-              className="text-body"
-              style={{ color: 'var(--ds-text-default)' }}
-            >
-              {label}
-            </span>
-          </button>
-        ))}
       </div>
     </div>
   );

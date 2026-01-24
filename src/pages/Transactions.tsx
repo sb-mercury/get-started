@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useTransactions } from '@/hooks';
 import { DSTable, type DSTableColumn, type DSTableDetailPanelRenderContext, type SortDirection } from '@/components/ui/ds-table';
 import { DSTableToolbar, type DatePreset, type DateRange, type DisplaySettings, defaultDisplaySettings, type GroupByOption, type SortValue, type FilterValues, type AmountFilterValues } from '@/components/ui/ds-table-toolbar';
@@ -25,6 +26,8 @@ import {
 } from '@/features/transactions';
 
 export function Transactions() {
+  const [searchParams] = useSearchParams();
+  const initialTransactionId = searchParams.get('id');
   const { transactions, isLoading } = useTransactions();
   const { showToast } = useToast();
   // Sort state - derived from sortValue for the table
@@ -547,6 +550,7 @@ export function Transactions() {
                   selectable
                   selectedRowKeys={selectedRowKeys}
                   onSelectionChange={setSelectedRowKeys}
+                  initialDetailRowKey={initialTransactionId}
                 />
               )}
             />
@@ -575,6 +579,7 @@ export function Transactions() {
               selectable
               selectedRowKeys={selectedRowKeys}
               onSelectionChange={setSelectedRowKeys}
+              initialDetailRowKey={initialTransactionId}
             />
           )}
         </div>

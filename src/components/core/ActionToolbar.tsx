@@ -1,14 +1,14 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Icon } from '@/components/ui/icon';
-import { faArrowRightArrowLeft, faEllipsis, faXmark, faMagnifyingGlass, faClock, faWindowMaximize, faChartLine, faCreditCard, faArrowUpFromLine, faArrowUp, faChevronLeft, faPlus, faUpRightAndDownLeftFromCenter, faDownLeftAndUpRightToCenter, faUser } from '@/icons';
+import { faArrowRightArrowLeft, faEllipsis, faXmark, faMagnifyingGlass, faClock, faWindowMaximize, faChartLine, faCreditCard, faArrowUpFromLine, faArrowUp, faChevronLeft, faChevronDown, faChevronRight, faPlus, faUpRightAndDownLeftFromCenter, faDownLeftAndUpRightToCenter, faUser, faList, faMessage, faSpinner } from '@/icons';
 import { cn } from '@/lib/utils';
 import { DSButton } from '@/components/ui/ds-button';
 import { DSAvatar } from '@/components/ui/ds-avatar';
-import { useRecipients } from '@/hooks';
+import { useRecipients, useTransactions } from '@/hooks';
 
 // Suggestion types
-type SuggestionType = 'action' | 'page' | 'recipient' | 'card';
+type SuggestionType = 'action' | 'page' | 'recipient' | 'card' | 'transaction';
 
 interface Suggestion {
   icon: typeof faWindowMaximize;
@@ -18,6 +18,8 @@ interface Suggestion {
   description?: string;
   recipientId?: string;
   cardId?: string;
+  transactionId?: string;
+  transactionDate?: string;
 }
 
 // Card data for search (matches Cards.tsx)
@@ -42,10 +44,11 @@ const CARDS_DATA: CardData[] = [
 // All available suggestions for the command palette search
 const SUGGESTIONS: Suggestion[] = [
   // Quick actions (shown at top)
-  { icon: faChartLine, label: 'How is my cashflow this quarter', type: 'action', path: '/dashboard', description: 'Side Panel' },
+  { icon: faChartLine, label: 'How is my cashflow this quarter', type: 'action', path: '/home', description: 'Side Panel' },
   { icon: faCreditCard, label: 'Create a recurring payment', type: 'action', path: '/cards', description: 'Full Page' },
+  { icon: faMessage, label: 'How does my current burn rate compare to last quarter?', type: 'action', path: '/home', description: 'Side Panel' },
   // Main navigation
-  { icon: faWindowMaximize, label: 'Dashboard', type: 'page', path: '/dashboard' },
+  { icon: faWindowMaximize, label: 'Home', type: 'page', path: '/home' },
   { icon: faWindowMaximize, label: 'Transactions', type: 'page', path: '/transactions' },
   { icon: faWindowMaximize, label: 'Cards', type: 'page', path: '/cards' },
   { icon: faWindowMaximize, label: 'Tasks', type: 'page', path: '/tasks' },
@@ -73,20 +76,90 @@ function formatRecipientDate(dateString?: string | null): string {
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
 
+// Helper to format amount for display
+function formatTransactionAmount(amount: number): string {
+  const isPositive = amount >= 0;
+  const absAmount = Math.abs(amount);
+  const formatted = absAmount.toLocaleString('en-US', {
+    style: 'currency',
+    currency: 'USD',
+  });
+  return isPositive ? `+${formatted}` : `−${formatted.slice(1)}`;
+}
+
+// Helper to check if search term matches amount
+function matchesAmount(searchTerm: string, amount: number): boolean {
+  // Clean up the search term - remove common currency symbols and formatting
+  const cleanedSearch = searchTerm.replace(/[$,\s+−-]/g, '').toLowerCase();
+  if (!cleanedSearch) return false;
+  
+  // Convert amount to string for matching
+  const absAmount = Math.abs(amount);
+  const amountStr = absAmount.toFixed(2);
+  const amountNoDecimals = Math.floor(absAmount).toString();
+  
+  // Match if the search term appears in the amount
+  return amountStr.includes(cleanedSearch) || amountNoDecimals.includes(cleanedSearch);
+}
+
+// Get CTA config based on current page
+function getMainCtaConfig(pathname: string): { label: string; variant: 'primary' | 'secondary'; showHoverMenu: boolean; showPlusIcon: boolean } {
+  // Homepage keeps primary "Send" with hover menu
+  if (pathname === '/' || pathname === '/home') {
+    return { label: 'Send', variant: 'primary', showHoverMenu: true, showPlusIcon: false };
+  }
+  
+  // Other pages get secondary variant with page-specific labels
+  if (pathname === '/transactions') {
+    return { label: 'Send', variant: 'secondary', showHoverMenu: true, showPlusIcon: false };
+  }
+  if (pathname === '/payments/recipients' || pathname.startsWith('/payments/recipients/')) {
+    return { label: 'New recipient', variant: 'secondary', showHoverMenu: false, showPlusIcon: true };
+  }
+  if (pathname.startsWith('/payments')) {
+    return { label: 'Send', variant: 'secondary', showHoverMenu: true, showPlusIcon: false };
+  }
+  if (pathname === '/cards' || pathname.startsWith('/cards/')) {
+    return { label: 'Add card', variant: 'secondary', showHoverMenu: false, showPlusIcon: true };
+  }
+  if (pathname === '/accounts' || pathname.startsWith('/accounts/')) {
+    return { label: 'Deposit', variant: 'secondary', showHoverMenu: false, showPlusIcon: false };
+  }
+  if (pathname === '/workflows/bill-pay') {
+    return { label: 'New bill', variant: 'secondary', showHoverMenu: false, showPlusIcon: true };
+  }
+  if (pathname === '/workflows/invoicing' || pathname.startsWith('/workflows/invoicing/')) {
+    return { label: 'New invoice', variant: 'secondary', showHoverMenu: false, showPlusIcon: true };
+  }
+  if (pathname === '/workflows/reimbursements' || pathname.startsWith('/workflows/reimbursements/')) {
+    return { label: 'New reimbursement', variant: 'secondary', showHoverMenu: false, showPlusIcon: true };
+  }
+  
+  // Default fallback - secondary "Send" with hover menu (primary only on home)
+  return { label: 'Send', variant: 'secondary', showHoverMenu: true, showPlusIcon: false };
+}
+
 // Floating action toolbar component
 export function ActionToolbar() {
   const navigate = useNavigate();
   const location = useLocation();
   const { recipients } = useRecipients();
+  const { transactions } = useTransactions();
   const isCommandPage = location.pathname === '/command';
+  const ctaConfig = getMainCtaConfig(location.pathname);
   const [inputValue, setInputValue] = useState('');
   const [isFocused, setIsFocused] = useState(false);
+  const [isExiting, setIsExiting] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [isSendHovered, setIsSendHovered] = useState(false);
   const [hoveredRecipientIndex, setHoveredRecipientIndex] = useState<number | null>(null);
-  const [panelType, setPanelType] = useState<'cashflow' | 'recurring' | null>(null);
+  const [panelType, setPanelType] = useState<'cashflow' | 'recurring' | 'burnrate' | null>(null);
   const [isPanelFullScreen, setIsPanelFullScreen] = useState(false);
   const [chatInput, setChatInput] = useState('');
+  const [isBurnrateThinkingExpanded, setIsBurnrateThinkingExpanded] = useState(false);
+  const [isBurnrateThinkingInProgress, setIsBurnrateThinkingInProgress] = useState(true);
+  const [burnrateResponseWordIndex, setBurnrateResponseWordIndex] = useState(0);
+  const [showBurnrateChart, setShowBurnrateChart] = useState(false);
   const toolbarRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   
@@ -96,7 +169,7 @@ export function ActionToolbar() {
   const resizeStartX = useRef(0);
   const resizeStartWidth = useRef(400);
 
-  // Filter suggestions based on input (includes pages, actions, recipients, and cards)
+  // Filter suggestions based on input (includes pages, actions, recipients, cards, and transactions)
   const filteredSuggestions = useMemo(() => {
     if (!inputValue) return SUGGESTIONS;
     const searchTerm = inputValue.toLowerCase();
@@ -136,8 +209,25 @@ export function ActionToolbar() {
         cardId: c.id,
       }));
     
-    return [...filteredPages, ...filteredRecipientSuggestions, ...filteredCardSuggestions];
-  }, [inputValue, recipients]);
+    // Filter transactions by merchant name (To/From) or amount
+    const filteredTransactionSuggestions: Suggestion[] = transactions
+      .filter(t => 
+        t.merchant.toLowerCase().includes(searchTerm) ||
+        matchesAmount(inputValue, t.amount)
+      )
+      .slice(0, 10) // Limit to 10 transactions to keep the list manageable
+      .map(t => ({
+        icon: faList,
+        label: t.merchant,
+        type: 'transaction' as const,
+        path: `/transactions?id=${t.id}`,
+        description: formatTransactionAmount(t.amount),
+        transactionId: t.id,
+        transactionDate: formatRecipientDate(t.date),
+      }));
+    
+    return [...filteredPages, ...filteredRecipientSuggestions, ...filteredCardSuggestions, ...filteredTransactionSuggestions];
+  }, [inputValue, recipients, transactions]);
 
   // Get recent recipients for send menu (sorted by lastPaid date)
   const recentRecipients = useMemo(() => {
@@ -160,10 +250,7 @@ export function ActionToolbar() {
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (toolbarRef.current && !toolbarRef.current.contains(event.target as Node)) {
-        if (inputRef.current) {
-          inputRef.current.blur();
-        }
-        setIsFocused(false);
+        handleUnfocus();
       }
     };
 
@@ -238,6 +325,61 @@ export function ActionToolbar() {
     };
   }, [panelType, isPanelFullScreen]);
 
+  // Handle burnrate thinking animation - show "Thinking." for 2 seconds then change to "Thought for 21 seconds"
+  useEffect(() => {
+    if (panelType === 'burnrate') {
+      setIsBurnrateThinkingInProgress(true);
+      setBurnrateResponseWordIndex(0);
+      const timer = setTimeout(() => {
+        setIsBurnrateThinkingInProgress(false);
+      }, 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [panelType]);
+
+  // Burnrate AI response content
+  const burnrateResponseContent = useMemo(() => ({
+    intro: "I compared your burn rate across the last two complete quarters. Here's what I found:",
+    bullets: [
+      "In Q4 2025, your average monthly burn was $73,421, which is about 12% lower than in Q3 2025.",
+      "That reduction has extended your runway — based on your current cash position, you now have 7.3 months of runway, compared to 6.4 months at the end of Q3."
+    ]
+  }), []);
+
+  // Get all words for animation
+  const burnrateAllWords = useMemo(() => {
+    const introWords = burnrateResponseContent.intro.split(' ');
+    const bullet1Words = burnrateResponseContent.bullets[0].split(' ');
+    const bullet2Words = burnrateResponseContent.bullets[1].split(' ');
+    return [...introWords, '•BULLET1•', ...bullet1Words, '•BULLET2•', ...bullet2Words];
+  }, [burnrateResponseContent]);
+
+  // Animate words after thinking completes
+  useEffect(() => {
+    if (panelType === 'burnrate' && !isBurnrateThinkingInProgress) {
+      if (burnrateResponseWordIndex < burnrateAllWords.length) {
+        const timer = setTimeout(() => {
+          setBurnrateResponseWordIndex(prev => prev + 1);
+        }, 30); // 30ms per word for fast typing effect
+        return () => clearTimeout(timer);
+      }
+    }
+  }, [panelType, isBurnrateThinkingInProgress, burnrateResponseWordIndex, burnrateAllWords.length]);
+
+  // Show chart after text animation completes
+  useEffect(() => {
+    if (panelType === 'burnrate' && burnrateResponseWordIndex >= burnrateAllWords.length && burnrateAllWords.length > 0) {
+      setShowBurnrateChart(true);
+    }
+  }, [panelType, burnrateResponseWordIndex, burnrateAllWords.length]);
+
+  // Reset chart state when panel opens
+  useEffect(() => {
+    if (panelType === 'burnrate') {
+      setShowBurnrateChart(false);
+    }
+  }, [panelType]);
+
   // Handle panel resize
   const handleResizeStart = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -289,12 +431,23 @@ export function ActionToolbar() {
     setIsFocused(true);
   };
 
-  const handleClose = () => {
+  const handleUnfocus = () => {
     setIsFocused(false);
-    setInputValue('');
     if (inputRef.current) {
       inputRef.current.blur();
     }
+  };
+
+  const handleClose = () => {
+    setIsExiting(true);
+    setTimeout(() => {
+      setIsFocused(false);
+      setIsExiting(false);
+      setInputValue('');
+      if (inputRef.current) {
+        inputRef.current.blur();
+      }
+    }, 125);
   };
 
   // Navigate to selected page
@@ -305,23 +458,45 @@ export function ActionToolbar() {
 
   // Handle cash flow action - open panel instead of navigating
   const handleCashFlowAction = () => {
-    setPanelType('cashflow');
-    setIsFocused(false);
-    setInputValue('');
-    setChatInput('');
-    if (inputRef.current) {
-      inputRef.current.blur();
-    }
+    setIsExiting(true);
+    setTimeout(() => {
+      setPanelType('cashflow');
+      setIsFocused(false);
+      setIsExiting(false);
+      setInputValue('');
+      setChatInput('');
+      if (inputRef.current) {
+        inputRef.current.blur();
+      }
+    }, 125);
   };
 
   const handleOpenRecurringPayment = () => {
-    setPanelType('recurring');
-    setIsFocused(false);
-    setInputValue('');
-    setChatInput('');
-    if (inputRef.current) {
-      inputRef.current.blur();
-    }
+    setIsExiting(true);
+    setTimeout(() => {
+      setPanelType('recurring');
+      setIsFocused(false);
+      setIsExiting(false);
+      setInputValue('');
+      setChatInput('');
+      if (inputRef.current) {
+        inputRef.current.blur();
+      }
+    }, 125);
+  };
+
+  const handleOpenBurnRate = () => {
+    setIsExiting(true);
+    setTimeout(() => {
+      setPanelType('burnrate');
+      setIsFocused(false);
+      setIsExiting(false);
+      setInputValue('');
+      setChatInput('');
+      if (inputRef.current) {
+        inputRef.current.blur();
+      }
+    }, 125);
   };
 
   // Close panel and reset toolbar to default state
@@ -366,6 +541,10 @@ export function ActionToolbar() {
             handleOpenRecurringPayment();
             break;
           }
+          if (suggestion.label === 'How does my current burn rate compare to last quarter?') {
+            handleOpenBurnRate();
+            break;
+          }
           handleNavigate(suggestion.path);
         }
         break;
@@ -374,14 +553,26 @@ export function ActionToolbar() {
         if (panelType) {
           handleClosePanel();
         } else {
-          handleClose();
+          handleUnfocus();
         }
         break;
     }
   };
 
   // Panel title based on type
-  const panelTitle = panelType === 'cashflow' ? 'Card Spend Insights' : 'Set up Recurring payment';
+  const getPanelTitle = () => {
+    switch (panelType) {
+      case 'cashflow':
+        return 'Card Spend Insights';
+      case 'recurring':
+        return 'Set up Recurring payment';
+      case 'burnrate':
+        return 'Burn rate and runway';
+      default:
+        return '';
+    }
+  };
+  const panelTitle = getPanelTitle();
 
   return (
     <>
@@ -410,9 +601,6 @@ export function ActionToolbar() {
                 <DSButton variant="tertiary" size="small" iconOnly aria-label="New conversation">
                   <Icon icon={faPlus} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
                 </DSButton>
-                <DSButton variant="tertiary" size="small" iconOnly aria-label="History">
-                  <Icon icon={faClock} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
-                </DSButton>
                 <DSButton 
                   variant="tertiary" 
                   size="small" 
@@ -426,12 +614,21 @@ export function ActionToolbar() {
                     style={{ color: 'var(--ds-icon-secondary)' }} 
                   />
                 </DSButton>
+                <DSButton 
+                  variant="tertiary" 
+                  size="small" 
+                  iconOnly 
+                  aria-label="Close panel"
+                  onClick={handleClosePanel}
+                >
+                  <Icon icon={faXmark} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
+                </DSButton>
               </div>
             </div>
 
             <div className="ds-chat-panel-container">
               <div className="ds-chat-panel-body">
-                {panelType === 'cashflow' ? (
+                {panelType === 'cashflow' && (
                   <>
                     <div className="ds-chat-panel-message-bubble">
                       <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>
@@ -446,7 +643,8 @@ export function ActionToolbar() {
                       </div>
                     </div>
                   </>
-                ) : (
+                )}
+                {panelType === 'recurring' && (
                   <>
                     <div className="ds-chat-panel-message-bubble">
                       <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>
@@ -473,6 +671,230 @@ export function ActionToolbar() {
                       <p className="text-body" style={{ color: 'var(--ds-text-default)' }}>
                         I can help you set up the payment, just let me know the amount, recipient, and how often you'd like it to repeat, and I can walk you through it.
                       </p>
+                    </div>
+                  </>
+                )}
+                {panelType === 'burnrate' && (
+                  <>
+                    {/* User message */}
+                    <div className="ds-chat-panel-message-bubble">
+                      <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>
+                        How does my burn rate from the last complete quarter compare to the quarter before? How does that impact my runway?
+                      </span>
+                    </div>
+                    
+                    {/* AI response */}
+                    <div className="ds-chat-panel-ai-response">
+                      {/* Toggleable thinking expandable */}
+                      <div className="ds-chat-thinking-expandable">
+                        <button 
+                          className="ds-chat-thinking-header"
+                          onClick={() => !isBurnrateThinkingInProgress && setIsBurnrateThinkingExpanded(!isBurnrateThinkingExpanded)}
+                          disabled={isBurnrateThinkingInProgress}
+                        >
+                          {isBurnrateThinkingInProgress ? (
+                            <Icon 
+                              icon={faSpinner} 
+                              size="small" 
+                              className="ds-chat-thinking-spinner"
+                              style={{ color: 'var(--ds-icon-tertiary)' }} 
+                            />
+                          ) : (
+                            <Icon 
+                              icon={isBurnrateThinkingExpanded ? faChevronDown : faChevronRight} 
+                              size="small" 
+                              style={{ color: 'var(--ds-icon-tertiary)' }} 
+                            />
+                          )}
+                          {isBurnrateThinkingInProgress ? (
+                            <span className="text-label ds-chat-thinking-shimmer">
+                              Thinking.
+                            </span>
+                          ) : (
+                            <span className="text-label" style={{ color: 'var(--ds-text-secondary)' }}>
+                              Thought for 21 seconds
+                            </span>
+                          )}
+                        </button>
+                        
+                        {/* Expandable content - thinking timeline */}
+                        {isBurnrateThinkingExpanded && (
+                          <div className="ds-chat-thinking-content">
+                            <div className="ds-chat-thinking-timeline">
+                              {/* Step 1 */}
+                              <div className="ds-chat-thinking-step">
+                                <div className="ds-chat-thinking-step-indicator">
+                                  <div className="ds-chat-thinking-dot" />
+                                  <div className="ds-chat-thinking-line" />
+                                </div>
+                                <div className="ds-chat-thinking-step-content">
+                                  <span className="text-body-sm-demi" style={{ color: 'var(--ds-text-default)' }}>
+                                    Reading 133 transactions
+                                  </span>
+                                  <span className="text-body-sm" style={{ color: 'var(--ds-text-secondary)' }}>
+                                    I'm currently processing your request to search for transactions. Looking for transactions between July to December of 2025.
+                                  </span>
+                                </div>
+                              </div>
+                              
+                              {/* Step 2 */}
+                              <div className="ds-chat-thinking-step">
+                                <div className="ds-chat-thinking-step-indicator">
+                                  <div className="ds-chat-thinking-dot" />
+                                  <div className="ds-chat-thinking-line" />
+                                </div>
+                                <div className="ds-chat-thinking-step-content">
+                                  <span className="text-body-sm-demi" style={{ color: 'var(--ds-text-default)' }}>
+                                    Analyzing transactions
+                                  </span>
+                                  <span className="text-body-sm" style={{ color: 'var(--ds-text-secondary)' }}>
+                                    I'm analyzing this set of transactions. Calculating burn rate for last two quarters.
+                                  </span>
+                                </div>
+                              </div>
+                              
+                              {/* Step 3 */}
+                              <div className="ds-chat-thinking-step">
+                                <div className="ds-chat-thinking-step-indicator">
+                                  <div className="ds-chat-thinking-dot" />
+                                </div>
+                                <div className="ds-chat-thinking-step-content">
+                                  <span className="text-body-sm-demi" style={{ color: 'var(--ds-text-default)' }}>
+                                    Graphing data
+                                  </span>
+                                  <span className="text-body-sm" style={{ color: 'var(--ds-text-secondary)' }}>
+                                    I'm currently working on visualizing your data. Generating bar graph.
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                      
+                      {/* Animated AI response - typewriter effect */}
+                      {!isBurnrateThinkingInProgress && burnrateResponseWordIndex > 0 && (
+                        <div className="ds-chat-response-content">
+                          <p className="text-body" style={{ color: 'var(--ds-text-default)' }}>
+                            {burnrateAllWords.slice(0, burnrateResponseWordIndex).map((word, index) => {
+                              if (word === '•BULLET1•' || word === '•BULLET2•') return null;
+                              
+                              // Check if we're past the intro
+                              const bullet1Index = burnrateAllWords.indexOf('•BULLET1•');
+                              
+                              if (index < bullet1Index) {
+                                // Intro text
+                                return <span key={index}>{word} </span>;
+                              }
+                              return null;
+                            })}
+                          </p>
+                          
+                          {burnrateResponseWordIndex > burnrateAllWords.indexOf('•BULLET1•') + 1 && (
+                            <ul className="ds-chat-bullet-list">
+                              <li className="text-body" style={{ color: 'var(--ds-text-default)' }}>
+                                {burnrateAllWords.slice(
+                                  burnrateAllWords.indexOf('•BULLET1•') + 1,
+                                  Math.min(burnrateResponseWordIndex, burnrateAllWords.indexOf('•BULLET2•'))
+                                ).join(' ')}
+                              </li>
+                              
+                              {burnrateResponseWordIndex > burnrateAllWords.indexOf('•BULLET2•') + 1 && (
+                                <li className="text-body" style={{ color: 'var(--ds-text-default)' }}>
+                                  {burnrateAllWords.slice(
+                                    burnrateAllWords.indexOf('•BULLET2•') + 1,
+                                    burnrateResponseWordIndex
+                                  ).join(' ')}
+                                </li>
+                              )}
+                            </ul>
+                          )}
+                        </div>
+                      )}
+                      
+                      {/* Chart - shows after text animation completes */}
+                      {showBurnrateChart && (
+                        <div className="ds-chat-burnrate-chart">
+                          {/* Legend */}
+                          <div className="ds-chat-chart-legend">
+                            <div className="ds-chat-chart-legend-item">
+                              <div 
+                                className="ds-chat-chart-legend-line" 
+                                style={{ backgroundColor: 'var(--neutral-base-300)' }} 
+                              />
+                              <span className="text-label" style={{ color: 'var(--ds-text-default)' }}>
+                                Q3 2025
+                              </span>
+                            </div>
+                            <div className="ds-chat-chart-legend-item">
+                              <div 
+                                className="ds-chat-chart-legend-line"
+                                style={{ background: 'linear-gradient(90deg, #5266eb 21.875%, #d03275 78.125%)' }} 
+                              />
+                              <span className="text-label" style={{ color: 'var(--ds-text-default)' }}>
+                                Q4 2025
+                              </span>
+                            </div>
+                          </div>
+                          
+                          {/* Chart area */}
+                          <div className="ds-chat-chart-svg-container">
+                            <svg 
+                              viewBox="0 0 400 240" 
+                              preserveAspectRatio="xMidYMid meet"
+                              className="ds-chat-chart-svg"
+                            >
+                              {/* Y-axis labels */}
+                              <text x="8" y="28" className="ds-chart-axis-label">$10K</text>
+                              <text x="12" y="68" className="ds-chart-axis-label">$5K</text>
+                              <text x="28" y="108" className="ds-chart-axis-label">0</text>
+                              <text x="8" y="148" className="ds-chart-axis-label">–$5K</text>
+                              <text x="4" y="188" className="ds-chart-axis-label">–$10K</text>
+                              
+                              {/* Grid lines (dotted) */}
+                              <line x1="45" y1="24" x2="390" y2="24" stroke="var(--neutral-base-200)" strokeWidth="1" strokeDasharray="2 4" />
+                              <line x1="45" y1="64" x2="390" y2="64" stroke="var(--neutral-base-200)" strokeWidth="1" strokeDasharray="2 4" />
+                              <line x1="45" y1="104" x2="390" y2="104" stroke="var(--neutral-base-400)" strokeWidth="1" />
+                              <line x1="45" y1="144" x2="390" y2="144" stroke="var(--neutral-base-200)" strokeWidth="1" strokeDasharray="2 4" />
+                              <line x1="45" y1="184" x2="390" y2="184" stroke="var(--neutral-base-200)" strokeWidth="1" strokeDasharray="2 4" />
+                              
+                              {/* Q3 2025 line (gray) */}
+                              <path
+                                d="M60 60 L117 130 L174 85 L231 150 L288 125 L345 55"
+                                fill="none"
+                                stroke="var(--neutral-base-300)"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                              
+                              {/* Q4 2025 line (gradient - using purple for simplicity) */}
+                              <defs>
+                                <linearGradient id="burnrateGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                  <stop offset="21.875%" stopColor="#5266eb" />
+                                  <stop offset="78.125%" stopColor="#d03275" />
+                                </linearGradient>
+                              </defs>
+                              <path
+                                d="M60 45 L117 25 L174 70 L231 170 L288 130 L345 20"
+                                fill="none"
+                                stroke="url(#burnrateGradient)"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                              
+                              {/* X-axis labels */}
+                              <text x="60" y="220" className="ds-chart-axis-label" textAnchor="middle">Jul</text>
+                              <text x="117" y="220" className="ds-chart-axis-label" textAnchor="middle">Aug</text>
+                              <text x="174" y="220" className="ds-chart-axis-label" textAnchor="middle">Sep</text>
+                              <text x="231" y="220" className="ds-chart-axis-label" textAnchor="middle">Oct</text>
+                              <text x="288" y="220" className="ds-chart-axis-label" textAnchor="middle">Nov</text>
+                              <text x="345" y="220" className="ds-chart-axis-label" textAnchor="middle">Dec</text>
+                            </svg>
+                          </div>
+                        </div>
+                      )}
                     </div>
                   </>
                 )}
@@ -516,10 +938,10 @@ export function ActionToolbar() {
       )}
       <div className={cn('ds-action-container', isCommandPage && 'hidden-on-command')}>
         {!panelType && (
-          <div 
+          <div
             ref={toolbarRef}
-            className={cn('ds-action-toolbar', isFocused && 'focused')} 
-            style={{ width: isFocused ? 672 : 484 }}
+            className={cn('ds-action-toolbar', isFocused && 'focused', isExiting && 'exiting')}
+            style={{ width: isFocused || isExiting ? 672 : 484 }}
           >
             {/* Expanded Results Area - Only visible when focused */}
             {isFocused && (
@@ -527,7 +949,7 @@ export function ActionToolbar() {
                 {filteredSuggestions.length > 0 ? (
                   filteredSuggestions.map((suggestion, index) => (
                     <div 
-                      key={`${suggestion.type}-${suggestion.label}-${suggestion.recipientId || suggestion.cardId || ''}`}
+                      key={`${suggestion.type}-${suggestion.label}-${suggestion.recipientId || suggestion.cardId || suggestion.transactionId || ''}`}
                       className={cn(
                         'ds-action-result-item',
                         index === selectedIndex && 'selected',
@@ -541,6 +963,10 @@ export function ActionToolbar() {
                         }
                         if (suggestion.label === 'Create a recurring payment') {
                           handleOpenRecurringPayment();
+                          return;
+                        }
+                        if (suggestion.label === 'How does my current burn rate compare to last quarter?') {
+                          handleOpenBurnRate();
                           return;
                         }
                         handleNavigate(suggestion.path);
@@ -568,12 +994,24 @@ export function ActionToolbar() {
                         >
                           {suggestion.label}
                         </span>
+                        {suggestion.type === 'transaction' && suggestion.transactionDate && (
+                          <span 
+                            className="text-label"
+                            style={{ color: 'var(--ds-text-tertiary)' }}
+                          >
+                            {suggestion.transactionDate}
+                          </span>
+                        )}
                       </div>
                       <span 
                         className="text-label"
-                        style={{ color: 'var(--ds-text-tertiary)' }}
+                        style={{ 
+                          color: suggestion.type === 'transaction' && suggestion.description?.startsWith('+')
+                            ? 'var(--color-success)'
+                            : 'var(--ds-text-tertiary)' 
+                        }}
                       >
-                        {suggestion.description || suggestion.path}
+                        {suggestion.type === 'transaction' ? suggestion.description : (suggestion.description || suggestion.path)}
                       </span>
                     </div>
                   ))
@@ -638,80 +1076,90 @@ export function ActionToolbar() {
             {/* Action Buttons - Only visible when NOT focused */}
             {!isFocused && (
               <div className="flex items-center gap-2">
-                {/* Send Button with Hover Menu */}
-                <div 
-                  className="send-button-container"
-                  onMouseEnter={() => setIsSendHovered(true)}
-                  onMouseLeave={() => {
-                    setIsSendHovered(false);
-                    setHoveredRecipientIndex(null);
-                  }}
-                >
-                  {/* Hover Menu */}
-                  {isSendHovered && (
-                    <div className="send-hover-menu">
-                      <div className="send-hover-menu-header">
-                        <span 
-                          className="text-label"
-                          style={{ color: 'var(--ds-text-secondary)' }}
-                        >
-                          Recently paid recipients
-                        </span>
-                      </div>
-                      {recentRecipients.length > 0 ? (
-                        recentRecipients.map((recipient, index) => (
-                          <div
-                            key={recipient.id}
-                            className={cn(
-                              'send-hover-menu-item',
-                              hoveredRecipientIndex === index && 'hovered'
-                            )}
-                            onMouseEnter={() => setHoveredRecipientIndex(index)}
-                            onMouseLeave={() => setHoveredRecipientIndex(null)}
+                {/* Main CTA Button - dynamically changes based on current page */}
+                {ctaConfig.showHoverMenu ? (
+                  <div 
+                    className="send-button-container"
+                    onMouseEnter={() => setIsSendHovered(true)}
+                    onMouseLeave={() => {
+                      setIsSendHovered(false);
+                      setHoveredRecipientIndex(null);
+                    }}
+                  >
+                    {/* Hover Menu */}
+                    {isSendHovered && (
+                      <div className="send-hover-menu">
+                        <div className="send-hover-menu-header">
+                          <span 
+                            className="text-label"
+                            style={{ color: 'var(--ds-text-secondary)' }}
                           >
-                            <div className="flex items-center gap-2">
-                              <DSAvatar type="trx" name={recipient.name} size="small" />
+                            Recently paid recipients
+                          </span>
+                        </div>
+                        {recentRecipients.length > 0 ? (
+                          recentRecipients.map((recipient, index) => (
+                            <div
+                              key={recipient.id}
+                              className={cn(
+                                'send-hover-menu-item',
+                                hoveredRecipientIndex === index && 'hovered'
+                              )}
+                              onMouseEnter={() => setHoveredRecipientIndex(index)}
+                              onMouseLeave={() => setHoveredRecipientIndex(null)}
+                            >
+                              <div className="flex items-center gap-2">
+                                <DSAvatar type="trx" name={recipient.name} size="small" />
+                                <span 
+                                  className="text-body"
+                                  style={{ 
+                                    color: hoveredRecipientIndex === index 
+                                      ? 'var(--ds-text-emphasized)' 
+                                      : 'var(--ds-text-default)' 
+                                  }}
+                                >
+                                  {recipient.name}
+                                </span>
+                              </div>
                               <span 
                                 className="text-body"
                                 style={{ 
                                   color: hoveredRecipientIndex === index 
-                                    ? 'var(--ds-text-emphasized)' 
+                                    ? 'var(--ds-text-link)' 
                                     : 'var(--ds-text-default)' 
                                 }}
                               >
-                                {recipient.name}
+                                {hoveredRecipientIndex === index ? 'Pay' : formatRecipientDate(recipient.lastPaid)}
                               </span>
                             </div>
-                            <span 
-                              className="text-body"
-                              style={{ 
-                                color: hoveredRecipientIndex === index 
-                                  ? 'var(--ds-text-link)' 
-                                  : 'var(--ds-text-default)' 
-                              }}
-                            >
-                              {hoveredRecipientIndex === index ? 'Pay' : formatRecipientDate(recipient.lastPaid)}
-                            </span>
+                          ))
+                        ) : (
+                          <div 
+                            className="send-hover-menu-empty"
+                            style={{ color: 'var(--ds-text-tertiary)' }}
+                          >
+                            <span className="text-body">No recipients found</span>
                           </div>
-                        ))
-                      ) : (
-                        <div 
-                          className="send-hover-menu-empty"
-                          style={{ color: 'var(--ds-text-tertiary)' }}
-                        >
-                          <span className="text-body">No recipients found</span>
-                        </div>
-                      )}
-                    </div>
-                  )}
-                  
+                        )}
+                      </div>
+                    )}
+                    
+                    <DSButton 
+                      variant={ctaConfig.variant} 
+                      size="large"
+                    >
+                      {ctaConfig.label}
+                    </DSButton>
+                  </div>
+                ) : (
                   <DSButton 
-                    variant="primary" 
+                    variant={ctaConfig.variant} 
                     size="large"
+                    leadingIcon={ctaConfig.showPlusIcon ? <Icon icon={faPlus} size="small" style={{ color: 'var(--ds-icon-secondary)' }} /> : undefined}
                   >
-                    Send
+                    {ctaConfig.label}
                   </DSButton>
-                </div>
+                )}
 
                 {/* Transfer Button */}
                 <DSButton variant="secondary" size="large" iconOnly>

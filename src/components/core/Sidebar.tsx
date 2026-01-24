@@ -69,7 +69,7 @@ export function Sidebar() {
   }, [isAccountsRoute]);
 
   const primaryNavigationItems = [
-    { path: '/dashboard', label: 'Home', icon: faHome },
+    { path: '/home', label: 'Home', icon: faHome },
     { path: '/command', label: 'Command', icon: faTerminal },
     { path: '/tasks', label: 'Tasks', icon: faInbox, badge: 3 },
     { path: '/transactions', label: 'Transactions', icon: faList },
@@ -122,7 +122,7 @@ export function Sidebar() {
     <aside className="ds-sidebar">
       {/* Back to Vibes Button */}
       <div className="ds-sidebar-header">
-        <Link to="/dashboard">
+        <Link to="/home">
           <button className="ds-sidebar-btn">
             <div className="ds-sidebar-btn-content">
               <span className="ds-sidebar-icon-wrapper">

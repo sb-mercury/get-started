@@ -397,6 +397,8 @@ export interface DSTableProps<T>
   renderDetailPanel?: (context: DSTableDetailPanelRenderContext<T>) => React.ReactNode
   /** Callback fired when the detail panel open state changes */
   onDetailPanelOpenChange?: (open: boolean, row: T | null) => void
+  /** Initial row key to open detail panel for on mount */
+  initialDetailRowKey?: string | null
 }
 
 // ============================================================================
@@ -426,6 +428,7 @@ function DSTableComponent<T>(
     onSelectionChange,
     renderDetailPanel,
     onDetailPanelOpenChange,
+    initialDetailRowKey,
   }: DSTableProps<T>,
   ref: React.ForwardedRef<HTMLTableElement>
 ) {
@@ -452,6 +455,23 @@ function DSTableComponent<T>(
       onDetailPanelOpenChange?.(false, null)
     }
   }, [data, detailPanelRenderRow, getRowKey, renderDetailPanel, onDetailPanelOpenChange])
+
+  // Track if we've processed the initial detail row key
+  const initialDetailRowProcessed = React.useRef(false)
+
+  // Open detail panel for initial row when data is available
+  React.useEffect(() => {
+    if (!renderDetailPanel || !initialDetailRowKey || initialDetailRowProcessed.current) return
+    if (data.length === 0) return
+
+    const initialRow = data.find((row) => getRowKey(row) === initialDetailRowKey)
+    if (initialRow) {
+      initialDetailRowProcessed.current = true
+      setDetailPanelOpenRow(initialRow)
+      setDetailPanelRenderRow(initialRow)
+      onDetailPanelOpenChange?.(true, initialRow)
+    }
+  }, [data, initialDetailRowKey, getRowKey, renderDetailPanel, onDetailPanelOpenChange])
 
   const handleHeaderClick = (column: DSTableColumn<T>) => {
     if (!column.sortable || !onSort) return

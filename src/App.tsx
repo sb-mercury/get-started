@@ -37,9 +37,9 @@ function App() {
 
         {/* Main app routes - wrapped in Layout */}
         <Route element={<AppLayout />}>
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/" element={<Navigate to="/home" replace />} />
           <Route 
-            path="/dashboard" 
+            path="/home" 
             element={
               <PageContainer fullWidth={true} className="py-8">
                 <Dashboard />
