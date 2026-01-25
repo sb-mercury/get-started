@@ -3630,7 +3630,7 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
     0px 0px 8px 0px rgba(175, 178, 206, 0.24),
     0px 2px 15px 0px rgba(4, 4, 52, 0.07);
   pointer-events: auto;
-  overflow: clip;
+  overflow: visible;
   transform-origin: bottom center;
   transition:
     width 500ms cubic-bezier(0.34, 1.56, 0.64, 1),
