@@ -3661,8 +3661,8 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
   flex-direction: column;
   align-items: stretch;
   gap: 10px;
-  padding: 0px 8px 12px;
-  border-radius: 24px;
+  padding: 8px;
+  border-radius: 16px 16px 28px 28px;
 }
 
 /* Bulk action mode - toolbar transforms to show bulk actions */
@@ -3673,7 +3673,7 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
 
 /* When bulk mode is focused, show normal focused layout */
 .ds-action-toolbar.bulk-mode.focused {
-  padding: 0px 8px 12px;
+  padding: 8px;
   gap: 10px;
 }
 
@@ -3713,8 +3713,7 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding-top: 16px;
-  max-height: 360px;
+  max-height: 348px;
   overflow-y: auto;
   animation: slideUpFadeIn 350ms cubic-bezier(0.34, 1.35, 0.64, 1) 100ms backwards;
 }
@@ -3797,7 +3796,7 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
   padding: 4px 16px;
   background-color: var(--ds-bg-input-default);
   border: 1px solid var(--color-border-input);
-  border-radius: 55px;
+  border-radius: 20px;
   overflow: clip;
   transition:
     border-color 400ms cubic-bezier(0.34, 1.35, 0.64, 1),
