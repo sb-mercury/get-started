@@ -1,11 +1,38 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Icon } from '@/components/ui/icon';
-import { faArrowRightArrowLeft, faEllipsis, faXmark, faMagnifyingGlass, faClock, faWindowMaximize, faChartLine, faCreditCard, faArrowUpFromLine, faArrowUp, faChevronLeft, faChevronDown, faChevronRight, faPlus, faUpRightAndDownLeftFromCenter, faDownLeftAndUpRightToCenter, faUser, faList, faMessage, faSpinner } from '@/icons';
+import { faArrowRightArrowLeft, faEllipsis, faXmark, faMagnifyingGlass, faClock, faWindowMaximize, faChartLine, faCreditCard, faArrowUpFromLine, faArrowUp, faChevronLeft, faChevronDown, faChevronRight, faPlus, faUpRightAndDownLeftFromCenter, faDownLeftAndUpRightToCenter, faUser, faList, faMessage, faSpinner, faEllipsisVertical, faTerminal } from '@/icons';
 import { cn } from '@/lib/utils';
 import { DSButton } from '@/components/ui/ds-button';
 import { DSAvatar } from '@/components/ui/ds-avatar';
+import { DSCombobox, type ComboboxOption } from '@/components/ui/ds-combobox';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useRecipients, useTransactions } from '@/hooks';
+
+// Bulk action props interface
+export interface BulkActionProps {
+  /** Number of selected items */
+  selectedCount: number;
+  /** Callback when dismiss button is clicked */
+  onDismiss: () => void;
+  /** Category options for the combobox */
+  categoryOptions?: ComboboxOption[];
+  /** Current category value */
+  categoryValue?: string;
+  /** Callback when category changes */
+  onCategoryChange?: (value: string) => void;
+  /** Custom actions for overflow menu */
+  overflowActions?: {
+    label: string;
+    icon?: React.ReactNode;
+    onClick: () => void;
+  }[];
+}
 
 // Suggestion types
 type SuggestionType = 'action' | 'page' | 'recipient' | 'card' | 'transaction';
@@ -140,7 +167,12 @@ function getMainCtaConfig(pathname: string): { label: string; variant: 'primary'
 }
 
 // Floating action toolbar component
-export function ActionToolbar() {
+export interface ActionToolbarProps {
+  /** Bulk action configuration - when provided, toolbar shows bulk actions */
+  bulkActions?: BulkActionProps;
+}
+
+export function ActionToolbar({ bulkActions }: ActionToolbarProps = {}) {
   const navigate = useNavigate();
   const location = useLocation();
   const { recipients } = useRecipients();
@@ -160,8 +192,12 @@ export function ActionToolbar() {
   const [isBurnrateThinkingInProgress, setIsBurnrateThinkingInProgress] = useState(true);
   const [burnrateResponseWordIndex, setBurnrateResponseWordIndex] = useState(0);
   const [showBurnrateChart, setShowBurnrateChart] = useState(false);
+  const [bulkOverflowOpen, setBulkOverflowOpen] = useState(false);
   const toolbarRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  
+  // Determine if bulk actions are active
+  const hasBulkActions = bulkActions && bulkActions.selectedCount > 0;
   
   // Panel resize state
   const [panelWidth, setPanelWidth] = useState(400);
@@ -940,9 +976,126 @@ export function ActionToolbar() {
         {!panelType && (
           <div
             ref={toolbarRef}
-            className={cn('ds-action-toolbar', isFocused && 'focused', isExiting && 'exiting')}
-            style={{ width: isFocused || isExiting ? 672 : 484 }}
+            className={cn(
+              'ds-action-toolbar', 
+              isFocused && 'focused', 
+              isExiting && 'exiting',
+              hasBulkActions && 'bulk-mode'
+            )}
+            style={{ 
+              width: (isFocused || isExiting) ? 672 : (hasBulkActions ? 'auto' : 484),
+              minWidth: hasBulkActions && !isFocused ? 484 : undefined
+            }}
           >
+            {/* Bulk Actions Mode */}
+            {hasBulkActions && !isFocused && (
+              <>
+                {/* Search/Ask Button on the left */}
+                <DSButton 
+                  variant="secondary" 
+                  size="large" 
+                  iconOnly
+                  onClick={handleFocus}
+                  aria-label="Search or ask anything"
+                >
+                  <Icon
+                    icon={faMagnifyingGlass}
+                    size="small"
+                    style={{ color: 'var(--ds-icon-secondary)' }}
+                  />
+                </DSButton>
+
+                {/* Divider */}
+                <div className="bulk-action-bar-divider" />
+
+                {/* Selection count */}
+                <div className="bulk-action-bar-content">
+                  <span className="bulk-action-bar-count text-body">
+                    <span>{bulkActions.selectedCount}</span>
+                    <span> selected</span>
+                  </span>
+                </div>
+
+                {/* GL Code Combobox */}
+                {bulkActions.categoryOptions && bulkActions.categoryOptions.length > 0 && (
+                  <div className="bulk-action-bar-combobox">
+                    <DSCombobox
+                      variant="default"
+                      value={bulkActions.categoryValue}
+                      options={bulkActions.categoryOptions}
+                      onChange={bulkActions.onCategoryChange}
+                      placeholder="Choose category"
+                      triggerClassName="bulk-action-bar-combobox-trigger"
+                    />
+                  </div>
+                )}
+
+                {/* Overflow menu button */}
+                {bulkActions.overflowActions && bulkActions.overflowActions.length > 0 && (
+                  <DropdownMenu open={bulkOverflowOpen} onOpenChange={setBulkOverflowOpen}>
+                    <DropdownMenuTrigger asChild>
+                      <button
+                        className={cn(
+                          "bulk-action-bar-overflow-btn",
+                          bulkOverflowOpen && "open"
+                        )}
+                        aria-label="More actions"
+                      >
+                        <Icon
+                          icon={faEllipsisVertical}
+                          size="small"
+                          style={{
+                            color: bulkOverflowOpen
+                              ? "var(--ds-icon-primary)"
+                              : "var(--ds-text-default)",
+                          }}
+                        />
+                      </button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent
+                      align="start"
+                      side="top"
+                      sideOffset={8}
+                      className="bulk-action-bar-dropdown"
+                    >
+                      {bulkActions.overflowActions.map((action, index) => (
+                        <DropdownMenuItem
+                          key={index}
+                          onClick={action.onClick}
+                          className="bulk-action-bar-dropdown-item"
+                        >
+                          {action.icon && (
+                            <span className="bulk-action-bar-dropdown-icon">
+                              {action.icon}
+                            </span>
+                          )}
+                          <span>{action.label}</span>
+                        </DropdownMenuItem>
+                      ))}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                )}
+
+                {/* Divider */}
+                <div className="bulk-action-bar-divider" />
+
+                {/* Dismiss button */}
+                <DSButton
+                  variant="secondary"
+                  size="large"
+                  iconOnly
+                  onClick={bulkActions.onDismiss}
+                  aria-label="Dismiss selection"
+                >
+                  <Icon
+                    icon={faXmark}
+                    size="small"
+                    style={{ color: "var(--ds-text-default)" }}
+                  />
+                </DSButton>
+              </>
+            )}
+
             {/* Expanded Results Area - Only visible when focused */}
             {isFocused && (
               <div className="ds-action-results">
@@ -1026,55 +1179,57 @@ export function ActionToolbar() {
               </div>
             )}
 
-            {/* Composer Input */}
-            <div className={cn('ds-action-composer', isFocused && 'focused')}>
-              {/* Search Icon - Only visible when focused */}
-              {isFocused && (
-                <div className="ds-action-search-icon">
-                  <Icon 
-                    icon={faMagnifyingGlass} 
-                    size="small"
-                    style={{ color: 'var(--ds-icon-primary)' }} 
-                  />
-                </div>
-              )}
-              
-              <input
-                ref={inputRef}
-                type="text"
-                className="ds-action-composer-input"
-                placeholder="Ask anything..."
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                onFocus={handleFocus}
-                onKeyDown={handleKeyDown}
-              />
-
-              {/* Right side buttons when focused */}
-              {isFocused && (
-                <div className="flex items-center gap-1">
-                  <DSButton variant="tertiary" size="small" iconOnly>
+            {/* Composer Input - Hidden in bulk mode unless focused */}
+            {(!hasBulkActions || isFocused) && (
+              <div className={cn('ds-action-composer', isFocused && 'focused')}>
+                {/* Search Icon - Only visible when focused */}
+                {isFocused && (
+                  <div className="ds-action-search-icon">
                     <Icon 
-                      icon={faClock} 
+                      icon={faMagnifyingGlass} 
                       size="small"
-                      style={{ color: 'var(--ds-icon-secondary)' }} 
+                      style={{ color: 'var(--ds-icon-primary)' }} 
                     />
-                  </DSButton>
-                  <button 
-                    className="ds-action-close-btn"
-                    onClick={handleClose}
-                  >
-                    <Icon 
-                      icon={faXmark} 
-                      style={{ color: 'var(--ds-icon-secondary)' }} 
-                    />
-                  </button>
-                </div>
-              )}
-            </div>
+                  </div>
+                )}
+                
+                <input
+                  ref={inputRef}
+                  type="text"
+                  className="ds-action-composer-input"
+                  placeholder="Ask anything..."
+                  value={inputValue}
+                  onChange={(e) => setInputValue(e.target.value)}
+                  onFocus={handleFocus}
+                  onKeyDown={handleKeyDown}
+                />
 
-            {/* Action Buttons - Only visible when NOT focused */}
-            {!isFocused && (
+                {/* Right side buttons when focused */}
+                {isFocused && (
+                  <div className="flex items-center gap-1">
+                    <DSButton variant="tertiary" size="small" iconOnly>
+                      <Icon 
+                        icon={faClock} 
+                        size="small"
+                        style={{ color: 'var(--ds-icon-secondary)' }} 
+                      />
+                    </DSButton>
+                    <button 
+                      className="ds-action-close-btn"
+                      onClick={handleClose}
+                    >
+                      <Icon 
+                        icon={faXmark} 
+                        style={{ color: 'var(--ds-icon-secondary)' }} 
+                      />
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Action Buttons - Only visible when NOT focused and NOT in bulk mode */}
+            {!isFocused && !hasBulkActions && (
               <div className="flex items-center gap-2">
                 {/* Main CTA Button - dynamically changes based on current page */}
                 {ctaConfig.showHoverMenu ? (

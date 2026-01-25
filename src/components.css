@@ -3633,10 +3633,10 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
   overflow: clip;
   transform-origin: bottom center;
   transition:
-    width 400ms cubic-bezier(0.34, 1.35, 0.64, 1),
-    border-radius 400ms cubic-bezier(0.34, 1.35, 0.64, 1),
-    padding 400ms cubic-bezier(0.34, 1.35, 0.64, 1),
-    gap 400ms cubic-bezier(0.34, 1.35, 0.64, 1),
+    width 500ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-radius 500ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    padding 500ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    gap 500ms cubic-bezier(0.34, 1.56, 0.64, 1),
     transform 150ms ease,
     box-shadow 150ms ease;
 }
@@ -3663,6 +3663,18 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
   gap: 10px;
   padding: 0px 8px 12px;
   border-radius: 24px;
+}
+
+/* Bulk action mode - toolbar transforms to show bulk actions */
+.ds-action-toolbar.bulk-mode {
+  gap: 12px;
+  padding: 8px;
+}
+
+/* When bulk mode is focused, show normal focused layout */
+.ds-action-toolbar.bulk-mode.focused {
+  padding: 0px 8px 12px;
+  gap: 10px;
 }
 
 /* Exiting state - fade out with scale */
@@ -5257,16 +5269,53 @@ body.ds-panel-open .ds-demo-settings-fab {
 }
 
 .bulk-action-bar-combobox {
-  width: 272px;
+  flex: 1;
+  min-width: 200px;
+  max-width: 320px;
 }
 
-.bulk-action-bar-combobox-trigger {
-  min-width: 200px;
+/* Override default combobox trigger styling to match "Ask anything" box */
+.bulk-action-bar-combobox-trigger.ds-combobox-trigger {
+  width: 100%;
+  height: 40px;
+  min-height: 40px;
+  padding: 4px 16px;
+  background-color: var(--ds-bg-input-default);
+  border: 1px solid var(--color-border-input);
+  border-radius: 55px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--ds-text-default);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.bulk-action-bar-combobox-trigger.ds-combobox-trigger:hover:not(.disabled):not(.error):not(.focus) {
+  border-color: var(--color-border-input-emphasized);
+  background-color: var(--ds-bg-default);
+}
+
+.bulk-action-bar-combobox-trigger.ds-combobox-trigger.focus {
+  background-color: var(--ds-bg-input-default);
+  border: 1px solid var(--color-border-input-focused);
+  border-bottom: 1px solid var(--color-border-input-focused);
+}
+
+.bulk-action-bar-combobox-trigger.ds-combobox-trigger[data-state="open"] {
+  background-color: var(--ds-bg-input-default);
+  border-color: var(--color-border-input-emphasized);
 }
 
 .bulk-action-bar-overflow-btn {
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5291,8 +5340,8 @@ body.ds-panel-open .ds-demo-settings-fab {
 
 .bulk-action-bar-divider {
   width: 1px;
-  height: 28px;
-  background-color: var(--neutral-magic-600);
+  height: 24px;
+  background-color: var(--color-border-default);
   flex-shrink: 0;
 }
 
