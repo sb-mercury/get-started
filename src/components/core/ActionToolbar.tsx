@@ -1,11 +1,38 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Icon } from '@/components/ui/icon';
-import { faArrowRightArrowLeft, faEllipsis, faXmark, faMagnifyingGlass, faClock, faWindowMaximize, faChartLine, faCreditCard, faArrowUpFromLine, faArrowUp, faChevronLeft, faChevronDown, faChevronRight, faPlus, faUpRightAndDownLeftFromCenter, faDownLeftAndUpRightToCenter, faUser, faList, faMessage, faSpinner } from '@/icons';
+import { faArrowRightArrowLeft, faEllipsis, faXmark, faMagnifyingGlass, faClock, faWindowMaximize, faChartLine, faCreditCard, faArrowUpFromLine, faArrowUp, faChevronLeft, faChevronDown, faChevronRight, faPlus, faUpRightAndDownLeftFromCenter, faDownLeftAndUpRightToCenter, faUser, faList, faMessage, faSpinner, faEllipsisVertical } from '@/icons';
 import { cn } from '@/lib/utils';
 import { DSButton } from '@/components/ui/ds-button';
 import { DSAvatar } from '@/components/ui/ds-avatar';
+import { DSCombobox, type ComboboxOption } from '@/components/ui/ds-combobox';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useRecipients, useTransactions } from '@/hooks';
+
+// Bulk action props interface
+export interface BulkActionProps {
+  /** Number of selected items */
+  selectedCount: number;
+  /** Callback when dismiss button is clicked */
+  onDismiss: () => void;
+  /** Category options for the combobox */
+  categoryOptions?: ComboboxOption[];
+  /** Current category value */
+  categoryValue?: string;
+  /** Callback when category changes */
+  onCategoryChange?: (value: string) => void;
+  /** Custom actions for overflow menu */
+  overflowActions?: {
+    label: string;
+    icon?: React.ReactNode;
+    onClick: () => void;
+  }[];
+}
 
 // Suggestion types
 type SuggestionType = 'action' | 'page' | 'recipient' | 'card' | 'transaction';
@@ -140,7 +167,12 @@ function getMainCtaConfig(pathname: string): { label: string; variant: 'primary'
 }
 
 // Floating action toolbar component
-export function ActionToolbar() {
+export interface ActionToolbarProps {
+  /** Bulk action configuration - when provided, toolbar shows bulk actions */
+  bulkActions?: BulkActionProps;
+}
+
+export function ActionToolbar({ bulkActions }: ActionToolbarProps = {}) {
   const navigate = useNavigate();
   const location = useLocation();
   const { recipients } = useRecipients();
@@ -155,19 +187,58 @@ export function ActionToolbar() {
   const [hoveredRecipientIndex, setHoveredRecipientIndex] = useState<number | null>(null);
   const [panelType, setPanelType] = useState<'cashflow' | 'recurring' | 'burnrate' | null>(null);
   const [isPanelFullScreen, setIsPanelFullScreen] = useState(false);
+  const [isPanelExiting, setIsPanelExiting] = useState(false);
+  const [isInitialPanelOpen, setIsInitialPanelOpen] = useState(false);
   const [chatInput, setChatInput] = useState('');
   const [isBurnrateThinkingExpanded, setIsBurnrateThinkingExpanded] = useState(false);
   const [isBurnrateThinkingInProgress, setIsBurnrateThinkingInProgress] = useState(true);
   const [burnrateResponseWordIndex, setBurnrateResponseWordIndex] = useState(0);
   const [showBurnrateChart, setShowBurnrateChart] = useState(false);
+  const [bulkOverflowOpen, setBulkOverflowOpen] = useState(false);
   const toolbarRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  
+  // Determine if bulk actions are active
+  const hasBulkActions = bulkActions && bulkActions.selectedCount > 0;
   
   // Panel resize state
   const [panelWidth, setPanelWidth] = useState(400);
   const [isResizing, setIsResizing] = useState(false);
+  const [isToggleAnimating, setIsToggleAnimating] = useState(false);
+  const [actualSidebarWidth, setActualSidebarWidth] = useState(231);
   const resizeStartX = useRef(0);
   const resizeStartWidth = useRef(400);
+  
+  // Track window width for responsive behavior
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+  const LARGE_SCREEN_BREAKPOINT = 1440; // 14in MacBook Pro
+  const isLargeScreen = windowWidth >= LARGE_SCREEN_BREAKPOINT;
+
+  // Get actual sidebar width from DOM and track window width
+  useEffect(() => {
+    const updateSidebarWidth = () => {
+      const sidebar = document.querySelector('.ds-sidebar');
+      if (sidebar) {
+        const width = sidebar.getBoundingClientRect().width;
+        setActualSidebarWidth(width);
+      }
+    };
+    
+    const updateWindowWidth = () => {
+      setWindowWidth(window.innerWidth);
+    };
+
+    updateSidebarWidth();
+    updateWindowWidth();
+    
+    window.addEventListener('resize', updateSidebarWidth);
+    window.addEventListener('resize', updateWindowWidth);
+    
+    return () => {
+      window.removeEventListener('resize', updateSidebarWidth);
+      window.removeEventListener('resize', updateWindowWidth);
+    };
+  }, []);
 
   // Filter suggestions based on input (includes pages, actions, recipients, cards, and transactions)
   const filteredSuggestions = useMemo(() => {
@@ -301,10 +372,7 @@ export function ActionToolbar() {
     const handleEscapeKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        setPanelType(null);
-        setIsPanelFullScreen(false);
-        setPanelWidth(400);
-        setChatInput('');
+        handleClosePanel();
       }
     };
 
@@ -320,10 +388,22 @@ export function ActionToolbar() {
     } else {
       document.body.classList.remove('ds-panel-open');
     }
+    
+    // Add class for large screen panel mode (panel pushes content)
+    if (panelType && isLargeScreen && !isPanelFullScreen) {
+      document.body.classList.add('ds-panel-open-side');
+      document.body.style.setProperty('--chat-panel-width', `${panelWidth}px`);
+    } else {
+      document.body.classList.remove('ds-panel-open-side');
+      document.body.style.removeProperty('--chat-panel-width');
+    }
+    
     return () => {
       document.body.classList.remove('ds-panel-open');
+      document.body.classList.remove('ds-panel-open-side');
+      document.body.style.removeProperty('--chat-panel-width');
     };
-  }, [panelType, isPanelFullScreen]);
+  }, [panelType, isPanelFullScreen, isLargeScreen, panelWidth]);
 
   // Handle burnrate thinking animation - show "Thinking." for 2 seconds then change to "Thought for 21 seconds"
   useEffect(() => {
@@ -388,12 +468,31 @@ export function ActionToolbar() {
     resizeStartWidth.current = panelWidth;
     document.body.classList.add('ds-panel-resizing');
   };
+  
+  // Update panel width CSS variable during resize
+  useEffect(() => {
+    if (isResizing && isLargeScreen && !isPanelFullScreen) {
+      document.body.style.setProperty('--chat-panel-width', `${panelWidth}px`);
+    }
+  }, [panelWidth, isResizing, isLargeScreen, isPanelFullScreen]);
+  
+  // Handle screen size changes when panel is open
+  // On large screens, exit fullscreen mode if active
+  useEffect(() => {
+    if (panelType && isLargeScreen && isPanelFullScreen) {
+      // Optional: auto-exit fullscreen when screen becomes large
+      // Uncomment if you want this behavior:
+      // setIsPanelFullScreen(false);
+      // setPanelWidth(400);
+    }
+  }, [isLargeScreen, panelType, isPanelFullScreen]);
 
   useEffect(() => {
     if (!isResizing) return;
 
     const handleMouseMove = (e: MouseEvent) => {
       const viewportWidth = window.innerWidth;
+      
       // Calculate new width based on drag (dragging left increases width)
       const deltaX = resizeStartX.current - e.clientX;
       let newWidth = resizeStartWidth.current + deltaX;
@@ -401,20 +500,31 @@ export function ActionToolbar() {
       // Clamp minimum width to 300px
       newWidth = Math.max(300, newWidth);
       
-      // Check if we should snap to full screen (60% of viewport)
-      const fullScreenThreshold = viewportWidth * 0.6;
+      // Calculate maximum width (full screen width)
+      const maxWidth = viewportWidth - actualSidebarWidth;
       
-      if (newWidth >= fullScreenThreshold) {
-        setIsPanelFullScreen(true);
-      } else {
-        setIsPanelFullScreen(false);
-        setPanelWidth(newWidth);
-      }
+      // Cap at max width but don't snap to full screen during drag
+      newWidth = Math.min(newWidth, maxWidth);
+      
+      // Keep it in panel mode during drag
+      setIsPanelFullScreen(false);
+      setPanelWidth(newWidth);
     };
 
     const handleMouseUp = () => {
       setIsResizing(false);
       document.body.classList.remove('ds-panel-resizing');
+      
+      // Check if we should snap to full screen on release
+      const viewportWidth = window.innerWidth;
+      const fullScreenThreshold = viewportWidth * 0.6;
+      
+      // If dragged close to full screen (within 60% threshold or at max width), snap to full screen
+      if (panelWidth >= fullScreenThreshold) {
+        setIsToggleAnimating(true);
+        setIsPanelFullScreen(true);
+        setTimeout(() => setIsToggleAnimating(false), 400);
+      }
     };
 
     document.addEventListener('mousemove', handleMouseMove);
@@ -425,7 +535,7 @@ export function ActionToolbar() {
       document.removeEventListener('mouseup', handleMouseUp);
       document.body.classList.remove('ds-panel-resizing');
     };
-  }, [isResizing, panelWidth]);
+  }, [isResizing, panelWidth, actualSidebarWidth]);
 
   const handleFocus = () => {
     setIsFocused(true);
@@ -461,6 +571,7 @@ export function ActionToolbar() {
     setIsExiting(true);
     setTimeout(() => {
       setPanelType('cashflow');
+      setIsInitialPanelOpen(true);
       setIsFocused(false);
       setIsExiting(false);
       setInputValue('');
@@ -468,6 +579,8 @@ export function ActionToolbar() {
       if (inputRef.current) {
         inputRef.current.blur();
       }
+      // Clear initial open state after animation completes
+      setTimeout(() => setIsInitialPanelOpen(false), 350);
     }, 125);
   };
 
@@ -475,6 +588,7 @@ export function ActionToolbar() {
     setIsExiting(true);
     setTimeout(() => {
       setPanelType('recurring');
+      setIsInitialPanelOpen(true);
       setIsFocused(false);
       setIsExiting(false);
       setInputValue('');
@@ -482,6 +596,8 @@ export function ActionToolbar() {
       if (inputRef.current) {
         inputRef.current.blur();
       }
+      // Clear initial open state after animation completes
+      setTimeout(() => setIsInitialPanelOpen(false), 350);
     }, 125);
   };
 
@@ -489,6 +605,7 @@ export function ActionToolbar() {
     setIsExiting(true);
     setTimeout(() => {
       setPanelType('burnrate');
+      setIsInitialPanelOpen(true);
       setIsFocused(false);
       setIsExiting(false);
       setInputValue('');
@@ -496,20 +613,27 @@ export function ActionToolbar() {
       if (inputRef.current) {
         inputRef.current.blur();
       }
+      // Clear initial open state after animation completes
+      setTimeout(() => setIsInitialPanelOpen(false), 350);
     }, 125);
   };
 
   // Close panel and reset toolbar to default state
   const handleClosePanel = () => {
-    setPanelType(null);
-    setIsFocused(false);
-    setInputValue('');
-    setIsPanelFullScreen(false);
-    setPanelWidth(400);
-    setChatInput('');
-    if (inputRef.current) {
-      inputRef.current.blur();
-    }
+    setIsPanelExiting(true);
+    setTimeout(() => {
+      setPanelType(null);
+      setIsFocused(false);
+      setInputValue('');
+      setIsPanelFullScreen(false);
+      setPanelWidth(400);
+      setChatInput('');
+      setIsPanelExiting(false);
+      setIsInitialPanelOpen(false);
+      if (inputRef.current) {
+        inputRef.current.blur();
+      }
+    }, 300);
   };
 
   // Handle keyboard navigation
@@ -576,12 +700,29 @@ export function ActionToolbar() {
 
   return (
     <>
-      {panelType && (
+      {(panelType || isPanelExiting) && (
         <div 
-          className={cn('ds-chat-panel-overlay', !isPanelFullScreen && 'ds-chat-panel-overlay-panel')}
+          className={cn(
+            'ds-chat-panel-overlay',
+            // Large screen modes - use same class for both panel and fullscreen
+            isLargeScreen && 'ds-chat-panel-as-sidebar',
+            // Small screen overlay mode (not full screen)
+            !isLargeScreen && !isPanelFullScreen && 'ds-chat-panel-overlay-panel',
+            // Add initial-open only on first open for slide-in animation
+            isInitialPanelOpen && 'initial-open',
+            // States
+            isToggleAnimating && 'toggle-animating',
+            isResizing && 'resizing',
+            isPanelExiting && 'exiting'
+          )}
           style={{ 
-            width: isPanelFullScreen ? undefined : panelWidth,
-            transition: isResizing ? 'none' : 'width 200ms ease-out'
+            width: isPanelFullScreen 
+              ? `calc(100vw - ${actualSidebarWidth}px)` 
+              : panelWidth,
+            right: isPanelFullScreen || isLargeScreen 
+              ? 0 
+              : 16,
+            left: 'auto'
           }}
         >
           {/* Resize Handle - only visible when not full screen */}
@@ -606,7 +747,15 @@ export function ActionToolbar() {
                   size="small" 
                   iconOnly 
                   aria-label={isPanelFullScreen ? "Minimize to panel" : "Expand to full screen"}
-                  onClick={() => setIsPanelFullScreen(!isPanelFullScreen)}
+                  onClick={() => {
+                    setIsToggleAnimating(true);
+                    setIsPanelFullScreen(!isPanelFullScreen);
+                    // When collapsing from full screen, reset to default width
+                    if (isPanelFullScreen) {
+                      setPanelWidth(400);
+                    }
+                    setTimeout(() => setIsToggleAnimating(false), 300);
+                  }}
                 >
                   <Icon 
                     icon={isPanelFullScreen ? faDownLeftAndUpRightToCenter : faUpRightAndDownLeftFromCenter} 
@@ -940,9 +1089,126 @@ export function ActionToolbar() {
         {!panelType && (
           <div
             ref={toolbarRef}
-            className={cn('ds-action-toolbar', isFocused && 'focused', isExiting && 'exiting')}
-            style={{ width: isFocused || isExiting ? 672 : 484 }}
+            className={cn(
+              'ds-action-toolbar', 
+              isFocused && 'focused', 
+              isExiting && 'exiting',
+              hasBulkActions && 'bulk-mode'
+            )}
+            style={{ 
+              width: (isFocused || isExiting) ? 672 : (hasBulkActions ? 'auto' : 484),
+              minWidth: hasBulkActions && !isFocused ? 484 : undefined
+            }}
           >
+            {/* Bulk Actions Mode */}
+            {hasBulkActions && !isFocused && (
+              <>
+                {/* Search/Ask Button on the left */}
+                <DSButton 
+                  variant="secondary" 
+                  size="large" 
+                  iconOnly
+                  onClick={handleFocus}
+                  aria-label="Search or ask anything"
+                >
+                  <Icon
+                    icon={faMagnifyingGlass}
+                    size="small"
+                    style={{ color: 'var(--ds-icon-secondary)' }}
+                  />
+                </DSButton>
+
+                {/* Divider */}
+                <div className="bulk-action-bar-divider" />
+
+                {/* Selection count */}
+                <div className="bulk-action-bar-content">
+                  <span className="bulk-action-bar-count text-body">
+                    <span>{bulkActions.selectedCount}</span>
+                    <span> selected</span>
+                  </span>
+                </div>
+
+                {/* GL Code Combobox */}
+                {bulkActions.categoryOptions && bulkActions.categoryOptions.length > 0 && (
+                  <div className="bulk-action-bar-combobox">
+                    <DSCombobox
+                      variant="default"
+                      value={bulkActions.categoryValue}
+                      options={bulkActions.categoryOptions}
+                      onChange={bulkActions.onCategoryChange}
+                      placeholder="Choose category"
+                      triggerClassName="bulk-action-bar-combobox-trigger"
+                    />
+                  </div>
+                )}
+
+                {/* Overflow menu button */}
+                {bulkActions.overflowActions && bulkActions.overflowActions.length > 0 && (
+                  <DropdownMenu open={bulkOverflowOpen} onOpenChange={setBulkOverflowOpen}>
+                    <DropdownMenuTrigger asChild>
+                      <button
+                        className={cn(
+                          "bulk-action-bar-overflow-btn",
+                          bulkOverflowOpen && "open"
+                        )}
+                        aria-label="More actions"
+                      >
+                        <Icon
+                          icon={faEllipsisVertical}
+                          size="small"
+                          style={{
+                            color: bulkOverflowOpen
+                              ? "var(--ds-icon-primary)"
+                              : "var(--ds-text-default)",
+                          }}
+                        />
+                      </button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent
+                      align="start"
+                      side="top"
+                      sideOffset={8}
+                      className="bulk-action-bar-dropdown"
+                    >
+                      {bulkActions.overflowActions.map((action, index) => (
+                        <DropdownMenuItem
+                          key={index}
+                          onClick={action.onClick}
+                          className="bulk-action-bar-dropdown-item"
+                        >
+                          {action.icon && (
+                            <span className="bulk-action-bar-dropdown-icon">
+                              {action.icon}
+                            </span>
+                          )}
+                          <span>{action.label}</span>
+                        </DropdownMenuItem>
+                      ))}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                )}
+
+                {/* Divider */}
+                <div className="bulk-action-bar-divider" />
+
+                {/* Dismiss button */}
+                <DSButton
+                  variant="secondary"
+                  size="large"
+                  iconOnly
+                  onClick={bulkActions.onDismiss}
+                  aria-label="Dismiss selection"
+                >
+                  <Icon
+                    icon={faXmark}
+                    size="small"
+                    style={{ color: "var(--ds-text-default)" }}
+                  />
+                </DSButton>
+              </>
+            )}
+
             {/* Expanded Results Area - Only visible when focused */}
             {isFocused && (
               <div className="ds-action-results">
@@ -1026,51 +1292,53 @@ export function ActionToolbar() {
               </div>
             )}
 
-            {/* Composer Input */}
-            <div className={cn('ds-action-composer', isFocused && 'focused')}>
-              {/* Search Icon - Fades in when focused */}
-              <div className="ds-action-search-icon">
-                <Icon
-                  icon={faMagnifyingGlass}
-                  size="small"
-                  style={{ color: 'var(--ds-icon-primary)' }}
-                />
-              </div>
-
-              <input
-                ref={inputRef}
-                type="text"
-                className="ds-action-composer-input"
-                placeholder="Ask anything..."
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                onFocus={handleFocus}
-                onKeyDown={handleKeyDown}
-              />
-
-              {/* Right side buttons when focused - Fade in */}
-              <div className="ds-action-focused-buttons">
-                <DSButton variant="tertiary" size="small" iconOnly>
+            {/* Composer Input - Hidden in bulk mode unless focused */}
+            {(!hasBulkActions || isFocused) && (
+              <div className={cn('ds-action-composer', isFocused && 'focused')}>
+                {/* Search Icon - Fades in when focused */}
+                <div className="ds-action-search-icon">
                   <Icon
-                    icon={faClock}
+                    icon={faMagnifyingGlass}
                     size="small"
-                    style={{ color: 'var(--ds-icon-secondary)' }}
+                    style={{ color: 'var(--ds-icon-primary)' }}
                   />
-                </DSButton>
-                <button
-                  className="ds-action-close-btn"
-                  onClick={handleClose}
-                >
-                  <Icon
-                    icon={faXmark}
-                    style={{ color: 'var(--ds-icon-secondary)' }}
-                  />
-                </button>
-              </div>
-            </div>
+                </div>
 
-            {/* Action Buttons - Only visible when NOT focused */}
-            {!isFocused && (
+                <input
+                  ref={inputRef}
+                  type="text"
+                  className="ds-action-composer-input"
+                  placeholder="Ask anything..."
+                  value={inputValue}
+                  onChange={(e) => setInputValue(e.target.value)}
+                  onFocus={handleFocus}
+                  onKeyDown={handleKeyDown}
+                />
+
+                {/* Right side buttons when focused - Fade in */}
+                <div className="ds-action-focused-buttons">
+                  <DSButton variant="tertiary" size="small" iconOnly>
+                    <Icon
+                      icon={faClock}
+                      size="small"
+                      style={{ color: 'var(--ds-icon-secondary)' }}
+                    />
+                  </DSButton>
+                  <button
+                    className="ds-action-close-btn"
+                    onClick={handleClose}
+                  >
+                    <Icon
+                      icon={faXmark}
+                      style={{ color: 'var(--ds-icon-secondary)' }}
+                    />
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Action Buttons - Only visible when NOT focused and NOT in bulk mode */}
+            {!isFocused && !hasBulkActions && (
               <div className="ds-action-buttons">
                 {/* Main CTA Button - dynamically changes based on current page */}
                 {ctaConfig.showHoverMenu ? (

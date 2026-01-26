@@ -61,6 +61,7 @@ const iconMapping = {
   'right-left': ['faRightLeft', 'solid'],
   'plus': ['faPlus', 'solid'],
   'ellipsis': ['faEllipsis', 'solid'],
+  'ellipsis-vertical': ['faEllipsisVertical', 'solid'],
   'snowflake': ['faSnowflake', 'solid'],
   'pencil': ['faPencil', 'solid'],
   'copy': ['faCopy', 'solid'],
@@ -82,6 +83,18 @@ const iconMapping = {
   'download': ['faDownload', 'solid'],
   'caret-down': ['faCaretDown', 'solid'],
   'check': ['faCheck', 'solid'],
+  'terminal': ['faTerminal', 'solid'],
+  'window-maximize': ['faWindowMaximize', 'solid'],
+  'arrow-up-from-line': ['faArrowUpFromLine', 'solid'],
+  'up-right-and-down-left-from-center': ['faUpRightAndDownLeftFromCenter', 'solid'],
+  'down-left-and-up-right-to-center': ['faDownLeftAndUpRightToCenter', 'solid'],
+  'microphone': ['faMicrophone', 'solid'],
+  'arrow-turn-down-left': ['faArrowTurnDownLeft', 'solid'],
+  'circle-info': ['faCircleInfo', 'solid'],
+  'eye': ['faEye', 'solid'],
+  'eye-slash': ['faEyeSlash', 'solid'],
+  'arrow-left': ['faArrowLeft', 'solid'],
+  'arrow-right': ['faArrowRight', 'solid'],
   
   // Also try legacy names / university mapping
   'university': ['faUniversity', 'solid'], // might be building-columns now

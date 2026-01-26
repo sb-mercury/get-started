@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useCallback, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTransactions } from '@/hooks';
 import { DSTable, type DSTableColumn, type DSTableDetailPanelRenderContext, type SortDirection } from '@/components/ui/ds-table';
@@ -7,7 +7,7 @@ import { DSCombobox } from '@/components/ui/ds-combobox';
 import { MonthlySummary } from '@/components/ui/monthly-summary';
 import { GroupedTable, groupTransactions, type GroupedData } from '@/components/ui/grouped-table';
 import { DSTableDetailPanel, type DetailPanelField } from '@/components/ui/ds-table-detail-panel';
-import { BulkActionBar } from '@/components/ui/bulk-action-bar';
+import { ActionToolbar } from '@/components/core/ActionToolbar';
 import { useToast } from '@/components/ui/toast';
 import { cn } from '@/lib/utils';
 import type { Transaction } from '@/types';
@@ -397,6 +397,77 @@ export function Transactions() {
     )
   }
 
+  // Ref to track current selected keys for stable callbacks
+  const selectedKeysRef = useRef(selectedRowKeys);
+  selectedKeysRef.current = selectedRowKeys;
+
+  // Stable callback for dismissing selection
+  const handleBulkDismiss = useCallback(() => {
+    setSelectedRowKeys(new Set());
+  }, []);
+
+  // Stable callback for category change
+  const handleBulkCategoryChange = useCallback((value: string) => {
+    // Use ref to access current selected keys
+    const keysToUpdate = Array.from(selectedKeysRef.current);
+    
+    // Apply the selected category to all selected transactions
+    setCategoryValues((prevValues) => {
+      const newCategoryValues = { ...prevValues };
+      keysToUpdate.forEach((key) => {
+        newCategoryValues[key] = value;
+      });
+      return newCategoryValues;
+    });
+
+    // Show toast notification for bulk category change
+    if (value) {
+      const categoryLabel =
+        categoryOptions.find((opt) => opt.value === value)?.label || value;
+      showToast({
+        message:
+          "Similar transactions will now use [Category]. Want to update past ones?",
+        interpolateValue: categoryLabel,
+        action: {
+          label: "Review and Update",
+          onClick: () => {
+            console.log(
+              "Review and update past transactions with category:",
+              categoryLabel
+            );
+          },
+        },
+        duration: 6000,
+      });
+    }
+  }, [showToast]);
+
+  // Stable overflow actions
+  const bulkOverflowActions = useMemo(() => [
+    {
+      label: "Export selected",
+      onClick: () => console.log("Export selected", Array.from(selectedKeysRef.current)),
+    },
+    {
+      label: "Delete selected",
+      onClick: () => console.log("Delete selected", Array.from(selectedKeysRef.current)),
+    },
+  ], []);
+
+  // Create bulk actions object - only recalculates when selection COUNT changes
+  const bulkActionsProps = useMemo(() => {
+    if (selectedRowKeys.size === 0) return undefined;
+    
+    return {
+      selectedCount: selectedRowKeys.size,
+      onDismiss: handleBulkDismiss,
+      categoryOptions: categoryOptions,
+      categoryValue: "",
+      onCategoryChange: handleBulkCategoryChange,
+      overflowActions: bulkOverflowActions,
+    };
+  }, [selectedRowKeys.size, handleBulkDismiss, handleBulkCategoryChange, bulkOverflowActions]);
+
   const renderTransactionDetailPanel = ({ row, isOpen, close }: DSTableDetailPanelRenderContext<Transaction>) => {
     if (!row) return null
 
@@ -630,48 +701,8 @@ export function Transactions() {
         )}
       </div>
       
-      {/* Bulk Action Bar - shows when transactions are selected */}
-      <BulkActionBar
-        selectedCount={selectedRowKeys.size}
-        isVisible={selectedRowKeys.size > 0}
-        onDismiss={() => setSelectedRowKeys(new Set())}
-        categoryOptions={categoryOptions}
-        categoryValue=""
-        onCategoryChange={(value) => {
-          // Apply the selected category to all selected transactions
-          const newCategoryValues = { ...categoryValues };
-          selectedRowKeys.forEach((key) => {
-            newCategoryValues[key] = value;
-          });
-          setCategoryValues(newCategoryValues);
-          
-          // Show toast notification for bulk category change
-          if (value) {
-            const categoryLabel = categoryOptions.find(opt => opt.value === value)?.label || value;
-            showToast({
-              message: "Similar transactions will now use [Category]. Want to update past ones?",
-              interpolateValue: categoryLabel,
-              action: {
-                label: "Review and Update",
-                onClick: () => {
-                  console.log("Review and update past transactions with category:", categoryLabel);
-                },
-              },
-              duration: 6000,
-            });
-          }
-        }}
-        overflowActions={[
-          {
-            label: "Export selected",
-            onClick: () => console.log("Export selected", Array.from(selectedRowKeys)),
-          },
-          {
-            label: "Delete selected",
-            onClick: () => console.log("Delete selected", Array.from(selectedRowKeys)),
-          },
-        ]}
-      />
+      {/* Action Toolbar with bulk actions passed as direct props */}
+      <ActionToolbar bulkActions={bulkActionsProps} />
     </div>
   );
 }
