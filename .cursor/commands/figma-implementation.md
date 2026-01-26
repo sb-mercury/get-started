@@ -1,6 +1,6 @@
 Implement this design: {figma url}
 
-Follow @figma-implementation-workflow.mdc and @figma-color-mapping.mdc throughout this process.
+Follow @figma.mdc throughout this process.
 
 ## Step 1: Fetch & Study the Design
 

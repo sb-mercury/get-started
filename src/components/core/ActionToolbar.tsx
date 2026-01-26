@@ -1028,17 +1028,15 @@ export function ActionToolbar() {
 
             {/* Composer Input */}
             <div className={cn('ds-action-composer', isFocused && 'focused')}>
-              {/* Search Icon - Only visible when focused */}
-              {isFocused && (
-                <div className="ds-action-search-icon">
-                  <Icon 
-                    icon={faMagnifyingGlass} 
-                    size="small"
-                    style={{ color: 'var(--ds-icon-primary)' }} 
-                  />
-                </div>
-              )}
-              
+              {/* Search Icon - Fades in when focused */}
+              <div className="ds-action-search-icon">
+                <Icon
+                  icon={faMagnifyingGlass}
+                  size="small"
+                  style={{ color: 'var(--ds-icon-primary)' }}
+                />
+              </div>
+
               <input
                 ref={inputRef}
                 type="text"
@@ -1050,32 +1048,30 @@ export function ActionToolbar() {
                 onKeyDown={handleKeyDown}
               />
 
-              {/* Right side buttons when focused */}
-              {isFocused && (
-                <div className="flex items-center gap-1">
-                  <DSButton variant="tertiary" size="small" iconOnly>
-                    <Icon 
-                      icon={faClock} 
-                      size="small"
-                      style={{ color: 'var(--ds-icon-secondary)' }} 
-                    />
-                  </DSButton>
-                  <button 
-                    className="ds-action-close-btn"
-                    onClick={handleClose}
-                  >
-                    <Icon 
-                      icon={faXmark} 
-                      style={{ color: 'var(--ds-icon-secondary)' }} 
-                    />
-                  </button>
-                </div>
-              )}
+              {/* Right side buttons when focused - Fade in */}
+              <div className="ds-action-focused-buttons">
+                <DSButton variant="tertiary" size="small" iconOnly>
+                  <Icon
+                    icon={faClock}
+                    size="small"
+                    style={{ color: 'var(--ds-icon-secondary)' }}
+                  />
+                </DSButton>
+                <button
+                  className="ds-action-close-btn"
+                  onClick={handleClose}
+                >
+                  <Icon
+                    icon={faXmark}
+                    style={{ color: 'var(--ds-icon-secondary)' }}
+                  />
+                </button>
+              </div>
             </div>
 
             {/* Action Buttons - Only visible when NOT focused */}
             {!isFocused && (
-              <div className="flex items-center gap-2">
+              <div className="ds-action-buttons">
                 {/* Main CTA Button - dynamically changes based on current page */}
                 {ctaConfig.showHoverMenu ? (
                   <div 

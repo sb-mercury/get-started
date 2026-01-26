@@ -1,6 +1,6 @@
 ---
 description: Prevent AI from suggesting Tailwind patterns - this project has migrated away from Tailwind
-globs: **/*.tsx, **/*.ts, **/*.css
+globs: ["**/*.tsx", "**/*.ts", "**/*.css"]
 alwaysApply: true
 ---
 

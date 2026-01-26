@@ -3620,13 +3620,14 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
 }
 
 .ds-action-toolbar {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 8px;
   background-color: var(--ds-bg-default);
   border-radius: 40px;
-  box-shadow: 
+  box-shadow:
     0px 0px 8px 0px rgba(175, 178, 206, 0.24),
     0px 2px 15px 0px rgba(4, 4, 52, 0.07);
   pointer-events: auto;
@@ -3704,17 +3705,18 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
   padding-top: 16px;
   max-height: 360px;
   overflow-y: auto;
-  animation: slideUpFadeIn 350ms cubic-bezier(0.34, 1.35, 0.64, 1) 100ms backwards;
+  transform-origin: bottom center;
+  animation: resultsScaleIn 250ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-@keyframes slideUpFadeIn {
+@keyframes resultsScaleIn {
   from {
     opacity: 0;
-    transform: translateY(4px) scale(0.98);
+    transform: scale(0.96, 0.92);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: scale(1, 1);
   }
 }
 
@@ -3732,25 +3734,23 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: background-color 150ms ease;
-  animation: resultItemSlideIn 255ms cubic-bezier(0.34, 1.35, 0.64, 1) backwards;
+  animation: resultItemFadeIn 200ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
 }
 
-/* Staggered animation - bottom to top (last child appears first) */
-.ds-action-result-item:nth-last-child(1) { animation-delay: 150ms; }
-.ds-action-result-item:nth-last-child(2) { animation-delay: 190ms; }
-.ds-action-result-item:nth-last-child(3) { animation-delay: 230ms; }
-.ds-action-result-item:nth-last-child(4) { animation-delay: 270ms; }
-.ds-action-result-item:nth-last-child(5) { animation-delay: 310ms; }
-.ds-action-result-item:nth-last-child(6) { animation-delay: 350ms; }
+/* Subtle staggered fade - items appear in sequence */
+.ds-action-result-item:nth-child(1) { animation-delay: 30ms; }
+.ds-action-result-item:nth-child(2) { animation-delay: 50ms; }
+.ds-action-result-item:nth-child(3) { animation-delay: 70ms; }
+.ds-action-result-item:nth-child(4) { animation-delay: 90ms; }
+.ds-action-result-item:nth-child(5) { animation-delay: 110ms; }
+.ds-action-result-item:nth-child(6) { animation-delay: 130ms; }
 
-@keyframes resultItemSlideIn {
+@keyframes resultItemFadeIn {
   from {
     opacity: 0;
-    transform: translateY(4px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -3777,16 +3777,17 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
 }
 
 .ds-action-composer {
+  position: relative;
   display: flex;
   align-items: center;
   flex: 1;
   min-width: 0;
   height: 40px;
-  padding: 4px 16px;
+  padding: 4px 180px 4px 16px;
   background-color: var(--ds-bg-input-default);
   border: 1px solid var(--color-border-input);
   border-radius: 55px;
-  overflow: clip;
+  overflow: visible;
   transition:
     border-color 400ms cubic-bezier(0.34, 1.35, 0.64, 1),
     background-color 400ms cubic-bezier(0.34, 1.35, 0.64, 1),
@@ -3802,6 +3803,7 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
 
 .ds-action-composer.focused {
   height: 40px;
+  padding: 4px 16px;
   background-color: var(--ds-bg-input-default);
   border: 1px solid var(--color-border-input);
   box-shadow:
@@ -3815,15 +3817,28 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
   }
 }
 
-/* Search icon in focused input */
+/* Search icon - absolutely positioned, scales in from center when focused */
 .ds-action-search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%) scale(0.5);
   width: 16px;
   height: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 8px;
-  margin-right: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.ds-action-composer.focused .ds-action-search-icon {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+  pointer-events: auto;
 }
 
 /* Close button */
@@ -3844,6 +3859,87 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
   background-color: var(--ds-bg-default-hovered);
 }
 
+/* Action buttons - absolutely positioned to prevent layout shifts, fade in when appearing */
+.ds-action-buttons {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 1;
+  pointer-events: auto;
+  transition:
+    opacity 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  animation: buttonsFadeIn 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.ds-action-toolbar.focused .ds-action-buttons {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes buttonsFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+/* Focused action buttons - absolutely positioned inside composer, scale in from center when focused */
+.ds-action-focused-buttons {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%) scale(0.5);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.ds-action-composer.focused .ds-action-focused-buttons {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-action-buttons {
+    animation: none;
+    transition: none;
+  }
+
+  .ds-action-toolbar.focused .ds-action-buttons {
+    opacity: 0;
+  }
+
+  .ds-action-search-icon,
+  .ds-action-focused-buttons {
+    transition: none;
+  }
+
+  .ds-action-composer.focused .ds-action-search-icon {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+
+  .ds-action-composer.focused .ds-action-focused-buttons {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
 .ds-action-composer-input {
   flex: 1;
   min-width: 0;
@@ -3854,10 +3950,26 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
   font-size: 15px;
   line-height: 24px;
   color: var(--ds-text-default);
+  padding-left: 0;
+  padding-right: 0;
+  transition:
+    padding-left 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    padding-right 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.ds-action-composer.focused .ds-action-composer-input {
+  padding-left: 32px;
+  padding-right: 72px;
 }
 
 .ds-action-composer-input::placeholder {
   color: var(--ds-text-tertiary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-action-composer-input {
+    transition: none;
+  }
 }
 
 /* ========================================
