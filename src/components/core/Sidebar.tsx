@@ -8,21 +8,16 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { Icon } from '@/components/ui/icon';
 import {
   faHome,
-  faChartBar,
   faCreditCard,
   faBuilding,
-  faEnvelope,
   faFileText,
   faSquare,
-  faInbox,
-  faList,
+  faClock,
   faArrowRightArrowLeft,
-  faChartLine,
   faRotateRight,
-  faBookOpen,
   faChevronDown,
   faChevronUp,
   faChevronLeft,
@@ -30,22 +25,39 @@ import {
   faPalette,
   faFont,
   faTerminal,
+  faPaperPlane,
+  faCircle,
 } from '@/icons';
 import { componentRegistry, getComponentId } from '@/lib/component-registry';
-import { useDataSettings, formatCurrency } from '@/context/DataContext';
+import { useUser } from '@/hooks/useUser';
 
 export function Sidebar() {
   const location = useLocation();
+  const { user, teamMembers } = useUser();
   
   const isActive = (path: string) => location.pathname === path;
+  
+  // Calculate total users (current user + team members)
+  const totalUsers = teamMembers.length + 1;
+  
+  // Sample accounts data for the dropdown
+  const orgAccounts = [
+    { id: 'all', name: 'View all accounts', iconColor: '#ff6b9d' },
+    { id: 'debug', name: 'Debug LLC', iconColor: '#ff9500', iconText: 'd' },
+    { id: 'type', name: 'Type Code', iconColor: '#d03275', iconText: 'tc' },
+    { id: 'pico', name: 'Pico Accounting Solutions', iconColor: '#355b7f', iconText: 'pico' },
+  ];
   const isPaymentsRoute = location.pathname.startsWith('/payments');
   const isAccountsRoute = location.pathname.startsWith('/accounts');
+  const isTransactionsRoute = location.pathname.startsWith('/transactions') || location.pathname.startsWith('/insights');
+  const isCardsRoute = location.pathname.startsWith('/cards');
+  const isInvoicingRoute = location.pathname.startsWith('/workflows/invoicing') || location.pathname.startsWith('/invoicing');
   const isDesignSystemRoute = isActive('/components') || location.pathname.startsWith('/components/') || isActive('/colors') || isActive('/typography') || isActive('/border-radius');
   
   const [componentsExpanded, setComponentsExpanded] = useState(true);
   
-  const [paymentsExpanded, setPaymentsExpanded] = useState(isPaymentsRoute);
-  const [accountsExpanded, setAccountsExpanded] = useState(isAccountsRoute);
+  // Accordion state - only one top-level section can be expanded at a time
+  const [expandedSection, setExpandedSection] = useState<string | null>(null);
   
   // Auto-expand when navigating to a component page
   useEffect(() => {
@@ -53,59 +65,127 @@ export function Sidebar() {
       setComponentsExpanded(true);
     }
   }, [location.pathname]);
-  
-  // Auto-expand payments when navigating to a payments route
-  useEffect(() => {
-    if (isPaymentsRoute) {
-      setPaymentsExpanded(true);
-    }
-  }, [isPaymentsRoute]);
 
-  // Auto-expand accounts when navigating to an accounts route
+  // Auto-expand sections based on current route
   useEffect(() => {
     if (isAccountsRoute) {
-      setAccountsExpanded(true);
+      setExpandedSection('accounts');
+    } else if (isTransactionsRoute) {
+      setExpandedSection('transactions');
+    } else if (isPaymentsRoute) {
+      setExpandedSection('payments');
+    } else if (isCardsRoute) {
+      setExpandedSection('cards');
+    } else if (isInvoicingRoute) {
+      setExpandedSection('invoicing');
     }
-  }, [isAccountsRoute]);
-
-  const primaryNavigationItems = [
-    { path: '/home', label: 'Home', icon: faHome },
-    { path: '/command', label: 'Command', icon: faTerminal },
-    { path: '/tasks', label: 'Tasks', icon: faInbox, badge: 3 },
-    { path: '/transactions', label: 'Transactions', icon: faList },
-    { path: '/insights', label: 'Insights', icon: faChartBar },
-    { path: '/cards', label: 'Cards', icon: faCreditCard },
-    { path: '/capital', label: 'Capital', icon: faChartLine },
-  ];
-
-  // Get dynamic account balances from DataContext
-  const { getAccountBalances } = useDataSettings();
-  const dynamicAccounts = getAccountBalances();
+  }, [location.pathname, isAccountsRoute, isTransactionsRoute, isPaymentsRoute, isCardsRoute, isInvoicingRoute]);
   
-  const accountsData = [
-    { id: 'credit-card', label: 'Credit Card', balance: null, hasPage: false },
-    ...dynamicAccounts.map(acc => ({
-      id: acc.id,
-      label: acc.name,
-      balance: formatCurrency(acc.balance),
-      // Treasury and Credit Card don't have detail pages
-      hasPage: acc.type !== 'treasury',
-    })),
-  ];
+  // Handle accordion expansion - only one section at a time
+  const handleSectionToggle = (section: string) => {
+    setExpandedSection(expandedSection === section ? null : section);
+  };
+  
+  // Handle parent item click - navigate and expand if needed
+  const handleParentClick = (section: string) => {
+    // If clicking the same section, just navigate (don't toggle)
+    if (expandedSection !== section) {
+      // Expand this section (accordion will collapse others)
+      setExpandedSection(section);
+    }
+  };
+  
+  // Check if a route or any of its children/grandchildren is active
+  const isRouteOrChildActive = (path: string, children?: { path: string; children?: { path: string }[] }[]) => {
+    if (location.pathname === path) return true;
+    if (location.pathname.startsWith(path + '/')) return true;
+    if (children) {
+      return children.some(child => {
+        if (location.pathname === child.path || location.pathname.startsWith(child.path + '/')) return true;
+        if (child.children) {
+          return child.children.some(grandchild => 
+            location.pathname === grandchild.path || location.pathname.startsWith(grandchild.path + '/')
+          );
+        }
+        return false;
+      });
+    }
+    return false;
+  };
+  
+  // Check if a child route is active (for nested items)
+  const isChildActive = (path: string, children?: { path: string; children?: { path: string }[] }[]) => {
+    if (location.pathname === path) return true;
+    if (location.pathname.startsWith(path + '/')) {
+      // Check if it's a direct child or grandchild
+      if (children) {
+        return children.some(child => {
+          if (location.pathname === child.path || location.pathname.startsWith(child.path + '/')) return true;
+          if (child.children) {
+            return child.children.some(grandchild => 
+              location.pathname === grandchild.path || location.pathname.startsWith(grandchild.path + '/')
+            );
+          }
+          return false;
+        });
+      }
+      return true;
+    }
+    return false;
+  };
 
-  const paymentsSubmenuItems = [
-    { path: '/payments/recipients', label: 'Recipients' },
-    { path: '/payments/taxes', label: 'Taxes', badge: 'New' },
-    { path: '/payments/wire-drawdowns', label: 'Wire Drawdowns' },
-    { path: '/payments/ach-authorizations', label: 'ACH Authorizations' },
-  ];
-
-  const workflowItems = [
-    { path: '/workflows/bill-pay', label: 'Bill Pay', icon: faEnvelope },
-    { path: '/workflows/invoicing', label: 'Invoicing', icon: faFileText },
-    { path: '/workflows/reimbursements', label: 'Reimbursements', icon: faRotateRight },
-    { path: '/workflows/accounting', label: 'Accounting', icon: faBookOpen },
-  ];
+  // Navigation structure matching Figma spec
+  const navigationItems = {
+    home: { path: '/home', label: 'Home', icon: faHome },
+    tasks: { path: '/tasks', label: 'Tasks', icon: faClock, badge: 10 },
+    command: { path: '/command', label: 'Command', icon: faTerminal, keyboardShortcut: '⌘K' },
+    accounts: {
+      path: '/accounts',
+      label: 'Accounts',
+      icon: faBuilding,
+      children: [
+        { path: '/accounts/treasury', label: 'Treasury' },
+        { path: '/accounts/financing', label: 'Financing' },
+      ],
+    },
+    transactions: {
+      path: '/transactions',
+      label: 'Transactions',
+      icon: faArrowRightArrowLeft,
+      children: [
+        { path: '/transactions/insights', label: 'Insights' },
+        { path: '/transactions/gl-tagging', label: 'GL Tagging' },
+      ],
+    },
+    cards: {
+      path: '/cards',
+      label: 'Cards',
+      icon: faCreditCard,
+      children: [
+        { path: '/cards/credit', label: 'Credit' },
+      ],
+    },
+    payments: {
+      path: '/payments',
+      label: 'Payments',
+      icon: faPaperPlane,
+      children: [
+        { path: '/payments/pending', label: 'Pending' },
+        { path: '/payments/controls', label: 'Controls' },
+        { path: '/payments/recipients', label: 'Recipients' },
+      ],
+    },
+    invoicing: {
+      path: '/workflows/invoicing',
+      label: 'Invoicing',
+      icon: faFileText,
+      children: [
+        { path: '/workflows/invoicing/customers', label: 'Customers' },
+        { path: '/workflows/invoicing/catalog', label: 'Catalog' },
+      ],
+    },
+    reimbursements: { path: '/workflows/reimbursements', label: 'Reimbursements', icon: faRotateRight },
+  };
 
   // Design System Components List - dynamically derived from the component registry
   const designSystemComponents = useMemo(() => 
@@ -125,12 +205,7 @@ export function Sidebar() {
         <Link to="/home">
           <button className="ds-sidebar-btn">
             <div className="ds-sidebar-btn-content">
-              <span className="ds-sidebar-icon-wrapper">
-                <FontAwesomeIcon
-                  icon={faChevronLeft}
-                  className="ds-sidebar-icon"
-                />
-              </span>
+              <Icon icon={faChevronLeft} />
               <span className="ds-sidebar-btn-label">Back to Vibes</span>
             </div>
           </button>
@@ -149,12 +224,7 @@ export function Sidebar() {
             }`}
           >
             <div className="ds-sidebar-btn-content">
-              <span className="ds-sidebar-icon-wrapper">
-                <FontAwesomeIcon
-                  icon={faLayerGroup}
-                  className="ds-sidebar-icon"
-                />
-              </span>
+              <Icon icon={faLayerGroup} />
               <span className="ds-sidebar-btn-label">Overview</span>
             </div>
           </button>
@@ -166,12 +236,7 @@ export function Sidebar() {
             className={`ds-sidebar-btn ${isActive('/colors') ? 'active' : ''}`}
           >
             <div className="ds-sidebar-btn-content">
-              <span className="ds-sidebar-icon-wrapper">
-                <FontAwesomeIcon
-                  icon={faPalette}
-                  className="ds-sidebar-icon"
-                />
-              </span>
+              <Icon icon={faPalette} />
               <span className="ds-sidebar-btn-label">Colors</span>
             </div>
           </button>
@@ -183,12 +248,7 @@ export function Sidebar() {
             className={`ds-sidebar-btn ${isActive('/typography') ? 'active' : ''}`}
           >
             <div className="ds-sidebar-btn-content">
-              <span className="ds-sidebar-icon-wrapper">
-                <FontAwesomeIcon
-                  icon={faFont}
-                  className="ds-sidebar-icon"
-                />
-              </span>
+              <Icon icon={faFont} />
               <span className="ds-sidebar-btn-label">Typography</span>
             </div>
           </button>
@@ -200,12 +260,7 @@ export function Sidebar() {
             className={`ds-sidebar-btn ${isActive('/border-radius') ? 'active' : ''}`}
           >
             <div className="ds-sidebar-btn-content">
-              <span className="ds-sidebar-icon-wrapper">
-                <FontAwesomeIcon
-                  icon={faSquare}
-                  className="ds-sidebar-icon"
-                />
-              </span>
+              <Icon icon={faSquare} />
               <span className="ds-sidebar-btn-label">Border Radius</span>
             </div>
           </button>
@@ -222,16 +277,11 @@ export function Sidebar() {
             }`}
           >
             <div className="ds-sidebar-btn-content">
-              <span className="ds-sidebar-icon-wrapper">
-                <FontAwesomeIcon
-                  icon={faLayerGroup}
-                  className="ds-sidebar-icon"
-                />
-              </span>
+              <Icon icon={faLayerGroup} />
               <span className="ds-sidebar-btn-label">Components</span>
             </div>
             <span className={`ds-sidebar-chevron ${componentsExpanded ? 'expanded' : ''}`}>
-              <FontAwesomeIcon icon={faChevronDown} />
+              <Icon icon={faChevronDown} size="small" />
             </span>
           </button>
           
@@ -255,7 +305,7 @@ export function Sidebar() {
                   >
                     <button
                       className={`ds-sidebar-btn ${isComponentActive ? 'active' : ''}`}
-                      style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '20px', padding: '4px 8px' }}
+                      style={{ fontFamily: 'var(--font-sans)', padding: '4px 8px' }}
                     >
                       <span className="ds-sidebar-btn-label">{component.name}</span>
                     </button>
@@ -284,31 +334,83 @@ export function Sidebar() {
                   className="ds-company-logo-img"
                 />
               </div>
-              <span className="ds-company-selector-name">Maker Inc.</span>
-              <FontAwesomeIcon 
-                icon={faChevronDown} 
-                className="ds-company-selector-chevron" 
-              />
+              <span className="ds-company-selector-name">Nano Tech</span>
+              <Icon icon={faChevronDown} size="small" style={{ color: 'var(--neutral-base-500)' }} />
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent 
             align="start" 
             className="ds-company-dropdown"
           >
+            {/* Company Header */}
+            <div className="ds-company-dropdown-header">
+              <div className="ds-company-dropdown-logo-large">
+                <div className="ds-company-dropdown-logo-square">
+                  <span className="ds-company-dropdown-logo-text">nano</span>
+                </div>
+              </div>
+              <div className="ds-company-dropdown-info">
+                <div className="ds-company-dropdown-name-row">
+                  <h3 className="ds-company-dropdown-name">
+                    {user?.company?.name || 'Nano Tech'} {user?.company?.type || 'LLC'}
+                  </h3>
+                  <Badge type="neutral" className="ds-company-pro-badge">Pro</Badge>
+                </div>
+                <p className="ds-company-dropdown-meta">
+                  {totalUsers} users | Mercury Pro
+                </p>
+              </div>
+            </div>
+
+            <DropdownMenuSeparator className="ds-dropdown-separator" />
+
+            {/* Settings Section */}
             <DropdownMenuItem className="ds-dropdown-menu-item">
               Settings
             </DropdownMenuItem>
             <DropdownMenuItem className="ds-dropdown-menu-item">
-              Docs & Statements
+              Users
             </DropdownMenuItem>
+            <DropdownMenuItem className="ds-dropdown-menu-item">
+              Documents & Data
+            </DropdownMenuItem>
+            <DropdownMenuItem className="ds-dropdown-menu-item">
+              Plan & Billing
+            </DropdownMenuItem>
+            <DropdownMenuItem className="ds-dropdown-menu-item">
+              Referrals
+            </DropdownMenuItem>
+
             <DropdownMenuSeparator className="ds-dropdown-separator" />
+
+            {/* Accounts Section */}
+            {orgAccounts.map((account) => (
+              <DropdownMenuItem key={account.id} className="ds-dropdown-menu-item ds-dropdown-account-item">
+                <div className="ds-dropdown-account-icon" style={{ backgroundColor: account.iconColor }}>
+                  {account.iconText ? (
+                    <span className="ds-dropdown-account-icon-text">{account.iconText}</span>
+                  ) : account.id === 'all' ? (
+                    <div style={{ width: '12px', height: '12px', backgroundColor: 'var(--neutral-base-0)', borderRadius: '2px' }}></div>
+                  ) : (
+                    <Icon icon={faCircle} size="small" style={{ color: 'var(--neutral-base-0)' }} />
+                  )}
+                </div>
+                <span style={{ fontFamily: 'var(--font-sans)' }}>{account.name}</span>
+              </DropdownMenuItem>
+            ))}
+
+            <DropdownMenuSeparator className="ds-dropdown-separator" />
+
+            {/* Actions Section */}
             <DropdownMenuItem className="ds-dropdown-menu-item">
               Apply for a new account
             </DropdownMenuItem>
             <DropdownMenuItem className="ds-dropdown-menu-item">
-              Link existing account
+              Link an existing account
             </DropdownMenuItem>
+
             <DropdownMenuSeparator className="ds-dropdown-separator" />
+
             <DropdownMenuItem className="ds-dropdown-menu-item">
               Log Out
             </DropdownMenuItem>
@@ -318,210 +420,286 @@ export function Sidebar() {
 
       {/* Navigation Items */}
       <nav className="ds-sidebar-nav">
-        {/* Home, Command, Tasks, Transactions, Insights */}
-        {primaryNavigationItems.slice(0, 5).map((item) => {
-          const icon = item.icon;
-          const active = isActive(item.path);
-          
-          return (
-            <Link key={item.path} to={item.path}>
-              <button
-                className={`ds-sidebar-btn ${active ? 'active' : ''}`}
-              >
-                <div className="ds-sidebar-btn-content">
-                  <span className="ds-sidebar-icon-wrapper">
-                    <FontAwesomeIcon
-                      icon={icon}
-                      className="ds-sidebar-icon"
-                    />
-                  </span>
-                  <span className="ds-sidebar-btn-label">{item.label}</span>
-                </div>
-                {item.badge && (
-                  <Badge type="pearl" className="ds-sidebar-btn-badge">
-                    {item.badge}
-                  </Badge>
-                )}
-              </button>
-            </Link>
-          );
-        })}
-
-        {/* Payments Expandable Section */}
-        <div>
+        {/* Home - Non-expandable (L1 Simple) */}
+        <Link to={navigationItems.home.path}>
           <button
-            onClick={() => setPaymentsExpanded(!paymentsExpanded)}
-            className={`ds-sidebar-btn ${isPaymentsRoute ? 'active' : ''}`}
+            className={`ds-sidebar-btn ds-sidebar-btn-simple ${isActive(navigationItems.home.path) ? 'active' : ''}`}
           >
             <div className="ds-sidebar-btn-content">
-              <span className="ds-sidebar-icon-wrapper">
-                <FontAwesomeIcon
-                  icon={faArrowRightArrowLeft}
-                  className="ds-sidebar-icon"
-                />
-              </span>
-              <span className="ds-sidebar-btn-label">Payments</span>
-            </div>
-            <span className="ds-sidebar-chevron">
-              <FontAwesomeIcon 
-                icon={paymentsExpanded ? faChevronUp : faChevronDown}
-              />
-            </span>
-          </button>
-          
-          {/* Expanded Payments Submenu */}
-          {paymentsExpanded && (
-            <div className="ds-sidebar-submenu">
-              {paymentsSubmenuItems.map((item) => {
-                const active = isActive(item.path);
-                return (
-                  <Link key={item.path} to={item.path}>
-                    <button
-                      className={`ds-sidebar-btn ${active ? 'active' : ''}`}
-                    >
-                      <span className="ds-sidebar-btn-label">{item.label}</span>
-                      {item.badge && (
-                        <Badge type="pearl" className="ds-sidebar-btn-badge">
-                          {item.badge}
-                        </Badge>
-                      )}
-                    </button>
-                  </Link>
-                );
-              })}
-            </div>
-          )}
-        </div>
-
-        {/* Cards, Capital */}
-        {primaryNavigationItems.slice(5).map((item) => {
-          const icon = item.icon;
-          const active = isActive(item.path);
-          
-          return (
-            <Link key={item.path} to={item.path}>
-              <button
-                className={`ds-sidebar-btn ${active ? 'active' : ''}`}
-              >
-                <div className="ds-sidebar-btn-content">
-                  <span className="ds-sidebar-icon-wrapper">
-                    <FontAwesomeIcon
-                      icon={icon}
-                      className="ds-sidebar-icon"
-                    />
-                  </span>
-                  <span className="ds-sidebar-btn-label">{item.label}</span>
-                </div>
-              </button>
-            </Link>
-          );
-        })}
-
-        {/* Accounts Expandable Section */}
-        <div>
-          <button
-            onClick={() => setAccountsExpanded(!accountsExpanded)}
-            className={`ds-sidebar-btn ${location.pathname.startsWith('/accounts') ? 'active' : ''}`}
-          >
-            <div className="ds-sidebar-btn-content">
-              <span className="ds-sidebar-icon-wrapper">
-                <FontAwesomeIcon
-                  icon={faBuilding}
-                  className="ds-sidebar-icon"
-                />
-              </span>
-              <span className="ds-sidebar-btn-label">Accounts</span>
-            </div>
-            <span className="ds-sidebar-chevron">
-              <FontAwesomeIcon 
-                icon={accountsExpanded ? faChevronUp : faChevronDown}
-              />
-            </span>
-          </button>
-          
-          {/* Expanded Accounts List */}
-          {accountsExpanded && (
-            <div className="ds-sidebar-submenu" style={{ gap: '2px' }}>
-              {accountsData.map((account) => {
-                const isAccountActive = location.pathname === `/accounts/${account.id}`;
-                const content = (
-                  <div
-                    className={`ds-account-list-item ${account.hasPage ? 'ds-account-list-item-clickable' : ''} ${isAccountActive ? 'active' : ''}`}
-                  >
-                    <div className="ds-account-list-name">
-                      {account.label}
-                    </div>
-                    {account.balance && (
-                      <div className="ds-account-list-balance">
-                        {account.balance}
-                      </div>
-                    )}
-                  </div>
-                );
-
-                if (account.hasPage) {
-                  return (
-                    <Link key={account.id} to={`/accounts/${account.id}`}>
-                      {content}
-                    </Link>
-                  );
-                }
-
-                return <div key={account.id}>{content}</div>;
-              })}
-            </div>
-          )}
-        </div>
-
-        {/* Workflows Section */}
-        <div className="ds-sidebar-section">
-          <div className="ds-sidebar-section-title">
-            Workflows
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            {workflowItems.map((item) => {
-              const icon = item.icon;
-              const active = isActive(item.path);
-              
-              return (
-                <Link key={item.path} to={item.path}>
-                  <button
-                    className={`ds-sidebar-btn ${active ? 'active' : ''}`}
-                  >
-                    <div className="ds-sidebar-btn-content">
-                      <span className="ds-sidebar-icon-wrapper">
-                        <FontAwesomeIcon
-                          icon={icon}
-                          className="ds-sidebar-icon"
-                        />
-                      </span>
-                      <span className="ds-sidebar-btn-label">{item.label}</span>
-                    </div>
-                  </button>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </nav>
-
-      {/* Design System Section at Bottom */}
-      <div className="ds-sidebar-footer">
-        <Link to="/components">
-          <button
-            className={`ds-sidebar-btn ${isDesignSystemRoute ? 'active' : ''}`}
-          >
-            <div className="ds-sidebar-btn-content">
-              <span className="ds-sidebar-icon-wrapper">
-                <FontAwesomeIcon
-                  icon={faLayerGroup}
-                  className="ds-sidebar-icon"
-                />
-              </span>
-              <span className="ds-sidebar-btn-label">Design System</span>
+              <Icon icon={navigationItems.home.icon} size="small" />
+              <span className="ds-sidebar-btn-label">{navigationItems.home.label}</span>
             </div>
           </button>
         </Link>
+
+        {/* Tasks - Non-expandable (L1 Simple) */}
+        <Link to={navigationItems.tasks.path}>
+          <button
+            className={`ds-sidebar-btn ds-sidebar-btn-simple ${isActive(navigationItems.tasks.path) ? 'active' : ''}`}
+          >
+            <div className="ds-sidebar-btn-content">
+              <Icon icon={navigationItems.tasks.icon} size="small" />
+              <span className="ds-sidebar-btn-label">{navigationItems.tasks.label}</span>
+            </div>
+            {navigationItems.tasks.badge && (
+              <Badge type="pearl" className="ds-sidebar-btn-badge">
+                {navigationItems.tasks.badge}
+              </Badge>
+            )}
+          </button>
+        </Link>
+
+        {/* Command - Non-expandable (L1 Simple) */}
+        <Link to={navigationItems.command.path}>
+          <button
+            className={`ds-sidebar-btn ds-sidebar-btn-simple ${isActive(navigationItems.command.path) ? 'active' : ''}`}
+          >
+            <div className="ds-sidebar-btn-content">
+              <Icon icon={navigationItems.command.icon} size="small" />
+              <span className="ds-sidebar-btn-label">{navigationItems.command.label}</span>
+            </div>
+            {navigationItems.command.keyboardShortcut && (
+              <span className="ds-sidebar-keyboard-shortcut">{navigationItems.command.keyboardShortcut}</span>
+            )}
+          </button>
+        </Link>
+
+        {/* Divider */}
+        <div className="ds-sidebar-divider"></div>
+
+        {/* Accounts - Expandable (L1 Accordion) */}
+        <div>
+          <Link to={navigationItems.accounts.path} onClick={() => handleParentClick('accounts')}>
+            <button
+              className={`ds-sidebar-btn ds-sidebar-btn-accordion ${isRouteOrChildActive(navigationItems.accounts.path, navigationItems.accounts.children) ? 'active' : ''} ${expandedSection === 'accounts' ? 'expanded' : ''}`}
+            >
+              <div className="ds-sidebar-btn-content">
+                <Icon icon={navigationItems.accounts.icon} size="small" className="ds-sidebar-accordion-icon" />
+                <span className="ds-sidebar-chevron-inline" onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  handleSectionToggle('accounts');
+                }}>
+                  <Icon icon={expandedSection === 'accounts' ? faChevronUp : faChevronDown} size="small" />
+                </span>
+                <span className="ds-sidebar-btn-label">{navigationItems.accounts.label}</span>
+              </div>
+            </button>
+          </Link>
+          
+          {navigationItems.accounts.children && (
+            <div className={`ds-sidebar-submenu-wrapper ${expandedSection === 'accounts' ? 'expanded' : ''}`}>
+              <div className="ds-sidebar-submenu">
+                {navigationItems.accounts.children.map((child) => {
+                  const childActive = isActive(child.path) || location.pathname.startsWith(child.path + '/');
+                  return (
+                    <Link key={child.path} to={child.path}>
+                      <button
+                        className={`ds-sidebar-btn ds-sidebar-btn-l2 ${childActive ? 'active' : ''}`}
+                        style={{ fontFamily: 'var(--font-sans)', padding: '4px 8px' }}
+                      >
+                        <span className="ds-sidebar-l2-indicator"></span>
+                        <span className="ds-sidebar-btn-label">{child.label}</span>
+                      </button>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Transactions - Expandable (L1 Accordion) */}
+        <div>
+          <Link to={navigationItems.transactions.path} onClick={() => handleParentClick('transactions')}>
+            <button
+              className={`ds-sidebar-btn ds-sidebar-btn-accordion ${isRouteOrChildActive(navigationItems.transactions.path, navigationItems.transactions.children) ? 'active' : ''} ${expandedSection === 'transactions' ? 'expanded' : ''}`}
+            >
+              <div className="ds-sidebar-btn-content">
+                <Icon icon={navigationItems.transactions.icon} size="small" className="ds-sidebar-accordion-icon" />
+                <span className="ds-sidebar-chevron-inline" onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  handleSectionToggle('transactions');
+                }}>
+                  <Icon icon={expandedSection === 'transactions' ? faChevronUp : faChevronDown} size="small" />
+                </span>
+                <span className="ds-sidebar-btn-label">{navigationItems.transactions.label}</span>
+              </div>
+            </button>
+          </Link>
+          
+          {navigationItems.transactions.children && (
+            <div className={`ds-sidebar-submenu-wrapper ${expandedSection === 'transactions' ? 'expanded' : ''}`}>
+              <div className="ds-sidebar-submenu">
+                {navigationItems.transactions.children.map((child) => {
+                  const childActive = isActive(child.path) || location.pathname.startsWith(child.path + '/');
+                  return (
+                    <Link key={child.path} to={child.path}>
+                      <button
+                        className={`ds-sidebar-btn ds-sidebar-btn-l2 ${childActive ? 'active' : ''}`}
+                        style={{ fontFamily: 'var(--font-sans)', padding: '4px 8px' }}
+                      >
+                        <span className="ds-sidebar-l2-indicator"></span>
+                        <span className="ds-sidebar-btn-label">{child.label}</span>
+                      </button>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Cards - Expandable (L1 Accordion) */}
+        <div>
+          <Link to={navigationItems.cards.path} onClick={() => handleParentClick('cards')}>
+            <button
+              className={`ds-sidebar-btn ds-sidebar-btn-accordion ${isRouteOrChildActive(navigationItems.cards.path, navigationItems.cards.children) ? 'active' : ''} ${expandedSection === 'cards' ? 'expanded' : ''}`}
+            >
+              <div className="ds-sidebar-btn-content">
+                <Icon icon={navigationItems.cards.icon} size="small" className="ds-sidebar-accordion-icon" />
+                <span className="ds-sidebar-chevron-inline" onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  handleSectionToggle('cards');
+                }}>
+                  <Icon icon={expandedSection === 'cards' ? faChevronUp : faChevronDown} size="small" />
+                </span>
+                <span className="ds-sidebar-btn-label">{navigationItems.cards.label}</span>
+              </div>
+            </button>
+          </Link>
+          
+          {navigationItems.cards.children && (
+            <div className={`ds-sidebar-submenu-wrapper ${expandedSection === 'cards' ? 'expanded' : ''}`}>
+              <div className="ds-sidebar-submenu">
+                {navigationItems.cards.children.map((child) => {
+                  const childActive = isActive(child.path) || location.pathname.startsWith(child.path + '/');
+                  return (
+                    <Link key={child.path} to={child.path}>
+                      <button
+                        className={`ds-sidebar-btn ds-sidebar-btn-l2 ${childActive ? 'active' : ''}`}
+                        style={{ fontFamily: 'var(--font-sans)', padding: '4px 8px' }}
+                      >
+                        <span className="ds-sidebar-l2-indicator"></span>
+                        <span className="ds-sidebar-btn-label">{child.label}</span>
+                      </button>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Payments - Expandable (L1 Accordion) */}
+        <div>
+          <Link to={navigationItems.payments.path} onClick={() => handleParentClick('payments')}>
+            <button
+              className={`ds-sidebar-btn ds-sidebar-btn-accordion ${isRouteOrChildActive(navigationItems.payments.path, navigationItems.payments.children) ? 'active' : ''} ${expandedSection === 'payments' ? 'expanded' : ''}`}
+            >
+              <div className="ds-sidebar-btn-content">
+                <Icon icon={navigationItems.payments.icon} size="small" className="ds-sidebar-accordion-icon" />
+                <span className="ds-sidebar-chevron-inline" onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  handleSectionToggle('payments');
+                }}>
+                  <Icon icon={expandedSection === 'payments' ? faChevronUp : faChevronDown} size="small" />
+                </span>
+                <span className="ds-sidebar-btn-label">{navigationItems.payments.label}</span>
+              </div>
+            </button>
+          </Link>
+          
+          {navigationItems.payments.children && (
+            <div className={`ds-sidebar-submenu-wrapper ${expandedSection === 'payments' ? 'expanded' : ''}`}>
+              <div className="ds-sidebar-submenu">
+                {navigationItems.payments.children.map((child) => {
+                  const childActive = isActive(child.path) || location.pathname.startsWith(child.path + '/');
+                  return (
+                    <Link key={child.path} to={child.path}>
+                      <button
+                        className={`ds-sidebar-btn ds-sidebar-btn-l2 ${childActive ? 'active' : ''}`}
+                        style={{ fontFamily: 'var(--font-sans)', padding: '4px 8px' }}
+                      >
+                        <span className="ds-sidebar-l2-indicator"></span>
+                        <span className="ds-sidebar-btn-label">{child.label}</span>
+                      </button>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Invoicing - Expandable (L1 Accordion) */}
+        <div>
+          <Link to={navigationItems.invoicing.path} onClick={() => handleParentClick('invoicing')}>
+            <button
+              className={`ds-sidebar-btn ds-sidebar-btn-accordion ${isRouteOrChildActive(navigationItems.invoicing.path, navigationItems.invoicing.children) ? 'active' : ''} ${expandedSection === 'invoicing' ? 'expanded' : ''}`}
+            >
+              <div className="ds-sidebar-btn-content">
+                <Icon icon={navigationItems.invoicing.icon} size="small" className="ds-sidebar-accordion-icon" />
+                <span className="ds-sidebar-chevron-inline" onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  handleSectionToggle('invoicing');
+                }}>
+                  <Icon icon={expandedSection === 'invoicing' ? faChevronUp : faChevronDown} size="small" />
+                </span>
+                <span className="ds-sidebar-btn-label">{navigationItems.invoicing.label}</span>
+              </div>
+            </button>
+          </Link>
+          
+          {navigationItems.invoicing.children && (
+            <div className={`ds-sidebar-submenu-wrapper ${expandedSection === 'invoicing' ? 'expanded' : ''}`}>
+              <div className="ds-sidebar-submenu">
+                {navigationItems.invoicing.children.map((child) => {
+                  const childActive = isActive(child.path) || location.pathname.startsWith(child.path + '/');
+                  return (
+                    <Link key={child.path} to={child.path}>
+                      <button
+                        className={`ds-sidebar-btn ds-sidebar-btn-l2 ${childActive ? 'active' : ''}`}
+                        style={{ fontFamily: 'var(--font-sans)', padding: '4px 8px' }}
+                      >
+                        <span className="ds-sidebar-l2-indicator"></span>
+                        <span className="ds-sidebar-btn-label">{child.label}</span>
+                      </button>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Reimbursements - Non-expandable (L1 Simple) */}
+        <Link to={navigationItems.reimbursements.path}>
+          <button
+            className={`ds-sidebar-btn ds-sidebar-btn-simple ${isActive(navigationItems.reimbursements.path) ? 'active' : ''}`}
+          >
+            <div className="ds-sidebar-btn-content">
+              <Icon icon={navigationItems.reimbursements.icon} size="small" />
+              <span className="ds-sidebar-btn-label">{navigationItems.reimbursements.label}</span>
+            </div>
+          </button>
+        </Link>
+
+        {/* Divider */}
+        <div className="ds-sidebar-divider"></div>
+      </nav>
+
+      {/* Shortcuts Section */}
+      <div className="ds-sidebar-footer">
+        <div className="ds-sidebar-section">
+          <div className="ds-sidebar-section-title">
+            Shortcuts 0
+          </div>
+        </div>
       </div>
     </aside>
   );
