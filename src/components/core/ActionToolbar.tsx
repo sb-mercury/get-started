@@ -1,7 +1,7 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Icon } from '@/components/ui/icon';
-import { faArrowRightArrowLeft, faEllipsis, faXmark, faMagnifyingGlass, faClock, faWindowMaximize, faChartLine, faCreditCard, faArrowUpFromLine, faArrowUp, faChevronLeft, faChevronDown, faChevronRight, faPlus, faUpRightAndDownLeftFromCenter, faDownLeftAndUpRightToCenter, faUser, faList, faMessage, faSpinner, faEllipsisVertical } from '@/icons';
+import { faArrowRightArrowLeft, faEllipsis, faXmark, faMagnifyingGlass, faClock, faFile, faChartLine, faCreditCard, faArrowUpFromLine, faArrowUp, faChevronLeft, faChevronDown, faChevronRight, faPlus, faUpRightAndDownLeftFromCenter, faDownLeftAndUpRightToCenter, faUser, faList, faMessage, faSpinner, faEllipsisVertical } from '@/icons';
 import { cn } from '@/lib/utils';
 import { DSButton } from '@/components/ui/ds-button';
 import { DSAvatar } from '@/components/ui/ds-avatar';
@@ -38,7 +38,7 @@ export interface BulkActionProps {
 type SuggestionType = 'action' | 'page' | 'recipient' | 'card' | 'transaction';
 
 interface Suggestion {
-  icon: typeof faWindowMaximize;
+  icon: typeof faFile;
   label: string;
   type: SuggestionType;
   path: string;
@@ -75,23 +75,23 @@ const SUGGESTIONS: Suggestion[] = [
   { icon: faCreditCard, label: 'Create a recurring payment', type: 'action', path: '/cards', description: 'Full Page' },
   { icon: faMessage, label: 'How does my current burn rate compare to last quarter?', type: 'action', path: '/home', description: 'Side Panel' },
   // Main navigation
-  { icon: faWindowMaximize, label: 'Home', type: 'page', path: '/home' },
-  { icon: faWindowMaximize, label: 'Transactions', type: 'page', path: '/transactions' },
-  { icon: faWindowMaximize, label: 'Cards', type: 'page', path: '/cards' },
-  { icon: faWindowMaximize, label: 'Tasks', type: 'page', path: '/tasks' },
+  { icon: faFile, label: 'Home', type: 'page', path: '/home' },
+  { icon: faFile, label: 'Transactions', type: 'page', path: '/transactions' },
+  { icon: faFile, label: 'Cards', type: 'page', path: '/cards' },
+  { icon: faFile, label: 'Tasks', type: 'page', path: '/tasks' },
   // Payments section
-  { icon: faWindowMaximize, label: 'Recipients', type: 'page', path: '/payments/recipients' },
-  { icon: faWindowMaximize, label: 'Bill Pay', type: 'page', path: '/workflows/bill-pay' },
+  { icon: faFile, label: 'Recipients', type: 'page', path: '/payments/recipients' },
+  { icon: faFile, label: 'Bill Pay', type: 'page', path: '/workflows/bill-pay' },
   // Accounts section
-  { icon: faWindowMaximize, label: 'Accounts', type: 'page', path: '/accounts' },
-  { icon: faWindowMaximize, label: 'Accounting', type: 'page', path: '/accounting' },
+  { icon: faFile, label: 'Accounts', type: 'page', path: '/accounts' },
+  { icon: faFile, label: 'Accounting', type: 'page', path: '/accounting' },
   // Individual accounts
-  { icon: faWindowMaximize, label: 'Treasury', type: 'page', path: '/accounts/treasury', description: 'Account' },
-  { icon: faWindowMaximize, label: 'Ops / Payroll', type: 'page', path: '/accounts/ops-payroll', description: 'Account' },
-  { icon: faWindowMaximize, label: 'AP', type: 'page', path: '/accounts/ap', description: 'Account' },
-  { icon: faWindowMaximize, label: 'AR', type: 'page', path: '/accounts/ar', description: 'Account' },
-  { icon: faWindowMaximize, label: 'Checking ••0297', type: 'page', path: '/accounts/checking-0297', description: 'Account' },
-  { icon: faWindowMaximize, label: 'Savings ••7658', type: 'page', path: '/accounts/savings-7658', description: 'Account' },
+  { icon: faFile, label: 'Treasury', type: 'page', path: '/accounts/treasury', description: 'Account' },
+  { icon: faFile, label: 'Ops / Payroll', type: 'page', path: '/accounts/ops-payroll', description: 'Account' },
+  { icon: faFile, label: 'AP', type: 'page', path: '/accounts/ap', description: 'Account' },
+  { icon: faFile, label: 'AR', type: 'page', path: '/accounts/ar', description: 'Account' },
+  { icon: faFile, label: 'Checking ••0297', type: 'page', path: '/accounts/checking-0297', description: 'Account' },
+  { icon: faFile, label: 'Savings ••7658', type: 'page', path: '/accounts/savings-7658', description: 'Account' },
 ];
 
 

@@ -4008,16 +4008,18 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
   max-height: 348px;
   overflow-y: auto;
   transform-origin: bottom center;
-  animation: resultsScaleIn 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  animation: resultsScaleIn 350ms cubic-bezier(0.34, 1.2, 0.64, 1);
 }
 
 @keyframes resultsScaleIn {
   from {
     opacity: 0;
-    transform: scale(0.98, 0.96);
+    max-height: 150px;
+    transform: scale(0.96, 0.92);
   }
   to {
     opacity: 1;
+    max-height: 348px;
     transform: scale(1, 1);
   }
 }
@@ -4036,18 +4038,18 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: background-color 150ms ease;
-  animation: resultItemFadeIn 180ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  animation: resultItemFadeIn 140ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
 }
 
 /* Subtle staggered fade - items appear in sequence with smooth timing */
-.ds-action-result-item:nth-child(1) { animation-delay: 0ms; }
-.ds-action-result-item:nth-child(2) { animation-delay: 15ms; }
-.ds-action-result-item:nth-child(3) { animation-delay: 30ms; }
-.ds-action-result-item:nth-child(4) { animation-delay: 45ms; }
-.ds-action-result-item:nth-child(5) { animation-delay: 60ms; }
-.ds-action-result-item:nth-child(6) { animation-delay: 75ms; }
-.ds-action-result-item:nth-child(7) { animation-delay: 90ms; }
-.ds-action-result-item:nth-child(8) { animation-delay: 105ms; }
+.ds-action-result-item:nth-child(1) { animation-delay: 100ms; }
+.ds-action-result-item:nth-child(2) { animation-delay: 108ms; }
+.ds-action-result-item:nth-child(3) { animation-delay: 116ms; }
+.ds-action-result-item:nth-child(4) { animation-delay: 124ms; }
+.ds-action-result-item:nth-child(5) { animation-delay: 132ms; }
+.ds-action-result-item:nth-child(6) { animation-delay: 140ms; }
+.ds-action-result-item:nth-child(7) { animation-delay: 148ms; }
+.ds-action-result-item:nth-child(8) { animation-delay: 156ms; }
 
 @keyframes resultItemFadeIn {
   from {
@@ -4094,12 +4096,14 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
   border: 1px solid var(--color-border-input);
   border-radius: 55px;
   overflow: visible;
+  box-shadow:
+    0px 0px 0px 1px transparent,
+    0px 0px 0px 3px transparent;
   transition:
-    border-color 400ms cubic-bezier(0.34, 1.35, 0.64, 1),
-    background-color 400ms cubic-bezier(0.34, 1.35, 0.64, 1),
-    box-shadow 400ms cubic-bezier(0.34, 1.35, 0.64, 1),
-    padding 400ms cubic-bezier(0.34, 1.35, 0.64, 1),
-    height 400ms cubic-bezier(0.34, 1.35, 0.64, 1);
+    border-color 400ms cubic-bezier(0.34, 1.2, 0.64, 1),
+    background-color 400ms cubic-bezier(0.34, 1.2, 0.64, 1),
+    box-shadow 400ms cubic-bezier(0.34, 1.2, 0.64, 1),
+    padding 400ms cubic-bezier(0.34, 1.2, 0.64, 1);
 }
 
 .ds-action-composer:hover:not(.focused) {
@@ -4108,10 +4112,6 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
 }
 
 .ds-action-composer.focused {
-  height: 40px;
-  padding: 4px 16px;
-  background-color: var(--ds-bg-input-default);
-  border: 1px solid var(--color-border-input);
   box-shadow:
     0px 0px 0px 1px var(--ds-bg-default),
     0px 0px 0px 3px var(--color-border-focus-ring);
@@ -4137,8 +4137,8 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
   opacity: 0;
   pointer-events: none;
   transition:
-    opacity 200ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    opacity 250ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 250ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .ds-action-composer.focused .ds-action-search-icon {
@@ -4165,27 +4165,19 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
   background-color: var(--ds-bg-default-hovered);
 }
 
-/* Action buttons - absolutely positioned to prevent layout shifts, fade in when appearing */
+/* Action buttons - fade in when appearing */
 .ds-action-buttons {
   display: flex;
   align-items: center;
   gap: 8px;
-  opacity: 1;
-  pointer-events: auto;
-  transition:
-    opacity 200ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  flex-shrink: 0;
   animation: buttonsFadeIn 200ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.ds-action-toolbar.focused .ds-action-buttons {
-  display: none;
 }
 
 @keyframes buttonsFadeIn {
   from {
     opacity: 0;
-    transform: scale(0.9);
+    transform: scale(0.5);
   }
   to {
     opacity: 1;
@@ -4205,8 +4197,8 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
   opacity: 0;
   pointer-events: none;
   transition:
-    opacity 200ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    opacity 250ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 250ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .ds-action-composer.focused .ds-action-focused-buttons {
@@ -4218,7 +4210,6 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
 @media (prefers-reduced-motion: reduce) {
   .ds-action-buttons {
     animation: none;
-    transition: none;
   }
 
   .ds-action-search-icon,
@@ -4250,8 +4241,8 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
   padding-left: 0;
   padding-right: 0;
   transition:
-    padding-left 200ms cubic-bezier(0.23, 1, 0.32, 1),
-    padding-right 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    padding-left 400ms cubic-bezier(0.34, 1.2, 0.64, 1),
+    padding-right 400ms cubic-bezier(0.34, 1.2, 0.64, 1);
 }
 
 .ds-action-composer.focused .ds-action-composer-input {
