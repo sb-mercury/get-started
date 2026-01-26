@@ -1,6 +1,6 @@
 # Mercury Design Prototype
 
-A vibecoded replica of prod for prototyping.
+A vibe-coded replica of prod for prototyping.
 
 A lightweight React prototype repository that mirrors your product's design system, allowing designers to clone, run locally, and iterate on UI without backend complexity.
 
