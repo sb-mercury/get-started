@@ -113,27 +113,6 @@ export function Sidebar() {
     return false;
   };
   
-  // Check if a child route is active (for nested items)
-  const isChildActive = (path: string, children?: { path: string; children?: { path: string }[] }[]) => {
-    if (location.pathname === path) return true;
-    if (location.pathname.startsWith(path + '/')) {
-      // Check if it's a direct child or grandchild
-      if (children) {
-        return children.some(child => {
-          if (location.pathname === child.path || location.pathname.startsWith(child.path + '/')) return true;
-          if (child.children) {
-            return child.children.some(grandchild => 
-              location.pathname === grandchild.path || location.pathname.startsWith(grandchild.path + '/')
-            );
-          }
-          return false;
-        });
-      }
-      return true;
-    }
-    return false;
-  };
-
   // Navigation structure matching Figma spec
   const navigationItems = {
     home: { path: '/home', label: 'Home', icon: faHome },
