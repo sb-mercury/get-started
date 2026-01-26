@@ -187,6 +187,8 @@ export function ActionToolbar({ bulkActions }: ActionToolbarProps = {}) {
   const [hoveredRecipientIndex, setHoveredRecipientIndex] = useState<number | null>(null);
   const [panelType, setPanelType] = useState<'cashflow' | 'recurring' | 'burnrate' | null>(null);
   const [isPanelFullScreen, setIsPanelFullScreen] = useState(false);
+  const [isPanelExiting, setIsPanelExiting] = useState(false);
+  const [isInitialPanelOpen, setIsInitialPanelOpen] = useState(false);
   const [chatInput, setChatInput] = useState('');
   const [isBurnrateThinkingExpanded, setIsBurnrateThinkingExpanded] = useState(false);
   const [isBurnrateThinkingInProgress, setIsBurnrateThinkingInProgress] = useState(true);
@@ -202,8 +204,41 @@ export function ActionToolbar({ bulkActions }: ActionToolbarProps = {}) {
   // Panel resize state
   const [panelWidth, setPanelWidth] = useState(400);
   const [isResizing, setIsResizing] = useState(false);
+  const [isToggleAnimating, setIsToggleAnimating] = useState(false);
+  const [actualSidebarWidth, setActualSidebarWidth] = useState(231);
   const resizeStartX = useRef(0);
   const resizeStartWidth = useRef(400);
+  
+  // Track window width for responsive behavior
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+  const LARGE_SCREEN_BREAKPOINT = 1440; // 14in MacBook Pro
+  const isLargeScreen = windowWidth >= LARGE_SCREEN_BREAKPOINT;
+
+  // Get actual sidebar width from DOM and track window width
+  useEffect(() => {
+    const updateSidebarWidth = () => {
+      const sidebar = document.querySelector('.ds-sidebar');
+      if (sidebar) {
+        const width = sidebar.getBoundingClientRect().width;
+        setActualSidebarWidth(width);
+      }
+    };
+    
+    const updateWindowWidth = () => {
+      setWindowWidth(window.innerWidth);
+    };
+
+    updateSidebarWidth();
+    updateWindowWidth();
+    
+    window.addEventListener('resize', updateSidebarWidth);
+    window.addEventListener('resize', updateWindowWidth);
+    
+    return () => {
+      window.removeEventListener('resize', updateSidebarWidth);
+      window.removeEventListener('resize', updateWindowWidth);
+    };
+  }, []);
 
   // Filter suggestions based on input (includes pages, actions, recipients, cards, and transactions)
   const filteredSuggestions = useMemo(() => {
@@ -337,10 +372,7 @@ export function ActionToolbar({ bulkActions }: ActionToolbarProps = {}) {
     const handleEscapeKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        setPanelType(null);
-        setIsPanelFullScreen(false);
-        setPanelWidth(400);
-        setChatInput('');
+        handleClosePanel();
       }
     };
 
@@ -356,10 +388,22 @@ export function ActionToolbar({ bulkActions }: ActionToolbarProps = {}) {
     } else {
       document.body.classList.remove('ds-panel-open');
     }
+    
+    // Add class for large screen panel mode (panel pushes content)
+    if (panelType && isLargeScreen && !isPanelFullScreen) {
+      document.body.classList.add('ds-panel-open-side');
+      document.body.style.setProperty('--chat-panel-width', `${panelWidth}px`);
+    } else {
+      document.body.classList.remove('ds-panel-open-side');
+      document.body.style.removeProperty('--chat-panel-width');
+    }
+    
     return () => {
       document.body.classList.remove('ds-panel-open');
+      document.body.classList.remove('ds-panel-open-side');
+      document.body.style.removeProperty('--chat-panel-width');
     };
-  }, [panelType, isPanelFullScreen]);
+  }, [panelType, isPanelFullScreen, isLargeScreen, panelWidth]);
 
   // Handle burnrate thinking animation - show "Thinking." for 2 seconds then change to "Thought for 21 seconds"
   useEffect(() => {
@@ -424,12 +468,31 @@ export function ActionToolbar({ bulkActions }: ActionToolbarProps = {}) {
     resizeStartWidth.current = panelWidth;
     document.body.classList.add('ds-panel-resizing');
   };
+  
+  // Update panel width CSS variable during resize
+  useEffect(() => {
+    if (isResizing && isLargeScreen && !isPanelFullScreen) {
+      document.body.style.setProperty('--chat-panel-width', `${panelWidth}px`);
+    }
+  }, [panelWidth, isResizing, isLargeScreen, isPanelFullScreen]);
+  
+  // Handle screen size changes when panel is open
+  // On large screens, exit fullscreen mode if active
+  useEffect(() => {
+    if (panelType && isLargeScreen && isPanelFullScreen) {
+      // Optional: auto-exit fullscreen when screen becomes large
+      // Uncomment if you want this behavior:
+      // setIsPanelFullScreen(false);
+      // setPanelWidth(400);
+    }
+  }, [isLargeScreen, panelType, isPanelFullScreen]);
 
   useEffect(() => {
     if (!isResizing) return;
 
     const handleMouseMove = (e: MouseEvent) => {
       const viewportWidth = window.innerWidth;
+      
       // Calculate new width based on drag (dragging left increases width)
       const deltaX = resizeStartX.current - e.clientX;
       let newWidth = resizeStartWidth.current + deltaX;
@@ -437,20 +500,32 @@ export function ActionToolbar({ bulkActions }: ActionToolbarProps = {}) {
       // Clamp minimum width to 300px
       newWidth = Math.max(300, newWidth);
       
-      // Check if we should snap to full screen (60% of viewport)
-      const fullScreenThreshold = viewportWidth * 0.6;
+      // Calculate maximum width (full screen width)
+      const maxWidth = viewportWidth - actualSidebarWidth;
       
-      if (newWidth >= fullScreenThreshold) {
-        setIsPanelFullScreen(true);
-      } else {
-        setIsPanelFullScreen(false);
-        setPanelWidth(newWidth);
-      }
+      // Cap at max width but don't snap to full screen during drag
+      newWidth = Math.min(newWidth, maxWidth);
+      
+      // Keep it in panel mode during drag
+      setIsPanelFullScreen(false);
+      setPanelWidth(newWidth);
     };
 
     const handleMouseUp = () => {
       setIsResizing(false);
       document.body.classList.remove('ds-panel-resizing');
+      
+      // Check if we should snap to full screen on release
+      const viewportWidth = window.innerWidth;
+      const maxWidth = viewportWidth - actualSidebarWidth;
+      const fullScreenThreshold = viewportWidth * 0.6;
+      
+      // If dragged close to full screen (within 60% threshold or at max width), snap to full screen
+      if (panelWidth >= fullScreenThreshold) {
+        setIsToggleAnimating(true);
+        setIsPanelFullScreen(true);
+        setTimeout(() => setIsToggleAnimating(false), 400);
+      }
     };
 
     document.addEventListener('mousemove', handleMouseMove);
@@ -461,7 +536,7 @@ export function ActionToolbar({ bulkActions }: ActionToolbarProps = {}) {
       document.removeEventListener('mouseup', handleMouseUp);
       document.body.classList.remove('ds-panel-resizing');
     };
-  }, [isResizing, panelWidth]);
+  }, [isResizing, panelWidth, actualSidebarWidth]);
 
   const handleFocus = () => {
     setIsFocused(true);
@@ -497,6 +572,7 @@ export function ActionToolbar({ bulkActions }: ActionToolbarProps = {}) {
     setIsExiting(true);
     setTimeout(() => {
       setPanelType('cashflow');
+      setIsInitialPanelOpen(true);
       setIsFocused(false);
       setIsExiting(false);
       setInputValue('');
@@ -504,6 +580,8 @@ export function ActionToolbar({ bulkActions }: ActionToolbarProps = {}) {
       if (inputRef.current) {
         inputRef.current.blur();
       }
+      // Clear initial open state after animation completes
+      setTimeout(() => setIsInitialPanelOpen(false), 350);
     }, 125);
   };
 
@@ -511,6 +589,7 @@ export function ActionToolbar({ bulkActions }: ActionToolbarProps = {}) {
     setIsExiting(true);
     setTimeout(() => {
       setPanelType('recurring');
+      setIsInitialPanelOpen(true);
       setIsFocused(false);
       setIsExiting(false);
       setInputValue('');
@@ -518,6 +597,8 @@ export function ActionToolbar({ bulkActions }: ActionToolbarProps = {}) {
       if (inputRef.current) {
         inputRef.current.blur();
       }
+      // Clear initial open state after animation completes
+      setTimeout(() => setIsInitialPanelOpen(false), 350);
     }, 125);
   };
 
@@ -525,6 +606,7 @@ export function ActionToolbar({ bulkActions }: ActionToolbarProps = {}) {
     setIsExiting(true);
     setTimeout(() => {
       setPanelType('burnrate');
+      setIsInitialPanelOpen(true);
       setIsFocused(false);
       setIsExiting(false);
       setInputValue('');
@@ -532,20 +614,27 @@ export function ActionToolbar({ bulkActions }: ActionToolbarProps = {}) {
       if (inputRef.current) {
         inputRef.current.blur();
       }
+      // Clear initial open state after animation completes
+      setTimeout(() => setIsInitialPanelOpen(false), 350);
     }, 125);
   };
 
   // Close panel and reset toolbar to default state
   const handleClosePanel = () => {
-    setPanelType(null);
-    setIsFocused(false);
-    setInputValue('');
-    setIsPanelFullScreen(false);
-    setPanelWidth(400);
-    setChatInput('');
-    if (inputRef.current) {
-      inputRef.current.blur();
-    }
+    setIsPanelExiting(true);
+    setTimeout(() => {
+      setPanelType(null);
+      setIsFocused(false);
+      setInputValue('');
+      setIsPanelFullScreen(false);
+      setPanelWidth(400);
+      setChatInput('');
+      setIsPanelExiting(false);
+      setIsInitialPanelOpen(false);
+      if (inputRef.current) {
+        inputRef.current.blur();
+      }
+    }, 300);
   };
 
   // Handle keyboard navigation
@@ -612,12 +701,29 @@ export function ActionToolbar({ bulkActions }: ActionToolbarProps = {}) {
 
   return (
     <>
-      {panelType && (
+      {(panelType || isPanelExiting) && (
         <div 
-          className={cn('ds-chat-panel-overlay', !isPanelFullScreen && 'ds-chat-panel-overlay-panel')}
+          className={cn(
+            'ds-chat-panel-overlay',
+            // Large screen modes - use same class for both panel and fullscreen
+            isLargeScreen && 'ds-chat-panel-as-sidebar',
+            // Small screen overlay mode (not full screen)
+            !isLargeScreen && !isPanelFullScreen && 'ds-chat-panel-overlay-panel',
+            // Add initial-open only on first open for slide-in animation
+            isInitialPanelOpen && 'initial-open',
+            // States
+            isToggleAnimating && 'toggle-animating',
+            isResizing && 'resizing',
+            isPanelExiting && 'exiting'
+          )}
           style={{ 
-            width: isPanelFullScreen ? undefined : panelWidth,
-            transition: isResizing ? 'none' : 'width 200ms ease-out'
+            width: isPanelFullScreen 
+              ? `calc(100vw - ${actualSidebarWidth}px)` 
+              : panelWidth,
+            right: isPanelFullScreen || isLargeScreen 
+              ? 0 
+              : 16,
+            left: 'auto'
           }}
         >
           {/* Resize Handle - only visible when not full screen */}
@@ -642,7 +748,15 @@ export function ActionToolbar({ bulkActions }: ActionToolbarProps = {}) {
                   size="small" 
                   iconOnly 
                   aria-label={isPanelFullScreen ? "Minimize to panel" : "Expand to full screen"}
-                  onClick={() => setIsPanelFullScreen(!isPanelFullScreen)}
+                  onClick={() => {
+                    setIsToggleAnimating(true);
+                    setIsPanelFullScreen(!isPanelFullScreen);
+                    // When collapsing from full screen, reset to default width
+                    if (isPanelFullScreen) {
+                      setPanelWidth(400);
+                    }
+                    setTimeout(() => setIsToggleAnimating(false), 300);
+                  }}
                 >
                   <Icon 
                     icon={isPanelFullScreen ? faDownLeftAndUpRightToCenter : faUpRightAndDownLeftFromCenter} 
