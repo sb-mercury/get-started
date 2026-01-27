@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { cn } from "@/lib/utils"
 import { DSCombobox, type ComboboxOption } from "@/components/ui/ds-combobox"
 import { DSButton } from "@/components/ui/ds-button"
 import { Icon } from "@/components/ui/icon"
