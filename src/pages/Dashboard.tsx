@@ -2,12 +2,13 @@ import { useState, useMemo, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useUser, useTransactions } from '@/hooks';
 import { Icon } from '@/components/ui/icon';
-import { faChevronDown, faArrowTrendUp, faArrowTrendDown, faPlus, faCircleQuestion, faSliders, faXmark, faArrowUpRight, faArrowDownRight, faArrowRightArrowLeft, faClock, faArrowUpFromLine, faArrowTurnDownLeft } from '@/icons';
+import { faChevronDown, faArrowTrendUp, faArrowTrendDown, faPlus, faCircleQuestion, faSliders, faXmark, faArrowUpRight, faArrowDownRight, faArrowRightArrowLeft, faClock, faArrowUpFromLine, faArrowUp } from '@/icons';
 import { cn } from '@/lib/utils';
 import { Chip } from '@/components/ui/chip';
 import { DSButton } from '@/components/ui/ds-button';
 import { DSAvatar } from '@/components/ui/ds-avatar';
 import { useDataSettings } from '@/context/DataContext';
+import { OverlayPanel } from '@/components/core';
 
 // Chart settings interface
 interface ChartSettings {
@@ -1620,182 +1621,171 @@ function InsightPanel({ insight, onClose, chatInput, onChatInputChange }: Insigh
     return `$${amount.toLocaleString()}`;
   };
 
-  return (
-    <div className="ds-insights-panel" style={{ animation: 'panelSlideIn 200ms ease-out' }}>
-      {/* Header */}
-      <div className="ds-insights-panel-header">
-        <div className="flex flex-col gap-1">
-          <span className="text-title-secondary" style={{ color: 'var(--ds-text-title)' }}>
-            {insight.type === 'spend' ? 'Spend Insight' : 'Revenue Insight'}
-          </span>
-          <span className="text-label" style={{ color: 'var(--ds-text-secondary)' }}>
-            Mercury AI
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <DSButton
-            className="ds-insights-panel-icon-btn"
-            variant="tertiary"
-            size="small"
-            iconOnly
-            aria-label="History"
-          >
-            <Icon icon={faClock} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
-          </DSButton>
-          <DSButton
-            className="ds-insights-panel-icon-btn"
-            variant="tertiary"
-            size="small"
-            iconOnly
-            aria-label="Close"
-            onClick={onClose}
-          >
-            <Icon icon={faXmark} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
-          </DSButton>
-        </div>
+  // Header actions for the panel
+  const headerActions = (
+    <DSButton
+      variant="tertiary"
+      size="small"
+      iconOnly
+      aria-label="History"
+    >
+      <Icon icon={faClock} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
+    </DSButton>
+  );
+
+  // Footer with chat input
+  const footer = (
+    <div className="ds-chat-composer">
+      <div className="ds-chat-composer-input">
+        <input
+          type="text"
+          className="ds-chat-composer-field"
+          placeholder="Ask a follow-up question..."
+          value={chatInput}
+          onChange={(e) => onChatInputChange(e.target.value)}
+        />
       </div>
-
-      {/* Chat Content Area */}
-      <div className="ds-insights-panel-content">
-        {/* User's implied question */}
-        <div className="ds-insights-user-message">
-          <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>
-            Tell me more about this {insight.type === 'spend' ? 'expense' : 'income'}
-          </span>
-        </div>
-
-        {/* AI Response */}
-        <div className="flex flex-col gap-4">
-          {/* Summary Card */}
-          <div
-            className="rounded-lg p-4"
-            style={{
-              backgroundColor: insight.type === 'spend' ? 'var(--red-base-50)' : 'var(--green-base-50)',
-              border: `1px solid ${insight.type === 'spend' ? 'var(--red-base-200)' : 'var(--green-base-200)'}`,
-            }}
-          >
-            <div className="flex items-center justify-between" style={{ marginBottom: 12 }}>
-              <span className="text-label-demi" style={{ color: 'var(--ds-text-default)' }}>
-                {insight.source}
-              </span>
-              <span
-                className="text-body-demi"
-                style={{
-                  color: insight.type === 'spend' ? 'var(--color-error)' : 'var(--color-success)',
-                }}
-              >
-                {insight.type === 'spend' ? '−' : '+'}{formatAmount(insight.amount)}
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span
-                className="text-tiny rounded-full"
-                style={{
-                  padding: '2px 8px',
-                  backgroundColor: 'var(--ds-bg-secondary)',
-                  color: 'var(--ds-text-secondary)',
-                }}
-              >
-                {insight.category}
-              </span>
-              <span className="text-tiny" style={{ color: 'var(--ds-text-tertiary)' }}>
-                {insight.date}
-              </span>
-            </div>
-          </div>
-
-          {/* Description */}
-          <p className="text-body" style={{ color: 'var(--ds-text-default)' }}>
-            <strong>{insight.source}</strong> — {insight.description}
-          </p>
-
-          {/* Trend insight */}
-          <div
-            className="flex items-start gap-3 rounded-md p-3"
-            style={{ backgroundColor: 'var(--ds-bg-secondary)' }}
-          >
-            <Icon
-              icon={insight.type === 'spend' ? faArrowUpRight : faArrowDownRight}
-              size="small"
-              style={{
-                color: insight.type === 'spend' ? 'var(--color-error)' : 'var(--color-success)',
-                marginTop: 2,
-              }}
-            />
-            <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>
-              {insight.trend}
-            </span>
-          </div>
-
-          {/* Suggested actions */}
-          <div>
-            <span className="text-label-demi" style={{ color: 'var(--ds-text-secondary)', display: 'block', marginBottom: 8 }}>
-              Suggested actions
-            </span>
-            <div className="flex flex-col gap-2">
-              {insight.type === 'spend' ? (
-                <>
-                  <button className="ds-insight-action-btn">
-                    <span>View all {insight.source} transactions</span>
-                    <Icon icon={faArrowUpRight} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
-                  </button>
-                  <button className="ds-insight-action-btn">
-                    <span>Compare to budget</span>
-                    <Icon icon={faArrowUpRight} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
-                  </button>
-                  <button className="ds-insight-action-btn">
-                    <span>Set up spend alert</span>
-                    <Icon icon={faArrowUpRight} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button className="ds-insight-action-btn">
-                    <span>View {insight.source} details</span>
-                    <Icon icon={faArrowUpRight} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
-                  </button>
-                  <button className="ds-insight-action-btn">
-                    <span>See revenue trends</span>
-                    <Icon icon={faArrowUpRight} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
-                  </button>
-                  <button className="ds-insight-action-btn">
-                    <span>Create invoice</span>
-                    <Icon icon={faArrowUpRight} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
-                  </button>
-                </>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Message Input Area */}
-      <div className="ds-insights-panel-input-area">
-        <div className="ds-insights-panel-input-container">
-          <div className="ds-insights-panel-content-row">
-            <input
-              type="text"
-              className="ds-insights-panel-input"
-              placeholder="Ask a follow-up question..."
-              value={chatInput}
-              onChange={(e) => onChatInputChange(e.target.value)}
-            />
-          </div>
-          <div className="ds-insights-panel-actions-row">
-            <div className="ds-insights-panel-icon-btn" role="button" aria-label="Upload">
-              <Icon icon={faArrowUpFromLine} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
-            </div>
-            <button
-              className="ds-insights-panel-send-btn"
-              aria-label="Send"
-              disabled={!chatInput.trim()}
-            >
-              <Icon icon={faArrowTurnDownLeft} size="small" style={{ color: 'var(--ds-icon-on-inverted)' }} />
-            </button>
-          </div>
-        </div>
+      <div className="ds-chat-composer-actions">
+        <DSButton
+          variant="tertiary"
+          size="large"
+          iconOnly
+          aria-label="Upload"
+        >
+          <Icon icon={faArrowUpFromLine} style={{ color: 'var(--ds-icon-secondary)' }} />
+        </DSButton>
+        <DSButton
+          variant="primary"
+          size="small"
+          iconOnly
+          aria-label="Send"
+          disabled={!chatInput.trim()}
+        >
+          <Icon icon={faArrowUp} size="small" style={{ color: 'var(--ds-icon-on-primary)' }} />
+        </DSButton>
       </div>
     </div>
+  );
+
+  return (
+    <OverlayPanel
+      isOpen={true}
+      onClose={onClose}
+      title={insight.type === 'spend' ? 'Spend Insight' : 'Revenue Insight'}
+      headerActions={headerActions}
+      footer={footer}
+    >
+      {/* User's implied question */}
+      <div className="ds-chat-panel-message-bubble">
+        <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>
+          Tell me more about this {insight.type === 'spend' ? 'expense' : 'income'}
+        </span>
+      </div>
+
+      {/* AI Response */}
+      <div className="flex flex-col gap-4" style={{ marginTop: 16 }}>
+        {/* Summary Card */}
+        <div
+          className="rounded-lg p-4"
+          style={{
+            backgroundColor: insight.type === 'spend' ? 'var(--red-base-50)' : 'var(--green-base-50)',
+            border: `1px solid ${insight.type === 'spend' ? 'var(--red-base-200)' : 'var(--green-base-200)'}`,
+          }}
+        >
+          <div className="flex items-center justify-between" style={{ marginBottom: 12 }}>
+            <span className="text-label-demi" style={{ color: 'var(--ds-text-default)' }}>
+              {insight.source}
+            </span>
+            <span
+              className="text-body-demi"
+              style={{
+                color: insight.type === 'spend' ? 'var(--color-error)' : 'var(--color-success)',
+              }}
+            >
+              {insight.type === 'spend' ? '−' : '+'}{formatAmount(insight.amount)}
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span
+              className="text-tiny rounded-full"
+              style={{
+                padding: '2px 8px',
+                backgroundColor: 'var(--ds-bg-secondary)',
+                color: 'var(--ds-text-secondary)',
+              }}
+            >
+              {insight.category}
+            </span>
+            <span className="text-tiny" style={{ color: 'var(--ds-text-tertiary)' }}>
+              {insight.date}
+            </span>
+          </div>
+        </div>
+
+        {/* Description */}
+        <p className="text-body" style={{ color: 'var(--ds-text-default)' }}>
+          <strong>{insight.source}</strong> — {insight.description}
+        </p>
+
+        {/* Trend insight */}
+        <div
+          className="flex items-start gap-3 rounded-md p-3"
+          style={{ backgroundColor: 'var(--ds-bg-secondary)' }}
+        >
+          <Icon
+            icon={insight.type === 'spend' ? faArrowUpRight : faArrowDownRight}
+            size="small"
+            style={{
+              color: insight.type === 'spend' ? 'var(--color-error)' : 'var(--color-success)',
+              marginTop: 2,
+            }}
+          />
+          <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>
+            {insight.trend}
+          </span>
+        </div>
+
+        {/* Suggested actions */}
+        <div>
+          <span className="text-label-demi" style={{ color: 'var(--ds-text-secondary)', display: 'block', marginBottom: 8 }}>
+            Suggested actions
+          </span>
+          <div className="flex flex-col gap-2">
+            {insight.type === 'spend' ? (
+              <>
+                <button className="ds-insight-action-btn">
+                  <span>View all {insight.source} transactions</span>
+                  <Icon icon={faArrowUpRight} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
+                </button>
+                <button className="ds-insight-action-btn">
+                  <span>Compare to budget</span>
+                  <Icon icon={faArrowUpRight} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
+                </button>
+                <button className="ds-insight-action-btn">
+                  <span>Set up spend alert</span>
+                  <Icon icon={faArrowUpRight} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
+                </button>
+              </>
+            ) : (
+              <>
+                <button className="ds-insight-action-btn">
+                  <span>View {insight.source} details</span>
+                  <Icon icon={faArrowUpRight} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
+                </button>
+                <button className="ds-insight-action-btn">
+                  <span>See revenue trends</span>
+                  <Icon icon={faArrowUpRight} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
+                </button>
+                <button className="ds-insight-action-btn">
+                  <span>Create invoice</span>
+                  <Icon icon={faArrowUpRight} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    </OverlayPanel>
   );
 }
 

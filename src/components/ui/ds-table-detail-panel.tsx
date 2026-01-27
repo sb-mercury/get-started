@@ -5,7 +5,8 @@ import { cn } from "@/lib/utils"
 import { DSCombobox, type ComboboxOption } from "@/components/ui/ds-combobox"
 import { DSButton } from "@/components/ui/ds-button"
 import { Icon } from "@/components/ui/icon"
-import { faXmark, faLink, faFile, faCircleCheck } from "@/icons"
+import { faLink, faFile, faCircleCheck } from "@/icons"
+import { OverlayPanel } from "@/components/core/OverlayPanel"
 
 // ============================================================================
 // Types
@@ -285,20 +286,6 @@ export function DSTableDetailPanel<T = unknown>({
     }
   }, [row, fields])
 
-  // Close panel on Escape key
-  React.useEffect(() => {
-    if (!isOpen) return
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose()
-      }
-    }
-
-    document.addEventListener("keydown", handleKeyDown)
-    return () => document.removeEventListener("keydown", handleKeyDown)
-  }, [isOpen, onClose])
-
   // Get panel title
   const panelTitle = React.useMemo(() => {
     if (!row) return "Details"
@@ -307,11 +294,6 @@ export function DSTableDetailPanel<T = unknown>({
     if (getTitle) return getTitle(row)
     return "Details"
   }, [row, title, getTitle])
-
-  // Shadow style matching Figma L4 - Dialog
-  const shadowStyle = {
-    boxShadow: '0px 0px 2px 0px rgba(175, 178, 206, 0.65), 0px 0px 3px 0px rgba(0, 0, 0, 0.09), 0px 12px 16px 0px rgba(0, 0, 0, 0.01), 0px 22px 28px 0px rgba(0, 0, 0, 0.04)'
-  }
 
   // Render a field based on its type
   const renderField = (field: DetailPanelField<T>, rowData: T) => {
@@ -389,143 +371,98 @@ export function DSTableDetailPanel<T = unknown>({
     }
   }
 
-  return (
-    <div
-      className={cn(
-        "detail-panel flex flex-col overflow-hidden rounded-lg",
-        !isOpen || !row ? "pointer-events-none" : "",
-        className
-      )}
-      style={{
-        position: "fixed",
-        top: "calc(var(--ds-top-nav-height) + 16px)",
-        bottom: 16,
-        right: 16,
-        width,
-        zIndex: 60,
-        backgroundColor: 'var(--ds-bg-default)',
-        // Slide completely off-screen: 100% width + 16px right margin + extra for shadow
-        transform: isOpen && row ? 'translateX(0)' : 'translateX(calc(100% + 32px))',
-        ...shadowStyle
-      }}
-    >
-      {/* Sticky Header with gradient */}
-      <div 
-        className="detail-panel-header flex items-center justify-between shrink-0 sticky top-0 z-10"
-        style={{
-          padding: '20px 24px 12px 24px',
-          background: 'linear-gradient(to top, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.92) 20%, #ffffff 100%)',
-        }}
-      >
-        {/* Title */}
-        <div className="flex-1 min-w-0 flex items-center gap-2">
-          <span 
-            className="text-body truncate"
-            style={{ 
-              color: 'var(--ds-text-default)',
-              maxWidth: '146px'
-            }}
-          >
-            {panelTitle}
-          </span>
-        </div>
-        
-        {/* Actions */}
-        <div className="flex items-center gap-2 shrink-0">
-          {/* Custom header actions */}
-          {headerActions}
-          
-          {/* Copy Link */}
-          {showCopyLink && (
-            <>
-              <DSButton
-                variant="tertiary"
-                size="small"
-                iconOnly
-                aria-label="Copy link"
-              >
-                <Icon icon={faLink} style={{ color: "var(--ds-icon-secondary)" }} />
-              </DSButton>
-              
-              {/* Divider */}
-              <div 
-                className="h-5 w-px"
-                style={{ backgroundColor: 'var(--color-border-default)' }}
-              />
-            </>
-          )}
-          
-          {/* Close */}
+  // Build header actions
+  const allHeaderActions = (
+    <>
+      {/* Custom header actions */}
+      {headerActions}
+      
+      {/* Copy Link */}
+      {showCopyLink && (
+        <>
           <DSButton
             variant="tertiary"
             size="small"
             iconOnly
-            onClick={onClose}
-            aria-label="Close panel"
+            aria-label="Copy link"
           >
-            <Icon icon={faXmark} style={{ color: "var(--ds-icon-secondary)" }} />
+            <Icon icon={faLink} style={{ color: "var(--ds-icon-secondary)" }} />
           </DSButton>
-        </div>
-      </div>
+          
+          {/* Divider */}
+          <div 
+            className="h-5 w-px"
+            style={{ backgroundColor: 'var(--color-border-default)' }}
+          />
+        </>
+      )}
+    </>
+  );
 
+  return (
+    <OverlayPanel
+      isOpen={isOpen && !!row}
+      onClose={onClose}
+      title={panelTitle}
+      headerActions={allHeaderActions}
+      className={className}
+      defaultWidth={width}
+    >
       {row && (
         <>
-          {/* Scrollable Content */}
-          <div className="flex-1 overflow-y-auto">
-            {/* Hero Section */}
-            {hero && (
-              <div 
-                className="flex flex-col gap-4"
-                style={{ 
-                  padding: '0 24px 24px 24px',
-                  backgroundColor: 'var(--ds-bg-default)'
-                }}
-              >
-                {hero(row)}
-              </div>
-            )}
-
-            {/* Timeline */}
-            {timeline && timeline.length > 0 && (
-              <div 
-                className="flex flex-col gap-4"
-                style={{ 
-                  padding: hero ? '0 24px 24px 24px' : '0 24px 24px 24px',
-                  backgroundColor: 'var(--ds-bg-default)'
-                }}
-              >
-                <div className="flex flex-col w-full">
-                  {timeline.map((step, index) => (
-                    <TimelineStep
-                      key={index}
-                      type={step.type}
-                      title={step.title}
-                      datetime={step.datetime}
-                      attribution={step.attribution}
-                    />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Fields Section */}
+          {/* Hero Section */}
+          {hero && (
             <div 
-              className="flex flex-col gap-5"
+              className="flex flex-col gap-4"
               style={{ 
                 padding: '24px',
-                borderTop: hero || timeline ? '1px solid var(--color-border-default)' : 'none',
                 backgroundColor: 'var(--ds-bg-default)'
               }}
             >
-              {fields.map((field) => (
-                <div key={field.id}>
-                  {renderField(field, row)}
-                </div>
-              ))}
+              {hero(row)}
             </div>
+          )}
+
+          {/* Timeline */}
+          {timeline && timeline.length > 0 && (
+            <div 
+              className="flex flex-col gap-4"
+              style={{ 
+                padding: hero ? '0 24px 24px 24px' : '24px',
+                backgroundColor: 'var(--ds-bg-default)'
+              }}
+            >
+              <div className="flex flex-col w-full">
+                {timeline.map((step, index) => (
+                  <TimelineStep
+                    key={index}
+                    type={step.type}
+                    title={step.title}
+                    datetime={step.datetime}
+                    attribution={step.attribution}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Fields Section */}
+          <div 
+            className="flex flex-col gap-5"
+            style={{ 
+              padding: '24px',
+              borderTop: hero || timeline ? '1px solid var(--color-border-default)' : 'none',
+              backgroundColor: 'var(--ds-bg-default)'
+            }}
+          >
+            {fields.map((field) => (
+              <div key={field.id}>
+                {renderField(field, row)}
+              </div>
+            ))}
           </div>
         </>
       )}
-    </div>
+    </OverlayPanel>
   )
 }

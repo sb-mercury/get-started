@@ -5,8 +5,9 @@ import { cn } from "@/lib/utils"
 import { DSCombobox, type ComboboxOption } from "@/components/ui/ds-combobox"
 import { DSButton } from "@/components/ui/ds-button"
 import { Icon } from "@/components/ui/icon"
-import { faXmark, faLink, faFile, faCircleCheck } from "@/icons"
+import { faLink, faFile, faCircleCheck } from "@/icons"
 import type { Transaction } from "@/types"
+import { OverlayPanel } from "./OverlayPanel"
 
 // ============================================================================
 // Option Data
@@ -310,170 +311,119 @@ export function TransactionDetailPanel({
   // Determine the category options to use
   const finalCategoryOptions = propCategoryOptions || categoryOptions
 
-  // Shadow style matching Figma L4 - Dialog
-  const shadowStyle = {
-    boxShadow: '0px 0px 2px 0px rgba(175, 178, 206, 0.65), 0px 0px 3px 0px rgba(0, 0, 0, 0.09), 0px 12px 16px 0px rgba(0, 0, 0, 0.01), 0px 22px 28px 0px rgba(0, 0, 0, 0.04)'
-  }
+  // Header actions for the panel
+  const headerActions = (
+    <>
+      {/* Copy Link */}
+      <DSButton
+        variant="tertiary"
+        size="small"
+        iconOnly
+        aria-label="Copy link"
+      >
+        <Icon icon={faLink} style={{ color: "var(--ds-icon-secondary)" }} />
+      </DSButton>
+      
+      {/* Divider */}
+      <div 
+        className="h-5 w-px"
+        style={{ backgroundColor: 'var(--color-border-default)' }}
+      />
+    </>
+  );
 
   return (
-    <div
-      className={cn(
-        "detail-panel flex flex-col overflow-hidden rounded-lg",
-        !isOpen || !transaction ? "pointer-events-none" : "",
-        className
-      )}
-      style={{
-        position: "fixed",
-        top: "calc(var(--ds-top-nav-height) + 16px)",
-        bottom: 16,
-        right: 16,
-        width: 400,
-        zIndex: 60,
-        backgroundColor: 'var(--ds-bg-default)',
-        // Slide completely off-screen: 100% width + 16px right margin + extra for shadow
-        transform: isOpen && transaction ? 'translateX(0)' : 'translateX(calc(100% + 32px))',
-        ...shadowStyle
-      }}
+    <OverlayPanel
+      isOpen={isOpen && !!transaction}
+      onClose={onClose}
+      title={transaction?.merchant || 'Transaction'}
+      headerActions={headerActions}
+      className={className}
     >
-      {/* Sticky Header with gradient */}
-      <div 
-        className="detail-panel-header flex items-center justify-between shrink-0 sticky top-0 z-10"
-        style={{
-          padding: '20px 24px 12px 24px',
-          background: 'linear-gradient(to top, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.92) 20%, #ffffff 100%)',
-        }}
-      >
-        {/* Title */}
-        <div className="flex-1 min-w-0 flex items-center gap-2">
-          <span 
-            className="text-body truncate"
-            style={{ 
-              color: 'var(--ds-text-default)',
-              maxWidth: '146px'
-            }}
-          >
-            {transaction?.merchant || 'Transaction'}
-          </span>
-        </div>
-        
-        {/* Actions */}
-        <div className="flex items-center gap-2 shrink-0">
-          {/* Copy Link */}
-          <DSButton
-            variant="tertiary"
-            size="small"
-            iconOnly
-            aria-label="Copy link"
-          >
-            <Icon icon={faLink} style={{ color: "var(--ds-icon-secondary)" }} />
-          </DSButton>
-          
-          {/* Divider */}
-          <div 
-            className="h-5 w-px"
-            style={{ backgroundColor: 'var(--color-border-default)' }}
-          />
-          
-          {/* Close */}
-          <DSButton
-            variant="tertiary"
-            size="small"
-            iconOnly
-            onClick={onClose}
-            aria-label="Close panel"
-          >
-            <Icon icon={faXmark} style={{ color: "var(--ds-icon-secondary)" }} />
-          </DSButton>
-        </div>
-      </div>
-
       {transaction && (
         <>
-          {/* Scrollable Content */}
-          <div className="flex-1 overflow-y-auto">
-            {/* Hero Section */}
-            <div 
-              className="flex flex-col gap-4"
-              style={{ 
-                padding: '0 24px 24px 24px',
-                backgroundColor: 'var(--ds-bg-default)'
-              }}
-            >
-              {/* Money Amount */}
-              <div className="w-full">
-                <MoneyAmountHeadline amount={transaction.amount} />
-              </div>
-
-              {/* Timeline */}
-              <div className="flex flex-col w-full">
-                <TimelineStep
-                  type="first"
-                  title={isIncoming ? transaction.merchant : "Pending"}
-                  datetime={formatDateTime(transaction.date)}
-                  attribution="First L."
-                />
-                <TimelineStep
-                  type="last"
-                  title={isIncoming ? getAccountType(transaction.accountId) : `${transaction.merchant} ••1111`}
-                  datetime={formatDateTime(transaction.date)}
-                  attribution="First L."
-                />
-              </div>
+          {/* Hero Section */}
+          <div 
+            className="flex flex-col gap-4"
+            style={{ 
+              padding: '24px',
+              backgroundColor: 'var(--ds-bg-default)'
+            }}
+          >
+            {/* Money Amount */}
+            <div className="w-full">
+              <MoneyAmountHeadline amount={transaction.amount} />
             </div>
 
-            {/* Fields Section */}
-            <div 
-              className="flex flex-col gap-5"
-              style={{ 
-                padding: '24px',
-                borderTop: '1px solid var(--color-border-default)',
-                backgroundColor: 'var(--ds-bg-default)'
-              }}
-            >
-              {/* Recipient memo */}
-              <div className="flex flex-col gap-1">
-                <FieldLabel>Recipient memo</FieldLabel>
-                <FieldValue>From Mercury Technologies, Inc.</FieldValue>
-              </div>
-
-              {/* Category (Custom) */}
-              <DSCombobox
-                label="Custom"
-                value={categoryValue || internalCategory}
-                onChange={handleCategoryChange}
-                options={finalCategoryOptions}
-                placeholder="Select category"
+            {/* Timeline */}
+            <div className="flex flex-col w-full">
+              <TimelineStep
+                type="first"
+                title={isIncoming ? transaction.merchant : "Pending"}
+                datetime={formatDateTime(transaction.date)}
+                attribution="First L."
               />
+              <TimelineStep
+                type="last"
+                title={isIncoming ? getAccountType(transaction.accountId) : `${transaction.merchant} ••1111`}
+                datetime={formatDateTime(transaction.date)}
+                attribution="First L."
+              />
+            </div>
+          </div>
 
-              {/* Notes */}
-              <div className="flex flex-col gap-1">
-                <FieldLabel>Notes</FieldLabel>
-                <textarea
-                  className="detail-panel-textarea"
-                  placeholder="Add a note"
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
-                  rows={2}
-                />
-              </div>
+          {/* Fields Section */}
+          <div 
+            className="flex flex-col gap-5"
+            style={{ 
+              padding: '24px',
+              borderTop: '1px solid var(--color-border-default)',
+              backgroundColor: 'var(--ds-bg-default)'
+            }}
+          >
+            {/* Recipient memo */}
+            <div className="flex flex-col gap-1">
+              <FieldLabel>Recipient memo</FieldLabel>
+              <FieldValue>From Mercury Technologies, Inc.</FieldValue>
+            </div>
 
-              {/* Attachments */}
-              <div className="flex flex-col gap-2">
-                <FieldLabel>Attachments</FieldLabel>
-                <FileAttachment filename="Filename.pdf" uploaded />
-              </div>
+            {/* Category (Custom) */}
+            <DSCombobox
+              label="Custom"
+              value={categoryValue || internalCategory}
+              onChange={handleCategoryChange}
+              options={finalCategoryOptions}
+              placeholder="Select category"
+            />
 
-              {/* Bank description */}
-              <div className="flex flex-col gap-1">
-                <FieldLabel>Bank description</FieldLabel>
-                <FieldValue>
-                  {transaction.description || 'Send Money transition initiated on Mercury'}
-                </FieldValue>
-              </div>
+            {/* Notes */}
+            <div className="flex flex-col gap-1">
+              <FieldLabel>Notes</FieldLabel>
+              <textarea
+                className="detail-panel-textarea"
+                placeholder="Add a note"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                rows={2}
+              />
+            </div>
+
+            {/* Attachments */}
+            <div className="flex flex-col gap-2">
+              <FieldLabel>Attachments</FieldLabel>
+              <FileAttachment filename="Filename.pdf" uploaded />
+            </div>
+
+            {/* Bank description */}
+            <div className="flex flex-col gap-1">
+              <FieldLabel>Bank description</FieldLabel>
+              <FieldValue>
+                {transaction.description || 'Send Money transition initiated on Mercury'}
+              </FieldValue>
             </div>
           </div>
         </>
       )}
-    </div>
+    </OverlayPanel>
   )
 }
