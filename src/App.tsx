@@ -1,19 +1,8 @@
-import { BrowserRouter, Routes, Route, Navigate, useLocation, Outlet } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import { Layout, PageContainer } from '@/components/core';
-import { Dashboard, ComponentGallery, ComponentDetail, DesignSystemOverview, TypographyGallery, ColorsGallery, BorderRadiusGallery, Tasks, Transactions, Cards, Recipients, VisualTestPage, BillPay, Command, AccountDetail } from '@/pages';
+import { Dashboard, ComponentGallery, ComponentDetail, DesignSystemOverview, TypographyGallery, ColorsGallery, BorderRadiusGallery, Tasks, Transactions, Cards, Recipients, VisualTestPage, BillPay, Command, AccountDetail, Insights } from '@/pages';
 import { ToastProvider } from '@/components/ui/toast';
 import { DataProvider } from '@/context/DataContext';
-
-function NotFoundRoute() {
-  const location = useLocation();
-
-  return (
-    <div className="px-6">
-      <h1 className="text-title-main">Not Found</h1>
-      <p className="text-body text-muted-foreground">No route matched: {location.pathname}</p>
-    </div>
-  );
-}
 
 // Layout wrapper for main app routes
 function AppLayout() {
@@ -38,6 +27,7 @@ function App() {
         {/* Main app routes - wrapped in Layout */}
         <Route element={<AppLayout />}>
           <Route path="/" element={<Navigate to="/home" replace />} />
+          <Route path="/dashboard" element={<Navigate to="/home" replace />} />
           <Route 
             path="/home" 
             element={
@@ -111,6 +101,14 @@ function App() {
             }
           />
           <Route
+            path="/transactions/insights"
+            element={
+              <div className="py-6">
+                <Insights />
+              </div>
+            }
+          />
+          <Route
             path="/cards"
             element={
               <PageContainer fullWidth={false} className="py-8">
@@ -146,7 +144,7 @@ function App() {
             path="/command"
             element={<Command />}
           />
-            <Route path="*" element={<NotFoundRoute />} />
+            <Route path="*" element={<Navigate to="/home" replace />} />
           </Route>
         </Routes>
         </BrowserRouter>

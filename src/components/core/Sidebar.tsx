@@ -49,7 +49,7 @@ export function Sidebar() {
   ];
   const isPaymentsRoute = location.pathname.startsWith('/payments');
   const isAccountsRoute = location.pathname.startsWith('/accounts');
-  const isTransactionsRoute = location.pathname.startsWith('/transactions') || location.pathname.startsWith('/insights');
+  const isTransactionsRoute = location.pathname.startsWith('/transactions');
   const isCardsRoute = location.pathname.startsWith('/cards');
   const isInvoicingRoute = location.pathname.startsWith('/workflows/invoicing') || location.pathname.startsWith('/invoicing');
   const isDesignSystemRoute = isActive('/components') || location.pathname.startsWith('/components/') || isActive('/colors') || isActive('/typography') || isActive('/border-radius');
