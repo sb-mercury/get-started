@@ -8,6 +8,8 @@ alwaysApply: true
 
 This project uses Prettier + ESLint + Stylelint with a pre-commit hook (husky + lint-staged) that auto-formats staged files. Match these conventions so generated code doesn't produce unnecessary diffs.
 
+**Treat all lint warnings as errors.** Any warnings introduced by your changes must be resolved before you are done. Do not leave warnings for the user to clean up. Resolve existing warnings as you encounter them in files you are updating.
+
 ## Prettier Rules
 
 - **No semicolons** — `const x = 1` not `const x = 1;`
