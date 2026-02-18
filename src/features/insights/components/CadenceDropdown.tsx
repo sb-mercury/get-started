@@ -1,90 +1,101 @@
-import React, { useState, useRef, useEffect, useMemo } from 'react';
-import type { Cadence } from '../types';
+import React, {useEffect, useMemo, useRef, useState} from 'react'
+import type {Cadence} from '../types'
 
 interface CadenceDropdownProps {
-  value: Cadence;
-  onChange: (value: Cadence) => void;
-  className?: string;
-  selectionStart?: Date;
-  selectionEnd?: Date;
+  value: Cadence
+  onChange: (value: Cadence) => void
+  className?: string
+  selectionStart?: Date
+  selectionEnd?: Date
 }
 
-const CadenceDropdown: React.FC<CadenceDropdownProps> = ({ 
-  value, 
-  onChange, 
-  className = '', 
-  selectionStart, 
-  selectionEnd 
+const CadenceDropdown: React.FC<CadenceDropdownProps> = ({
+  value,
+  onChange,
+  className = '',
+  selectionStart,
+  selectionEnd,
 }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const [isOpen, setIsOpen] = useState(false)
+  const dropdownRef = useRef<HTMLDivElement>(null)
 
   const timeRangeInfo = useMemo(() => {
     if (!selectionStart || !selectionEnd) {
-      return { daysDiff: 0, monthsDiff: 0, yearsDiff: 0 };
+      return {daysDiff: 0, monthsDiff: 0, yearsDiff: 0}
     }
 
-    const daysDiff = Math.ceil((selectionEnd.getTime() - selectionStart.getTime()) / (1000 * 60 * 60 * 24));
-    const monthsDiff = (selectionEnd.getFullYear() - selectionStart.getFullYear()) * 12 + 
-                       (selectionEnd.getMonth() - selectionStart.getMonth()) + 
-                       (selectionEnd.getDate() >= selectionStart.getDate() ? 0 : -1);
-    const yearsDiff = selectionEnd.getFullYear() - selectionStart.getFullYear() + 
-                      (selectionEnd.getMonth() > selectionStart.getMonth() || 
-                       (selectionEnd.getMonth() === selectionStart.getMonth() && selectionEnd.getDate() >= selectionStart.getDate()) ? 0 : -1);
+    const daysDiff = Math.ceil(
+      (selectionEnd.getTime() - selectionStart.getTime()) / (1000 * 60 * 60 * 24),
+    )
+    const monthsDiff =
+      (selectionEnd.getFullYear() - selectionStart.getFullYear()) * 12 +
+      (selectionEnd.getMonth() - selectionStart.getMonth()) +
+      (selectionEnd.getDate() >= selectionStart.getDate() ? 0 : -1)
+    const yearsDiff =
+      selectionEnd.getFullYear() -
+      selectionStart.getFullYear() +
+      (selectionEnd.getMonth() > selectionStart.getMonth() ||
+      (selectionEnd.getMonth() === selectionStart.getMonth() &&
+        selectionEnd.getDate() >= selectionStart.getDate())
+        ? 0
+        : -1)
 
-    return { daysDiff, monthsDiff, yearsDiff };
-  }, [selectionStart, selectionEnd]);
+    return {daysDiff, monthsDiff, yearsDiff}
+  }, [selectionStart, selectionEnd])
 
   const options = useMemo(() => {
-    const availableOptions: { value: Cadence; label: string }[] = [];
+    const availableOptions: {value: Cadence; label: string}[] = []
 
     if (timeRangeInfo.daysDiff <= 60) {
-      availableOptions.push({ value: 'days', label: 'Days' });
+      availableOptions.push({value: 'days', label: 'Days'})
     }
 
     if (timeRangeInfo.monthsDiff >= 1 && timeRangeInfo.monthsDiff < 24) {
-      availableOptions.push({ value: 'monthly', label: 'Monthly' });
+      availableOptions.push({value: 'monthly', label: 'Monthly'})
     }
 
     if (timeRangeInfo.monthsDiff >= 3) {
-      availableOptions.push({ value: 'quarterly', label: 'Quarterly' });
+      availableOptions.push({value: 'quarterly', label: 'Quarterly'})
     }
 
     if (timeRangeInfo.yearsDiff >= 1 || timeRangeInfo.monthsDiff >= 12) {
-      availableOptions.push({ value: 'yearly', label: 'Yearly' });
+      availableOptions.push({value: 'yearly', label: 'Yearly'})
     }
 
     if (availableOptions.length === 0) {
-      availableOptions.push({ value: 'monthly', label: 'Monthly' });
+      availableOptions.push({value: 'monthly', label: 'Monthly'})
     }
 
-    return availableOptions;
-  }, [timeRangeInfo]);
+    return availableOptions
+  }, [timeRangeInfo])
 
-  const selectedOption = options.find(opt => opt.value === value) || options[0];
+  const selectedOption = options.find(opt => opt.value === value) || options[0]
 
   useEffect(() => {
-    const currentValueAvailable = options.some(opt => opt.value === value);
+    const currentValueAvailable = options.some(opt => opt.value === value)
     if (!currentValueAvailable && options.length > 0) {
-      onChange(options[0].value);
+      onChange(options[0].value)
     }
-  }, [value, options, onChange]);
+  }, [value, options, onChange])
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false)
       }
-    };
+    }
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
 
   const handleSelect = (newValue: Cadence) => {
-    onChange(newValue);
-    setIsOpen(false);
-  };
+    onChange(newValue)
+    setIsOpen(false)
+  }
 
   return (
     <div ref={dropdownRef} className={`relative ${className}`}>
@@ -108,18 +119,18 @@ const CadenceDropdown: React.FC<CadenceDropdownProps> = ({
           fontFamily: 'var(--font-sans)',
           cursor: 'pointer',
         }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.backgroundColor = 'rgba(112, 115, 147, 0.06)';
+        onMouseEnter={e => {
+          e.currentTarget.style.backgroundColor = 'rgba(112, 115, 147, 0.06)'
         }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.backgroundColor = 'white';
+        onMouseLeave={e => {
+          e.currentTarget.style.backgroundColor = 'white'
         }}
-        onFocus={(e) => {
-          e.currentTarget.style.outline = 'none';
-          e.currentTarget.style.boxShadow = '0 0 0 2px rgba(82, 102, 235, 0.5)';
+        onFocus={e => {
+          e.currentTarget.style.outline = 'none'
+          e.currentTarget.style.boxShadow = '0 0 0 2px rgba(82, 102, 235, 0.5)'
         }}
-        onBlur={(e) => {
-          e.currentTarget.style.boxShadow = 'none';
+        onBlur={e => {
+          e.currentTarget.style.boxShadow = 'none'
         }}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
@@ -138,12 +149,17 @@ const CadenceDropdown: React.FC<CadenceDropdownProps> = ({
           stroke="currentColor"
           viewBox="0 0 24 24"
         >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M19 9l-7 7-7-7"
+          />
         </svg>
       </button>
 
       {isOpen && (
-        <div 
+        <div
           style={{
             position: 'absolute',
             zIndex: 50,
@@ -152,10 +168,11 @@ const CadenceDropdown: React.FC<CadenceDropdownProps> = ({
             backgroundColor: 'white',
             borderRadius: '8px',
             padding: '4px',
-            boxShadow: '0px 14px 20px 0px rgba(4, 4, 52, 0.02), 0px 8px 12px 0px rgba(14, 14, 45, 0.08), 0px 0px 1px 0px rgba(175, 178, 206, 0.9), 0px 1px 4px 0px rgba(183, 187, 219, 0.14)',
+            boxShadow:
+              '0px 14px 20px 0px rgba(4, 4, 52, 0.02), 0px 8px 12px 0px rgba(14, 14, 45, 0.08), 0px 0px 1px 0px rgba(175, 178, 206, 0.9), 0px 1px 4px 0px rgba(183, 187, 219, 0.14)',
           }}
         >
-          {options.map((option) => (
+          {options.map(option => (
             <button
               key={option.value}
               onClick={() => handleSelect(option.value)}
@@ -171,16 +188,22 @@ const CadenceDropdown: React.FC<CadenceDropdownProps> = ({
                 borderRadius: '4px',
                 transition: 'background-color 0.15s',
                 fontFamily: 'var(--font-sans)',
-                backgroundColor: option.value === value ? 'rgba(112, 115, 147, 0.06)' : 'transparent',
+                backgroundColor:
+                  option.value === value
+                    ? 'rgba(112, 115, 147, 0.06)'
+                    : 'transparent',
                 color: '#363644',
                 border: 'none',
                 cursor: 'pointer',
               }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = 'rgba(112, 115, 147, 0.06)';
+              onMouseEnter={e => {
+                e.currentTarget.style.backgroundColor = 'rgba(112, 115, 147, 0.06)'
               }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = option.value === value ? 'rgba(112, 115, 147, 0.06)' : 'transparent';
+              onMouseLeave={e => {
+                e.currentTarget.style.backgroundColor =
+                  option.value === value
+                    ? 'rgba(112, 115, 147, 0.06)'
+                    : 'transparent'
               }}
               role="option"
               aria-selected={option.value === value}
@@ -191,7 +214,7 @@ const CadenceDropdown: React.FC<CadenceDropdownProps> = ({
         </div>
       )}
     </div>
-  );
-};
+  )
+}
 
-export default CadenceDropdown;
+export default CadenceDropdown

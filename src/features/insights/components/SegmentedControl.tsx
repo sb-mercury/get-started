@@ -1,23 +1,25 @@
-import React from 'react';
+import React from 'react'
 
-export type SegmentedControlOption<T extends string = string> = 
-  | T 
-  | { value: T; label: string };
+export type SegmentedControlOption<T extends string = string> =
+  | T
+  | {value: T; label: string}
 
 export interface SegmentedControlProps<T extends string = string> {
-  options: SegmentedControlOption<T>[];
-  value: T;
-  onChange: (value: T) => void;
-  className?: string;
-  size?: 'sm' | 'md';
-  'aria-label'?: string;
+  options: SegmentedControlOption<T>[]
+  value: T
+  onChange: (value: T) => void
+  className?: string
+  size?: 'sm' | 'md'
+  'aria-label'?: string
 }
 
-function getOptionDetails<T extends string>(option: SegmentedControlOption<T>): { value: T; label: string } {
+function getOptionDetails<T extends string>(
+  option: SegmentedControlOption<T>,
+): {value: T; label: string} {
   if (typeof option === 'string') {
-    return { value: option, label: option };
+    return {value: option, label: option}
   }
-  return option;
+  return option
 }
 
 function SegmentedControl<T extends string = string>({
@@ -28,7 +30,7 @@ function SegmentedControl<T extends string = string>({
   size = 'md',
   'aria-label': ariaLabel = 'Selection',
 }: SegmentedControlProps<T>) {
-  const dividerHeight = size === 'sm' ? '10px' : '12px';
+  const dividerHeight = size === 'sm' ? '10px' : '12px'
 
   return (
     <div
@@ -41,16 +43,16 @@ function SegmentedControl<T extends string = string>({
       aria-label={ariaLabel}
     >
       {options.map((option, index) => {
-        const { value: optionValue, label } = getOptionDetails(option);
-        const isActive = value === optionValue;
-        const prevOption = index > 0 ? getOptionDetails(options[index - 1]) : null;
-        const isPrevActive = prevOption ? value === prevOption.value : false;
-        const showDivider = index > 0 && !isActive && !isPrevActive;
+        const {value: optionValue, label} = getOptionDetails(option)
+        const isActive = value === optionValue
+        const prevOption = index > 0 ? getOptionDetails(options[index - 1]) : null
+        const isPrevActive = prevOption ? value === prevOption.value : false
+        const showDivider = index > 0 && !isActive && !isPrevActive
 
         return (
           <React.Fragment key={optionValue}>
             {showDivider && (
-              <div 
+              <div
                 style={{
                   width: '1px',
                   height: dividerHeight,
@@ -87,27 +89,27 @@ function SegmentedControl<T extends string = string>({
                       color: 'var(--neutral-base-500)',
                     }),
               }}
-              onMouseEnter={(e) => {
+              onMouseEnter={e => {
                 if (!isActive) {
-                  e.currentTarget.style.color = 'var(--neutral-base-700)';
+                  e.currentTarget.style.color = 'var(--neutral-base-700)'
                 }
               }}
-              onMouseLeave={(e) => {
+              onMouseLeave={e => {
                 if (!isActive) {
-                  e.currentTarget.style.color = 'var(--neutral-base-500)';
+                  e.currentTarget.style.color = 'var(--neutral-base-500)'
                 }
               }}
             >
               {label}
             </button>
           </React.Fragment>
-        );
+        )
       })}
     </div>
-  );
+  )
 }
 
-export type Scale = 'month' | 'quarter' | 'year';
-export type TimePeriod = 'mtd' | 'qtd' | 'ytd';
+export type Scale = 'month' | 'quarter' | 'year'
+export type TimePeriod = 'mtd' | 'qtd' | 'ytd'
 
-export default SegmentedControl;
+export default SegmentedControl

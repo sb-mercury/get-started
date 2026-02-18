@@ -1,4 +1,4 @@
-import { DSMoneyAmount } from "@/components/ui/ds-money-amount"
+import {DSMoneyAmount} from '@/components/ui/ds-money-amount'
 
 interface MoneyAmountProps {
   amount: number
@@ -8,6 +8,6 @@ interface MoneyAmountProps {
  * Legacy wrapper for transactions money display.
  * Prefer `DSMoneyAmount` directly.
  */
-export function MoneyAmount({ amount }: MoneyAmountProps) {
+export function MoneyAmount({amount}: MoneyAmountProps) {
   return <DSMoneyAmount amount={amount} tone="auto" />
 }

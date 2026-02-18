@@ -1,7 +1,7 @@
-"use client"
+'use client'
 
-import * as React from "react"
-import { cn } from "@/lib/utils"
+import {cn} from '@/lib/utils'
+import * as React from 'react'
 
 // ============================================================================
 // Types
@@ -28,9 +28,9 @@ export interface DSRadioGroupProps<T extends string = string> {
   /** Callback when value changes */
   onChange?: (value: T) => void
   /** Variant of the radio group */
-  variant?: "simple" | "block"
+  variant?: 'simple' | 'block'
   /** Orientation of the radio options */
-  orientation?: "vertical" | "horizontal"
+  orientation?: 'vertical' | 'horizontal'
   /** Whether the entire radio group is disabled */
   disabled?: boolean
   /** Whether the radio group is in an error state */
@@ -50,8 +50,8 @@ export function DSRadioGroup<T extends string = string>({
   options,
   value,
   onChange,
-  variant = "simple",
-  orientation = "vertical",
+  variant = 'simple',
+  orientation = 'vertical',
   disabled = false,
   error = false,
   className,
@@ -67,29 +67,25 @@ export function DSRadioGroup<T extends string = string>({
 
   return (
     <div
-      className={cn("ds-radio-group", className)}
+      className={cn('ds-radio-group', className)}
       role="radiogroup"
       aria-label={label}
     >
       {/* Label */}
-      {label && (
-        <label className="ds-radio-group-label">
-          {label}
-        </label>
-      )}
+      {label && <label className="ds-radio-group-label">{label}</label>}
 
       {/* Options */}
       <div
         className={cn(
-          "ds-radio-options",
-          orientation === "vertical" ? "vertical" : "horizontal"
+          'ds-radio-options',
+          orientation === 'vertical' ? 'vertical' : 'horizontal',
         )}
       >
-        {options.map((option) => {
+        {options.map(option => {
           const isSelected = value === option.value
           const isDisabled = disabled || option.disabled
 
-          if (variant === "block") {
+          if (variant === 'block') {
             return (
               <BlockRadioOption
                 key={option.value}
@@ -142,12 +138,7 @@ function SimpleRadioOption<T extends string>({
   onSelect,
 }: RadioOptionInternalProps<T>) {
   return (
-    <label
-      className={cn(
-        "ds-radio-option-simple",
-        isDisabled && "disabled"
-      )}
-    >
+    <label className={cn('ds-radio-option-simple', isDisabled && 'disabled')}>
       {/* Hidden input for accessibility */}
       <input
         type="radio"
@@ -162,22 +153,17 @@ function SimpleRadioOption<T extends string>({
       {/* Radio button visual */}
       <div
         className={cn(
-          "ds-radio-indicator",
-          isSelected ? "selected" : "unselected",
-          error && "error",
-          isDisabled && "disabled"
+          'ds-radio-indicator',
+          isSelected ? 'selected' : 'unselected',
+          error && 'error',
+          isDisabled && 'disabled',
         )}
       >
-        {isSelected && (
-          <div className="ds-radio-indicator-dot" />
-        )}
+        {isSelected && <div className="ds-radio-indicator-dot" />}
       </div>
 
       {/* Label text */}
-      <span className={cn(
-        "ds-radio-label-text",
-        isDisabled && "disabled"
-      )}>
+      <span className={cn('ds-radio-label-text', isDisabled && 'disabled')}>
         {option.label}
         {option.description && (
           <span className="ds-radio-description">{option.description}</span>
@@ -202,10 +188,10 @@ function BlockRadioOption<T extends string>({
   return (
     <label
       className={cn(
-        "ds-radio-option-block",
-        isSelected && "selected",
-        error && "error",
-        isDisabled && "disabled"
+        'ds-radio-option-block',
+        isSelected && 'selected',
+        error && 'error',
+        isDisabled && 'disabled',
       )}
     >
       {/* Hidden input for accessibility */}
@@ -222,21 +208,16 @@ function BlockRadioOption<T extends string>({
       {/* Radio button visual */}
       <div
         className={cn(
-          "ds-radio-indicator",
-          isSelected ? "selected" : "unselected",
-          error && "error"
+          'ds-radio-indicator',
+          isSelected ? 'selected' : 'unselected',
+          error && 'error',
         )}
       >
-        {isSelected && (
-          <div className="ds-radio-indicator-dot" />
-        )}
+        {isSelected && <div className="ds-radio-indicator-dot" />}
       </div>
 
       {/* Label text */}
-      <span className={cn(
-        "ds-radio-label-text",
-        isDisabled && "disabled"
-      )}>
+      <span className={cn('ds-radio-label-text', isDisabled && 'disabled')}>
         {option.label}
         {option.description && (
           <span className="ds-radio-description">{option.description}</span>
@@ -250,4 +231,4 @@ function BlockRadioOption<T extends string>({
 // Export
 // ============================================================================
 
-export { DSRadioGroup as default }
+export {DSRadioGroup as default}

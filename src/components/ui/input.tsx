@@ -1,15 +1,15 @@
-import * as React from "react"
-import { cn } from "@/lib/utils"
+import {cn} from '@/lib/utils'
+import * as React from 'react'
 
-function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+function Input({className, type, ...props}: React.ComponentProps<'input'>) {
   return (
     <input
       type={type}
       data-slot="input"
-      className={cn("ds-input", className)}
+      className={cn('ds-input', className)}
       {...props}
     />
   )
 }
 
-export { Input }
+export {Input}

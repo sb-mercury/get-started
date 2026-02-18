@@ -1,34 +1,34 @@
-import React, { useState } from 'react';
-import SegmentedControl from './SegmentedControl';
-import type { FinancialCategory } from '../types';
+import React, {useState} from 'react'
+import type {FinancialCategory} from '../types'
+import SegmentedControl from './SegmentedControl'
 
 interface FinancialSegmentedControlProps {
-  className?: string;
-  value?: FinancialCategory;
-  onChange?: (value: FinancialCategory) => void;
+  className?: string
+  value?: FinancialCategory
+  onChange?: (value: FinancialCategory) => void
 }
 
-const options: { value: FinancialCategory; label: string }[] = [
-  { value: 'cashflow', label: 'Cashflow' },
-  { value: 'money-in', label: 'Money In' },
-  { value: 'money-out', label: 'Money Out' }
-];
+const options: {value: FinancialCategory; label: string}[] = [
+  {value: 'cashflow', label: 'Cashflow'},
+  {value: 'money-in', label: 'Money In'},
+  {value: 'money-out', label: 'Money Out'},
+]
 
-const FinancialSegmentedControl: React.FC<FinancialSegmentedControlProps> = ({ 
+const FinancialSegmentedControl: React.FC<FinancialSegmentedControlProps> = ({
   className = '',
   value: controlledValue,
   onChange: controlledOnChange,
 }) => {
-  const [internalValue, setInternalValue] = useState<FinancialCategory>('cashflow');
-  
-  const value = controlledValue ?? internalValue;
+  const [internalValue, setInternalValue] = useState<FinancialCategory>('cashflow')
+
+  const value = controlledValue ?? internalValue
   const handleChange = (newValue: FinancialCategory) => {
     if (controlledOnChange) {
-      controlledOnChange(newValue);
+      controlledOnChange(newValue)
     } else {
-      setInternalValue(newValue);
+      setInternalValue(newValue)
     }
-  };
+  }
 
   return (
     <SegmentedControl
@@ -38,7 +38,7 @@ const FinancialSegmentedControl: React.FC<FinancialSegmentedControlProps> = ({
       className={className}
       aria-label="Financial category selection"
     />
-  );
-};
+  )
+}
 
-export default FinancialSegmentedControl;
+export default FinancialSegmentedControl

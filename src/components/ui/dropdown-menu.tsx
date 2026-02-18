@@ -1,11 +1,10 @@
-"use client"
+'use client'
 
-import * as React from "react"
-import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faCircle, faCheck, faChevronRight } from "@/icons"
-
-import { cn } from "@/lib/utils"
+import {faCheck, faChevronRight, faCircle} from '@/icons'
+import {cn} from '@/lib/utils'
+import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
+import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu'
+import * as React from 'react'
 
 function DropdownMenu({
   ...props
@@ -16,19 +15,14 @@ function DropdownMenu({
 function DropdownMenuPortal({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Portal>) {
-  return (
-    <DropdownMenuPrimitive.Portal data-slot="dropdown-menu-portal" {...props} />
-  )
+  return <DropdownMenuPrimitive.Portal data-slot="dropdown-menu-portal" {...props} />
 }
 
 function DropdownMenuTrigger({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
   return (
-    <DropdownMenuPrimitive.Trigger
-      data-slot="dropdown-menu-trigger"
-      {...props}
-    />
+    <DropdownMenuPrimitive.Trigger data-slot="dropdown-menu-trigger" {...props} />
   )
 }
 
@@ -42,7 +36,7 @@ function DropdownMenuContent({
       <DropdownMenuPrimitive.Content
         data-slot="dropdown-menu-content"
         sideOffset={sideOffset}
-        className={cn("ds-dropdown-content", className)}
+        className={cn('ds-dropdown-content', className)}
         {...props}
       />
     </DropdownMenuPrimitive.Portal>
@@ -52,26 +46,24 @@ function DropdownMenuContent({
 function DropdownMenuGroup({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Group>) {
-  return (
-    <DropdownMenuPrimitive.Group data-slot="dropdown-menu-group" {...props} />
-  )
+  return <DropdownMenuPrimitive.Group data-slot="dropdown-menu-group" {...props} />
 }
 
 function DropdownMenuItem({
   className,
   inset,
-  variant = "default",
+  variant = 'default',
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Item> & {
   inset?: boolean
-  variant?: "default" | "destructive"
+  variant?: 'default' | 'destructive'
 }) {
   return (
     <DropdownMenuPrimitive.Item
       data-slot="dropdown-menu-item"
       data-inset={inset}
       data-variant={variant}
-      className={cn("ds-dropdown-item", className)}
+      className={cn('ds-dropdown-item', className)}
       {...props}
     />
   )
@@ -86,13 +78,16 @@ function DropdownMenuCheckboxItem({
   return (
     <DropdownMenuPrimitive.CheckboxItem
       data-slot="dropdown-menu-checkbox-item"
-      className={cn("ds-dropdown-checkbox-item", className)}
+      className={cn('ds-dropdown-checkbox-item', className)}
       checked={checked}
       {...props}
     >
-      <span className="pointer-events-none absolute left-2 flex items-center justify-center" style={{ width: 14, height: 14 }}>
+      <span
+        className="pointer-events-none absolute left-2 flex items-center justify-center"
+        style={{width: 14, height: 14}}
+      >
         <DropdownMenuPrimitive.ItemIndicator>
-          <FontAwesomeIcon icon={faCheck} style={{ width: 16, height: 16 }} />
+          <FontAwesomeIcon icon={faCheck} style={{width: 16, height: 16}} />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -119,12 +114,15 @@ function DropdownMenuRadioItem({
   return (
     <DropdownMenuPrimitive.RadioItem
       data-slot="dropdown-menu-radio-item"
-      className={cn("ds-dropdown-radio-item", className)}
+      className={cn('ds-dropdown-radio-item', className)}
       {...props}
     >
-      <span className="pointer-events-none absolute left-2 flex items-center justify-center" style={{ width: 14, height: 14 }}>
+      <span
+        className="pointer-events-none absolute left-2 flex items-center justify-center"
+        style={{width: 14, height: 14}}
+      >
         <DropdownMenuPrimitive.ItemIndicator>
-          <FontAwesomeIcon icon={faCircle} style={{ width: 8, height: 8 }} />
+          <FontAwesomeIcon icon={faCircle} style={{width: 8, height: 8}} />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -143,7 +141,7 @@ function DropdownMenuLabel({
     <DropdownMenuPrimitive.Label
       data-slot="dropdown-menu-label"
       data-inset={inset}
-      className={cn("ds-dropdown-label", className)}
+      className={cn('ds-dropdown-label', className)}
       {...props}
     />
   )
@@ -156,20 +154,17 @@ function DropdownMenuSeparator({
   return (
     <DropdownMenuPrimitive.Separator
       data-slot="dropdown-menu-separator"
-      className={cn("ds-dropdown-separator", className)}
+      className={cn('ds-dropdown-separator', className)}
       {...props}
     />
   )
 }
 
-function DropdownMenuShortcut({
-  className,
-  ...props
-}: React.ComponentProps<"span">) {
+function DropdownMenuShortcut({className, ...props}: React.ComponentProps<'span'>) {
   return (
     <span
       data-slot="dropdown-menu-shortcut"
-      className={cn("ds-dropdown-shortcut", className)}
+      className={cn('ds-dropdown-shortcut', className)}
       {...props}
     />
   )
@@ -193,11 +188,15 @@ function DropdownMenuSubTrigger({
     <DropdownMenuPrimitive.SubTrigger
       data-slot="dropdown-menu-sub-trigger"
       data-inset={inset}
-      className={cn("ds-dropdown-sub-trigger", className)}
+      className={cn('ds-dropdown-sub-trigger', className)}
       {...props}
     >
       {children}
-      <FontAwesomeIcon icon={faChevronRight} className="ml-auto" style={{ width: 16, height: 16 }} />
+      <FontAwesomeIcon
+        icon={faChevronRight}
+        className="ml-auto"
+        style={{width: 16, height: 16}}
+      />
     </DropdownMenuPrimitive.SubTrigger>
   )
 }
@@ -209,7 +208,7 @@ function DropdownMenuSubContent({
   return (
     <DropdownMenuPrimitive.SubContent
       data-slot="dropdown-menu-sub-content"
-      className={cn("ds-dropdown-sub-content", className)}
+      className={cn('ds-dropdown-sub-content', className)}
       {...props}
     />
   )

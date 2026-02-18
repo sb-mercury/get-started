@@ -1,20 +1,20 @@
-import React from 'react';
+import React from 'react'
 
 interface GradientCardProps {
-  width?: number;
-  height?: number;
-  baseColor?: string;
-  topGlowColor?: string;
-  bottomGlowColor?: string;
-  topGlowOpacity?: number;
-  bottomGlowOpacity?: number;
-  blurIntensity?: number;
-  topBlurIntensity?: number;
-  bottomBlurIntensity?: number;
-  topGlowSize?: number;
-  bottomGlowSize?: number;
-  topGlowOffset?: number;
-  bottomGlowOffset?: number;
+  width?: number
+  height?: number
+  baseColor?: string
+  topGlowColor?: string
+  bottomGlowColor?: string
+  topGlowOpacity?: number
+  bottomGlowOpacity?: number
+  blurIntensity?: number
+  topBlurIntensity?: number
+  bottomBlurIntensity?: number
+  topGlowSize?: number
+  bottomGlowSize?: number
+  topGlowOffset?: number
+  bottomGlowOffset?: number
 }
 
 /**
@@ -36,39 +36,39 @@ const GradientCard: React.FC<GradientCardProps> = ({
   topGlowOffset = 0,
   bottomGlowOffset = 0,
 }) => {
-  const effectiveTopBlur = topBlurIntensity ?? blurIntensity;
-  const effectiveBottomBlur = bottomBlurIntensity ?? blurIntensity;
-  
-  const REF_WIDTH = 87;
-  const REF_HEIGHT = 135;
-  
-  const scaleX = width / REF_WIDTH;
-  const scaleY = height / REF_HEIGHT;
-  
-  const borderRadius = 8 * Math.min(scaleX, scaleY);
-  
-  const topBlurAmount = Math.max(40, 40.3 * scaleY * effectiveTopBlur);
-  const bottomBlurAmount = Math.max(40, 40.3 * scaleY * effectiveBottomBlur);
-  
+  const effectiveTopBlur = topBlurIntensity ?? blurIntensity
+  const effectiveBottomBlur = bottomBlurIntensity ?? blurIntensity
+
+  const REF_WIDTH = 87
+  const REF_HEIGHT = 135
+
+  const scaleX = width / REF_WIDTH
+  const scaleY = height / REF_HEIGHT
+
+  const borderRadius = 8 * Math.min(scaleX, scaleY)
+
+  const topBlurAmount = Math.max(40, 40.3 * scaleY * effectiveTopBlur)
+  const bottomBlurAmount = Math.max(40, 40.3 * scaleY * effectiveBottomBlur)
+
   const topEllipse = {
     cx: width / 2,
-    cy: (height * 0.3) + topGlowOffset,
+    cy: height * 0.3 + topGlowOffset,
     rx: width * 0.8 * topGlowSize,
     ry: height * 0.6 * topGlowSize,
-  };
-  
+  }
+
   const bottomEllipse = {
     cx: width / 2,
-    cy: (height * 0.7) + bottomGlowOffset,
+    cy: height * 0.7 + bottomGlowOffset,
     rx: width * 0.8 * bottomGlowSize,
     ry: height * 0.6 * bottomGlowSize,
-  };
-  
-  const instanceId = React.useId();
-  const clipId = `clip-${instanceId}`;
-  const topBlurFilterId = `blur-top-${instanceId}`;
-  const bottomBlurFilterId = `blur-bottom-${instanceId}`;
-  
+  }
+
+  const instanceId = React.useId()
+  const clipId = `clip-${instanceId}`
+  const topBlurFilterId = `blur-top-${instanceId}`
+  const bottomBlurFilterId = `blur-bottom-${instanceId}`
+
   return (
     <svg
       width={width}
@@ -89,7 +89,7 @@ const GradientCard: React.FC<GradientCardProps> = ({
         >
           <feGaussianBlur stdDeviation={topBlurAmount} in="SourceGraphic" />
         </filter>
-        
+
         <filter
           id={bottomBlurFilterId}
           x="-100%"
@@ -101,7 +101,7 @@ const GradientCard: React.FC<GradientCardProps> = ({
         >
           <feGaussianBlur stdDeviation={bottomBlurAmount} in="SourceGraphic" />
         </filter>
-        
+
         <clipPath id={clipId}>
           <path
             d={`
@@ -116,16 +116,10 @@ const GradientCard: React.FC<GradientCardProps> = ({
           />
         </clipPath>
       </defs>
-      
+
       <g clipPath={`url(#${clipId})`}>
-        <rect
-          x="0"
-          y="0"
-          width={width}
-          height={height}
-          fill={baseColor}
-        />
-        
+        <rect x="0" y="0" width={width} height={height} fill={baseColor} />
+
         <ellipse
           cx={topEllipse.cx}
           cy={topEllipse.cy}
@@ -135,7 +129,7 @@ const GradientCard: React.FC<GradientCardProps> = ({
           opacity={topGlowOpacity}
           filter={`url(#${topBlurFilterId})`}
         />
-        
+
         <ellipse
           cx={bottomEllipse.cx}
           cy={bottomEllipse.cy}
@@ -147,7 +141,7 @@ const GradientCard: React.FC<GradientCardProps> = ({
         />
       </g>
     </svg>
-  );
-};
+  )
+}
 
-export default GradientCard;
+export default GradientCard

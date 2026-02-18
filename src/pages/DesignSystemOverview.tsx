@@ -1,13 +1,13 @@
-import { Link } from 'react-router-dom';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { componentRegistry } from '@/lib/component-registry';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faSquare, faLayerGroup, faPalette, faFont } from '@/icons';
+import {Badge} from '@/components/ui/badge'
+import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card'
+import {faFont, faLayerGroup, faPalette, faSquare} from '@/icons'
+import {componentRegistry} from '@/lib/component-registry'
+import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
+import {Link} from 'react-router-dom'
 
 export function DesignSystemOverview() {
-  const uiComponents = componentRegistry.filter(c => c.category === 'ui');
-  const coreComponents = componentRegistry.filter(c => c.category === 'core');
+  const uiComponents = componentRegistry.filter(c => c.category === 'ui')
+  const coreComponents = componentRegistry.filter(c => c.category === 'core')
 
   return (
     <div className="space-y-8">
@@ -15,8 +15,8 @@ export function DesignSystemOverview() {
       <div className="border-b border-border pb-8">
         <h1 className="text-title-main mb-4">Design System</h1>
         <p className="text-body-lg text-muted-foreground max-w-2xl">
-          A comprehensive collection of reusable components, colors, and typography styles 
-          that ensure consistency across the Mercury Vibe application.
+          A comprehensive collection of reusable components, colors, and typography
+          styles that ensure consistency across the Mercury Vibe application.
         </p>
       </div>
 
@@ -27,7 +27,10 @@ export function DesignSystemOverview() {
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
-                  <FontAwesomeIcon icon={faLayerGroup} className="w-5 h-5 text-[var(--purple-magic-600)]" />
+                  <FontAwesomeIcon
+                    icon={faLayerGroup}
+                    className="w-5 h-5 text-[var(--purple-magic-600)]"
+                  />
                 </div>
                 <CardTitle className="text-title-secondary">Components</CardTitle>
               </div>
@@ -50,7 +53,10 @@ export function DesignSystemOverview() {
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
-                  <FontAwesomeIcon icon={faPalette} className="w-5 h-5 text-[var(--purple-magic-600)]" />
+                  <FontAwesomeIcon
+                    icon={faPalette}
+                    className="w-5 h-5 text-[var(--purple-magic-600)]"
+                  />
                 </div>
                 <CardTitle className="text-title-secondary">Colors</CardTitle>
               </div>
@@ -66,7 +72,10 @@ export function DesignSystemOverview() {
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
-                  <FontAwesomeIcon icon={faFont} className="w-5 h-5 text-[var(--purple-magic-600)]" />
+                  <FontAwesomeIcon
+                    icon={faFont}
+                    className="w-5 h-5 text-[var(--purple-magic-600)]"
+                  />
                 </div>
                 <CardTitle className="text-title-secondary">Typography</CardTitle>
               </div>
@@ -82,7 +91,10 @@ export function DesignSystemOverview() {
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
-                  <FontAwesomeIcon icon={faSquare} className="w-5 h-5 text-[var(--purple-magic-600)]" />
+                  <FontAwesomeIcon
+                    icon={faSquare}
+                    className="w-5 h-5 text-[var(--purple-magic-600)]"
+                  />
                 </div>
                 <CardTitle className="text-title-secondary">Border Radius</CardTitle>
               </div>
@@ -106,14 +118,20 @@ export function DesignSystemOverview() {
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
-              {uiComponents.slice(0, 5).map((component) => (
-                <div key={component.name} className="flex items-center justify-between py-2 border-b border-border last:border-0">
+              {uiComponents.slice(0, 5).map(component => (
+                <div
+                  key={component.name}
+                  className="flex items-center justify-between py-2 border-b border-border last:border-0"
+                >
                   <span className="text-body-sm">{component.name}</span>
                   <Badge type="pearl">{component.variants.length} variants</Badge>
                 </div>
               ))}
               {uiComponents.length > 5 && (
-                <Link to="/components/list" className="text-body-sm text-primary hover:underline inline-block mt-2">
+                <Link
+                  to="/components/list"
+                  className="text-body-sm text-primary hover:underline inline-block mt-2"
+                >
                   View all {uiComponents.length} UI components →
                 </Link>
               )}
@@ -131,14 +149,20 @@ export function DesignSystemOverview() {
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
-              {coreComponents.slice(0, 5).map((component) => (
-                <div key={component.name} className="flex items-center justify-between py-2 border-b border-border last:border-0">
+              {coreComponents.slice(0, 5).map(component => (
+                <div
+                  key={component.name}
+                  className="flex items-center justify-between py-2 border-b border-border last:border-0"
+                >
                   <span className="text-body-sm">{component.name}</span>
                   <Badge type="pearl">{component.variants.length} variants</Badge>
                 </div>
               ))}
               {coreComponents.length > 5 && (
-                <Link to="/components/list" className="text-body-sm text-primary hover:underline inline-block mt-2">
+                <Link
+                  to="/components/list"
+                  className="text-body-sm text-primary hover:underline inline-block mt-2"
+                >
                   View all {coreComponents.length} core components →
                 </Link>
               )}
@@ -176,5 +200,5 @@ export function DesignSystemOverview() {
         </CardContent>
       </Card>
     </div>
-  );
+  )
 }

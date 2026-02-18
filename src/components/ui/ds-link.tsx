@@ -1,20 +1,20 @@
-"use client"
+'use client'
 
-import * as React from "react"
-import { Slot } from "@radix-ui/react-slot"
-import type { IconDefinition } from "@fortawesome/fontawesome-svg-core"
-import { cn } from "@/lib/utils"
-import { Icon } from "@/components/ui/icon"
+import {Icon} from '@/components/ui/icon'
+import {cn} from '@/lib/utils'
+import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
+import {Slot} from '@radix-ui/react-slot'
+import * as React from 'react'
 
-export interface DSLinkProps extends Omit<React.ComponentProps<"a">, "children"> {
+export interface DSLinkProps extends Omit<React.ComponentProps<'a'>, 'children'> {
   /** Visual variant */
-  variant?: "primary" | "secondary"
+  variant?: 'primary' | 'secondary'
   /** Size variant */
-  size?: "default" | "small"
+  size?: 'default' | 'small'
   /** Optional icon */
   icon?: IconDefinition
   /** Icon position */
-  iconPosition?: "left" | "right"
+  iconPosition?: 'left' | 'right'
   /** Link label (use this or `children`) */
   label?: string
   /** Link contents (overrides `label` if provided) */
@@ -27,10 +27,10 @@ export interface DSLinkProps extends Omit<React.ComponentProps<"a">, "children">
 
 export function DSLink({
   className,
-  variant = "primary",
-  size = "default",
+  variant = 'primary',
+  size = 'default',
   icon,
-  iconPosition = "right",
+  iconPosition = 'right',
   label,
   children,
   disabled = false,
@@ -39,10 +39,10 @@ export function DSLink({
   href,
   ...props
 }: DSLinkProps) {
-  const Comp = asChild ? Slot : "a"
+  const Comp = asChild ? Slot : 'a'
   const content = children ?? label
 
-  const handleClick: React.MouseEventHandler<HTMLElement> = (e) => {
+  const handleClick: React.MouseEventHandler<HTMLElement> = e => {
     if (disabled) {
       e.preventDefault()
       e.stopPropagation()
@@ -52,7 +52,7 @@ export function DSLink({
   }
 
   // Per DS usage rules: links use the small icon size by default.
-  const iconSize = "small"
+  const iconSize = 'small'
 
   return (
     <Comp
@@ -60,22 +60,21 @@ export function DSLink({
       data-variant={variant}
       data-size={size}
       data-icon-position={iconPosition}
-      data-disabled={disabled ? "true" : "false"}
-      className={cn("ds-link ds-link-base", className)}
+      data-disabled={disabled ? 'true' : 'false'}
+      className={cn('ds-link ds-link-base', className)}
       href={disabled ? undefined : href}
       aria-disabled={disabled || undefined}
       tabIndex={disabled ? -1 : props.tabIndex}
       onClick={handleClick}
       {...props}
     >
-      {icon && iconPosition === "left" && (
+      {icon && iconPosition === 'left' && (
         <Icon className="ds-link-icon" icon={icon} size={iconSize} />
       )}
       <span className="ds-link-label text-body">{content}</span>
-      {icon && iconPosition === "right" && (
+      {icon && iconPosition === 'right' && (
         <Icon className="ds-link-icon" icon={icon} size={iconSize} />
       )}
     </Comp>
   )
 }
-

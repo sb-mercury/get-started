@@ -1,5 +1,5 @@
 // Export store
-export { useAppStore } from './store';
+export {useAppStore} from './store'
 
 // Export types
 export type {
@@ -19,7 +19,7 @@ export type {
   GradientSettingsMoneyIn,
   Insight,
   BreakdownItem,
-} from './types';
+} from './types'
 
 // Export utils
 export {
@@ -28,12 +28,10 @@ export {
   filterTransactionsByDateRange,
   calculateTransactionsSummary,
   formatCurrency,
-} from './utils';
+} from './utils'
 
 // Export mock data
-export {
-  generateInitialTransactions,
-} from './mockData';
+export {generateInitialTransactions} from './mockData'
 
 // Export components
 export {
@@ -49,4 +47,4 @@ export {
   ChartOptionsDropdown,
   GradientCard,
   GradientCardMoneyIn,
-} from './components';
+} from './components'

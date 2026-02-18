@@ -1,25 +1,25 @@
-import type { Transaction } from '@/types';
+import type {Transaction} from '@/types'
 
 // Global state for generated transactions
-let generatedTransactions: Transaction[] | null = null;
+let generatedTransactions: Transaction[] | null = null
 
 // Event emitter for transaction updates
-const listeners = new Set<() => void>();
+const listeners = new Set<() => void>()
 
 export function onTransactionUpdate(callback: () => void): () => void {
-  listeners.add(callback);
-  return () => listeners.delete(callback);
+  listeners.add(callback)
+  return () => listeners.delete(callback)
 }
 
 function notifyListeners(): void {
-  listeners.forEach(callback => callback());
+  listeners.forEach(callback => callback())
 }
 
 export interface TransactionGeneratorSettings {
-  count: number;
-  minAmount: number;
-  maxAmount: number;
-  cashFlowDirection: 'positive' | 'negative' | 'mixed';
+  count: number
+  minAmount: number
+  maxAmount: number
+  cashFlowDirection: 'positive' | 'negative' | 'mixed'
 }
 
 // Categories for variety
@@ -36,7 +36,7 @@ const CATEGORIES = [
   'Equipment',
   'Interest',
   'Transfer',
-];
+]
 
 // Random merchant names for variety
 const MERCHANT_NAMES = [
@@ -92,47 +92,54 @@ const MERCHANT_NAMES = [
   'Sanity.io',
   'Railway Corp',
   'Render Services',
-];
+]
 
-const ACCOUNT_IDS = ['acc_001', 'acc_002', 'acc_003'];
+const ACCOUNT_IDS = ['acc_001', 'acc_002', 'acc_003']
 
 // Generate a random date within the last 90 days
 function getRandomDate(): string {
-  const today = new Date();
-  const daysAgo = Math.floor(Math.random() * 90);
-  const date = new Date(today);
-  date.setDate(today.getDate() - daysAgo);
-  return date.toISOString().split('T')[0];
+  const today = new Date()
+  const daysAgo = Math.floor(Math.random() * 90)
+  const date = new Date(today)
+  date.setDate(today.getDate() - daysAgo)
+  return date.toISOString().split('T')[0]
 }
 
 // Generate a random amount within range
-function getRandomAmount(min: number, max: number, direction: 'positive' | 'negative' | 'mixed'): number {
-  const baseAmount = min + Math.random() * (max - min);
-  
+function getRandomAmount(
+  min: number,
+  max: number,
+  direction: 'positive' | 'negative' | 'mixed',
+): number {
+  const baseAmount = min + Math.random() * (max - min)
+
   if (direction === 'positive') {
-    return Math.abs(baseAmount);
+    return Math.abs(baseAmount)
   } else if (direction === 'negative') {
-    return -Math.abs(baseAmount);
+    return -Math.abs(baseAmount)
   } else {
     // Mixed: 60% negative (expenses), 40% positive (revenue)
-    return Math.random() < 0.6 ? -Math.abs(baseAmount) : Math.abs(baseAmount);
+    return Math.random() < 0.6 ? -Math.abs(baseAmount) : Math.abs(baseAmount)
   }
 }
 
 // Generate fake transactions based on settings
-export function generateTransactions(settings: TransactionGeneratorSettings): Transaction[] {
-  const transactions: Transaction[] = [];
-  const { count, minAmount, maxAmount, cashFlowDirection } = settings;
+export function generateTransactions(
+  settings: TransactionGeneratorSettings,
+): Transaction[] {
+  const transactions: Transaction[] = []
+  const {count, minAmount, maxAmount, cashFlowDirection} = settings
 
   for (let i = 0; i < count; i++) {
-    const amount = getRandomAmount(minAmount, maxAmount, cashFlowDirection);
-    const isCredit = amount >= 0;
-    
+    const amount = getRandomAmount(minAmount, maxAmount, cashFlowDirection)
+    const isCredit = amount >= 0
+
     // Random merchant name
-    const merchant = MERCHANT_NAMES[Math.floor(Math.random() * MERCHANT_NAMES.length)];
-    const description = isCredit 
+    const merchant =
+      MERCHANT_NAMES[Math.floor(Math.random() * MERCHANT_NAMES.length)]
+    const description = isCredit
       ? `Payment from ${merchant}`
-      : `Payment to ${merchant}`;
+      : `Payment to ${merchant}`
 
     transactions.push({
       id: `gen_txn_${Date.now()}_${i}`,
@@ -145,28 +152,30 @@ export function generateTransactions(settings: TransactionGeneratorSettings): Tr
       status: 'completed',
       accountId: ACCOUNT_IDS[Math.floor(Math.random() * ACCOUNT_IDS.length)],
       hasAttachment: Math.random() < 0.2, // 20% chance
-    });
+    })
   }
 
   // Sort by date descending (most recent first)
-  transactions.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  transactions.sort(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+  )
 
-  return transactions;
+  return transactions
 }
 
 // Set generated transactions
 export function setGeneratedTransactions(transactions: Transaction[] | null): void {
-  generatedTransactions = transactions;
-  notifyListeners();
+  generatedTransactions = transactions
+  notifyListeners()
 }
 
 // Get generated transactions
 export function getGeneratedTransactions(): Transaction[] | null {
-  return generatedTransactions;
+  return generatedTransactions
 }
 
 // Clear generated transactions (restore to original data)
 export function clearGeneratedTransactions(): void {
-  generatedTransactions = null;
-  notifyListeners();
+  generatedTransactions = null
+  notifyListeners()
 }

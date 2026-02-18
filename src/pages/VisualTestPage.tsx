@@ -1,47 +1,38 @@
-import { useParams } from 'react-router-dom';
-
+import {Badge} from '@/components/ui/badge'
 // Import individual demo components for direct access
 import {
-  DSButtonSmallDemo,
   DSButtonLargeDemo,
-} from '@/lib/component-registry/demos/button-demos';
-
-import {
-  DSTextInputDefaultDemo,
-  DSComboboxDefaultDemo,
-  DSCheckboxDefaultDemo,
-  DSRadioGroupDefaultDemo,
-} from '@/lib/component-registry/demos/form-demos';
-
-import {
-  DSTableDefaultDemo,
-  DSTableInteractiveDemo,
-} from '@/lib/component-registry/demos/table-demos';
-
-import {
-  GroupedTableDefaultDemo,
-} from '@/lib/component-registry/demos/grouped-table-demos';
-
+  DSButtonSmallDemo,
+} from '@/lib/component-registry/demos/button-demos'
 import {
   FilterMenuDefaultDemo,
   InlineComboboxDefaultDemo,
-} from '@/lib/component-registry/demos/filter-demos';
-
+} from '@/lib/component-registry/demos/filter-demos'
+import {
+  DSCheckboxDefaultDemo,
+  DSComboboxDefaultDemo,
+  DSRadioGroupDefaultDemo,
+  DSTextInputDefaultDemo,
+} from '@/lib/component-registry/demos/form-demos'
+import {GroupedTableDefaultDemo} from '@/lib/component-registry/demos/grouped-table-demos'
+import {
+  DSTableDefaultDemo,
+  DSTableInteractiveDemo,
+} from '@/lib/component-registry/demos/table-demos'
 import {
   DSTableToolbarTransactionsDemo,
   GroupByButtonDefaultDemo,
-  SortButtonDefaultDemo,
   MonthlySummaryDefaultDemo,
-} from '@/lib/component-registry/demos/toolbar-demos';
-
-import { Badge } from '@/components/ui/badge';
+  SortButtonDefaultDemo,
+} from '@/lib/component-registry/demos/toolbar-demos'
+import {useParams} from 'react-router-dom'
 
 // Map of component IDs to their demo components for visual tests
 const demoComponentMap: Record<string, Record<string, React.ComponentType>> = {
   'ds-button': {
-    'small': DSButtonSmallDemo,
-    'large': DSButtonLargeDemo,
-    'all': () => (
+    small: DSButtonSmallDemo,
+    large: DSButtonLargeDemo,
+    all: () => (
       <div className="space-y-8">
         <DSButtonSmallDemo />
         <DSButtonLargeDemo />
@@ -49,25 +40,25 @@ const demoComponentMap: Record<string, Record<string, React.ComponentType>> = {
     ),
   },
   'ds-text-input': {
-    'default': DSTextInputDefaultDemo,
-    'all': DSTextInputDefaultDemo,
+    default: DSTextInputDefaultDemo,
+    all: DSTextInputDefaultDemo,
   },
   'ds-combobox': {
-    'default': DSComboboxDefaultDemo,
-    'all': DSComboboxDefaultDemo,
+    default: DSComboboxDefaultDemo,
+    all: DSComboboxDefaultDemo,
   },
   'ds-checkbox': {
-    'default': DSCheckboxDefaultDemo,
-    'all': DSCheckboxDefaultDemo,
+    default: DSCheckboxDefaultDemo,
+    all: DSCheckboxDefaultDemo,
   },
   'ds-radio-group': {
-    'default': DSRadioGroupDefaultDemo,
-    'all': DSRadioGroupDefaultDemo,
+    default: DSRadioGroupDefaultDemo,
+    all: DSRadioGroupDefaultDemo,
   },
   'ds-table': {
-    'default': DSTableDefaultDemo,
-    'interactive': DSTableInteractiveDemo,
-    'all': () => (
+    default: DSTableDefaultDemo,
+    interactive: DSTableInteractiveDemo,
+    all: () => (
       <div className="space-y-8">
         <DSTableDefaultDemo />
         <DSTableInteractiveDemo />
@@ -75,35 +66,35 @@ const demoComponentMap: Record<string, Record<string, React.ComponentType>> = {
     ),
   },
   'grouped-table': {
-    'default': GroupedTableDefaultDemo,
-    'all': GroupedTableDefaultDemo,
+    default: GroupedTableDefaultDemo,
+    all: GroupedTableDefaultDemo,
   },
   'filter-menu': {
-    'default': FilterMenuDefaultDemo,
-    'all': FilterMenuDefaultDemo,
+    default: FilterMenuDefaultDemo,
+    all: FilterMenuDefaultDemo,
   },
   'inline-combobox': {
-    'default': InlineComboboxDefaultDemo,
-    'all': InlineComboboxDefaultDemo,
+    default: InlineComboboxDefaultDemo,
+    all: InlineComboboxDefaultDemo,
   },
   'ds-table-toolbar': {
-    'default': DSTableToolbarTransactionsDemo,
-    'all': DSTableToolbarTransactionsDemo,
+    default: DSTableToolbarTransactionsDemo,
+    all: DSTableToolbarTransactionsDemo,
   },
   'group-by-button': {
-    'default': GroupByButtonDefaultDemo,
-    'all': GroupByButtonDefaultDemo,
+    default: GroupByButtonDefaultDemo,
+    all: GroupByButtonDefaultDemo,
   },
   'sort-button': {
-    'default': SortButtonDefaultDemo,
-    'all': SortButtonDefaultDemo,
+    default: SortButtonDefaultDemo,
+    all: SortButtonDefaultDemo,
   },
   'monthly-summary': {
-    'default': MonthlySummaryDefaultDemo,
-    'all': MonthlySummaryDefaultDemo,
+    default: MonthlySummaryDefaultDemo,
+    all: MonthlySummaryDefaultDemo,
   },
-  'badge': {
-    'all': () => (
+  badge: {
+    all: () => (
       <div className="flex flex-wrap gap-2">
         <Badge type="neutral">Neutral</Badge>
         <Badge type="pearl">Pearl</Badge>
@@ -111,28 +102,41 @@ const demoComponentMap: Record<string, Record<string, React.ComponentType>> = {
         <Badge type="success">Success</Badge>
         <Badge type="warning">Warning</Badge>
         <Badge type="error">Error</Badge>
-        <Badge type="neutral" hasIcon>With Icon</Badge>
-        <Badge type="highlight" hasIcon>With Icon</Badge>
-        <Badge type="success" hasIcon>With Icon</Badge>
-        <Badge type="warning" hasIcon>With Icon</Badge>
-        <Badge type="error" hasIcon>With Icon</Badge>
+        <Badge type="neutral" hasIcon>
+          With Icon
+        </Badge>
+        <Badge type="highlight" hasIcon>
+          With Icon
+        </Badge>
+        <Badge type="success" hasIcon>
+          With Icon
+        </Badge>
+        <Badge type="warning" hasIcon>
+          With Icon
+        </Badge>
+        <Badge type="error" hasIcon>
+          With Icon
+        </Badge>
       </div>
     ),
   },
-};
+}
 
 /**
  * Visual Test Page - Renders component demos in isolation for Playwright visual testing
- * 
+ *
  * Route: /test-components/:componentId/:variant?
- * 
+ *
  * Examples:
  * - /test-components/ds-button/all - All button variants
  * - /test-components/ds-button/small - Just small buttons
  * - /test-components/ds-checkbox/all - All checkbox states
  */
 export function VisualTestPage() {
-  const { componentId, variant = 'all' } = useParams<{ componentId: string; variant?: string }>();
+  const {componentId, variant = 'all'} = useParams<{
+    componentId: string
+    variant?: string
+  }>()
 
   if (!componentId) {
     return (
@@ -142,9 +146,9 @@ export function VisualTestPage() {
           Available components for visual testing:
         </p>
         <ul className="space-y-2">
-          {Object.keys(demoComponentMap).map((id) => (
+          {Object.keys(demoComponentMap).map(id => (
             <li key={id}>
-              <a 
+              <a
                 href={`/test-components/${id}/all`}
                 className="text-primary hover:underline"
               >
@@ -157,11 +161,11 @@ export function VisualTestPage() {
           ))}
         </ul>
       </div>
-    );
+    )
   }
 
-  const componentDemos = demoComponentMap[componentId];
-  
+  const componentDemos = demoComponentMap[componentId]
+
   if (!componentDemos) {
     return (
       <div className="p-8">
@@ -170,10 +174,10 @@ export function VisualTestPage() {
           No visual test demo found for "{componentId}"
         </p>
       </div>
-    );
+    )
   }
 
-  const DemoComponent = componentDemos[variant] || componentDemos['all'];
+  const DemoComponent = componentDemos[variant] || componentDemos['all']
 
   if (!DemoComponent) {
     return (
@@ -186,17 +190,17 @@ export function VisualTestPage() {
           Available variants: {Object.keys(componentDemos).join(', ')}
         </p>
       </div>
-    );
+    )
   }
 
   return (
-    <div 
-      className="p-8 bg-background min-h-screen" 
+    <div
+      className="p-8 bg-background min-h-screen"
       data-testid="visual-test-container"
       data-component={componentId}
       data-variant={variant}
     >
       <DemoComponent />
     </div>
-  );
+  )
 }

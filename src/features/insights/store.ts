@@ -1,42 +1,44 @@
-import { create } from "zustand";
-import type { Transaction, DateRange, ChartOptions } from "./types";
+import {create} from 'zustand'
+import type {ChartOptions, DateRange, Transaction} from './types'
 
 // Combined store for time range and transactions
 type AppStore = {
   // Time range state
-  timeRange: DateRange | null;
-  setTimeRange: (r: DateRange | null) => void;
-  
-  // Transactions state (single source of truth)
-  transactions: Transaction[];
-  setTransactions: (t: Transaction[]) => void;
-  updateTransaction: (id: string, updates: Partial<Transaction>) => void;
-  
-  // Chart display options
-  chartOptions: ChartOptions;
-  setChartOptions: (options: Partial<ChartOptions>) => void;
-};
+  timeRange: DateRange | null
+  setTimeRange: (r: DateRange | null) => void
 
-export const useAppStore = create<AppStore>((set) => ({
+  // Transactions state (single source of truth)
+  transactions: Transaction[]
+  setTransactions: (t: Transaction[]) => void
+  updateTransaction: (id: string, updates: Partial<Transaction>) => void
+
+  // Chart display options
+  chartOptions: ChartOptions
+  setChartOptions: (options: Partial<ChartOptions>) => void
+}
+
+export const useAppStore = create<AppStore>(set => ({
   // Time range
   timeRange: null,
-  setTimeRange: (r) => set({ timeRange: r }),
-  
+  setTimeRange: r => set({timeRange: r}),
+
   // Transactions
   transactions: [],
-  setTransactions: (t) => set({ transactions: t }),
-  updateTransaction: (id, updates) => set((state) => ({
-    transactions: state.transactions.map((t) =>
-      t.id === id ? { ...t, ...updates } : t
-    ),
-  })),
-  
+  setTransactions: t => set({transactions: t}),
+  updateTransaction: (id, updates) =>
+    set(state => ({
+      transactions: state.transactions.map(t =>
+        t.id === id ? {...t, ...updates} : t,
+      ),
+    })),
+
   // Chart display options (default both visible)
   chartOptions: {
     showCashflowLine: true,
     showBars: true,
   },
-  setChartOptions: (options) => set((state) => ({
-    chartOptions: { ...state.chartOptions, ...options },
-  })),
-}));
+  setChartOptions: options =>
+    set(state => ({
+      chartOptions: {...state.chartOptions, ...options},
+    })),
+}))
