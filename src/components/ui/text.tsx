@@ -1,4 +1,4 @@
-import React from 'react';
+import React from 'react'
 
 type TextVariant =
   | 'title-hero'
@@ -27,41 +27,52 @@ type TextVariant =
   | 'label-underline'
   | 'label-demi-underline'
   | 'tiny-demi-underline'
-  | 'micro-demi-underline';
+  | 'micro-demi-underline'
 
-type TextElement = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span' | 'div' | 'label' | 'a';
+type TextElement =
+  | 'h1'
+  | 'h2'
+  | 'h3'
+  | 'h4'
+  | 'h5'
+  | 'h6'
+  | 'p'
+  | 'span'
+  | 'div'
+  | 'label'
+  | 'a'
 
 interface TextProps extends React.HTMLAttributes<HTMLElement> {
   /**
    * Typography variant from the design system
    */
-  variant: TextVariant;
-  
+  variant: TextVariant
+
   /**
    * HTML element to render
    * @default 'p'
    */
-  as?: TextElement;
-  
+  as?: TextElement
+
   /**
    * Additional CSS classes
    */
-  className?: string;
-  
+  className?: string
+
   /**
    * Text content
    */
-  children: React.ReactNode;
-  
+  children: React.ReactNode
+
   /**
    * Link href (only valid when as="a")
    */
-  href?: string;
+  href?: string
 }
 
 /**
  * Text component with design system typography styles
- * 
+ *
  * @example
  * ```tsx
  * <Text variant="title-hero" as="h1">Welcome to Mercury</Text>
@@ -70,9 +81,9 @@ interface TextProps extends React.HTMLAttributes<HTMLElement> {
  * ```
  */
 export const Text = React.forwardRef<HTMLElement, TextProps>(
-  ({ variant, as: Component = 'p', className = '', children, ...props }, ref) => {
-    const variantClass = `text-${variant}`;
-    const combinedClassName = `${variantClass} ${className}`.trim();
+  ({variant, as: Component = 'p', className = '', children, ...props}, ref) => {
+    const variantClass = `text-${variant}`
+    const combinedClassName = `${variantClass} ${className}`.trim()
 
     return React.createElement(
       Component,
@@ -81,12 +92,12 @@ export const Text = React.forwardRef<HTMLElement, TextProps>(
         className: combinedClassName,
         ...props,
       },
-      children
-    );
-  }
-);
+      children,
+    )
+  },
+)
 
-Text.displayName = 'Text';
+Text.displayName = 'Text'
 
 /**
  * Recommended semantic HTML mapping for each variant
@@ -99,15 +110,15 @@ export const RECOMMENDED_ELEMENTS: Record<TextVariant, TextElement> = {
   'title-eyebrow': 'p',
   'body-lg': 'p',
   'body-lg-demi': 'p',
-  'body': 'p',
+  body: 'p',
   'body-demi': 'p',
   'body-sm': 'p',
   'body-sm-demi': 'p',
-  'label': 'label',
+  label: 'label',
   'label-demi': 'label',
-  'tiny': 'span',
+  tiny: 'span',
   'tiny-demi': 'span',
-  'micro': 'span',
+  micro: 'span',
   'micro-demi': 'span',
   'body-lg-underline': 'p',
   'body-lg-demi-underline': 'p',
@@ -119,11 +130,11 @@ export const RECOMMENDED_ELEMENTS: Record<TextVariant, TextElement> = {
   'label-demi-underline': 'label',
   'tiny-demi-underline': 'span',
   'micro-demi-underline': 'span',
-};
+}
 
 /**
  * Helper to get the recommended element for a variant
  */
 export function getRecommendedElement(variant: TextVariant): TextElement {
-  return RECOMMENDED_ELEMENTS[variant];
+  return RECOMMENDED_ELEMENTS[variant]
 }

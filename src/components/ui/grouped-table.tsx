@@ -1,10 +1,10 @@
-"use client"
+'use client'
 
-import * as React from "react"
-import { cn } from "@/lib/utils"
-import { DSMoneyAmount } from "./ds-money-amount"
-import { Icon } from "./icon"
-import { faChevronDown, faChevronUp } from "@/icons"
+import {faChevronDown, faChevronUp} from '@/icons'
+import {cn} from '@/lib/utils'
+import * as React from 'react'
+import {DSMoneyAmount} from './ds-money-amount'
+import {Icon} from './icon'
 
 // ============================================================================
 // Constants
@@ -66,29 +66,41 @@ export function GroupedTable<T>({
 }: GroupedTableProps<T>) {
   if (loading) {
     return (
-      <div className={cn("w-full", className)}>
+      <div className={cn('w-full', className)}>
         {/* Loading skeleton */}
-        {Array.from({ length: 5 }).map((_, idx) => (
+        {Array.from({length: 5}).map((_, idx) => (
           <div key={idx} className="flex border-b border-border">
             <div
               className="flex items-center gap-2 pl-6 pr-4"
-              style={{ width: GROUPED_TABLE_LEFT_COL_WIDTH, height: GROUPED_TABLE_ROW_HEIGHT }}
+              style={{
+                width: GROUPED_TABLE_LEFT_COL_WIDTH,
+                height: GROUPED_TABLE_ROW_HEIGHT,
+              }}
             >
               <div className="w-6 h-6 ds-table-skeleton-bg rounded-md animate-pulse" />
               <div className="flex-1 h-5 ds-table-skeleton-bg rounded-md animate-pulse" />
             </div>
-            <div className="flex-1 flex items-center px-4" style={{ height: GROUPED_TABLE_ROW_HEIGHT }}>
+            <div
+              className="flex-1 flex items-center px-4"
+              style={{height: GROUPED_TABLE_ROW_HEIGHT}}
+            >
               <div className="w-32 h-5 ds-table-skeleton-bg rounded-md animate-pulse" />
             </div>
             <div
               className="flex items-center justify-end px-4"
-              style={{ width: GROUPED_TABLE_MONEY_COL_WIDTH, height: GROUPED_TABLE_ROW_HEIGHT }}
+              style={{
+                width: GROUPED_TABLE_MONEY_COL_WIDTH,
+                height: GROUPED_TABLE_ROW_HEIGHT,
+              }}
             >
               <div className="w-20 h-5 ds-table-skeleton-bg rounded-md animate-pulse" />
             </div>
             <div
               className="flex items-center justify-end px-6"
-              style={{ width: GROUPED_TABLE_MONEY_COL_WIDTH, height: GROUPED_TABLE_ROW_HEIGHT }}
+              style={{
+                width: GROUPED_TABLE_MONEY_COL_WIDTH,
+                height: GROUPED_TABLE_ROW_HEIGHT,
+              }}
             >
               <div className="w-20 h-5 ds-table-skeleton-bg rounded-md animate-pulse" />
             </div>
@@ -100,18 +112,23 @@ export function GroupedTable<T>({
 
   if (groups.length === 0) {
     return (
-      <div className={cn("w-full flex items-center justify-center py-12", className)}>
+      <div
+        className={cn('w-full flex items-center justify-center py-12', className)}
+      >
         <p className="text-body text-muted-foreground">No groups to display</p>
       </div>
     )
   }
 
   return (
-    <div className={cn("w-full bg-background overflow-hidden", className)}>
-      {groups.map((group) => {
+    <div className={cn('w-full bg-background overflow-hidden', className)}>
+      {groups.map(group => {
         const isExpanded = expandedGroups.has(group.groupKey)
         const transactionCount = group.items.length
-        const transactionText = transactionCount === 1 ? "1 transaction" : `${transactionCount} transactions`
+        const transactionText =
+          transactionCount === 1
+            ? '1 transaction'
+            : `${transactionCount} transactions`
 
         return (
           <div key={group.groupKey}>
@@ -121,8 +138,8 @@ export function GroupedTable<T>({
               onClick={() => onToggleGroup?.(group.groupKey)}
               role="button"
               tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
+              onKeyDown={e => {
+                if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault()
                   onToggleGroup?.(group.groupKey)
                 }
@@ -131,15 +148,23 @@ export function GroupedTable<T>({
               {/* Left Column (Group) */}
               <div
                 className="flex items-center gap-2 px-4"
-                style={{ width: GROUPED_TABLE_LEFT_COL_WIDTH, height: GROUPED_TABLE_ROW_HEIGHT }}
+                style={{
+                  width: GROUPED_TABLE_LEFT_COL_WIDTH,
+                  height: GROUPED_TABLE_ROW_HEIGHT,
+                }}
               >
                 <Icon
                   icon={isExpanded ? faChevronUp : faChevronDown}
                   style={{
-                    color: isExpanded ? "var(--ds-icon-default)" : "var(--ds-icon-secondary)",
+                    color: isExpanded
+                      ? 'var(--ds-icon-default)'
+                      : 'var(--ds-icon-secondary)',
                   }}
                 />
-                <span className="text-body truncate" style={{ color: "var(--ds-text-default)" }}>
+                <span
+                  className="text-body truncate"
+                  style={{color: 'var(--ds-text-default)'}}
+                >
                   {group.groupLabel}
                 </span>
               </div>
@@ -155,17 +180,23 @@ export function GroupedTable<T>({
                     gap: 3,
                   }}
                 >
-                  <span className="text-body" style={{ color: "var(--ds-text-default)" }}>
+                  <span
+                    className="text-body"
+                    style={{color: 'var(--ds-text-default)'}}
+                  >
                     {transactionText}
                   </span>
                   {!isExpanded && (
                     <span className="ds-grouped-table-hover-actions">
-                      <span className="text-body" style={{ color: "var(--ds-text-default)" }}>
+                      <span
+                        className="text-body"
+                        style={{color: 'var(--ds-text-default)'}}
+                      >
                         ·
                       </span>
                       <button
                         className="text-body ds-link ds-grouped-table-expand-link"
-                        onClick={(e) => {
+                        onClick={e => {
                           e.stopPropagation()
                           onExpandGroup?.(group.groupKey)
                         }}
@@ -180,7 +211,10 @@ export function GroupedTable<T>({
               {/* Money In Column */}
               <div
                 className="shrink-0 flex items-center justify-end px-4"
-                style={{ width: GROUPED_TABLE_MONEY_COL_WIDTH, height: GROUPED_TABLE_ROW_HEIGHT }}
+                style={{
+                  width: GROUPED_TABLE_MONEY_COL_WIDTH,
+                  height: GROUPED_TABLE_ROW_HEIGHT,
+                }}
               >
                 <DSMoneyAmount amount={group.moneyIn} tone="auto" />
               </div>
@@ -216,7 +250,7 @@ export function GroupedTable<T>({
 // Helper function to group transactions
 // ============================================================================
 
-export type GroupByField = "account" | "category" | "method" | "date"
+export type GroupByField = 'account' | 'category' | 'method' | 'date'
 
 export interface GroupableItem {
   id: string
@@ -228,37 +262,39 @@ export function groupTransactions<T extends GroupableItem>(
   items: T[],
   _groupBy: GroupByField,
   getGroupKey: (item: T) => string,
-  getGroupLabel?: (item: T) => string
+  getGroupLabel?: (item: T) => string,
 ): GroupedData<T>[] {
-  const groupMap = new Map<string, { items: T[], label: string }>()
+  const groupMap = new Map<string, {items: T[]; label: string}>()
 
   for (const item of items) {
     const key = getGroupKey(item)
     const label = getGroupLabel ? getGroupLabel(item) : key
 
     if (!groupMap.has(key)) {
-      groupMap.set(key, { items: [], label })
+      groupMap.set(key, {items: [], label})
     }
     groupMap.get(key)!.items.push(item)
   }
 
-  return Array.from(groupMap.entries()).map(([groupKey, { items: groupItems, label }]) => {
-    const moneyIn = groupItems
-      .filter(item => item.amount > 0)
-      .reduce((sum, item) => sum + item.amount, 0)
-    
-    const moneyOut = groupItems
-      .filter(item => item.amount < 0)
-      .reduce((sum, item) => sum + Math.abs(item.amount), 0)
+  return Array.from(groupMap.entries()).map(
+    ([groupKey, {items: groupItems, label}]) => {
+      const moneyIn = groupItems
+        .filter(item => item.amount > 0)
+        .reduce((sum, item) => sum + item.amount, 0)
 
-    return {
-      groupKey,
-      groupLabel: label,
-      items: groupItems,
-      moneyIn,
-      moneyOut,
-    }
-  })
+      const moneyOut = groupItems
+        .filter(item => item.amount < 0)
+        .reduce((sum, item) => sum + Math.abs(item.amount), 0)
+
+      return {
+        groupKey,
+        groupLabel: label,
+        items: groupItems,
+        moneyIn,
+        moneyOut,
+      }
+    },
+  )
 }
 
 // (No additional exports)

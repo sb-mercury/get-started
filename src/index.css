@@ -1,16 +1,16 @@
 /* Design System CSS Imports */
-@import "./fonts.css";
-@import "./typography.css";
-@import "./utilities.css";
-@import "./animations.css";
-@import "./components.css";
+@import './fonts.css';
+@import './typography.css';
+@import './utilities.css';
+@import './animations.css';
+@import './components.css';
 
 /* Design tokens - customize these to match your brand */
 :root {
   /* ============================================
      FOUNDATIONAL COLORS - From Figma Design System
      ============================================ */
-  
+
   /* Neutral Colors - Base Series */
   --neutral-base-0: #ffffff;
   --neutral-base-50: #fbfcfd;
@@ -285,7 +285,7 @@
   /* ============================================
      DESIGN SYSTEM BACKGROUND COLORS (from Figma)
      ============================================ */
-  
+
   /* General Backgrounds */
   --ds-bg-default: var(--neutral-base-0);
   --ds-bg-default-hovered: var(--neutral-magic-600-alpha2);
@@ -296,11 +296,11 @@
   --ds-bg-emphasized: var(--purple-magic-600-alpha3);
   --ds-bg-emphasized-hovered: var(--purple-magic-600-alpha4);
   --ds-bg-inverted: var(--neutral-base-900);
-  
+
   /* Action/Button Backgrounds */
   --ds-bg-primary: var(--purple-magic-600);
   --ds-bg-primary-hovered: var(--purple-magic-700);
-  
+
   /* Status Backgrounds (alpha-based for subtle tints) */
   --ds-bg-highlight: var(--blue-magic-600-alpha3);
   --ds-bg-success: var(--green-magic-600-alpha3);
@@ -308,20 +308,20 @@
   --ds-bg-warning: var(--orange-magic-600-alpha3);
   --ds-bg-destructive: var(--red-magic-600-alpha3);
   --ds-bg-destructive-hovered: var(--red-magic-600-alpha4);
-  
+
   /* Input Backgrounds */
   --ds-bg-input-default: var(--neutral-base-50);
   --ds-bg-input-hovered: var(--neutral-base-0);
   --ds-bg-input-focused: var(--neutral-base-0);
   --ds-bg-input-disabled: var(--neutral-base-100);
   --ds-bg-input-checked: var(--purple-magic-600);
-  
+
   /* Role Backgrounds */
   --ds-bg-role-admin: var(--blue-base-200);
   --ds-bg-role-custom: var(--purple-base-200);
   --ds-bg-role-bookkeeper: var(--neutral-base-200);
   --ds-bg-role-card-only: var(--green-base-200);
-  
+
   /* Legacy background colors (for compatibility) */
   --color-bg-default: var(--ds-bg-default);
   --color-bg-secondary: var(--neutral-base-100);
@@ -338,7 +338,7 @@
   --color-text-secondary: var(--neutral-base-600);
   --color-text-muted: var(--neutral-base-500);
   --color-text-disabled: var(--neutral-base-400);
-  
+
   /* Design System text colors (from Figma) */
   --ds-text-title: var(--neutral-base-900);
   --ds-text-emphasized: var(--neutral-base-900);
@@ -374,15 +374,15 @@
   /* ============================================
      SEMANTIC BORDER COLORS - From Design System
      ============================================ */
-  
+
   /* Default Border Colors */
   --color-border-default: var(--neutral-magic-600-alpha3);
   --color-border-emphasized: var(--neutral-magic-600-alpha4);
   --color-border-on-inverted: var(--neutral-base-700);
-  
+
   /* Error Border Colors */
   --color-border-error: var(--red-magic-600-alpha5);
-  
+
   /* Input Border Colors */
   --color-border-input: var(--neutral-magic-600-alpha4);
   --color-border-input-emphasized: var(--neutral-magic-600-alpha5);
@@ -390,16 +390,16 @@
   --color-border-input-focused-underline: var(--purple-magic-600);
   --color-border-input-error: var(--red-magic-600-alpha5);
   --color-border-input-error-underline: var(--red-magic-600);
-  
+
   /* Focus Ring */
   --color-border-focus-ring: var(--purple-magic-400);
-  
+
   /* Avatar Border */
   --color-border-avatar: var(--neutral-magic-600-alpha2);
-  
+
   /* Frosted Border */
   --color-border-frosted: hsla(0, 0%, 100%, 0.64);
-  
+
   /* Legacy border colors (deprecated - use semantic colors above) */
   --color-border: var(--color-border-default);
   --color-border-hover: var(--color-border-emphasized);
@@ -409,15 +409,15 @@
   --color-success: var(--green-magic-600);
   --color-success-light: var(--green-magic-400);
   --color-success-dark: var(--green-magic-700);
-  
+
   --color-warning: var(--orange-magic-600);
   --color-warning-light: var(--orange-magic-400);
   --color-warning-dark: var(--orange-magic-700);
-  
+
   --color-error: var(--red-magic-600);
   --color-error-light: var(--red-magic-400);
   --color-error-dark: var(--red-magic-700);
-  
+
   --color-info: var(--blue-magic-600);
   --color-info-light: var(--blue-magic-400);
   --color-info-dark: var(--blue-magic-700);
@@ -449,11 +449,11 @@
      - Large (12px): Large containers only when specifically needed
      - Round (9999px): Circular elements (avatars, round buttons, pills)
      ============================================ */
-  --radius-sm: 4px;    /* Small: compact elements */
-  --radius-md: 8px;    /* Medium: DEFAULT for most elements */
-  --radius-lg: 12px;   /* Large: large containers only */
+  --radius-sm: 4px; /* Small: compact elements */
+  --radius-md: 8px; /* Medium: DEFAULT for most elements */
+  --radius-lg: 12px; /* Large: large containers only */
   --radius-full: 9999px; /* Round: circular elements */
-  
+
   /* Alias for compatibility - uses medium (8px) as default */
   --radius: 8px;
 
@@ -510,7 +510,7 @@
   /* ============================================
      DESIGN SYSTEM BACKGROUND COLORS - Dark Mode
      ============================================ */
-  
+
   /* General Backgrounds */
   --ds-bg-default: var(--neutral-base-950);
   --ds-bg-default-hovered: var(--neutral-magic-400-alpha1);
@@ -521,11 +521,11 @@
   --ds-bg-emphasized: var(--purple-magic-400-alpha3);
   --ds-bg-emphasized-hovered: var(--purple-magic-400-alpha4);
   --ds-bg-inverted: var(--neutral-base-700);
-  
+
   /* Action/Button Backgrounds (same in dark mode) */
   --ds-bg-primary: var(--purple-magic-600);
   --ds-bg-primary-hovered: var(--purple-magic-700);
-  
+
   /* Status Backgrounds - Dark Mode (use 400 alpha variants) */
   --ds-bg-highlight: var(--blue-magic-400-alpha3);
   --ds-bg-success: var(--green-magic-400-alpha3);
@@ -533,20 +533,20 @@
   --ds-bg-warning: var(--orange-magic-400-alpha3);
   --ds-bg-destructive: var(--red-magic-400-alpha3);
   --ds-bg-destructive-hovered: var(--red-magic-400-alpha4);
-  
+
   /* Input Backgrounds - Dark Mode */
   --ds-bg-input-default: var(--neutral-magic-400-alpha1);
   --ds-bg-input-hovered: var(--neutral-magic-400-alpha2);
   --ds-bg-input-focused: var(--neutral-magic-400-alpha2);
   --ds-bg-input-disabled: var(--neutral-base-800);
   --ds-bg-input-checked: var(--purple-magic-600);
-  
+
   /* Role Backgrounds - Dark Mode */
   --ds-bg-role-admin: var(--blue-base-700);
   --ds-bg-role-custom: var(--purple-base-700);
   --ds-bg-role-bookkeeper: var(--neutral-base-700);
   --ds-bg-role-card-only: var(--green-base-700);
-  
+
   /* Legacy background colors (for compatibility) */
   --color-bg-default: var(--ds-bg-default);
   --color-bg-secondary: var(--neutral-base-900);
@@ -563,7 +563,7 @@
   --color-text-secondary: var(--neutral-base-400);
   --color-text-muted: var(--neutral-base-500);
   --color-text-disabled: var(--neutral-base-600);
-  
+
   /* Design System text colors - Dark mode */
   --ds-text-title: var(--neutral-base-0);
   --ds-text-emphasized: var(--neutral-base-0);
@@ -596,15 +596,15 @@
   /* ============================================
      SEMANTIC BORDER COLORS - Dark Mode
      ============================================ */
-  
+
   /* Default Border Colors */
   --color-border-default: var(--neutral-magic-400-alpha2);
   --color-border-emphasized: var(--neutral-magic-400-alpha3);
   --color-border-on-inverted: var(--neutral-magic-400-alpha3);
-  
+
   /* Error Border Colors */
   --color-border-error: var(--red-magic-400-alpha5);
-  
+
   /* Input Border Colors */
   --color-border-input: var(--neutral-magic-400-alpha3);
   --color-border-input-emphasized: var(--neutral-magic-400-alpha5);
@@ -612,16 +612,16 @@
   --color-border-input-focused-underline: var(--purple-magic-400);
   --color-border-input-error: var(--red-magic-400-alpha5);
   --color-border-input-error-underline: var(--red-magic-400);
-  
+
   /* Focus Ring */
   --color-border-focus-ring: var(--purple-magic-400);
-  
+
   /* Avatar Border */
   --color-border-avatar: var(--neutral-magic-600-alpha2);
-  
+
   /* Frosted Border */
   --color-border-frosted: var(--neutral-magic-400-alpha2);
-  
+
   /* Legacy border colors (deprecated - use semantic colors above) */
   --color-border: var(--color-border-default);
   --color-border-hover: var(--color-border-emphasized);
@@ -668,20 +668,91 @@
 }
 
 /* CRITICAL: Force Arcadia font on ALL elements to prevent Arial/system font fallback */
-html, body, div, span, applet, object, iframe,
-h1, h2, h3, h4, h5, h6, p, blockquote, pre,
-a, abbr, acronym, address, big, cite, code,
-del, dfn, em, img, ins, kbd, q, s, samp,
-small, strike, strong, sub, sup, tt, var,
-b, u, i, center,
-dl, dt, dd, ol, ul, li,
-fieldset, form, label, legend,
-table, caption, tbody, tfoot, thead, tr, th, td,
-article, aside, canvas, details, embed,
-figure, figcaption, footer, header, hgroup,
-menu, nav, output, ruby, section, summary,
-time, mark, audio, video,
-input, textarea, select, button {
+html,
+body,
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video,
+input,
+textarea,
+select,
+button {
   font-family: var(--font-sans);
 }
 
@@ -714,8 +785,8 @@ body {
 
 /* Ensure all interactive elements have pointer cursor */
 button,
-[role="button"],
-[role="menuitem"],
+[role='button'],
+[role='menuitem'],
 a {
   cursor: pointer;
 }
@@ -751,31 +822,83 @@ svg[data-icon] {
 }
 
 /* Background and text colors using design tokens */
-.bg-background { background-color: var(--color-bg-default); }
-.bg-foreground { background-color: var(--color-text-primary); }
-.bg-card { background-color: var(--color-bg-default); }
-.bg-popover { background-color: var(--color-bg-elevated); }
-.bg-primary { background-color: var(--color-text-primary); }
-.bg-secondary { background-color: var(--color-bg-secondary); }
-.bg-muted { background-color: var(--color-bg-secondary); }
-.bg-accent { background-color: var(--color-bg-secondary); }
-.bg-destructive { background-color: var(--color-error); }
-.bg-sidebar { background-color: var(--color-bg-elevated); }
-.bg-transparent { background-color: transparent; }
-.bg-white { background-color: var(--neutral-base-0); }
+.bg-background {
+  background-color: var(--color-bg-default);
+}
+.bg-foreground {
+  background-color: var(--color-text-primary);
+}
+.bg-card {
+  background-color: var(--color-bg-default);
+}
+.bg-popover {
+  background-color: var(--color-bg-elevated);
+}
+.bg-primary {
+  background-color: var(--color-text-primary);
+}
+.bg-secondary {
+  background-color: var(--color-bg-secondary);
+}
+.bg-muted {
+  background-color: var(--color-bg-secondary);
+}
+.bg-accent {
+  background-color: var(--color-bg-secondary);
+}
+.bg-destructive {
+  background-color: var(--color-error);
+}
+.bg-sidebar {
+  background-color: var(--color-bg-elevated);
+}
+.bg-transparent {
+  background-color: transparent;
+}
+.bg-white {
+  background-color: var(--neutral-base-0);
+}
 
-.text-foreground { color: var(--color-text-primary); }
-.text-card-foreground { color: var(--color-text-primary); }
-.text-popover-foreground { color: var(--color-text-primary); }
-.text-primary { color: var(--color-text-primary); }
-.text-primary-foreground { color: var(--color-bg-default); }
-.text-secondary-foreground { color: var(--color-text-primary); }
-.text-muted-foreground { color: var(--color-text-muted); }
-.text-accent-foreground { color: var(--color-text-primary); }
-.text-destructive { color: var(--color-error); }
-.text-sidebar-foreground { color: var(--color-text-primary); }
-.text-white { color: var(--neutral-base-0); }
+.text-foreground {
+  color: var(--color-text-primary);
+}
+.text-card-foreground {
+  color: var(--color-text-primary);
+}
+.text-popover-foreground {
+  color: var(--color-text-primary);
+}
+.text-primary {
+  color: var(--color-text-primary);
+}
+.text-primary-foreground {
+  color: var(--color-bg-default);
+}
+.text-secondary-foreground {
+  color: var(--color-text-primary);
+}
+.text-muted-foreground {
+  color: var(--color-text-muted);
+}
+.text-accent-foreground {
+  color: var(--color-text-primary);
+}
+.text-destructive {
+  color: var(--color-error);
+}
+.text-sidebar-foreground {
+  color: var(--color-text-primary);
+}
+.text-white {
+  color: var(--neutral-base-0);
+}
 
-.border-border { border-color: var(--color-border); }
-.border-input { border-color: var(--color-border-input); }
-.border-sidebar-border { border-color: var(--color-border-default); }
+.border-border {
+  border-color: var(--color-border);
+}
+.border-input {
+  border-color: var(--color-border-input);
+}
+.border-sidebar-border {
+  border-color: var(--color-border-default);
+}

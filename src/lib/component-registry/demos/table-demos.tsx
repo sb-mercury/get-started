@@ -1,36 +1,54 @@
-import { useState } from 'react';
-import { DSTable, type SortDirection, type DSTableDetailPanelRenderContext } from '@/components/ui/ds-table';
-import { DSTableDetailPanel, type DetailPanelField } from '@/components/ui/ds-table-detail-panel';
-import { samplePeople, personColumns, sampleTransactions, transactionColumns, transactionCategoryOptions, getAccountType } from '../sample-data';
-import { cn } from '@/lib/utils';
-import type { Transaction } from '@/types';
+import {
+  DSTable,
+  type DSTableDetailPanelRenderContext,
+  type SortDirection,
+} from '@/components/ui/ds-table'
+import {
+  DSTableDetailPanel,
+  type DetailPanelField,
+} from '@/components/ui/ds-table-detail-panel'
+import {cn} from '@/lib/utils'
+import type {Transaction} from '@/types'
+import {useState} from 'react'
+import {
+  getAccountType,
+  personColumns,
+  samplePeople,
+  sampleTransactions,
+  transactionCategoryOptions,
+  transactionColumns,
+} from '../sample-data'
 
 export function DSTableDefaultDemo() {
-  const [sortState, setSortState] = useState<{ columnId: string; direction: SortDirection } | undefined>();
-  
+  const [sortState, setSortState] = useState<
+    {columnId: string; direction: SortDirection} | undefined
+  >()
+
   return (
     <DSTable
       columns={personColumns}
       data={samplePeople}
-      getRowKey={(row) => row.id}
+      getRowKey={row => row.id}
       sortState={sortState}
-      onSort={(columnId, direction) => setSortState(direction ? { columnId, direction } : undefined)}
+      onSort={(columnId, direction) =>
+        setSortState(direction ? {columnId, direction} : undefined)
+      }
     />
-  );
+  )
 }
 
 export function DSTableInteractiveDemo() {
-  const [selectedRowKey, setSelectedRowKey] = useState<string | null>(null);
-  
+  const [selectedRowKey, setSelectedRowKey] = useState<string | null>(null)
+
   return (
     <DSTable
       columns={personColumns}
       data={samplePeople}
-      getRowKey={(row) => row.id}
-      onRowClick={(row) => setSelectedRowKey(row.id)}
+      getRowKey={row => row.id}
+      onRowClick={row => setSelectedRowKey(row.id)}
       selectedRowKey={selectedRowKey}
     />
-  );
+  )
 }
 
 export function DSTableSmallDemo() {
@@ -38,10 +56,10 @@ export function DSTableSmallDemo() {
     <DSTable
       columns={personColumns}
       data={samplePeople.slice(0, 3)}
-      getRowKey={(row) => row.id}
+      getRowKey={row => row.id}
       size="sm"
     />
-  );
+  )
 }
 
 export function DSTableLargeDemo() {
@@ -49,10 +67,10 @@ export function DSTableLargeDemo() {
     <DSTable
       columns={personColumns}
       data={samplePeople.slice(0, 3)}
-      getRowKey={(row) => row.id}
+      getRowKey={row => row.id}
       size="lg"
     />
-  );
+  )
 }
 
 export function DSTableStripedDemo() {
@@ -60,10 +78,10 @@ export function DSTableStripedDemo() {
     <DSTable
       columns={personColumns}
       data={samplePeople}
-      getRowKey={(row) => row.id}
+      getRowKey={row => row.id}
       variant="striped"
     />
-  );
+  )
 }
 
 export function DSTableBorderedDemo() {
@@ -71,10 +89,10 @@ export function DSTableBorderedDemo() {
     <DSTable
       columns={personColumns}
       data={samplePeople}
-      getRowKey={(row) => row.id}
+      getRowKey={row => row.id}
       variant="bordered"
     />
-  );
+  )
 }
 
 export function DSTableLoadingDemo() {
@@ -82,11 +100,11 @@ export function DSTableLoadingDemo() {
     <DSTable
       columns={personColumns}
       data={[]}
-      getRowKey={(row) => row.id}
-      loading={true}
+      getRowKey={row => row.id}
+      loading
       loadingRowCount={3}
     />
-  );
+  )
 }
 
 export function DSTableEmptyDemo() {
@@ -94,89 +112,99 @@ export function DSTableEmptyDemo() {
     <DSTable
       columns={personColumns}
       data={[]}
-      getRowKey={(row) => row.id}
+      getRowKey={row => row.id}
       emptyMessage="No team members found"
     />
-  );
+  )
 }
 
 export function DSTableFullWidthDemo() {
-  const [sortState, setSortState] = useState<{ columnId: string; direction: SortDirection } | undefined>();
-  
+  const [sortState, setSortState] = useState<
+    {columnId: string; direction: SortDirection} | undefined
+  >()
+
   return (
     <DSTable
       columns={personColumns}
       data={samplePeople}
-      getRowKey={(row) => row.id}
+      getRowKey={row => row.id}
       variant="fullWidth"
       sortState={sortState}
-      onSort={(columnId, direction) => setSortState(direction ? { columnId, direction } : undefined)}
+      onSort={(columnId, direction) =>
+        setSortState(direction ? {columnId, direction} : undefined)
+      }
     />
-  );
+  )
 }
 
 export function DSTableCenteredDemo() {
-  const [sortState, setSortState] = useState<{ columnId: string; direction: SortDirection } | undefined>();
-  
+  const [sortState, setSortState] = useState<
+    {columnId: string; direction: SortDirection} | undefined
+  >()
+
   return (
     <DSTable
       columns={personColumns}
       data={samplePeople}
-      getRowKey={(row) => row.id}
+      getRowKey={row => row.id}
       variant="centered"
       sortState={sortState}
-      onSort={(columnId, direction) => setSortState(direction ? { columnId, direction } : undefined)}
+      onSort={(columnId, direction) =>
+        setSortState(direction ? {columnId, direction} : undefined)
+      }
     />
-  );
+  )
 }
 
 export function DSTableFullWidthWithPanelDemo() {
-  const [sortState, setSortState] = useState<{ columnId: string; direction: SortDirection } | undefined>();
-  const [categoryValues, setCategoryValues] = useState<Record<string, string>>({});
+  const [sortState, setSortState] = useState<
+    {columnId: string; direction: SortDirection} | undefined
+  >()
+  const [categoryValues, setCategoryValues] = useState<Record<string, string>>({})
 
   const handleCategoryChange = (transactionId: string, newValue: string) => {
     setCategoryValues(prev => ({
       ...prev,
-      [transactionId]: newValue
-    }));
-  };
+      [transactionId]: newValue,
+    }))
+  }
 
   const formatDateTime = (dateString: string) => {
     const date = new Date(dateString)
-    const month = date.toLocaleDateString('en-US', { month: 'short' })
+    const month = date.toLocaleDateString('en-US', {month: 'short'})
     const day = date.getDate()
-    const time = date.toLocaleTimeString('en-US', {
-      hour: 'numeric',
-      minute: '2-digit',
-      hour12: true,
-    }).toLowerCase()
+    const time = date
+      .toLocaleTimeString('en-US', {
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+      })
+      .toLowerCase()
     return `${month} ${day} at ${time}`
   }
 
-  const MoneyAmountHeadline = ({ amount }: { amount: number }) => {
+  const MoneyAmountHeadline = ({amount}: {amount: number}) => {
     const isPositive = amount >= 0
     const absAmount = Math.abs(amount)
     const totalCents = Math.round(absAmount * 100)
     const dollars = Math.floor(totalCents / 100)
-    const cents = String(totalCents % 100).padStart(2, "0")
-    const formattedDollars = dollars.toLocaleString("en-US")
-    const prefix = isPositive ? "" : "−"
+    const cents = String(totalCents % 100).padStart(2, '0')
+    const formattedDollars = dollars.toLocaleString('en-US')
+    const prefix = isPositive ? '' : '−'
 
     return (
       <span
-        className={cn(
-          "text-title-main font-display tabular-nums whitespace-nowrap"
-        )}
-        style={{ 
-          color: isPositive ? "var(--color-success)" : "var(--ds-text-title)",
+        className={cn('text-title-main font-display tabular-nums whitespace-nowrap')}
+        style={{
+          color: isPositive ? 'var(--color-success)' : 'var(--ds-text-title)',
         }}
       >
         <span>{prefix}$</span>
         <span>{formattedDollars}</span>
-        <span 
-          className="text-body-sm-demi align-top" 
-          style={{ 
-            position: 'relative', 
+        <span
+          className="text-body-sm-demi align-top"
+          style={{
+            position: 'relative',
             top: '2px',
           }}
         >
@@ -186,7 +214,11 @@ export function DSTableFullWidthWithPanelDemo() {
     )
   }
 
-  const renderDetailPanel = ({ row, isOpen, close }: DSTableDetailPanelRenderContext<Transaction>) => {
+  const renderDetailPanel = ({
+    row,
+    isOpen,
+    close,
+  }: DSTableDetailPanelRenderContext<Transaction>) => {
     if (!row) return null
 
     const isIncoming = row.amount >= 0
@@ -204,7 +236,7 @@ export function DSTableFullWidthWithPanelDemo() {
         type: 'combobox',
         value: categoryValues[row.id] || row.category,
         options: transactionCategoryOptions,
-        onChange: (newValue) => handleCategoryChange(row.id, newValue),
+        onChange: newValue => handleCategoryChange(row.id, newValue),
         placeholder: 'Select category',
       },
       {
@@ -218,7 +250,7 @@ export function DSTableFullWidthWithPanelDemo() {
         id: 'bank-description',
         label: 'Bank description',
         type: 'text',
-        getValue: (t) => t.description || 'Send Money transition initiated on Mercury',
+        getValue: t => t.description || 'Send Money transition initiated on Mercury',
       },
     ]
 
@@ -228,7 +260,7 @@ export function DSTableFullWidthWithPanelDemo() {
         isOpen={isOpen}
         onClose={close}
         title={row.merchant}
-        hero={(t) => (
+        hero={t => (
           <div className="w-full">
             <MoneyAmountHeadline amount={t.amount} />
           </div>
@@ -242,77 +274,83 @@ export function DSTableFullWidthWithPanelDemo() {
           },
           {
             type: 'last',
-            title: isIncoming ? getAccountType(row.accountId) : `${row.merchant} ••1111`,
+            title: isIncoming
+              ? getAccountType(row.accountId)
+              : `${row.merchant} ••1111`,
             datetime: formatDateTime(row.date),
             attribution: 'First L.',
           },
         ]}
         fields={fields}
-        showCopyLink={true}
+        showCopyLink
       />
     )
-  };
-  
+  }
+
   return (
     <DSTable
       columns={transactionColumns}
       data={sampleTransactions}
-      getRowKey={(row) => row.id}
+      getRowKey={row => row.id}
       variant="fullWidth"
       sortState={sortState}
-      onSort={(columnId, direction) => setSortState(direction ? { columnId, direction } : undefined)}
+      onSort={(columnId, direction) =>
+        setSortState(direction ? {columnId, direction} : undefined)
+      }
       renderDetailPanel={renderDetailPanel}
     />
-  );
+  )
 }
 
 export function DSTableCenteredWithPanelDemo() {
-  const [sortState, setSortState] = useState<{ columnId: string; direction: SortDirection } | undefined>();
-  const [categoryValues, setCategoryValues] = useState<Record<string, string>>({});
+  const [sortState, setSortState] = useState<
+    {columnId: string; direction: SortDirection} | undefined
+  >()
+  const [categoryValues, setCategoryValues] = useState<Record<string, string>>({})
 
   const handleCategoryChange = (transactionId: string, newValue: string) => {
     setCategoryValues(prev => ({
       ...prev,
-      [transactionId]: newValue
-    }));
-  };
+      [transactionId]: newValue,
+    }))
+  }
 
   const formatDateTime = (dateString: string) => {
     const date = new Date(dateString)
-    const month = date.toLocaleDateString('en-US', { month: 'short' })
+    const month = date.toLocaleDateString('en-US', {month: 'short'})
     const day = date.getDate()
-    const time = date.toLocaleTimeString('en-US', {
-      hour: 'numeric',
-      minute: '2-digit',
-      hour12: true,
-    }).toLowerCase()
+    const time = date
+      .toLocaleTimeString('en-US', {
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+      })
+      .toLowerCase()
     return `${month} ${day} at ${time}`
   }
 
-  const MoneyAmountHeadline = ({ amount }: { amount: number }) => {
+  const MoneyAmountHeadline = ({amount}: {amount: number}) => {
     const isPositive = amount >= 0
     const absAmount = Math.abs(amount)
     const totalCents = Math.round(absAmount * 100)
     const dollars = Math.floor(totalCents / 100)
-    const cents = String(totalCents % 100).padStart(2, "0")
-    const formattedDollars = dollars.toLocaleString("en-US")
-    const prefix = isPositive ? "" : "−"
+    const cents = String(totalCents % 100).padStart(2, '0')
+    const formattedDollars = dollars.toLocaleString('en-US')
+    const prefix = isPositive ? '' : '−'
 
     return (
       <span
-        className={cn(
-          "text-title-main font-display tabular-nums whitespace-nowrap"
-        )}
-        style={{ 
-          color: isPositive ? "var(--color-success)" : "var(--ds-text-title)",
+        className={cn('text-title-main font-display tabular-nums whitespace-nowrap')}
+        style={{
+          color: isPositive ? 'var(--color-success)' : 'var(--ds-text-title)',
         }}
       >
         <span>{prefix}$</span>
         <span>{formattedDollars}</span>
-        <span 
-          className="text-body-sm-demi align-top" 
-          style={{ 
-            position: 'relative', 
+        <span
+          className="text-body-sm-demi align-top"
+          style={{
+            position: 'relative',
             top: '2px',
           }}
         >
@@ -322,7 +360,11 @@ export function DSTableCenteredWithPanelDemo() {
     )
   }
 
-  const renderDetailPanel = ({ row, isOpen, close }: DSTableDetailPanelRenderContext<Transaction>) => {
+  const renderDetailPanel = ({
+    row,
+    isOpen,
+    close,
+  }: DSTableDetailPanelRenderContext<Transaction>) => {
     if (!row) return null
 
     const isIncoming = row.amount >= 0
@@ -340,7 +382,7 @@ export function DSTableCenteredWithPanelDemo() {
         type: 'combobox',
         value: categoryValues[row.id] || row.category,
         options: transactionCategoryOptions,
-        onChange: (newValue) => handleCategoryChange(row.id, newValue),
+        onChange: newValue => handleCategoryChange(row.id, newValue),
         placeholder: 'Select category',
       },
       {
@@ -354,7 +396,7 @@ export function DSTableCenteredWithPanelDemo() {
         id: 'bank-description',
         label: 'Bank description',
         type: 'text',
-        getValue: (t) => t.description || 'Send Money transition initiated on Mercury',
+        getValue: t => t.description || 'Send Money transition initiated on Mercury',
       },
     ]
 
@@ -364,7 +406,7 @@ export function DSTableCenteredWithPanelDemo() {
         isOpen={isOpen}
         onClose={close}
         title={row.merchant}
-        hero={(t) => (
+        hero={t => (
           <div className="w-full">
             <MoneyAmountHeadline amount={t.amount} />
           </div>
@@ -378,58 +420,60 @@ export function DSTableCenteredWithPanelDemo() {
           },
           {
             type: 'last',
-            title: isIncoming ? getAccountType(row.accountId) : `${row.merchant} ••1111`,
+            title: isIncoming
+              ? getAccountType(row.accountId)
+              : `${row.merchant} ••1111`,
             datetime: formatDateTime(row.date),
             attribution: 'First L.',
           },
         ]}
         fields={fields}
-        showCopyLink={true}
+        showCopyLink
       />
     )
-  };
-  
+  }
+
   return (
     <DSTable
       columns={transactionColumns}
       data={sampleTransactions}
-      getRowKey={(row) => row.id}
+      getRowKey={row => row.id}
       variant="centered"
       sortState={sortState}
-      onSort={(columnId, direction) => setSortState(direction ? { columnId, direction } : undefined)}
+      onSort={(columnId, direction) =>
+        setSortState(direction ? {columnId, direction} : undefined)
+      }
       renderDetailPanel={renderDetailPanel}
     />
-  );
+  )
 }
 
 // ============================================================================
 // DSTableDetailPanel Standalone Demos (for preview)
 // ============================================================================
 
-function MoneyAmountHeadline({ amount }: { amount: number }) {
+function MoneyAmountHeadline({amount}: {amount: number}) {
   const isPositive = amount >= 0
   const absAmount = Math.abs(amount)
   const totalCents = Math.round(absAmount * 100)
   const dollars = Math.floor(totalCents / 100)
-  const cents = String(totalCents % 100).padStart(2, "0")
-  const formattedDollars = dollars.toLocaleString("en-US")
-  const prefix = isPositive ? "" : "−"
+  const cents = String(totalCents % 100).padStart(2, '0')
+  const formattedDollars = dollars.toLocaleString('en-US')
+  const prefix = isPositive ? '' : '−'
 
   return (
     <span
-      className={cn(
-        "text-title-main font-display tabular-nums whitespace-nowrap"
-      )}
-      style={{ 
-        color: isPositive ? "var(--color-success)" : "var(--ds-text-title)",
+      className={cn('text-title-main font-display tabular-nums whitespace-nowrap')}
+      style={{
+        color: isPositive ? 'var(--color-success)' : 'var(--ds-text-title)',
       }}
     >
       <span>{prefix}$</span>
       <span>{formattedDollars}</span>
-      <span 
-        className="text-body-sm-demi align-top" 
-        style={{ 
-          position: 'relative', 
+      <span
+        className="text-body-sm-demi align-top"
+        style={{
+          position: 'relative',
           top: '2px',
         }}
       >
@@ -441,13 +485,15 @@ function MoneyAmountHeadline({ amount }: { amount: number }) {
 
 const formatDateTime = (dateString: string) => {
   const date = new Date(dateString)
-  const month = date.toLocaleDateString('en-US', { month: 'short' })
+  const month = date.toLocaleDateString('en-US', {month: 'short'})
   const day = date.getDate()
-  const time = date.toLocaleTimeString('en-US', {
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: true,
-  }).toLowerCase()
+  const time = date
+    .toLocaleTimeString('en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+    })
+    .toLowerCase()
   return `${month} ${day} at ${time}`
 }
 
@@ -483,18 +529,18 @@ export function DSTableDetailPanelBasicDemo() {
       id: 'bank-description',
       label: 'Bank description',
       type: 'text',
-      getValue: (t) => t.description || 'Send Money transition initiated on Mercury',
+      getValue: t => t.description || 'Send Money transition initiated on Mercury',
     },
   ]
 
   return (
-    <div style={{ position: 'relative', height: '600px', width: '100%' }}>
+    <div style={{position: 'relative', height: '600px', width: '100%'}}>
       <DSTableDetailPanel
         row={sampleRow}
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
         title={sampleRow.merchant}
-        hero={(t) => (
+        hero={t => (
           <div className="w-full">
             <MoneyAmountHeadline amount={t.amount} />
           </div>
@@ -508,13 +554,15 @@ export function DSTableDetailPanelBasicDemo() {
           },
           {
             type: 'last',
-            title: isIncoming ? getAccountType(sampleRow.accountId) : `${sampleRow.merchant} ••1111`,
+            title: isIncoming
+              ? getAccountType(sampleRow.accountId)
+              : `${sampleRow.merchant} ••1111`,
             datetime: formatDateTime(sampleRow.date),
             attribution: 'First L.',
           },
         ]}
         fields={fields}
-        showCopyLink={true}
+        showCopyLink
       />
     </div>
   )
@@ -550,7 +598,7 @@ export function DSTableDetailPanelWithFileDemo() {
   ]
 
   return (
-    <div style={{ position: 'relative', height: '600px', width: '100%' }}>
+    <div style={{position: 'relative', height: '600px', width: '100%'}}>
       <DSTableDetailPanel
         row={sampleRow}
         isOpen={isOpen}
@@ -571,24 +619,24 @@ export function DSTableDetailPanelMinimalDemo() {
       id: 'merchant',
       label: 'Merchant',
       type: 'text',
-      getValue: (t) => t.merchant,
+      getValue: t => t.merchant,
     },
     {
       id: 'amount',
       label: 'Amount',
       type: 'text',
-      getValue: (t) => `$${Math.abs(t.amount).toFixed(2)}`,
+      getValue: t => `$${Math.abs(t.amount).toFixed(2)}`,
     },
     {
       id: 'date',
       label: 'Date',
       type: 'text',
-      getValue: (t) => new Date(t.date).toLocaleDateString(),
+      getValue: t => new Date(t.date).toLocaleDateString(),
     },
   ]
 
   return (
-    <div style={{ position: 'relative', height: '400px', width: '100%' }}>
+    <div style={{position: 'relative', height: '400px', width: '100%'}}>
       <DSTableDetailPanel
         row={sampleRow}
         isOpen={isOpen}
@@ -606,17 +654,20 @@ export const dsTableVariantComponents: Record<string, React.ComponentType> = {
   'Small Size': DSTableSmallDemo,
   'Large Size': DSTableLargeDemo,
   'Striped Rows': DSTableStripedDemo,
-  'Bordered': DSTableBorderedDemo,
+  Bordered: DSTableBorderedDemo,
   'Loading State': DSTableLoadingDemo,
   'Empty State': DSTableEmptyDemo,
   'Full Width': DSTableFullWidthDemo,
-  'Centered': DSTableCenteredDemo,
+  Centered: DSTableCenteredDemo,
   'Full Width with Detail Panel': DSTableFullWidthWithPanelDemo,
   'Centered with Detail Panel': DSTableCenteredWithPanelDemo,
-};
+}
 
-export const dsTableDetailPanelVariantComponents: Record<string, React.ComponentType> = {
-  'Basic': DSTableDetailPanelBasicDemo,
+export const dsTableDetailPanelVariantComponents: Record<
+  string,
+  React.ComponentType
+> = {
+  Basic: DSTableDetailPanelBasicDemo,
   'With File Attachment': DSTableDetailPanelWithFileDemo,
-  'Minimal': DSTableDetailPanelMinimalDemo,
-};
+  Minimal: DSTableDetailPanelMinimalDemo,
+}

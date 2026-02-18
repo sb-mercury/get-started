@@ -1,11 +1,11 @@
-import type { ComponentInfo } from './types';
+import type {ComponentInfo} from './types'
 
 /**
  * Convert a component name to its URL-safe ID
  * @param name - The component display name
  */
 export function getComponentId(name: string): string {
-  return name.toLowerCase().replace(/\s+/g, '');
+  return name.toLowerCase().replace(/\s+/g, '')
 }
 
 /**
@@ -14,8 +14,11 @@ export function getComponentId(name: string): string {
  * @param registry - The component registry array
  * @param id - The component ID (lowercase name without spaces)
  */
-export function getComponentById(registry: ComponentInfo[], id: string): ComponentInfo | undefined {
+export function getComponentById(
+  registry: ComponentInfo[],
+  id: string,
+): ComponentInfo | undefined {
   return registry.find(
-    comp => comp.name.toLowerCase().replace(/\s+/g, '') === id.toLowerCase()
-  );
+    comp => comp.name.toLowerCase().replace(/\s+/g, '') === id.toLowerCase(),
+  )
 }

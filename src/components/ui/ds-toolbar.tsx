@@ -1,41 +1,51 @@
-"use client"
+'use client'
 
-import * as React from "react"
-import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "@/lib/utils"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import {
-  faBookmark,
   faArrowUp,
-  faSort,
-  faSliders,
-  faDownload,
+  faBookmark,
   faChevronDown,
   faChevronUp,
+  faDownload,
+  faSliders,
+  faSort,
   faXmark,
-} from "@/icons"
-import { Chip } from "./chip"
-import { DateFilter, type DatePreset, type DateRange } from "./date-filter-dropdown"
-import { KeywordFilter, type KeywordOption } from "./keyword-filter-dropdown"
-import { AmountFilter, type AmountFilterValues } from "./amount-filter-dropdown"
-import { DSButton } from "./ds-button"
-import { DisplaySettingsMenu, type DisplaySettings, defaultDisplaySettings } from "./display-settings-menu"
-import { GroupByButton, type GroupByOption } from "./group-by-button"
-import { SortButton, type SortValue } from "./sort-button"
-import { FilterMenuButton, type FilterValues } from "./filter-menu"
+} from '@/icons'
+import {cn} from '@/lib/utils'
+import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
+import {cva, type VariantProps} from 'class-variance-authority'
+import * as React from 'react'
+import {AmountFilter, type AmountFilterValues} from './amount-filter-dropdown'
+import {Chip} from './chip'
+import {DateFilter, type DatePreset, type DateRange} from './date-filter-dropdown'
+import {
+  defaultDisplaySettings,
+  DisplaySettingsMenu,
+  type DisplaySettings,
+} from './display-settings-menu'
+import {DSButton} from './ds-button'
+import {FilterMenuButton, type FilterValues} from './filter-menu'
+import {GroupByButton, type GroupByOption} from './group-by-button'
+import {KeywordFilter, type KeywordOption} from './keyword-filter-dropdown'
+import {SortButton, type SortValue} from './sort-button'
 
 // ============================================================================
 // Icon Components (FontAwesome)
 // ============================================================================
 
-function BookmarkIcon({ className }: { className?: string }) {
-  return <FontAwesomeIcon icon={faBookmark} style={{ width: '13px', height: '13px' }} className={className} />
+function BookmarkIcon({className}: {className?: string}) {
+  return (
+    <FontAwesomeIcon
+      icon={faBookmark}
+      style={{width: '13px', height: '13px'}}
+      className={className}
+    />
+  )
 }
 
-function FilterIcon({ className }: { className?: string }) {
+function FilterIcon({className}: {className?: string}) {
   return (
     <svg
-      style={{ width: '11px', height: '11px' }}
+      style={{width: '11px', height: '11px'}}
       viewBox="0 0 512 512"
       fill="none"
       stroke="currentColor"
@@ -49,37 +59,61 @@ function FilterIcon({ className }: { className?: string }) {
   )
 }
 
-function ArrowsUpToLineIcon({ className }: { className?: string }) {
-  return <FontAwesomeIcon icon={faArrowUp} style={{ width: '11px', height: '11px', display: 'block' }} className={className} />
-}
-
-function SortIcon({ className }: { className?: string }) {
-  return <FontAwesomeIcon icon={faSort} style={{ width: '11px', height: '11px' }} className={className} />
-}
-
-function SlidersIcon({ className }: { className?: string }) {
-  return <FontAwesomeIcon icon={faSliders} style={{ width: '11px', height: '11px' }} className={className} />
-}
-
-function DownloadIcon({ className }: { className?: string }) {
-  return <FontAwesomeIcon icon={faDownload} style={{ width: '11px', height: '11px' }} className={className} />
-}
-
-function ChevronDownIcon({ className }: { className?: string }) {
+function ArrowsUpToLineIcon({className}: {className?: string}) {
   return (
     <FontAwesomeIcon
-      icon={faChevronDown}
-      style={{ width: "13px", height: "13px", color: "var(--ds-icon-default)" }}
+      icon={faArrowUp}
+      style={{width: '11px', height: '11px', display: 'block'}}
       className={className}
     />
   )
 }
 
-function ChevronUpIcon({ className }: { className?: string }) {
+function SortIcon({className}: {className?: string}) {
+  return (
+    <FontAwesomeIcon
+      icon={faSort}
+      style={{width: '11px', height: '11px'}}
+      className={className}
+    />
+  )
+}
+
+function SlidersIcon({className}: {className?: string}) {
+  return (
+    <FontAwesomeIcon
+      icon={faSliders}
+      style={{width: '11px', height: '11px'}}
+      className={className}
+    />
+  )
+}
+
+function DownloadIcon({className}: {className?: string}) {
+  return (
+    <FontAwesomeIcon
+      icon={faDownload}
+      style={{width: '11px', height: '11px'}}
+      className={className}
+    />
+  )
+}
+
+function ChevronDownIcon({className}: {className?: string}) {
+  return (
+    <FontAwesomeIcon
+      icon={faChevronDown}
+      style={{width: '13px', height: '13px', color: 'var(--ds-icon-default)'}}
+      className={className}
+    />
+  )
+}
+
+function ChevronUpIcon({className}: {className?: string}) {
   return (
     <FontAwesomeIcon
       icon={faChevronUp}
-      style={{ width: "13px", height: "13px", color: "var(--ds-icon-default)" }}
+      style={{width: '13px', height: '13px', color: 'var(--ds-icon-default)'}}
       className={className}
     />
   )
@@ -89,21 +123,18 @@ function ChevronUpIcon({ className }: { className?: string }) {
 // DSToolbar Variants
 // ============================================================================
 
-const dsToolbarVariants = cva(
-  "flex items-center justify-between w-full",
-  {
-    variants: {
-      size: {
-        sm: "h-10 gap-2",
-        md: "h-11 gap-2",
-        lg: "h-12 gap-3",
-      },
+const dsToolbarVariants = cva('flex items-center justify-between w-full', {
+  variants: {
+    size: {
+      sm: 'h-10 gap-2',
+      md: 'h-11 gap-2',
+      lg: 'h-12 gap-3',
     },
-    defaultVariants: {
-      size: "md",
-    },
-  }
-)
+  },
+  defaultVariants: {
+    size: 'md',
+  },
+})
 
 // ============================================================================
 // Sub-components
@@ -117,25 +148,23 @@ interface IconButtonProps {
   className?: string
 }
 
-function IconButton({ icon, label, onClick, active, className }: IconButtonProps) {
+function IconButton({icon, label, onClick, active, className}: IconButtonProps) {
   return (
     <button
       type="button"
       onClick={onClick}
       className={cn(
-        "ds-icon-button",
-        label ? "px-3 pl-3 pr-4" : "px-1.5",
-        active && "active",
-        className
+        'ds-icon-button',
+        label ? 'px-3 pl-3 pr-4' : 'px-1.5',
+        active && 'active',
+        className,
       )}
     >
-      <span className={cn("flex items-center justify-center", label ? "" : "w-5")}>
+      <span className={cn('flex items-center justify-center', label ? '' : 'w-5')}>
         {icon}
       </span>
       {label && (
-        <span className="text-body capitalize whitespace-nowrap">
-          {label}
-        </span>
+        <span className="text-body capitalize whitespace-nowrap">{label}</span>
       )}
     </button>
   )
@@ -144,16 +173,19 @@ function IconButton({ icon, label, onClick, active, className }: IconButtonProps
 function ToolbarDivider() {
   return (
     <div className="w-2 h-8 flex items-center justify-center shrink-0">
-      <div className="h-4" style={{ width: 1, backgroundColor: "var(--color-border-emphasized)" }} />
+      <div
+        className="h-4"
+        style={{width: 1, backgroundColor: 'var(--color-border-emphasized)'}}
+      />
     </div>
   )
 }
 
-function TimesIcon({ className }: { className?: string }) {
+function TimesIcon({className}: {className?: string}) {
   return (
     <FontAwesomeIcon
       icon={faXmark}
-      style={{ width: "13px", height: "13px", color: "var(--ds-icon-default)" }}
+      style={{width: '13px', height: '13px', color: 'var(--ds-icon-default)'}}
       className={className}
     />
   )
@@ -184,39 +216,41 @@ export function QuickFilterDate({
   className,
 }: QuickFilterDateProps) {
   const hasValue = !!value
-  
+
   return (
     <button
       type="button"
       onClick={hasValue ? undefined : onClick}
-      data-has-value={hasValue ? "true" : "false"}
-      data-open={isOpen ? "true" : "false"}
+      data-has-value={hasValue ? 'true' : 'false'}
+      data-open={isOpen ? 'true' : 'false'}
       className={cn(
-        "ds-quickfilter-date flex items-center rounded-md shrink-0 pl-3 pr-0 py-1",
-        className
+        'ds-quickfilter-date flex items-center rounded-md shrink-0 pl-3 pr-0 py-1',
+        className,
       )}
     >
       <span
         className="text-body whitespace-nowrap"
         style={{
-          color: isOpen || hasValue ? "var(--ds-text-title)" : "var(--ds-text-secondary)",
+          color:
+            isOpen || hasValue ? 'var(--ds-text-title)' : 'var(--ds-text-secondary)',
         }}
       >
-        {hasValue ? value : "Date"}
+        {hasValue ? value : 'Date'}
       </span>
       <span
         className="w-8 h-full flex items-center justify-center p-1"
-        onClick={hasValue ? (e) => { e.stopPropagation(); onClear?.(); } : undefined}
-        role={hasValue ? "button" : undefined}
+        onClick={
+          hasValue
+            ? e => {
+                e.stopPropagation()
+                onClear?.()
+              }
+            : undefined
+        }
+        role={hasValue ? 'button' : undefined}
         tabIndex={hasValue ? 0 : undefined}
       >
-        {hasValue ? (
-          <TimesIcon />
-        ) : isOpen ? (
-          <ChevronUpIcon />
-        ) : (
-          <ChevronDownIcon />
-        )}
+        {hasValue ? <TimesIcon /> : isOpen ? <ChevronUpIcon /> : <ChevronDownIcon />}
       </span>
     </button>
   )
@@ -313,7 +347,7 @@ export interface DSToolbarProps extends VariantProps<typeof dsToolbarVariants> {
   /** Show display/settings button */
   showDisplayButton?: boolean
   /** Display button type */
-  displayButtonType?: "icon" | "button"
+  displayButtonType?: 'icon' | 'button'
   /** Callback when display button is clicked (deprecated - use displaySettings instead) */
   onDisplayClick?: () => void
   /** Display settings state */
@@ -336,15 +370,15 @@ export interface DSToolbarProps extends VariantProps<typeof dsToolbarVariants> {
 
 export function DSToolbar({
   className,
-  size = "md",
-  viewMenuLabel = "Data Views",
+  size = 'md',
+  viewMenuLabel = 'Data Views',
   onViewMenuClick,
   showFilters = true,
   onFiltersClick,
   activeFilterCount,
   filterValues,
   onFilterValuesChange,
-  filterViewName = "Monthly In",
+  filterViewName = 'Monthly In',
   quickFilters = [],
   dateFilterPreset,
   dateFilterRange,
@@ -372,7 +406,7 @@ export function DSToolbar({
   sortValue,
   onSortValueChange,
   showDisplayButton = true,
-  displayButtonType = "icon",
+  displayButtonType = 'icon',
   onDisplayClick,
   displaySettings,
   onDisplaySettingsChange,
@@ -382,18 +416,15 @@ export function DSToolbar({
   rightContent,
 }: DSToolbarProps) {
   // Suppress unused variable warnings for deprecated props
-  void _dateFilterValue;
-  void _onDateFilterClick;
-  void _onDateFilterClear;
-  void _dateFilterOpen;
-  
+  void _dateFilterValue
+  void _onDateFilterClick
+  void _onDateFilterClear
+  void _dateFilterOpen
+
   // Use provided display settings or default
-  const currentDisplaySettings = displaySettings || defaultDisplaySettings;
+  const currentDisplaySettings = displaySettings || defaultDisplaySettings
   return (
-    <div
-      data-slot="ds-toolbar"
-      className={cn(dsToolbarVariants({ size }), className)}
-    >
+    <div data-slot="ds-toolbar" className={cn(dsToolbarVariants({size}), className)}>
       {/* Left Section: Facets + Filters */}
       <div className="flex items-center gap-2 shrink-0">
         {leftContent ? (
@@ -402,7 +433,9 @@ export function DSToolbar({
           <>
             {/* View Menu */}
             <Chip
-              leadingIcon={<BookmarkIcon className="text-[color:var(--ds-text-secondary)]" />}
+              leadingIcon={
+                <BookmarkIcon className="text-[color:var(--ds-text-secondary)]" />
+              }
               label={viewMenuLabel}
               trailingAction="dropdown"
               onClick={onViewMenuClick}
@@ -411,8 +444,8 @@ export function DSToolbar({
             <ToolbarDivider />
 
             {/* Filters Button */}
-            {showFilters && (
-              onFilterValuesChange ? (
+            {showFilters &&
+              (onFilterValuesChange ? (
                 <FilterMenuButton
                   values={filterValues}
                   onValuesChange={onFilterValuesChange}
@@ -420,18 +453,21 @@ export function DSToolbar({
                 />
               ) : (
                 <Chip
-                  leadingIcon={<FilterIcon className="text-[color:var(--ds-text-secondary)]" />}
-                  label={activeFilterCount ? `Filters (${activeFilterCount})` : "Filters"}
+                  leadingIcon={
+                    <FilterIcon className="text-[color:var(--ds-text-secondary)]" />
+                  }
+                  label={
+                    activeFilterCount ? `Filters (${activeFilterCount})` : 'Filters'
+                  }
                   trailingAction="dropdown"
                   onClick={onFiltersClick}
                 />
-              )
-            )}
+              ))}
 
             {/* Quick Filters */}
             {quickFilters.length > 0 && (
               <div className="flex items-center gap-2">
-                {quickFilters.map((filter) => {
+                {quickFilters.map(filter => {
                   // Special handling for date filter - use the new DateFilter component
                   if (filter.id === 'date') {
                     return (
@@ -444,7 +480,7 @@ export function DSToolbar({
                       />
                     )
                   }
-                  
+
                   // Special handling for keyword filter - use the new KeywordFilter component
                   if (filter.id === 'keyword') {
                     return (
@@ -458,7 +494,7 @@ export function DSToolbar({
                       />
                     )
                   }
-                  
+
                   // Special handling for amount filter - use the AmountFilter component
                   if (filter.id === 'amount') {
                     return (
@@ -469,7 +505,7 @@ export function DSToolbar({
                       />
                     )
                   }
-                  
+
                   // For other filters with active value, show value with clear button
                   if (filter.value) {
                     return (
@@ -481,7 +517,7 @@ export function DSToolbar({
                       />
                     )
                   }
-                  
+
                   // Default chip for inactive filters
                   return (
                     <Chip
@@ -506,80 +542,80 @@ export function DSToolbar({
           <>
             {/* Reset link when grouping is active OR any filter is active */}
             {(() => {
-              const hasGrouping = groupByValue && groupByValue !== "none";
-              
+              const hasGrouping = groupByValue && groupByValue !== 'none'
+
               // Check FilterMenu values
-              const hasFilterMenuFilters = filterValues && (
-                (filterValues.datePreset && filterValues.datePreset !== "all_time") ||
-                (filterValues.keywords && filterValues.keywords.length > 0) ||
-                filterValues.amountMin !== undefined ||
-                filterValues.amountMax !== undefined ||
-                (filterValues.methods && filterValues.methods.length > 0) ||
-                (filterValues.categories && filterValues.categories.length > 0) ||
-                (filterValues.glCodes && filterValues.glCodes.length > 0) ||
-                (filterValues.accounts && filterValues.accounts.length > 0) ||
-                (filterValues.cards && filterValues.cards.length > 0) ||
-                (filterValues.statuses && filterValues.statuses.length > 0) ||
-                (filterValues.policies && filterValues.policies.length > 0) ||
-                filterValues.hasAttachments !== undefined
-              );
-              
+              const hasFilterMenuFilters =
+                filterValues &&
+                ((filterValues.datePreset &&
+                  filterValues.datePreset !== 'all_time') ||
+                  (filterValues.keywords && filterValues.keywords.length > 0) ||
+                  filterValues.amountMin !== undefined ||
+                  filterValues.amountMax !== undefined ||
+                  (filterValues.methods && filterValues.methods.length > 0) ||
+                  (filterValues.categories && filterValues.categories.length > 0) ||
+                  (filterValues.glCodes && filterValues.glCodes.length > 0) ||
+                  (filterValues.accounts && filterValues.accounts.length > 0) ||
+                  (filterValues.cards && filterValues.cards.length > 0) ||
+                  (filterValues.statuses && filterValues.statuses.length > 0) ||
+                  (filterValues.policies && filterValues.policies.length > 0) ||
+                  filterValues.hasAttachments !== undefined)
+
               // Check quick filter values (Date, Keyword, Amount chips)
-              const hasDateFilter = dateFilterPreset && dateFilterPreset !== "all_time";
-              const hasKeywordFilter = keywordSelectedKeywords && keywordSelectedKeywords.length > 0;
-              const hasAmountFilter = amountFilterValues && (
-                amountFilterValues.exactAmount !== undefined ||
-                amountFilterValues.minAmount !== undefined ||
-                amountFilterValues.maxAmount !== undefined
-              );
-              
-              const hasAnyFilter = hasFilterMenuFilters || hasDateFilter || hasKeywordFilter || hasAmountFilter;
-              
+              const hasDateFilter =
+                dateFilterPreset && dateFilterPreset !== 'all_time'
+              const hasKeywordFilter =
+                keywordSelectedKeywords && keywordSelectedKeywords.length > 0
+              const hasAmountFilter =
+                amountFilterValues &&
+                (amountFilterValues.exactAmount !== undefined ||
+                  amountFilterValues.minAmount !== undefined ||
+                  amountFilterValues.maxAmount !== undefined)
+
+              const hasAnyFilter =
+                hasFilterMenuFilters ||
+                hasDateFilter ||
+                hasKeywordFilter ||
+                hasAmountFilter
+
               const handleReset = () => {
                 if (hasGrouping && onGroupByChange) {
-                  onGroupByChange("none");
+                  onGroupByChange('none')
                 }
                 if (hasFilterMenuFilters && onFilterValuesChange) {
-                  onFilterValuesChange({});
+                  onFilterValuesChange({})
                 }
                 if (hasDateFilter && onDatePresetChange) {
-                  onDatePresetChange("all_time");
-                  onDateRangeChange?.({});
+                  onDatePresetChange('all_time')
+                  onDateRangeChange?.({})
                 }
                 if (hasKeywordFilter && onKeywordSelectionChange) {
-                  onKeywordSelectionChange([]);
-                  onKeywordSearchChange?.("");
+                  onKeywordSelectionChange([])
+                  onKeywordSearchChange?.('')
                 }
                 if (hasAmountFilter && onAmountFilterChange) {
-                  onAmountFilterChange({});
+                  onAmountFilterChange({})
                 }
-              };
-              
+              }
+
               if ((hasGrouping && onGroupByChange) || hasAnyFilter) {
                 return (
                   <>
-                    <DSButton
-                      variant="tertiary"
-                      size="small"
-                      onClick={handleReset}
-                    >
+                    <DSButton variant="tertiary" size="small" onClick={handleReset}>
                       Reset
                     </DSButton>
                     <ToolbarDivider />
                   </>
-                );
+                )
               }
-              return null;
+              return null
             })()}
 
             {/* Table Actions */}
             <div className="flex items-center gap-1.5">
-              {showGroupButton && (
-                onGroupByChange ? (
-                  <GroupByButton
-                    value={groupByValue}
-                    onChange={onGroupByChange}
-                  />
+              {showGroupButton &&
+                (onGroupByChange ? (
+                  <GroupByButton value={groupByValue} onChange={onGroupByChange} />
                 ) : (
                   <div className="relative">
                     <DSButton
@@ -598,20 +634,16 @@ export function DSToolbar({
                           right: 7,
                           width: 6,
                           height: 6,
-                          backgroundColor: "var(--ds-bg-primary)",
+                          backgroundColor: 'var(--ds-bg-primary)',
                         }}
                       />
                     )}
                   </div>
-                )
-              )}
+                ))}
 
-              {showSortButton && (
-                onSortValueChange ? (
-                  <SortButton
-                    value={sortValue}
-                    onChange={onSortValueChange}
-                  />
+              {showSortButton &&
+                (onSortValueChange ? (
+                  <SortButton value={sortValue} onChange={onSortValueChange} />
                 ) : (
                   <DSButton
                     variant="tertiary"
@@ -621,17 +653,16 @@ export function DSToolbar({
                   >
                     <SortIcon />
                   </DSButton>
-                )
-              )}
+                ))}
 
-              {showDisplayButton && (
-                onDisplaySettingsChange ? (
+              {showDisplayButton &&
+                (onDisplaySettingsChange ? (
                   <DisplaySettingsMenu
                     settings={currentDisplaySettings}
                     onSettingsChange={onDisplaySettingsChange}
                     buttonVariant={displayButtonType}
                   />
-                ) : displayButtonType === "button" ? (
+                ) : displayButtonType === 'button' ? (
                   <DSButton
                     variant="tertiary"
                     size="small"
@@ -649,8 +680,7 @@ export function DSToolbar({
                   >
                     <SlidersIcon />
                   </DSButton>
-                )
-              )}
+                ))}
             </div>
 
             {/* Export Button */}
@@ -675,17 +705,22 @@ export function DSToolbar({
 // Exports
 // ============================================================================
 
-export { dsToolbarVariants, IconButton, ToolbarDivider }
-export { Chip } from "./chip"
-export type { DatePreset, DateRange } from "./date-filter-dropdown"
-export type { KeywordOption } from "./keyword-filter-dropdown"
-export type { AmountFilterValues, AmountDirection } from "./amount-filter-dropdown"
-export { AmountFilter } from "./amount-filter-dropdown"
-export type { DisplaySettings, SortByOption, SortDirection, TimeZone } from "./display-settings-menu"
-export type { GroupByOption } from "./group-by-button"
-export { GroupByButton } from "./group-by-button"
-export type { SortValue, SortField, SortDirection as SortDir } from "./sort-button"
-export { SortButton } from "./sort-button"
-export { defaultDisplaySettings } from "./display-settings-menu"
-export type { FilterValues, FilterCategory } from "./filter-menu"
-export { FilterMenuButton, FilterMenu, FilterMenuTrigger } from "./filter-menu"
+export {dsToolbarVariants, IconButton, ToolbarDivider}
+export {Chip} from './chip'
+export type {DatePreset, DateRange} from './date-filter-dropdown'
+export type {KeywordOption} from './keyword-filter-dropdown'
+export type {AmountFilterValues, AmountDirection} from './amount-filter-dropdown'
+export {AmountFilter} from './amount-filter-dropdown'
+export type {
+  DisplaySettings,
+  SortByOption,
+  SortDirection,
+  TimeZone,
+} from './display-settings-menu'
+export type {GroupByOption} from './group-by-button'
+export {GroupByButton} from './group-by-button'
+export type {SortValue, SortField, SortDirection as SortDir} from './sort-button'
+export {SortButton} from './sort-button'
+export {defaultDisplaySettings} from './display-settings-menu'
+export type {FilterValues, FilterCategory} from './filter-menu'
+export {FilterMenuButton, FilterMenu, FilterMenuTrigger} from './filter-menu'

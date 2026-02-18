@@ -1,17 +1,17 @@
-import type { ReactNode } from 'react';
-import { useLocation } from 'react-router-dom';
-import { Sidebar } from './Sidebar';
-import { ActionToolbar } from './ActionToolbar';
+import type {ReactNode} from 'react'
+import {useLocation} from 'react-router-dom'
+import {ActionToolbar} from './ActionToolbar'
+import {Sidebar} from './Sidebar'
 
 interface LayoutProps {
-  children: ReactNode;
+  children: ReactNode
 }
 
-export function Layout({ children }: LayoutProps) {
-  const location = useLocation();
+export function Layout({children}: LayoutProps) {
+  const location = useLocation()
   // Hide global toolbar on transactions page (it renders its own with bulk actions)
-  const showGlobalToolbar = location.pathname !== '/transactions';
-  
+  const showGlobalToolbar = location.pathname !== '/transactions'
+
   return (
     <div className="flex min-h-screen bg-background">
       <Sidebar />
@@ -20,5 +20,5 @@ export function Layout({ children }: LayoutProps) {
       </div>
       {showGlobalToolbar && <ActionToolbar />}
     </div>
-  );
+  )
 }

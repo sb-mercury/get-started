@@ -1,16 +1,16 @@
-"use client"
+'use client'
 
-import { cn } from "@/lib/utils"
-import { DSButton } from "./ds-button"
+import {cn} from '@/lib/utils'
+import {DSButton} from './ds-button'
 
 // ============================================================================
 // Icons
 // ============================================================================
 
-function ChevronDownIcon({ className }: { className?: string }) {
+function ChevronDownIcon({className}: {className?: string}) {
   return (
     <svg
-      style={{ width: 11, height: 11, flexShrink: 0 }}
+      style={{width: 11, height: 11, flexShrink: 0}}
       className={className}
       viewBox="0 0 512 512"
       fill="currentColor"
@@ -20,10 +20,10 @@ function ChevronDownIcon({ className }: { className?: string }) {
   )
 }
 
-function ChevronUpIcon({ className }: { className?: string }) {
+function ChevronUpIcon({className}: {className?: string}) {
   return (
     <svg
-      style={{ width: 11, height: 11, flexShrink: 0 }}
+      style={{width: 11, height: 11, flexShrink: 0}}
       className={className}
       viewBox="0 0 512 512"
       fill="currentColor"
@@ -58,17 +58,22 @@ export interface MonthlySummaryProps {
 // Helper Components
 // ============================================================================
 
-function formatMoney(amount: number, showSign = false): { main: string; cents: string } {
+function formatMoney(
+  amount: number,
+  showSign = false,
+): {main: string; cents: string} {
   const absAmount = Math.abs(amount)
   const dollars = Math.floor(absAmount)
-  const cents = Math.round((absAmount - dollars) * 100).toString().padStart(2, '0')
+  const cents = Math.round((absAmount - dollars) * 100)
+    .toString()
+    .padStart(2, '0')
   const formattedDollars = dollars.toLocaleString('en-US')
-  
+
   let sign = ''
   if (showSign && amount < 0) {
     sign = '−'
   }
-  
+
   return {
     main: `${sign}$${formattedDollars}`,
     cents,
@@ -82,23 +87,27 @@ interface SummaryItemProps {
   showNegativeSign?: boolean
 }
 
-function SummaryItem({ label, amount, isPositive, showNegativeSign = false }: SummaryItemProps) {
-  const { main, cents } = formatMoney(amount, showNegativeSign)
-  
+function SummaryItem({
+  label,
+  amount,
+  isPositive,
+  showNegativeSign = false,
+}: SummaryItemProps) {
+  const {main, cents} = formatMoney(amount, showNegativeSign)
+
   return (
     <div className="flex flex-col gap-0.5">
-      <span className="text-label text-muted-foreground">
-        {label}
-      </span>
-      <span 
+      <span className="text-label text-muted-foreground">{label}</span>
+      <span
         className="tabular-nums"
         style={{
           fontSize: 20,
-          lineHeight: "28px",
-          color: isPositive ? "var(--color-success)" : "var(--color-text-primary)",
+          lineHeight: '28px',
+          color: isPositive ? 'var(--color-success)' : 'var(--color-text-primary)',
         }}
       >
-        {main}<span className="text-label align-top">.{cents}</span>
+        {main}
+        <span className="text-label align-top">.{cents}</span>
       </span>
     </div>
   )
@@ -112,39 +121,32 @@ export function MonthlySummary({
   netChange,
   moneyIn,
   moneyOut,
-  periodLabel = "Net change this month",
+  periodLabel = 'Net change this month',
   expanded = false,
   onToggle,
   className,
 }: MonthlySummaryProps) {
   const isPositive = netChange >= 0
-  
+
   return (
     <div
       data-slot="monthly-summary"
       className={cn(
-        "flex items-center justify-between py-4 px-4 bg-background border-b border-border",
-        className
+        'flex items-center justify-between py-4 px-4 bg-background border-b border-border',
+        className,
       )}
     >
       {/* Summary Items */}
       <div className="flex items-center gap-10">
-        <SummaryItem 
+        <SummaryItem
           label={periodLabel}
           amount={netChange}
           isPositive={isPositive}
         />
-        <SummaryItem 
-          label="Money in"
-          amount={moneyIn}
-        />
-        <SummaryItem 
-          label="Money out"
-          amount={moneyOut}
-          showNegativeSign
-        />
+        <SummaryItem label="Money in" amount={moneyIn} />
+        <SummaryItem label="Money out" amount={moneyOut} showNegativeSign />
       </div>
-      
+
       {/* Expand/Collapse Button */}
       {onToggle && (
         <DSButton
@@ -152,7 +154,7 @@ export function MonthlySummary({
           size="small"
           iconOnly
           onClick={onToggle}
-          aria-label={expanded ? "Collapse" : "Expand"}
+          aria-label={expanded ? 'Collapse' : 'Expand'}
         >
           {expanded ? <ChevronUpIcon /> : <ChevronDownIcon />}
         </DSButton>

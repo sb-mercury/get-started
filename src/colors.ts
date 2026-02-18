@@ -1,10 +1,10 @@
 /**
  * Foundational Color System
- * 
+ *
  * This file contains all foundational colors extracted from Figma.
  * Colors are organized by family (Neutral, Purple, Beige, Blue, Red, Orange, Green)
  * and series (Magic, Base, Alpha).
- * 
+ *
  * Use these foundational colors to create semantic colors for your application.
  */
 
@@ -302,7 +302,7 @@ export const colors = {
       1000: '#0c0f0e',
     },
   },
-} as const;
+} as const
 
 /**
  * Helper function to get a color value
@@ -311,39 +311,51 @@ export const colors = {
 export function getColor(
   family: keyof typeof colors,
   series: 'magic' | 'base',
-  shade: number | string
+  shade: number | string,
 ): string {
-  const colorFamily = colors[family];
+  const colorFamily = colors[family]
   if (!colorFamily) {
-    throw new Error(`Color family "${family}" not found`);
+    throw new Error(`Color family "${family}" not found`)
   }
 
-  const colorSeries = colorFamily[series];
+  const colorSeries = colorFamily[series]
   if (!colorSeries) {
-    throw new Error(`Color series "${series}" not found in ${family}`);
+    throw new Error(`Color series "${series}" not found in ${family}`)
   }
 
   if (series === 'magic' && shade === 'alpha') {
-    return (colorSeries as { alpha: unknown }).alpha as string;
+    return (colorSeries as {alpha: unknown}).alpha as string
   }
 
-  const colorValue = (colorSeries as any)[shade];
+  const colorValue = (colorSeries as Record<string, string>)[shade]
   if (!colorValue) {
-    throw new Error(`Shade "${shade}" not found in ${family}.${series}`);
+    throw new Error(`Shade "${shade}" not found in ${family}.${series}`)
   }
 
-  return colorValue;
+  return colorValue
 }
 
 /**
  * Type-safe color accessor
  */
-export type ColorFamily = keyof typeof colors;
-export type ColorSeries = 'magic' | 'base';
-export type NeutralShade = keyof typeof colors.neutral.base | keyof typeof colors.neutral.magic;
-export type PurpleShade = keyof typeof colors.purple.base | keyof typeof colors.purple.magic;
-export type BeigeShade = keyof typeof colors.beige.base | keyof typeof colors.beige.magic;
-export type BlueShade = keyof typeof colors.blue.base | keyof typeof colors.blue.magic;
-export type RedShade = keyof typeof colors.red.base | keyof typeof colors.red.magic;
-export type OrangeShade = keyof typeof colors.orange.base | keyof typeof colors.orange.magic;
-export type GreenShade = keyof typeof colors.green.base | keyof typeof colors.green.magic;
+export type ColorFamily = keyof typeof colors
+export type ColorSeries = 'magic' | 'base'
+export type NeutralShade =
+  | keyof typeof colors.neutral.base
+  | keyof typeof colors.neutral.magic
+export type PurpleShade =
+  | keyof typeof colors.purple.base
+  | keyof typeof colors.purple.magic
+export type BeigeShade =
+  | keyof typeof colors.beige.base
+  | keyof typeof colors.beige.magic
+export type BlueShade =
+  | keyof typeof colors.blue.base
+  | keyof typeof colors.blue.magic
+export type RedShade = keyof typeof colors.red.base | keyof typeof colors.red.magic
+export type OrangeShade =
+  | keyof typeof colors.orange.base
+  | keyof typeof colors.orange.magic
+export type GreenShade =
+  | keyof typeof colors.green.base
+  | keyof typeof colors.green.magic

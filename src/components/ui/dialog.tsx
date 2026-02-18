@@ -1,13 +1,10 @@
-import * as React from "react"
-import * as DialogPrimitive from "@radix-ui/react-dialog"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faXmark } from "@/icons"
+import {faXmark} from '@/icons'
+import {cn} from '@/lib/utils'
+import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
+import * as DialogPrimitive from '@radix-ui/react-dialog'
+import * as React from 'react'
 
-import { cn } from "@/lib/utils"
-
-function Dialog({
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Root>) {
+function Dialog({...props}: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
 }
 
@@ -36,7 +33,7 @@ function DialogOverlay({
   return (
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
-      className={cn("ds-dialog-overlay", className)}
+      className={cn('ds-dialog-overlay', className)}
       {...props}
     />
   )
@@ -55,7 +52,7 @@ function DialogContent({
       <DialogOverlay />
       <DialogPrimitive.Content
         data-slot="dialog-content"
-        className={cn("ds-dialog-content", className)}
+        className={cn('ds-dialog-content', className)}
         {...props}
       >
         {children}
@@ -64,7 +61,7 @@ function DialogContent({
             data-slot="dialog-close"
             className="ds-dialog-close"
           >
-            <FontAwesomeIcon icon={faXmark} style={{ width: 16, height: 16 }} />
+            <FontAwesomeIcon icon={faXmark} style={{width: 16, height: 16}} />
             <span className="sr-only">Close</span>
           </DialogPrimitive.Close>
         )}
@@ -73,21 +70,21 @@ function DialogContent({
   )
 }
 
-function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
+function DialogHeader({className, ...props}: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="dialog-header"
-      className={cn("ds-dialog-header", className)}
+      className={cn('ds-dialog-header', className)}
       {...props}
     />
   )
 }
 
-function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
+function DialogFooter({className, ...props}: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="dialog-footer"
-      className={cn("ds-dialog-footer", className)}
+      className={cn('ds-dialog-footer', className)}
       {...props}
     />
   )
@@ -100,7 +97,7 @@ function DialogTitle({
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("ds-dialog-title text-title-secondary", className)}
+      className={cn('ds-dialog-title text-title-secondary', className)}
       {...props}
     />
   )
@@ -113,7 +110,7 @@ function DialogDescription({
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn("ds-dialog-description text-body-sm", className)}
+      className={cn('ds-dialog-description text-body-sm', className)}
       {...props}
     />
   )

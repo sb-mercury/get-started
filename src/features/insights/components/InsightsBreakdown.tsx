@@ -1,15 +1,15 @@
-import React, { useState } from 'react';
-import SegmentedControl from './SegmentedControl';
-import { Icon } from '@/components/ui/icon';
-import { faEllipsisVertical } from '@/icons';
-import type { BreakdownItem } from '../types';
+import {Icon} from '@/components/ui/icon'
+import {faEllipsisVertical} from '@/icons'
+import React, {useState} from 'react'
+import type {BreakdownItem} from '../types'
+import SegmentedControl from './SegmentedControl'
 
 interface BreakdownModuleProps {
-  title: string;
-  totalAmount: string;
-  tabs: string[];
-  items: BreakdownItem[];
-  isNegative?: boolean;
+  title: string
+  totalAmount: string
+  tabs: string[]
+  items: BreakdownItem[]
+  isNegative?: boolean
 }
 
 const BreakdownModule: React.FC<BreakdownModuleProps> = ({
@@ -19,35 +19,37 @@ const BreakdownModule: React.FC<BreakdownModuleProps> = ({
   items,
   isNegative = false,
 }) => {
-  const [activeTab, setActiveTab] = useState(tabs[0]);
-  const activeTabIndex = tabs.indexOf(activeTab);
+  const [activeTab, setActiveTab] = useState(tabs[0])
+  const activeTabIndex = tabs.indexOf(activeTab)
 
   const formatAmount = (amount: number) => {
     const formatted = new Intl.NumberFormat('en-US', {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
-    }).format(Math.abs(amount));
-    
+    }).format(Math.abs(amount))
+
     if (isNegative) {
-      return `–$${formatted}`;
+      return `–$${formatted}`
     }
-    return `$${formatted}`;
-  };
+    return `$${formatted}`
+  }
 
   return (
-    <div 
+    <div
       className="rounded-md overflow-hidden flex-1"
-      style={{ 
+      style={{
         backgroundColor: 'white',
         border: '1px solid rgba(112, 115, 147, 0.1)',
       }}
     >
       {/* Header */}
-      <div style={{ padding: '24px 24px 16px 24px' }}>
+      <div style={{padding: '24px 24px 16px 24px'}}>
         <div className="flex items-start justify-between">
           <div className="flex flex-col gap-1">
-            <span className="text-body" style={{ color: 'var(--ds-text-secondary)' }}>{title}</span>
-            <span className="text-title-main" style={{ fontWeight: 480 }}>
+            <span className="text-body" style={{color: 'var(--ds-text-secondary)'}}>
+              {title}
+            </span>
+            <span className="text-title-main" style={{fontWeight: 480}}>
               {totalAmount}
             </span>
           </div>
@@ -62,11 +64,11 @@ const BreakdownModule: React.FC<BreakdownModuleProps> = ({
               cursor: 'pointer',
               transition: 'background-color 0.15s',
             }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = 'rgba(112, 115, 147, 0.15)';
+            onMouseEnter={e => {
+              e.currentTarget.style.backgroundColor = 'rgba(112, 115, 147, 0.15)'
             }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = 'rgba(112, 115, 147, 0.1)';
+            onMouseLeave={e => {
+              e.currentTarget.style.backgroundColor = 'rgba(112, 115, 147, 0.1)'
             }}
             aria-label="More options"
           >
@@ -76,9 +78,9 @@ const BreakdownModule: React.FC<BreakdownModuleProps> = ({
       </div>
 
       {/* Content */}
-      <div style={{ padding: '16px 24px 24px 24px' }}>
+      <div style={{padding: '16px 24px 24px 24px'}}>
         {/* Segmented Control */}
-        <div style={{ marginBottom: '24px' }}>
+        <div style={{marginBottom: '24px'}}>
           <SegmentedControl
             options={tabs}
             value={activeTab}
@@ -91,56 +93,92 @@ const BreakdownModule: React.FC<BreakdownModuleProps> = ({
         {/* Breakdown Table */}
         <div className="flex gap-2">
           {/* Label Column */}
-          <div className="flex flex-col gap-1" style={{ width: '180px', flexShrink: 0 }}>
-            <div style={{ paddingBottom: '4px', paddingTop: 0 }}>
-              <span className="text-label" style={{ color: 'var(--ds-text-secondary)', letterSpacing: '0.1px' }}>
-                {activeTabIndex === 0 ? (title === 'Money In' ? 'Source' : 'Category') : activeTab}
+          <div
+            className="flex flex-col gap-1"
+            style={{width: '180px', flexShrink: 0}}
+          >
+            <div style={{paddingBottom: '4px', paddingTop: 0}}>
+              <span
+                className="text-label"
+                style={{color: 'var(--ds-text-secondary)', letterSpacing: '0.1px'}}
+              >
+                {activeTabIndex === 0
+                  ? title === 'Money In'
+                    ? 'Source'
+                    : 'Category'
+                  : activeTab}
               </span>
             </div>
             {items.map((item, index) => (
-              <div key={index} style={{ padding: '4px 0' }}>
-                <span className="text-body" style={{ color: 'var(--neutral-base-700)' }}>{item.label}</span>
+              <div key={index} style={{padding: '4px 0'}}>
+                <span
+                  className="text-body"
+                  style={{color: 'var(--neutral-base-700)'}}
+                >
+                  {item.label}
+                </span>
               </div>
             ))}
           </div>
 
           {/* Gauge Column */}
           <div className="flex flex-col gap-1 flex-1">
-            <div style={{ paddingBottom: '4px', paddingTop: 0 }}>
-              <span className="text-label" style={{ color: 'var(--ds-text-secondary)', letterSpacing: '0.1px', textAlign: 'right', display: 'block' }}>
+            <div style={{paddingBottom: '4px', paddingTop: 0}}>
+              <span
+                className="text-label"
+                style={{
+                  color: 'var(--ds-text-secondary)',
+                  letterSpacing: '0.1px',
+                  textAlign: 'right',
+                  display: 'block',
+                }}
+              >
                 % of total
               </span>
             </div>
             {items.map((item, index) => (
-              <div key={index} className="flex items-center gap-2" style={{ padding: '4px 0' }}>
-                <span className="text-body" style={{ color: 'var(--neutral-base-700)', width: '40px', textAlign: 'right' }}>
+              <div
+                key={index}
+                className="flex items-center gap-2"
+                style={{padding: '4px 0'}}
+              >
+                <span
+                  className="text-body"
+                  style={{
+                    color: 'var(--neutral-base-700)',
+                    width: '40px',
+                    textAlign: 'right',
+                  }}
+                >
                   {item.percentage}%
                 </span>
-                <div 
+                <div
                   className="flex-1 overflow-hidden flex gap-px rounded-full"
-                  style={{ 
-                    height: '5px', 
-                    backgroundColor: 'var(--neutral-base-100)', 
+                  style={{
+                    height: '5px',
+                    backgroundColor: 'var(--neutral-base-100)',
                   }}
                 >
                   {items.map((_, i) => {
-                    const width = (items[i].percentage / 100) * 100;
-                    const isHighlighted = i === index;
-                    const isLast = items[i].label.toLowerCase().includes('remaining');
+                    const width = (items[i].percentage / 100) * 100
+                    const isHighlighted = i === index
+                    const isLast = items[i].label.toLowerCase().includes('remaining')
                     return (
                       <div
                         key={i}
                         style={{
                           height: '6px',
                           transition: 'background-color 0.15s',
-                          backgroundColor: isHighlighted 
-                            ? (isLast ? 'var(--neutral-base-500)' : 'var(--purple-magic-600)')
+                          backgroundColor: isHighlighted
+                            ? isLast
+                              ? 'var(--neutral-base-500)'
+                              : 'var(--purple-magic-600)'
                             : 'var(--neutral-base-200)',
                           width: `${Math.max(width * 1.2, 6)}px`,
                           minWidth: '6px',
                         }}
                       />
-                    );
+                    )
                   })}
                 </div>
               </div>
@@ -148,13 +186,24 @@ const BreakdownModule: React.FC<BreakdownModuleProps> = ({
           </div>
 
           {/* Amount Column */}
-          <div className="flex flex-col gap-1 items-end" style={{ flexShrink: 0 }}>
-            <div style={{ paddingBottom: '4px', paddingTop: 0 }}>
-              <span className="text-label" style={{ color: 'var(--ds-text-secondary)', letterSpacing: '0.1px' }}>Amount</span>
+          <div className="flex flex-col gap-1 items-end" style={{flexShrink: 0}}>
+            <div style={{paddingBottom: '4px', paddingTop: 0}}>
+              <span
+                className="text-label"
+                style={{color: 'var(--ds-text-secondary)', letterSpacing: '0.1px'}}
+              >
+                Amount
+              </span>
             </div>
             {items.map((item, index) => (
-              <div key={index} style={{ padding: '4px 0' }}>
-                <span className="text-body" style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--neutral-base-700)' }}>
+              <div key={index} style={{padding: '4px 0'}}>
+                <span
+                  className="text-body"
+                  style={{
+                    fontVariantNumeric: 'tabular-nums',
+                    color: 'var(--neutral-base-700)',
+                  }}
+                >
                   {formatAmount(item.amount)}
                 </span>
               </div>
@@ -163,14 +212,14 @@ const BreakdownModule: React.FC<BreakdownModuleProps> = ({
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
 interface InsightsBreakdownProps {
-  moneyInTotal: string;
-  moneyOutTotal: string;
-  moneyInItems?: BreakdownItem[];
-  moneyOutItems?: BreakdownItem[];
+  moneyInTotal: string
+  moneyOutTotal: string
+  moneyInItems?: BreakdownItem[]
+  moneyOutItems?: BreakdownItem[]
 }
 
 const InsightsBreakdown: React.FC<InsightsBreakdownProps> = ({
@@ -180,29 +229,29 @@ const InsightsBreakdown: React.FC<InsightsBreakdownProps> = ({
   moneyOutItems,
 }) => {
   const defaultMoneyInItems: BreakdownItem[] = moneyInItems || [
-    { label: 'Gourmet Haven', percentage: 38, amount: 1725 },
-    { label: 'Culinary Delights', percentage: 31, amount: 5365 },
-    { label: 'Taste Buds Bistro', percentage: 23, amount: 1224 },
-    { label: 'Savory Spot', percentage: 21, amount: 9714 },
-    { label: 'Epicurean Eats', percentage: 19, amount: 7018 },
-    { label: 'Flavor Town', percentage: 16, amount: 254 },
-    { label: 'Dine Divine', percentage: 10, amount: 8956 },
-    { label: 'Remaining sources', percentage: 29, amount: 18956 },
-  ];
+    {label: 'Gourmet Haven', percentage: 38, amount: 1725},
+    {label: 'Culinary Delights', percentage: 31, amount: 5365},
+    {label: 'Taste Buds Bistro', percentage: 23, amount: 1224},
+    {label: 'Savory Spot', percentage: 21, amount: 9714},
+    {label: 'Epicurean Eats', percentage: 19, amount: 7018},
+    {label: 'Flavor Town', percentage: 16, amount: 254},
+    {label: 'Dine Divine', percentage: 10, amount: 8956},
+    {label: 'Remaining sources', percentage: 29, amount: 18956},
+  ]
 
   const defaultMoneyOutItems: BreakdownItem[] = moneyOutItems || [
-    { label: 'Legal', percentage: 38, amount: 12500 },
-    { label: 'Government Services', percentage: 31, amount: 9345 },
-    { label: 'Electronics', percentage: 23, amount: 6789 },
-    { label: 'Ground Transportation', percentage: 21, amount: 13678 },
-    { label: 'Charity', percentage: 19, amount: 14234 },
-    { label: 'Insurance', percentage: 16, amount: 11890 },
-    { label: 'Other', percentage: 10, amount: 7123 },
-    { label: 'Remaining categories', percentage: 29, amount: 10456 },
-  ];
+    {label: 'Legal', percentage: 38, amount: 12500},
+    {label: 'Government Services', percentage: 31, amount: 9345},
+    {label: 'Electronics', percentage: 23, amount: 6789},
+    {label: 'Ground Transportation', percentage: 21, amount: 13678},
+    {label: 'Charity', percentage: 19, amount: 14234},
+    {label: 'Insurance', percentage: 16, amount: 11890},
+    {label: 'Other', percentage: 10, amount: 7123},
+    {label: 'Remaining categories', percentage: 29, amount: 10456},
+  ]
 
   return (
-    <div className="flex gap-6 items-stretch" style={{ paddingTop: '32px' }}>
+    <div className="flex gap-6 items-stretch" style={{paddingTop: '32px'}}>
       <BreakdownModule
         title="Money In"
         totalAmount={moneyInTotal}
@@ -215,10 +264,10 @@ const InsightsBreakdown: React.FC<InsightsBreakdownProps> = ({
         totalAmount={moneyOutTotal}
         tabs={['Category', 'GL Code', 'Recipient']}
         items={defaultMoneyOutItems}
-        isNegative={true}
+        isNegative
       />
     </div>
-  );
-};
+  )
+}
 
-export default InsightsBreakdown;
+export default InsightsBreakdown

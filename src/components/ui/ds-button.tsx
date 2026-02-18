@@ -1,14 +1,14 @@
-import * as React from "react"
-import { Slot } from "@radix-ui/react-slot"
-import { cn } from "@/lib/utils"
+import {cn} from '@/lib/utils'
+import {Slot} from '@radix-ui/react-slot'
+import * as React from 'react'
 
 /**
  * DSButton - Design System Button Component
- * 
+ *
  * Sizes:
  * - small: 32px height, for everyday actions
  * - large: 40px height, for CTAs and main actions
- * 
+ *
  * Variants:
  * - primary: Blue filled button for main actions
  * - secondary: Gray filled button for secondary actions
@@ -17,9 +17,9 @@ import { cn } from "@/lib/utils"
  * - floating: White raised button with shadow for overlay contexts
  */
 
-export interface DSButtonProps extends React.ComponentProps<"button"> {
-  variant?: "primary" | "secondary" | "tertiary" | "destructive" | "floating"
-  size?: "small" | "large"
+export interface DSButtonProps extends React.ComponentProps<'button'> {
+  variant?: 'primary' | 'secondary' | 'tertiary' | 'destructive' | 'floating'
+  size?: 'small' | 'large'
   asChild?: boolean
   leadingIcon?: React.ReactNode
   trailingIcon?: React.ReactNode
@@ -29,8 +29,8 @@ export interface DSButtonProps extends React.ComponentProps<"button"> {
 
 function DSButton({
   className,
-  variant = "primary",
-  size = "small",
+  variant = 'primary',
+  size = 'small',
   asChild = false,
   leadingIcon,
   trailingIcon,
@@ -40,39 +40,39 @@ function DSButton({
   disabled,
   ...props
 }: DSButtonProps) {
-  const Comp = asChild ? Slot : "button"
+  const Comp = asChild ? Slot : 'button'
 
   // Get variant class
   const variantClass = `ds-button-${variant}`
-  
+
   // Get size class
   const sizeClass = `ds-button-${size}`
 
   // Padding based on size and icon position
   const getPaddingStyle = (): React.CSSProperties => {
     if (iconOnly) return {}
-    
-    const isSmall = size === "small"
-    
+
+    const isSmall = size === 'small'
+
     if (leadingIcon && trailingIcon) {
-      return { paddingLeft: isSmall ? 12 : 28, paddingRight: isSmall ? 12 : 28 }
+      return {paddingLeft: isSmall ? 12 : 28, paddingRight: isSmall ? 12 : 28}
     }
     if (leadingIcon) {
-      return { paddingLeft: isSmall ? 12 : 28, paddingRight: isSmall ? 16 : 32 }
+      return {paddingLeft: isSmall ? 12 : 28, paddingRight: isSmall ? 16 : 32}
     }
     if (trailingIcon) {
-      return { paddingLeft: isSmall ? 16 : 32, paddingRight: isSmall ? 12 : 28 }
+      return {paddingLeft: isSmall ? 16 : 32, paddingRight: isSmall ? 12 : 28}
     }
     // Text only
-    return { paddingLeft: isSmall ? 16 : 32, paddingRight: isSmall ? 16 : 32 }
+    return {paddingLeft: isSmall ? 16 : 32, paddingRight: isSmall ? 16 : 32}
   }
 
   // Icon-only dimensions
   const iconOnlyStyle: React.CSSProperties = iconOnly
-    ? { 
-        width: size === "small" ? 32 : 40, 
-        height: size === "small" ? 32 : 40,
-        padding: 0 
+    ? {
+        width: size === 'small' ? 32 : 40,
+        height: size === 'small' ? 32 : 40,
+        padding: 0,
       }
     : {}
 
@@ -85,13 +85,13 @@ function DSButton({
       data-size={size}
       disabled={isDisabled}
       className={cn(
-        "ds-button",
+        'ds-button',
         variantClass,
         sizeClass,
-        (leadingIcon || trailingIcon) && !iconOnly && "gap-2",
-        className
+        (leadingIcon || trailingIcon) && !iconOnly && 'gap-2',
+        className,
       )}
-      style={{ ...getPaddingStyle(), ...iconOnlyStyle }}
+      style={{...getPaddingStyle(), ...iconOnlyStyle}}
       {...props}
     >
       {loading ? (
@@ -99,27 +99,33 @@ function DSButton({
       ) : (
         <>
           {leadingIcon && (
-            <span className={cn(
-              "flex items-center justify-center shrink-0",
-              variant === "destructive" && "ds-button-icon"
-            )}>
+            <span
+              className={cn(
+                'flex items-center justify-center shrink-0',
+                variant === 'destructive' && 'ds-button-icon',
+              )}
+            >
               {leadingIcon}
             </span>
           )}
           {trailingIcon && (
-            <span className={cn(
-              "flex items-center justify-center shrink-0",
-              variant === "destructive" && "ds-button-icon"
-            )}>
+            <span
+              className={cn(
+                'flex items-center justify-center shrink-0',
+                variant === 'destructive' && 'ds-button-icon',
+              )}
+            >
               {trailingIcon}
             </span>
           )}
           {!iconOnly && children}
           {iconOnly && !leadingIcon && !trailingIcon && children && (
-            <span className={cn(
-              "flex items-center justify-center shrink-0",
-              variant === "destructive" && "ds-button-icon"
-            )}>
+            <span
+              className={cn(
+                'flex items-center justify-center shrink-0',
+                variant === 'destructive' && 'ds-button-icon',
+              )}
+            >
               {children}
             </span>
           )}
@@ -130,37 +136,38 @@ function DSButton({
 }
 
 // Loading dots component
-function LoadingDots({ 
-  size, 
-  variant 
-}: { 
-  size?: "small" | "large" | null
-  variant?: "primary" | "secondary" | "tertiary" | "destructive" | "floating" | null
+function LoadingDots({
+  size,
+  variant,
+}: {
+  size?: 'small' | 'large' | null
+  variant?: 'primary' | 'secondary' | 'tertiary' | 'destructive' | 'floating' | null
 }) {
-  const dotColorClass = variant === "primary" 
-    ? "ds-button-loading-dot-primary" 
-    : variant === "destructive"
-    ? "ds-button-loading-dot-destructive"
-    : "ds-button-loading-dot-default"
-  
-  const dotSize = size === "small" ? 4 : 6
-  
+  const dotColorClass =
+    variant === 'primary'
+      ? 'ds-button-loading-dot-primary'
+      : variant === 'destructive'
+        ? 'ds-button-loading-dot-destructive'
+        : 'ds-button-loading-dot-default'
+
+  const dotSize = size === 'small' ? 4 : 6
+
   return (
     <span className="flex items-center gap-1">
-      <span 
-        className={cn("ds-button-loading-dot", dotColorClass)} 
-        style={{ width: dotSize, height: dotSize }}
+      <span
+        className={cn('ds-button-loading-dot', dotColorClass)}
+        style={{width: dotSize, height: dotSize}}
       />
-      <span 
-        className={cn("ds-button-loading-dot", dotColorClass)} 
-        style={{ width: dotSize, height: dotSize, animationDelay: "150ms" }}
+      <span
+        className={cn('ds-button-loading-dot', dotColorClass)}
+        style={{width: dotSize, height: dotSize, animationDelay: '150ms'}}
       />
-      <span 
-        className={cn("ds-button-loading-dot", dotColorClass)} 
-        style={{ width: dotSize, height: dotSize, animationDelay: "300ms" }}
+      <span
+        className={cn('ds-button-loading-dot', dotColorClass)}
+        style={{width: dotSize, height: dotSize, animationDelay: '300ms'}}
       />
     </span>
   )
 }
 
-export { DSButton }
+export {DSButton}
