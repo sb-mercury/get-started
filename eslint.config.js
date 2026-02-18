@@ -20,7 +20,7 @@ const noTailwindPlugin = {
 }
 
 export default defineConfig([
-  globalIgnores(['dist', 'src/icons/fontawesome-pro']),
+  globalIgnores(['dist', 'src/icons']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [

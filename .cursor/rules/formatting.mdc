@@ -53,7 +53,6 @@ import {Button} from './Button'
 
 - **Use curly braces** for all control flow — `if (x) { return }` not `if (x) return`
 - **Strict equality** — `===` not `==` (except for null checks)
-- **No `console.log`** — use `console.error`, `console.info`, or `console.warn`
 - **Self-closing JSX** — `<Icon />` not `<Icon></Icon>`
 - **No unnecessary curly braces in JSX** — `className="foo"` not `className={"foo"}`
 - **Explicit boolean JSX props** — `disabled={false}` not omitting, `disabled` not `disabled={true}`

@@ -1,6 +1,5 @@
 export default {
   ignorePath: './.prettierignore',
-  ignoreFiles: ['src/icons/fontawesome-pro/**'],
   rules: {
     'custom-property-no-missing-var-function': true,
     'function-disallowed-list': [
