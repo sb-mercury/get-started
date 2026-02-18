@@ -1,0 +1,67 @@
+---
+description: Code formatting conventions enforced by Prettier and ESLint
+globs: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.mjs", "**/*.css"]
+alwaysApply: true
+---
+
+# Code Formatting
+
+This project uses Prettier + ESLint + Stylelint with a pre-commit hook (husky + lint-staged) that auto-formats staged files. Match these conventions so generated code doesn't produce unnecessary diffs.
+
+## Prettier Rules
+
+- **No semicolons** — `const x = 1` not `const x = 1;`
+- **Single quotes** — `'hello'` not `"hello"`
+- **Print width: 85** — wrap lines at 85 characters
+- **No bracket spacing** — `{a, b}` not `{ a, b }`
+- **Avoid arrow parens** — `x => x` not `(x) => x` (parens only when required)
+- **No trailing commas in single-line, trailing commas in multi-line** (prettier default)
+- **Double quotes in JSX** — `<div className="foo">` not `<div className='foo'>`
+
+### Import Order (auto-sorted by prettier)
+
+Imports are automatically sorted into this order:
+
+```ts
+// 1. Built-in Node modules
+import path from 'path'
+
+// 2. Third-party modules
+import React from 'react'
+
+// 3. Aliased imports (~)
+import {something} from '~/utils'
+
+// 4. Relative imports (not index, not CSS)
+import {helper} from './helper'
+
+// 5. Current index
+import {main} from '.'
+
+// 6. CSS imports (always last)
+import './styles.css'
+```
+
+Type imports must be separate from value imports:
+
+```ts
+import type {ButtonProps} from './types'
+import {Button} from './Button'
+```
+
+## ESLint Rules
+
+- **Use curly braces** for all control flow — `if (x) { return }` not `if (x) return`
+- **Strict equality** — `===` not `==` (except for null checks)
+- **No `console.log`** — use `console.error`, `console.info`, or `console.warn`
+- **Self-closing JSX** — `<Icon />` not `<Icon></Icon>`
+- **No unnecessary curly braces in JSX** — `className="foo"` not `className={"foo"}`
+- **Explicit boolean JSX props** — `disabled={false}` not omitting, `disabled` not `disabled={true}`
+- **Prefix unused vars with `_`** — `const [_first, second] = arr`
+- **Use `type` keyword for type-only imports** — `import type {Foo} from './types'`
+
+## CSS (Stylelint)
+
+- Always use `var()` for custom properties
+- No deprecated `color-mod()` — use `color-mix()` instead
+- Nested selectors must start with `&`

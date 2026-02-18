@@ -94,6 +94,7 @@ See the complete [Designer Guide](docs/DESIGNER_GUIDE.md) for:
 ### What You Can Safely Edit
 
 ✅ **Safe to modify:**
+
 - `src/components/core/*` - Custom components
 - `src/data/*.json` - Mock data
 - `src/index.css` - Design tokens (colors, fonts, spacing)
@@ -101,6 +102,7 @@ See the complete [Designer Guide](docs/DESIGNER_GUIDE.md) for:
 - `src/pages/*` - Page layouts
 
 ❌ **Avoid editing:**
+
 - `src/components/ui/*` - Auto-generated shadcn/ui components
 - `node_modules/` - External dependencies
 - Config files
@@ -147,8 +149,13 @@ npm run dev          # Start dev server (localhost:5173)
 npm run build        # Build for production
 npm run preview      # Preview production build
 
-# Linting
+# Code quality
+npm run fix          # Fix everything (format + lint + stylelint)
+npm run format       # Format all files with Prettier
+npm run format:check # Check formatting without writing
 npm run lint         # Run ESLint
+npm run lint:fix     # Run ESLint with auto-fix
+npm run lint:css     # Run Stylelint on CSS files
 
 # Component Tracking
 npm run track-usage  # Update component usage data (requires ripgrep)
@@ -203,6 +210,7 @@ npm run test:visual:ui
 ```
 
 This opens an interactive UI where you can:
+
 - See all test results at a glance
 - Compare baseline vs current screenshots
 - View pixel-level diffs highlighted
@@ -210,22 +218,23 @@ This opens an interactive UI where you can:
 
 ### What Gets Tested
 
-| Component | Variants |
-|-----------|----------|
-| DSButton | Small, Large, All |
-| DSTextInput | Default states |
-| DSCombobox | All variants |
-| DSCheckbox | All states |
-| DSRadioGroup | All variants |
-| DSTable | Default, Interactive |
-| GroupedTable | Default |
-| Badge | All types |
-| FilterMenu | Default |
-| And more... | |
+| Component    | Variants             |
+| ------------ | -------------------- |
+| DSButton     | Small, Large, All    |
+| DSTextInput  | Default states       |
+| DSCombobox   | All variants         |
+| DSCheckbox   | All states           |
+| DSRadioGroup | All variants         |
+| DSTable      | Default, Interactive |
+| GroupedTable | Default              |
+| Badge        | All types            |
+| FilterMenu   | Default              |
+| And more...  |                      |
 
 ### Screenshot Storage
 
 Baseline screenshots are stored in:
+
 ```
 src/tests/visual/*.visual.spec.ts-snapshots/
 ```
@@ -275,6 +284,7 @@ This script uses `ripgrep` to scan the codebase and update usage information.
 If you see `Vite requires Node.js version 20.19+ or 22.12+`:
 
 **Mac:**
+
 ```bash
 # Using nvm (recommended)
 nvm install 22
@@ -328,6 +338,7 @@ MIT
 ---
 
 **Need Help?**
+
 - Check the [Designer Guide](docs/DESIGNER_GUIDE.md)
 - Post in #design-eng-help on Slack
 - Create a GitHub Issue
