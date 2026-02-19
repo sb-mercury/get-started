@@ -257,7 +257,7 @@ export function DSCheckboxDefaultDemo() {
   return (
     <div
       className="flex flex-col gap-6 p-6 rounded-md border"
-      style={{borderColor: 'var(--color-border-emphasized)'}}
+      style={{borderColor: 'var(--ds-border-emphasized)'}}
     >
       {/* Checkbox Only Row */}
       <div className="flex flex-col gap-3">
@@ -300,7 +300,7 @@ export function DSCheckboxCheckboxOnlyDemo() {
   return (
     <div
       className="flex items-center gap-8 p-4 bg-white rounded-md border"
-      style={{borderColor: 'var(--color-border-default)'}}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSCheckbox
         labelStyle="none"
@@ -318,7 +318,7 @@ export function DSCheckboxCheckboxOnlyCheckedDemo() {
   return (
     <div
       className="flex items-center gap-8 p-4 bg-white rounded-md border"
-      style={{borderColor: 'var(--color-border-default)'}}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSCheckbox labelStyle="none" checked />
       <span className="text-body-sm">Static checked state</span>
@@ -331,7 +331,7 @@ export function DSCheckboxSimpleLabelDemo() {
   return (
     <div
       className="p-4 bg-white rounded-md border"
-      style={{borderColor: 'var(--color-border-default)'}}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSCheckbox
         labelStyle="simple"
@@ -347,7 +347,7 @@ export function DSCheckboxSimpleLabelCheckedDemo() {
   return (
     <div
       className="p-4 bg-white rounded-md border"
-      style={{borderColor: 'var(--color-border-default)'}}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSCheckbox labelStyle="simple" label="Notifications enabled" checked />
     </div>
@@ -359,7 +359,7 @@ export function DSCheckboxSublabelDemo() {
   return (
     <div
       className="p-4 bg-white rounded-md border"
-      style={{borderColor: 'var(--color-border-default)'}}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSCheckbox
         labelStyle="sublabel"
@@ -376,7 +376,7 @@ export function DSCheckboxSublabelCheckedDemo() {
   return (
     <div
       className="p-4 bg-white rounded-md border"
-      style={{borderColor: 'var(--color-border-default)'}}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSCheckbox
         labelStyle="sublabel"
@@ -392,7 +392,7 @@ export function DSCheckboxIndeterminateDemo() {
   return (
     <div
       className="flex flex-col gap-4 p-4 bg-white rounded-md border"
-      style={{borderColor: 'var(--color-border-default)'}}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <div className="flex items-center gap-4">
         <DSCheckbox labelStyle="simple" label="Select all" indeterminate />
@@ -411,7 +411,7 @@ export function DSCheckboxDisabledDemo() {
   return (
     <div
       className="flex flex-col gap-4 p-4 bg-white rounded-md border"
-      style={{borderColor: 'var(--color-border-default)'}}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <div className="flex items-center gap-8">
         <DSCheckbox labelStyle="none" disabled />
@@ -450,7 +450,7 @@ export function DSRadioGroupDefaultDemo() {
   return (
     <div
       className="flex flex-col gap-6 p-6 rounded-md border"
-      style={{borderColor: 'var(--color-border-emphasized)'}}
+      style={{borderColor: 'var(--ds-border-emphasized)'}}
     >
       {/* Simple Row */}
       <div className="flex flex-col gap-3">
@@ -476,7 +476,7 @@ export function DSRadioGroupSimpleDemo() {
   return (
     <div
       className="p-4 bg-white rounded-md border"
-      style={{borderColor: 'var(--color-border-default)'}}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSRadioGroup
         label="Label"
@@ -494,7 +494,7 @@ export function DSRadioGroupSimpleDescriptionDemo() {
   return (
     <div
       className="p-4 bg-white rounded-md border"
-      style={{borderColor: 'var(--color-border-default)'}}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSRadioGroup
         label="Direction"
@@ -512,7 +512,7 @@ export function DSRadioGroupBlockDemo() {
   return (
     <div
       className="p-4 bg-white rounded-md border"
-      style={{borderColor: 'var(--color-border-default)'}}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSRadioGroup
         label="Label"
@@ -530,7 +530,7 @@ export function DSRadioGroupBlockDescriptionDemo() {
   return (
     <div
       className="p-4 bg-white rounded-md border"
-      style={{borderColor: 'var(--color-border-default)'}}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSRadioGroup
         label="Direction"
@@ -548,7 +548,7 @@ export function DSRadioGroupHorizontalDemo() {
   return (
     <div
       className="p-4 bg-white rounded-md border"
-      style={{borderColor: 'var(--color-border-default)'}}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSRadioGroup
         label="Select one"
@@ -567,7 +567,7 @@ export function DSRadioGroupErrorDemo() {
   return (
     <div
       className="p-4 bg-white rounded-md border"
-      style={{borderColor: 'var(--color-border-default)'}}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSRadioGroup
         label="Select one (required)"
@@ -585,7 +585,7 @@ export function DSRadioGroupDisabledDemo() {
   return (
     <div
       className="flex flex-col gap-4 p-4 bg-white rounded-md border"
-      style={{borderColor: 'var(--color-border-default)'}}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSRadioGroup
         label="Disabled radio group"

@@ -196,7 +196,7 @@ export function DSTableFullWidthWithPanelDemo() {
       <span
         className={cn('text-title-main font-display tabular-nums whitespace-nowrap')}
         style={{
-          color: isPositive ? 'var(--color-success)' : 'var(--ds-text-title)',
+          color: isPositive ? 'var(--ds-green-magic-600)' : 'var(--ds-text-title)',
         }}
       >
         <span>{prefix}$</span>
@@ -342,7 +342,7 @@ export function DSTableCenteredWithPanelDemo() {
       <span
         className={cn('text-title-main font-display tabular-nums whitespace-nowrap')}
         style={{
-          color: isPositive ? 'var(--color-success)' : 'var(--ds-text-title)',
+          color: isPositive ? 'var(--ds-green-magic-600)' : 'var(--ds-text-title)',
         }}
       >
         <span>{prefix}$</span>
@@ -465,7 +465,7 @@ function MoneyAmountHeadline({amount}: {amount: number}) {
     <span
       className={cn('text-title-main font-display tabular-nums whitespace-nowrap')}
       style={{
-        color: isPositive ? 'var(--color-success)' : 'var(--ds-text-title)',
+        color: isPositive ? 'var(--ds-green-magic-600)' : 'var(--ds-text-title)',
       }}
     >
       <span>{prefix}$</span>

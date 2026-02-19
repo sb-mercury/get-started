@@ -62,7 +62,7 @@ export function FilterMenuDefaultDemo() {
   return (
     <div
       className="border rounded-md p-4 bg-white"
-      style={{borderColor: 'var(--color-border-default)', minHeight: 400}}
+      style={{borderColor: 'var(--ds-border-default)', minHeight: 400}}
     >
       <FilterMenuButton
         values={values}
@@ -80,7 +80,7 @@ export function FilterMenuWithDateFilterDemo() {
   return (
     <div
       className="border rounded-md p-4 bg-white"
-      style={{borderColor: 'var(--color-border-default)', minHeight: 400}}
+      style={{borderColor: 'var(--ds-border-default)', minHeight: 400}}
     >
       <FilterMenuButton
         values={values}
@@ -101,7 +101,7 @@ export function FilterMenuWithAmountFilterDemo() {
   return (
     <div
       className="border rounded-md p-4 bg-white"
-      style={{borderColor: 'var(--color-border-default)', minHeight: 400}}
+      style={{borderColor: 'var(--ds-border-default)', minHeight: 400}}
     >
       <FilterMenuButton
         values={values}
@@ -124,7 +124,7 @@ export function FilterMenuWithCategoriesFilterDemo() {
   return (
     <div
       className="border rounded-md p-4 bg-white"
-      style={{borderColor: 'var(--color-border-default)', minHeight: 400}}
+      style={{borderColor: 'var(--ds-border-default)', minHeight: 400}}
     >
       <FilterMenuButton
         values={values}
