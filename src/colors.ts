@@ -1,29 +1,29 @@
 /**
  * Foundational Color System
- * 
+ *
  * This file contains all foundational colors extracted from Figma.
  * Colors are organized by family (Neutral, Purple, Beige, Blue, Red, Orange, Green)
  * and series (Magic, Base, Alpha).
- * 
+ *
  * Use these foundational colors to create semantic colors for your application.
  */
 
 export const colors = {
   neutral: {
     magic: {
-      200: '#d6d9ef',
-      300: '#c2c5de',
-      400: '#afb2ce',
+      200: '#dcdfe0',
+      300: '#c8cad4',
+      400: '#b4b7c8',
       600: '#707393',
-      700: '#5c5f7b',
+      700: '#5b5e79',
       800: '#4a4c64',
       alpha: {
         400: {
-          alpha1: '#afb2ce14',
-          alpha2: '#afb2ce1f',
-          alpha3: '#afb2ce33',
-          alpha4: '#afb2ce47',
-          alpha5: '#afb2ce5c',
+          alpha1: '#b4b7c814',
+          alpha2: '#b4b7c81f',
+          alpha3: '#b4b7c833',
+          alpha4: '#b4b7c847',
+          alpha5: '#b4b7c85c',
         },
         600: {
           alpha1: '#70739305',
@@ -53,19 +53,19 @@ export const colors = {
   },
   purple: {
     magic: {
-      200: '#cdddff',
-      300: '#b4c9f8',
-      400: '#9cb4e8',
+      200: '#c1c9fa',
+      300: '#a7b6f8',
+      400: '#8da4f5',
       600: '#5266eb',
-      700: '#4354c8',
+      700: '#465bd1',
       800: '#3442a6',
       alpha: {
         400: {
-          alpha1: '#9cb4e814',
-          alpha2: '#9cb4e81f',
-          alpha3: '#9cb4e833',
-          alpha4: '#9cb4e847',
-          alpha5: '#9cb4e85c',
+          alpha1: '#8da4f514',
+          alpha2: '#8da4f51f',
+          alpha3: '#8da4f533',
+          alpha4: '#8da4f547',
+          alpha5: '#8da4f55c',
         },
         600: {
           alpha1: '#5266eb05',
@@ -145,29 +145,30 @@ export const colors = {
       800: '#075462',
       alpha: {
         400: {
-          alpha1: '#76bdff14',
-          alpha2: '#76bdff1f',
-          alpha3: '#76bdff33',
-          alpha4: '#76bdff47',
-          alpha5: '#76bdff5c',
+          alpha1: '#77becf14',
+          alpha2: '#77becf1f',
+          alpha3: '#77becf33',
+          alpha4: '#77becf47',
+          alpha5: '#77becf5c',
         },
         600: {
-          alpha1: '#0078b905',
-          alpha2: '#0078b90f',
-          alpha3: '#0078b91a',
-          alpha4: '#0078b929',
-          alpha5: '#0078b938',
+          alpha1: '#007f9505',
+          alpha2: '#007f950f',
+          alpha3: '#007f951a',
+          alpha4: '#007f9529',
+          alpha5: '#007f9538',
         },
       },
     },
     base: {
       0: '#ffffff',
-      50: '#f8fcfd',
-      150: '#e4f0f5',
-      200: '#d1e1e8',
-      300: '#b0c9d3',
-      400: '#84a4b1',
-      500: '#547886',
+      50: '#fafdfd',
+      100: '#f0f9fa',
+      150: '#e0f3f4',
+      200: '#cce8ea',
+      300: '#a4cfd1',
+      400: '#79a4ae',
+      500: '#4f7a8b',
       600: '#335c6b',
       700: '#183d4a',
       800: '#0f2d37',
@@ -302,7 +303,7 @@ export const colors = {
       1000: '#0c0f0e',
     },
   },
-} as const;
+} as const
 
 /**
  * Helper function to get a color value
@@ -311,39 +312,51 @@ export const colors = {
 export function getColor(
   family: keyof typeof colors,
   series: 'magic' | 'base',
-  shade: number | string
+  shade: number | string,
 ): string {
-  const colorFamily = colors[family];
+  const colorFamily = colors[family]
   if (!colorFamily) {
-    throw new Error(`Color family "${family}" not found`);
+    throw new Error(`Color family "${family}" not found`)
   }
 
-  const colorSeries = colorFamily[series];
+  const colorSeries = colorFamily[series]
   if (!colorSeries) {
-    throw new Error(`Color series "${series}" not found in ${family}`);
+    throw new Error(`Color series "${series}" not found in ${family}`)
   }
 
   if (series === 'magic' && shade === 'alpha') {
-    return (colorSeries as { alpha: unknown }).alpha as string;
+    return (colorSeries as {alpha: unknown}).alpha as string
   }
 
-  const colorValue = (colorSeries as any)[shade];
+  const colorValue = (colorSeries as Record<string, string>)[shade]
   if (!colorValue) {
-    throw new Error(`Shade "${shade}" not found in ${family}.${series}`);
+    throw new Error(`Shade "${shade}" not found in ${family}.${series}`)
   }
 
-  return colorValue;
+  return colorValue
 }
 
 /**
  * Type-safe color accessor
  */
-export type ColorFamily = keyof typeof colors;
-export type ColorSeries = 'magic' | 'base';
-export type NeutralShade = keyof typeof colors.neutral.base | keyof typeof colors.neutral.magic;
-export type PurpleShade = keyof typeof colors.purple.base | keyof typeof colors.purple.magic;
-export type BeigeShade = keyof typeof colors.beige.base | keyof typeof colors.beige.magic;
-export type BlueShade = keyof typeof colors.blue.base | keyof typeof colors.blue.magic;
-export type RedShade = keyof typeof colors.red.base | keyof typeof colors.red.magic;
-export type OrangeShade = keyof typeof colors.orange.base | keyof typeof colors.orange.magic;
-export type GreenShade = keyof typeof colors.green.base | keyof typeof colors.green.magic;
+export type ColorFamily = keyof typeof colors
+export type ColorSeries = 'magic' | 'base'
+export type NeutralShade =
+  | keyof typeof colors.neutral.base
+  | keyof typeof colors.neutral.magic
+export type PurpleShade =
+  | keyof typeof colors.purple.base
+  | keyof typeof colors.purple.magic
+export type BeigeShade =
+  | keyof typeof colors.beige.base
+  | keyof typeof colors.beige.magic
+export type BlueShade =
+  | keyof typeof colors.blue.base
+  | keyof typeof colors.blue.magic
+export type RedShade = keyof typeof colors.red.base | keyof typeof colors.red.magic
+export type OrangeShade =
+  | keyof typeof colors.orange.base
+  | keyof typeof colors.orange.magic
+export type GreenShade =
+  | keyof typeof colors.green.base
+  | keyof typeof colors.green.magic

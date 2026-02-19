@@ -4,11 +4,11 @@ import { Icon } from '@/components/ui/icon';
 import { faChartColumn, faChevronDown, faChartLine } from '@/icons';
 
 interface ToggleSwitchProps {
-  checked: boolean;
-  onChange: (checked: boolean) => void;
+  checked: boolean
+  onChange: (checked: boolean) => void
 }
 
-function ToggleSwitch({ checked, onChange }: ToggleSwitchProps) {
+function ToggleSwitch({checked, onChange}: ToggleSwitchProps) {
   return (
     <button
       type="button"
@@ -42,30 +42,35 @@ function ToggleSwitch({ checked, onChange }: ToggleSwitchProps) {
         }}
       />
     </button>
-  );
+  )
 }
 
 interface ChartOptionsDropdownProps {
-  className?: string;
+  className?: string
 }
 
-const ChartOptionsDropdown: React.FC<ChartOptionsDropdownProps> = ({ className = '' }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  
-  const chartOptions = useAppStore((s) => s.chartOptions);
-  const setChartOptions = useAppStore((s) => s.setChartOptions);
+const ChartOptionsDropdown: React.FC<ChartOptionsDropdownProps> = ({
+  className = '',
+}) => {
+  const [isOpen, setIsOpen] = useState(false)
+  const dropdownRef = useRef<HTMLDivElement>(null)
+
+  const chartOptions = useAppStore(s => s.chartOptions)
+  const setChartOptions = useAppStore(s => s.setChartOptions)
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false)
       }
-    };
+    }
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
 
   return (
     <div ref={dropdownRef} className={`relative ${className}`}>
@@ -82,30 +87,34 @@ const ChartOptionsDropdown: React.FC<ChartOptionsDropdownProps> = ({ className =
           transition: 'background-color 0.15s',
           cursor: 'pointer',
         }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.backgroundColor = 'rgba(112, 115, 147, 0.05)';
+        onMouseEnter={e => {
+          e.currentTarget.style.backgroundColor = 'rgba(112, 115, 147, 0.05)'
         }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.backgroundColor = '#fbfcfd';
+        onMouseLeave={e => {
+          e.currentTarget.style.backgroundColor = '#fbfcfd'
         }}
         aria-haspopup="true"
         aria-expanded={isOpen}
         aria-label="Chart options"
       >
-        <Icon icon={faChartColumn} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
-        <Icon 
-          icon={faChevronDown} 
-          size="small" 
-          style={{ 
+        <Icon
+          icon={faChartColumn}
+          size="small"
+          style={{color: 'var(--ds-icon-secondary)'}}
+        />
+        <Icon
+          icon={faChevronDown}
+          size="small"
+          style={{
             color: 'var(--ds-icon-secondary)',
             transition: 'transform 0.15s',
             transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-          }} 
+          }}
         />
       </button>
 
       {isOpen && (
-        <div 
+        <div
           style={{
             position: 'absolute',
             right: 0,
@@ -115,10 +124,11 @@ const ChartOptionsDropdown: React.FC<ChartOptionsDropdownProps> = ({ className =
             borderRadius: '8px',
             padding: '4px',
             zIndex: 50,
-            boxShadow: '0px 14px 20px 0px rgba(4, 4, 52, 0.02), 0px 8px 12px 0px rgba(14, 14, 45, 0.08), 0px 0px 1px 0px rgba(175, 178, 206, 0.9), 0px 1px 4px 0px rgba(183, 187, 219, 0.14)',
+            boxShadow:
+              '0px 14px 20px 0px rgba(4, 4, 52, 0.02), 0px 8px 12px 0px rgba(14, 14, 45, 0.08), 0px 0px 1px 0px rgba(175, 178, 206, 0.9), 0px 1px 4px 0px rgba(183, 187, 219, 0.14)',
           }}
         >
-          <div 
+          <div
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -130,26 +140,38 @@ const ChartOptionsDropdown: React.FC<ChartOptionsDropdownProps> = ({ className =
               borderRadius: '4px',
               transition: 'background-color 0.15s',
             }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = 'rgba(112, 115, 147, 0.06)';
+            onMouseEnter={e => {
+              e.currentTarget.style.backgroundColor = 'rgba(112, 115, 147, 0.06)'
             }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = 'transparent';
+            onMouseLeave={e => {
+              e.currentTarget.style.backgroundColor = 'transparent'
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Icon icon={faChartLine} size="small" style={{ color: 'var(--ds-icon-default)' }} />
-              <span style={{ fontSize: '15px', color: '#363644', lineHeight: '24px', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>
+            <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
+              <Icon
+                icon={faChartLine}
+                size="small"
+                style={{color: 'var(--ds-icon-default)'}}
+              />
+              <span
+                style={{
+                  fontSize: '15px',
+                  color: '#363644',
+                  lineHeight: '24px',
+                  fontFamily: 'var(--ds-font-family-text)',
+                  whiteSpace: 'nowrap',
+                }}
+              >
                 Show cashflow line
               </span>
             </div>
             <ToggleSwitch
               checked={chartOptions.showCashflowLine}
-              onChange={(checked) => setChartOptions({ showCashflowLine: checked })}
+              onChange={checked => setChartOptions({showCashflowLine: checked})}
             />
           </div>
 
-          <div 
+          <div
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -161,28 +183,40 @@ const ChartOptionsDropdown: React.FC<ChartOptionsDropdownProps> = ({ className =
               borderRadius: '4px',
               transition: 'background-color 0.15s',
             }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = 'rgba(112, 115, 147, 0.06)';
+            onMouseEnter={e => {
+              e.currentTarget.style.backgroundColor = 'rgba(112, 115, 147, 0.06)'
             }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = 'transparent';
+            onMouseLeave={e => {
+              e.currentTarget.style.backgroundColor = 'transparent'
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Icon icon={faChartColumn} size="small" style={{ color: 'var(--ds-icon-default)' }} />
-              <span style={{ fontSize: '15px', color: '#363644', lineHeight: '24px', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>
+            <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
+              <Icon
+                icon={faChartColumn}
+                size="small"
+                style={{color: 'var(--ds-icon-default)'}}
+              />
+              <span
+                style={{
+                  fontSize: '15px',
+                  color: '#363644',
+                  lineHeight: '24px',
+                  fontFamily: 'var(--ds-font-family-text)',
+                  whiteSpace: 'nowrap',
+                }}
+              >
                 Show bars
               </span>
             </div>
             <ToggleSwitch
               checked={chartOptions.showBars}
-              onChange={(checked) => setChartOptions({ showBars: checked })}
+              onChange={checked => setChartOptions({showBars: checked})}
             />
           </div>
         </div>
       )}
     </div>
-  );
-};
+  )
+}
 
-export default ChartOptionsDropdown;
+export default ChartOptionsDropdown

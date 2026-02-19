@@ -1,13 +1,16 @@
-"use client"
+'use client'
 
-import * as React from "react"
-import { cn } from "@/lib/utils"
+import {cn} from '@/lib/utils'
+import * as React from 'react'
 
 // ============================================================================
 // Types
 // ============================================================================
 
-export interface DSTextInputProps extends Omit<React.ComponentProps<"input">, "prefix"> {
+export interface DSTextInputProps extends Omit<
+  React.ComponentProps<'input'>,
+  'prefix'
+> {
   /** Label text displayed above the input */
   label?: string
   /** Prefix content (text or icon) shown before the input */
@@ -30,11 +33,11 @@ export interface DSTextInputProps extends Omit<React.ComponentProps<"input">, "p
 // Icon Components
 // ============================================================================
 
-function WarningIcon({ className }: { className?: string }) {
+function WarningIcon({className}: {className?: string}) {
   return (
     <svg
-      className={cn("shrink-0", className)}
-      style={{ width: 11, height: 11 }}
+      className={cn('shrink-0', className)}
+      style={{width: 11, height: 11}}
       viewBox="0 0 11 11"
       fill="currentColor"
       xmlns="http://www.w3.org/2000/svg"
@@ -65,7 +68,7 @@ const DSTextInput = React.forwardRef<HTMLInputElement, DSTextInputProps>(
       onBlur,
       ...props
     },
-    ref
+    ref,
   ) => {
     const [isFocused, setIsFocused] = React.useState(false)
 
@@ -82,20 +85,20 @@ const DSTextInput = React.forwardRef<HTMLInputElement, DSTextInputProps>(
     }
 
     return (
-      <div 
+      <div
         className={cn(
-          "ds-text-input-container",
-          disabled && "disabled",
-          containerClassName
+          'ds-text-input-container',
+          disabled && 'disabled',
+          containerClassName,
         )}
       >
         {label && (
-          <label 
+          <label
             className={cn(
-              "ds-text-input-label",
-              isFocused && !hasError && "focused",
-              hasError && "error",
-              disabled && "disabled"
+              'ds-text-input-label',
+              isFocused && !hasError && 'focused',
+              hasError && 'error',
+              disabled && 'disabled',
             )}
           >
             {label}
@@ -103,52 +106,39 @@ const DSTextInput = React.forwardRef<HTMLInputElement, DSTextInputProps>(
         )}
         <div
           className={cn(
-            "ds-text-input-wrapper",
-            isFocused && !hasError && "focused",
-            hasError && "error",
-            disabled && "disabled",
-            wrapperClassName
+            'ds-text-input-wrapper',
+            isFocused && !hasError && 'focused',
+            hasError && 'error',
+            disabled && 'disabled',
+            wrapperClassName,
           )}
         >
-          {prefix && (
-            <span className="ds-text-input-affix">
-              {prefix}
-            </span>
-          )}
+          {prefix && <span className="ds-text-input-affix">{prefix}</span>}
           <input
             ref={ref}
             disabled={disabled}
-            className={cn("ds-text-input-field", className)}
+            className={cn('ds-text-input-field', className)}
             onFocus={handleFocus}
             onBlur={handleBlur}
             {...props}
           />
-          {suffix && (
-            <span className="ds-text-input-affix">
-              {suffix}
-            </span>
-          )}
+          {suffix && <span className="ds-text-input-affix">{suffix}</span>}
         </div>
         {(helpText || errorMessage) && (
-          <span
-            className={cn(
-              "ds-text-input-help",
-              hasError && "error"
-            )}
-          >
+          <span className={cn('ds-text-input-help', hasError && 'error')}>
             {hasError && <WarningIcon />}
             {errorMessage || helpText}
           </span>
         )}
       </div>
     )
-  }
+  },
 )
 
-DSTextInput.displayName = "DSTextInput"
+DSTextInput.displayName = 'DSTextInput'
 
 // ============================================================================
 // Exports
 // ============================================================================
 
-export { DSTextInput }
+export {DSTextInput}

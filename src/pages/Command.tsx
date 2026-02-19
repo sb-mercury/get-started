@@ -1,16 +1,16 @@
-import { useState, useRef } from 'react';
-import { Icon } from '@/components/ui/icon';
-import { DSButton } from '@/components/ui/ds-button';
-import { faPlus, faMicrophone, faArrowUp } from '@/icons';
+import {DSButton} from '@/components/ui/ds-button'
+import {Icon} from '@/components/ui/icon'
+import {faArrowUp, faMicrophone, faPlus} from '@/icons'
+import {useRef, useState} from 'react'
 
 export function Command() {
-  const [inputValue, setInputValue] = useState('');
-  const [isFocused, setIsFocused] = useState(false);
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const [inputValue, setInputValue] = useState('')
+  const [isFocused, setIsFocused] = useState(false)
+  const textareaRef = useRef<HTMLTextAreaElement>(null)
 
   const handleComposerClick = () => {
-    textareaRef.current?.focus();
-  };
+    textareaRef.current?.focus()
+  }
 
   return (
     <div className="command-page">
@@ -28,7 +28,7 @@ export function Command() {
           <div
             className="absolute inset-0"
             style={{
-              backgroundImage: `radial-gradient(circle, var(--neutral-base-300) 1px, transparent 1px)`,
+              backgroundImage: `radial-gradient(circle, var(--ds-neutral-base-300) 1px, transparent 1px)`,
               backgroundSize: '20px 20px',
               opacity: 0.5,
             }}
@@ -38,7 +38,8 @@ export function Command() {
             className="absolute bottom-0 left-0 right-0"
             style={{
               height: 80,
-              background: 'linear-gradient(to top, var(--ds-bg-default) 0%, transparent 100%)',
+              background:
+                'linear-gradient(to top, var(--ds-bg-default) 0%, transparent 100%)',
             }}
           />
           {/* Top fade overlay */}
@@ -46,14 +47,15 @@ export function Command() {
             className="absolute top-0 left-0 right-0"
             style={{
               height: 120,
-              background: 'linear-gradient(to bottom, var(--ds-bg-default) 0%, transparent 100%)',
+              background:
+                'linear-gradient(to bottom, var(--ds-bg-default) 0%, transparent 100%)',
             }}
           />
         </div>
 
         {/* Centered Composer */}
         <div className="command-composer-wrapper">
-          <div 
+          <div
             className={`command-composer ${isFocused ? 'focused' : ''}`}
             onClick={handleComposerClick}
           >
@@ -64,7 +66,7 @@ export function Command() {
                 className="command-composer-textarea text-body"
                 placeholder="What would you like to do today?"
                 value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
+                onChange={e => setInputValue(e.target.value)}
                 onFocus={() => setIsFocused(true)}
                 onBlur={() => setIsFocused(false)}
                 rows={1}
@@ -75,24 +77,13 @@ export function Command() {
             <div className="command-composer-actions">
               {/* Left side - attachment and microphone icons */}
               <div className="flex items-center gap-1">
-                <DSButton
-                  variant="tertiary"
-                  size="large"
-                  iconOnly
-                >
-                  <Icon
-                    icon={faPlus}
-                    style={{ color: 'var(--ds-icon-secondary)' }}
-                  />
+                <DSButton variant="tertiary" size="large" iconOnly>
+                  <Icon icon={faPlus} style={{color: 'var(--ds-icon-secondary)'}} />
                 </DSButton>
-                <DSButton
-                  variant="tertiary"
-                  size="large"
-                  iconOnly
-                >
+                <DSButton variant="tertiary" size="large" iconOnly>
                   <Icon
                     icon={faMicrophone}
-                    style={{ color: 'var(--ds-icon-secondary)' }}
+                    style={{color: 'var(--ds-icon-secondary)'}}
                   />
                 </DSButton>
               </div>
@@ -107,7 +98,7 @@ export function Command() {
                 <Icon
                   icon={faArrowUp}
                   size="small"
-                  style={{ color: 'var(--ds-icon-on-primary)' }}
+                  style={{color: 'var(--ds-icon-on-primary)'}}
                 />
               </DSButton>
             </div>
@@ -115,5 +106,5 @@ export function Command() {
         </div>
       </div>
     </div>
-  );
+  )
 }

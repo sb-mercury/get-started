@@ -6,7 +6,7 @@ import { Icon } from '@/components/ui/icon';
 import { faBars, faXmark } from '@/icons';
 
 interface LayoutProps {
-  children: ReactNode;
+  children: ReactNode
 }
 
 export function Layout({ children }: LayoutProps) {
@@ -45,5 +45,5 @@ export function Layout({ children }: LayoutProps) {
         <main className="flex-1">{children}</main>
       </div>
     </div>
-  );
+  )
 }

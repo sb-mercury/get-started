@@ -1,107 +1,112 @@
-import { useState } from 'react';
-import { DSTextInput } from '@/components/ui/ds-text-input';
-import { DSCombobox } from '@/components/ui/ds-combobox';
-import { DSCheckbox } from '@/components/ui/ds-checkbox';
-import { DSRadioGroup } from '@/components/ui/ds-radio-group';
-import { comboboxDemoOptions, categoryDemoOptions, radioOptions, radioOptionsWithDescription } from '../sample-data';
+import {DSCheckbox} from '@/components/ui/ds-checkbox'
+import {DSCombobox} from '@/components/ui/ds-combobox'
+import {DSRadioGroup} from '@/components/ui/ds-radio-group'
+import {DSTextInput} from '@/components/ui/ds-text-input'
+import {useState} from 'react'
+import {
+  categoryDemoOptions,
+  comboboxDemoOptions,
+  radioOptions,
+  radioOptionsWithDescription,
+} from '../sample-data'
 
 // ============================================================================
 // DSTextInput Demo Components
 // ============================================================================
 
 export function DSTextInputDefaultDemo() {
-  const [value, setValue] = useState('');
+  const [value, setValue] = useState('')
   return (
-    <div style={{ width: 256 }}>
+    <div style={{width: 256}}>
       <DSTextInput
         label="Label"
         placeholder="Placeholder"
         value={value}
-        onChange={(e) => setValue(e.target.value)}
+        onChange={e => setValue(e.target.value)}
       />
     </div>
-  );
+  )
 }
 
 export function DSTextInputWithValueDemo() {
-  const [value, setValue] = useState('Hello World');
+  const [value, setValue] = useState('Hello World')
   return (
-    <div style={{ width: 256 }}>
+    <div style={{width: 256}}>
       <DSTextInput
         label="Label"
         placeholder="Placeholder"
         value={value}
-        onChange={(e) => setValue(e.target.value)}
+        onChange={e => setValue(e.target.value)}
       />
     </div>
-  );
+  )
 }
 
 export function DSTextInputWithPrefixDemo() {
-  const [value, setValue] = useState('100');
+  const [value, setValue] = useState('100')
   return (
-    <div style={{ width: 256 }}>
+    <div style={{width: 256}}>
       <DSTextInput
         label="Amount"
         placeholder="0.00"
         prefix="$"
         value={value}
-        onChange={(e) => setValue(e.target.value)}
+        onChange={e => setValue(e.target.value)}
       />
     </div>
-  );
+  )
 }
 
 export function DSTextInputWithSuffixDemo() {
-  const [value, setValue] = useState('50');
+  const [value, setValue] = useState('50')
   return (
-    <div style={{ width: 256 }}>
+    <div style={{width: 256}}>
       <DSTextInput
         label="Percentage"
         placeholder="0"
         suffix="%"
         value={value}
-        onChange={(e) => setValue(e.target.value)}
+        onChange={e => setValue(e.target.value)}
       />
     </div>
-  );
+  )
 }
 
 export function DSTextInputWithPrefixSuffixDemo() {
-  const [value, setValue] = useState('1000');
+  const [value, setValue] = useState('1000')
   return (
-    <div style={{ width: 256 }}>
+    <div style={{width: 256}}>
       <DSTextInput
         label="Price Range"
         placeholder="0.00"
         prefix="$"
         suffix="USD"
         value={value}
-        onChange={(e) => setValue(e.target.value)}
+        onChange={e => setValue(e.target.value)}
       />
     </div>
-  );
+  )
 }
 
 export function DSTextInputErrorDemo() {
-  const [value, setValue] = useState('');
+  const [value, setValue] = useState('')
   return (
-    <div style={{ width: 256 }}>
+    <div style={{width: 256}}>
       <DSTextInput
         label="Label"
         placeholder="Placeholder"
         value={value}
-        onChange={(e) => setValue(e.target.value)}
+        onChange={e => setValue(e.target.value)}
         error
         errorMessage="Error message"
       />
     </div>
-  );
+  )
 }
 
 export function DSTextInputDisabledDemo() {
   return (
-    <div style={{ width: 256 }}>
+    <div style={{width: 256}}>
       <DSTextInput
         label="Label"
         placeholder="Placeholder"
@@ -109,43 +114,43 @@ export function DSTextInputDisabledDemo() {
         disabled
       />
     </div>
-  );
+  )
 }
 
 export function DSTextInputWithHelpTextDemo() {
-  const [value, setValue] = useState('');
+  const [value, setValue] = useState('')
   return (
-    <div style={{ width: 256 }}>
+    <div style={{width: 256}}>
       <DSTextInput
         label="Email"
         placeholder="name@company.com"
         value={value}
-        onChange={(e) => setValue(e.target.value)}
+        onChange={e => setValue(e.target.value)}
         helpText="Enter your work email address"
       />
     </div>
-  );
+  )
 }
 
 export const dsTextInputVariantComponents: Record<string, React.ComponentType> = {
-  'Default': DSTextInputDefaultDemo,
+  Default: DSTextInputDefaultDemo,
   'With Value': DSTextInputWithValueDemo,
   'With Prefix': DSTextInputWithPrefixDemo,
   'With Suffix': DSTextInputWithSuffixDemo,
   'With Prefix & Suffix': DSTextInputWithPrefixSuffixDemo,
   'Error State': DSTextInputErrorDemo,
-  'Disabled': DSTextInputDisabledDemo,
+  Disabled: DSTextInputDisabledDemo,
   'With Help Text': DSTextInputWithHelpTextDemo,
-};
+}
 
 // ============================================================================
 // DSCombobox Demo Components
 // ============================================================================
 
 export function DSComboboxDefaultDemo() {
-  const [value, setValue] = useState<string>('');
+  const [value, setValue] = useState<string>('')
   return (
-    <div style={{ width: 256, minHeight: 280 }}>
+    <div style={{width: 256, minHeight: 280}}>
       <DSCombobox
         label="Label"
         placeholder="Select an option"
@@ -154,13 +159,13 @@ export function DSComboboxDefaultDemo() {
         onChange={setValue}
       />
     </div>
-  );
+  )
 }
 
 export function DSComboboxWithValueDemo() {
-  const [value, setValue] = useState<string>('software');
+  const [value, setValue] = useState<string>('software')
   return (
-    <div style={{ width: 256, minHeight: 280 }}>
+    <div style={{width: 256, minHeight: 280}}>
       <DSCombobox
         label="Category"
         placeholder="Select category"
@@ -169,13 +174,13 @@ export function DSComboboxWithValueDemo() {
         onChange={setValue}
       />
     </div>
-  );
+  )
 }
 
 export function DSComboboxClearableDemo() {
-  const [value, setValue] = useState<string>('marketing');
+  const [value, setValue] = useState<string>('marketing')
   return (
-    <div style={{ width: 256, minHeight: 280 }}>
+    <div style={{width: 256, minHeight: 280}}>
       <DSCombobox
         label="Category"
         placeholder="Select category"
@@ -185,13 +190,13 @@ export function DSComboboxClearableDemo() {
         clearable
       />
     </div>
-  );
+  )
 }
 
 export function DSComboboxErrorDemo() {
-  const [value, setValue] = useState<string>('');
+  const [value, setValue] = useState<string>('')
   return (
-    <div style={{ width: 256, minHeight: 280 }}>
+    <div style={{width: 256, minHeight: 280}}>
       <DSCombobox
         label="Label"
         placeholder="Placeholder"
@@ -202,12 +207,12 @@ export function DSComboboxErrorDemo() {
         errorMessage="Error message"
       />
     </div>
-  );
+  )
 }
 
 export function DSComboboxDisabledDemo() {
   return (
-    <div style={{ width: 256, minHeight: 280 }}>
+    <div style={{width: 256, minHeight: 280}}>
       <DSCombobox
         label="Category"
         placeholder="Select category"
@@ -216,13 +221,13 @@ export function DSComboboxDisabledDemo() {
         disabled
       />
     </div>
-  );
+  )
 }
 
 export function DSComboboxWithHelpTextDemo() {
-  const [value, setValue] = useState<string>('');
+  const [value, setValue] = useState<string>('')
   return (
-    <div style={{ width: 256, minHeight: 280 }}>
+    <div style={{width: 256, minHeight: 280}}>
       <DSCombobox
         label="Category"
         placeholder="Select category"
@@ -232,17 +237,17 @@ export function DSComboboxWithHelpTextDemo() {
         helpText="Choose the expense category"
       />
     </div>
-  );
+  )
 }
 
 export const dsComboboxVariantComponents: Record<string, React.ComponentType> = {
-  'Default': DSComboboxDefaultDemo,
+  Default: DSComboboxDefaultDemo,
   'With Value': DSComboboxWithValueDemo,
-  'Clearable': DSComboboxClearableDemo,
+  Clearable: DSComboboxClearableDemo,
   'Error State': DSComboboxErrorDemo,
-  'Disabled': DSComboboxDisabledDemo,
+  Disabled: DSComboboxDisabledDemo,
   'With Help Text': DSComboboxWithHelpTextDemo,
-};
+}
 
 // ============================================================================
 // DSCheckbox Demo Components
@@ -252,11 +257,11 @@ export function DSCheckboxDefaultDemo() {
   return (
     <div
       className="flex flex-col gap-6 p-6 rounded-md border"
-      style={{ borderColor: "var(--color-border-emphasized)" }}
+      style={{borderColor: 'var(--ds-border-emphasized)'}}
     >
       {/* Checkbox Only Row */}
       <div className="flex flex-col gap-3">
-        <h3 className="text-label-demi" style={{ color: "var(--ds-text-default)" }}>
+        <h3 className="text-label-demi" style={{color: 'var(--ds-text-default)'}}>
           Checkbox Only
         </h3>
         <div className="flex items-center gap-8">
@@ -267,7 +272,7 @@ export function DSCheckboxDefaultDemo() {
 
       {/* Simple Label Row */}
       <div className="flex flex-col gap-3">
-        <h3 className="text-label-demi" style={{ color: "var(--ds-text-default)" }}>
+        <h3 className="text-label-demi" style={{color: 'var(--ds-text-default)'}}>
           With Simple Label
         </h3>
         <div className="flex items-center gap-8">
@@ -278,7 +283,7 @@ export function DSCheckboxDefaultDemo() {
 
       {/* Sublabel Row */}
       <div className="flex flex-col gap-3">
-        <h3 className="text-label-demi" style={{ color: "var(--ds-text-default)" }}>
+        <h3 className="text-label-demi" style={{color: 'var(--ds-text-default)'}}>
           With Sublabel
         </h3>
         <div className="flex items-center gap-8">
@@ -287,111 +292,107 @@ export function DSCheckboxDefaultDemo() {
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 export function DSCheckboxCheckboxOnlyDemo() {
-  const [checked, setChecked] = useState(false);
+  const [checked, setChecked] = useState(false)
   return (
     <div
       className="flex items-center gap-8 p-4 bg-white rounded-md border"
-      style={{ borderColor: "var(--color-border-default)" }}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
-      <DSCheckbox 
-        labelStyle="none" 
-        checked={checked} 
-        onChange={(e) => setChecked(e.target.checked)} 
+      <DSCheckbox
+        labelStyle="none"
+        checked={checked}
+        onChange={e => setChecked(e.target.checked)}
       />
       <span className="text-body-sm">
         Click the checkbox: {checked ? 'Checked' : 'Unchecked'}
       </span>
     </div>
-  );
+  )
 }
 
 export function DSCheckboxCheckboxOnlyCheckedDemo() {
   return (
     <div
       className="flex items-center gap-8 p-4 bg-white rounded-md border"
-      style={{ borderColor: "var(--color-border-default)" }}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSCheckbox labelStyle="none" checked />
       <span className="text-body-sm">Static checked state</span>
     </div>
-  );
+  )
 }
 
 export function DSCheckboxSimpleLabelDemo() {
-  const [checked, setChecked] = useState(false);
+  const [checked, setChecked] = useState(false)
   return (
     <div
       className="p-4 bg-white rounded-md border"
-      style={{ borderColor: "var(--color-border-default)" }}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
-      <DSCheckbox 
-        labelStyle="simple" 
+      <DSCheckbox
+        labelStyle="simple"
         label="Remember my preferences"
         checked={checked}
-        onChange={(e) => setChecked(e.target.checked)}
+        onChange={e => setChecked(e.target.checked)}
       />
     </div>
-  );
+  )
 }
 
 export function DSCheckboxSimpleLabelCheckedDemo() {
   return (
     <div
       className="p-4 bg-white rounded-md border"
-      style={{ borderColor: "var(--color-border-default)" }}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
-      <DSCheckbox 
-        labelStyle="simple" 
-        label="Notifications enabled"
-        checked
-      />
+      <DSCheckbox labelStyle="simple" label="Notifications enabled" checked />
     </div>
-  );
+  )
 }
 
 export function DSCheckboxSublabelDemo() {
-  const [checked, setChecked] = useState(false);
+  const [checked, setChecked] = useState(false)
   return (
     <div
       className="p-4 bg-white rounded-md border"
-      style={{ borderColor: "var(--color-border-default)" }}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
-      <DSCheckbox 
-        labelStyle="sublabel" 
+      <DSCheckbox
+        labelStyle="sublabel"
         label="Email notifications"
         sublabel="Receive updates about your account activity"
         checked={checked}
-        onChange={(e) => setChecked(e.target.checked)}
+        onChange={e => setChecked(e.target.checked)}
       />
     </div>
-  );
+  )
 }
 
 export function DSCheckboxSublabelCheckedDemo() {
   return (
     <div
       className="p-4 bg-white rounded-md border"
-      style={{ borderColor: "var(--color-border-default)" }}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
-      <DSCheckbox 
-        labelStyle="sublabel" 
+      <DSCheckbox
+        labelStyle="sublabel"
         label="Marketing communications"
         sublabel="Get tips, product updates, and inspiration"
         checked
       />
     </div>
-  );
+  )
 }
 
 export function DSCheckboxIndeterminateDemo() {
   return (
     <div
       className="flex flex-col gap-4 p-4 bg-white rounded-md border"
-      style={{ borderColor: "var(--color-border-default)" }}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <div className="flex items-center gap-4">
         <DSCheckbox labelStyle="simple" label="Select all" indeterminate />
@@ -403,14 +404,14 @@ export function DSCheckboxIndeterminateDemo() {
         <DSCheckbox labelStyle="simple" label="Item 3" />
       </div>
     </div>
-  );
+  )
 }
 
 export function DSCheckboxDisabledDemo() {
   return (
     <div
       className="flex flex-col gap-4 p-4 bg-white rounded-md border"
-      style={{ borderColor: "var(--color-border-default)" }}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <div className="flex items-center gap-8">
         <DSCheckbox labelStyle="none" disabled />
@@ -420,14 +421,14 @@ export function DSCheckboxDisabledDemo() {
         <DSCheckbox labelStyle="simple" label="Disabled unchecked" disabled />
         <DSCheckbox labelStyle="simple" label="Disabled checked" checked disabled />
       </div>
-      <DSCheckbox 
-        labelStyle="sublabel" 
-        label="Disabled with sublabel" 
+      <DSCheckbox
+        labelStyle="sublabel"
+        label="Disabled with sublabel"
         sublabel="This option is not available"
-        disabled 
+        disabled
       />
     </div>
-  );
+  )
 }
 
 export const dsCheckboxVariantComponents: Record<string, React.ComponentType> = {
@@ -437,9 +438,9 @@ export const dsCheckboxVariantComponents: Record<string, React.ComponentType> = 
   'With Simple Label (Checked)': DSCheckboxSimpleLabelCheckedDemo,
   'With Sublabel': DSCheckboxSublabelDemo,
   'With Sublabel (Checked)': DSCheckboxSublabelCheckedDemo,
-  'Indeterminate': DSCheckboxIndeterminateDemo,
+  Indeterminate: DSCheckboxIndeterminateDemo,
   'Disabled States': DSCheckboxDisabledDemo,
-};
+}
 
 // ============================================================================
 // DSRadioGroup Demo Components
@@ -449,11 +450,11 @@ export function DSRadioGroupDefaultDemo() {
   return (
     <div
       className="flex flex-col gap-6 p-6 rounded-md border"
-      style={{ borderColor: "var(--color-border-emphasized)" }}
+      style={{borderColor: 'var(--ds-border-emphasized)'}}
     >
       {/* Simple Row */}
       <div className="flex flex-col gap-3">
-        <h3 className="text-label-demi" style={{ color: "var(--ds-text-default)" }}>
+        <h3 className="text-label-demi" style={{color: 'var(--ds-text-default)'}}>
           Simple Variant
         </h3>
         <DSRadioGroupSimpleDemo />
@@ -461,21 +462,21 @@ export function DSRadioGroupDefaultDemo() {
 
       {/* Block Row */}
       <div className="flex flex-col gap-3">
-        <h3 className="text-label-demi" style={{ color: "var(--ds-text-default)" }}>
+        <h3 className="text-label-demi" style={{color: 'var(--ds-text-default)'}}>
           Block Variant
         </h3>
         <DSRadioGroupBlockDemo />
       </div>
     </div>
-  );
+  )
 }
 
 export function DSRadioGroupSimpleDemo() {
-  const [value, setValue] = useState<string>('option1');
+  const [value, setValue] = useState<string>('option1')
   return (
     <div
       className="p-4 bg-white rounded-md border"
-      style={{ borderColor: "var(--color-border-default)" }}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSRadioGroup
         label="Label"
@@ -485,15 +486,15 @@ export function DSRadioGroupSimpleDemo() {
         variant="simple"
       />
     </div>
-  );
+  )
 }
 
 export function DSRadioGroupSimpleDescriptionDemo() {
-  const [value, setValue] = useState<string>('any');
+  const [value, setValue] = useState<string>('any')
   return (
     <div
       className="p-4 bg-white rounded-md border"
-      style={{ borderColor: "var(--color-border-default)" }}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSRadioGroup
         label="Direction"
@@ -503,15 +504,15 @@ export function DSRadioGroupSimpleDescriptionDemo() {
         variant="simple"
       />
     </div>
-  );
+  )
 }
 
 export function DSRadioGroupBlockDemo() {
-  const [value, setValue] = useState<string>('option1');
+  const [value, setValue] = useState<string>('option1')
   return (
     <div
       className="p-4 bg-white rounded-md border"
-      style={{ borderColor: "var(--color-border-default)" }}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSRadioGroup
         label="Label"
@@ -521,15 +522,15 @@ export function DSRadioGroupBlockDemo() {
         variant="block"
       />
     </div>
-  );
+  )
 }
 
 export function DSRadioGroupBlockDescriptionDemo() {
-  const [value, setValue] = useState<string>('any');
+  const [value, setValue] = useState<string>('any')
   return (
     <div
       className="p-4 bg-white rounded-md border"
-      style={{ borderColor: "var(--color-border-default)" }}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSRadioGroup
         label="Direction"
@@ -539,15 +540,15 @@ export function DSRadioGroupBlockDescriptionDemo() {
         variant="block"
       />
     </div>
-  );
+  )
 }
 
 export function DSRadioGroupHorizontalDemo() {
-  const [value, setValue] = useState<string>('option1');
+  const [value, setValue] = useState<string>('option1')
   return (
     <div
       className="p-4 bg-white rounded-md border"
-      style={{ borderColor: "var(--color-border-default)" }}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSRadioGroup
         label="Select one"
@@ -558,15 +559,15 @@ export function DSRadioGroupHorizontalDemo() {
         orientation="horizontal"
       />
     </div>
-  );
+  )
 }
 
 export function DSRadioGroupErrorDemo() {
-  const [value, setValue] = useState<string>('');
+  const [value, setValue] = useState<string>('')
   return (
     <div
       className="p-4 bg-white rounded-md border"
-      style={{ borderColor: "var(--color-border-default)" }}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSRadioGroup
         label="Select one (required)"
@@ -577,14 +578,14 @@ export function DSRadioGroupErrorDemo() {
         error
       />
     </div>
-  );
+  )
 }
 
 export function DSRadioGroupDisabledDemo() {
   return (
     <div
       className="flex flex-col gap-4 p-4 bg-white rounded-md border"
-      style={{ borderColor: "var(--color-border-default)" }}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSRadioGroup
         label="Disabled radio group"
@@ -594,15 +595,15 @@ export function DSRadioGroupDisabledDemo() {
         disabled
       />
     </div>
-  );
+  )
 }
 
 export const dsRadioGroupVariantComponents: Record<string, React.ComponentType> = {
   'Simple (Default)': DSRadioGroupSimpleDemo,
   'Simple with Description': DSRadioGroupSimpleDescriptionDemo,
-  'Block': DSRadioGroupBlockDemo,
+  Block: DSRadioGroupBlockDemo,
   'Block with Description': DSRadioGroupBlockDescriptionDemo,
-  'Horizontal': DSRadioGroupHorizontalDemo,
+  Horizontal: DSRadioGroupHorizontalDemo,
   'Error State': DSRadioGroupErrorDemo,
-  'Disabled': DSRadioGroupDisabledDemo,
-};
+  Disabled: DSRadioGroupDisabledDemo,
+}

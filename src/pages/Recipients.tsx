@@ -183,7 +183,7 @@ export function Recipients() {
         </div>
       ),
     },
-  ];
+  ]
 
   return (
     <div className="relative h-full overflow-x-hidden">
@@ -258,5 +258,5 @@ export function Recipients() {
         </div>
       </div>
     </div>
-  );
+  )
 }

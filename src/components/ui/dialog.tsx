@@ -3,11 +3,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { Icon } from "@/components/ui/icon"
 import { faXmark } from "@/icons"
 
-import { cn } from "@/lib/utils"
-
-function Dialog({
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Root>) {
+function Dialog({...props}: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
 }
 
@@ -36,7 +32,7 @@ function DialogOverlay({
   return (
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
-      className={cn("ds-dialog-overlay", className)}
+      className={cn('ds-dialog-overlay', className)}
       {...props}
     />
   )
@@ -55,7 +51,7 @@ function DialogContent({
       <DialogOverlay />
       <DialogPrimitive.Content
         data-slot="dialog-content"
-        className={cn("ds-dialog-content", className)}
+        className={cn('ds-dialog-content', className)}
         {...props}
       >
         {children}
@@ -73,21 +69,21 @@ function DialogContent({
   )
 }
 
-function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
+function DialogHeader({className, ...props}: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="dialog-header"
-      className={cn("ds-dialog-header", className)}
+      className={cn('ds-dialog-header', className)}
       {...props}
     />
   )
 }
 
-function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
+function DialogFooter({className, ...props}: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="dialog-footer"
-      className={cn("ds-dialog-footer", className)}
+      className={cn('ds-dialog-footer', className)}
       {...props}
     />
   )
@@ -100,7 +96,7 @@ function DialogTitle({
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("ds-dialog-title text-title-secondary", className)}
+      className={cn('ds-dialog-title text-title-secondary', className)}
       {...props}
     />
   )
@@ -113,7 +109,7 @@ function DialogDescription({
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn("ds-dialog-description text-body-sm", className)}
+      className={cn('ds-dialog-description text-body-sm', className)}
       {...props}
     />
   )

@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card'
 
 interface RadiusSampleProps {
   name: string;
@@ -22,7 +22,7 @@ function RadiusSample({ name, value, utilityClass, cssVar, description }: Radius
       >
         <span className="text-[var(--neutral-base-600)] text-tiny">{value}</span>
       </div>
-      
+
       {/* Details */}
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-3 mb-2">
@@ -31,20 +31,24 @@ function RadiusSample({ name, value, utilityClass, cssVar, description }: Radius
             {utilityClass}
           </code>
         </div>
-        <p className="text-body text-[var(--neutral-base-600)] mb-3">{description}</p>
+        <p className="text-body text-[var(--ds-neutral-base-600)] mb-3">
+          {description}
+        </p>
         <div className="flex flex-wrap gap-4 text-tiny">
           <div>
-            <span className="text-[var(--neutral-base-500)]">CSS Variable:</span>{' '}
-            <code className="font-mono text-[var(--neutral-base-700)]">{cssVar}</code>
+            <span className="text-[var(--ds-neutral-base-500)]">CSS Variable:</span>{' '}
+            <code className="font-mono text-[var(--ds-neutral-base-700)]">
+              {cssVar}
+            </code>
           </div>
           <div>
-            <span className="text-[var(--neutral-base-500)]">Value:</span>{' '}
-            <code className="font-mono text-[var(--neutral-base-700)]">{value}</code>
+            <span className="text-[var(--ds-neutral-base-500)]">Value:</span>{' '}
+            <code className="font-mono text-[var(--ds-neutral-base-700)]">{value}</code>
           </div>
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 function UtilityClassReference() {
@@ -94,7 +98,7 @@ function UtilityClassReference() {
         </div>
       </CardContent>
     </Card>
-  );
+  )
 }
 
 export function BorderRadiusGallery() {
@@ -104,38 +108,43 @@ export function BorderRadiusGallery() {
       value: '4px',
       utilityClass: 'rounded-sm',
       cssVar: '--radius-sm',
-      description: 'For compact elements like checkboxes, small badges, and inline tags',
+      description:
+        'For compact elements like checkboxes, small badges, and inline tags',
     },
     {
       name: 'Medium',
       value: '8px',
       utilityClass: 'rounded-md',
       cssVar: '--radius-md',
-      description: 'DEFAULT — Most UI elements: buttons, inputs, cards, dropdowns, modals',
+      description:
+        'DEFAULT — Most UI elements: buttons, inputs, cards, dropdowns, modals',
     },
     {
       name: 'Large',
       value: '12px',
       utilityClass: 'rounded-lg',
       cssVar: '--radius-lg',
-      description: 'Large containers only when specifically needed: large modal dialogs, feature cards',
+      description:
+        'Large containers only when specifically needed: large modal dialogs, feature cards',
     },
     {
       name: 'Round',
       value: '9999px',
       utilityClass: 'rounded-full',
       cssVar: '--radius-full',
-      description: 'Circular elements: avatars, round icon buttons, pills, status indicators',
+      description:
+        'Circular elements: avatars, round icon buttons, pills, status indicators',
     },
-  ];
+  ]
 
   return (
     <div className="ds-page-stack-loose">
       {/* Header */}
       <div>
         <h1 className="text-title-hero mb-2">Border Radius</h1>
-        <p className="text-body-lg text-[var(--neutral-base-600)]">
-          A 4-tier border radius system for visual consistency. All border radius values should use one of these 4 defined values.
+        <p className="text-body-lg text-[var(--ds-neutral-base-600)]">
+          A 4-tier border radius system for visual consistency. All border radius
+          values should use one of these 4 defined values.
         </p>
       </div>
 
@@ -155,7 +164,7 @@ export function BorderRadiusGallery() {
       </section>
 
       {/* Usage Guidelines */}
-      <Card className="bg-[var(--color-bg-secondary)]">
+      <Card className="bg-[var(--ds-neutral-base-100)]">
         <CardHeader>
           <CardTitle className="text-title-secondary">Usage Guidelines</CardTitle>
         </CardHeader>
@@ -163,43 +172,104 @@ export function BorderRadiusGallery() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Do's */}
             <div>
-              <h3 className="text-label-demi text-[var(--green-magic-600)] mb-3 flex items-center gap-2">
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+              <h3 className="text-label-demi text-[var(--ds-green-magic-600)] mb-3 flex items-center gap-2">
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M5 13l4 4L19 7"
+                  />
                 </svg>
                 Do
               </h3>
-              <ul className="space-y-2 text-body text-[var(--neutral-base-600)]">
-                <li>• Use <code className="bg-[var(--color-bg-tertiary)] px-1 rounded">rounded-md</code> as your default choice</li>
-                <li>• Use <code className="bg-[var(--color-bg-tertiary)] px-1 rounded">rounded-full</code> for all circular elements</li>
-                <li>• Use <code className="bg-[var(--color-bg-tertiary)] px-1 rounded">rounded-sm</code> for compact inline elements</li>
+              <ul className="space-y-2 text-body text-[var(--ds-neutral-base-600)]">
+                <li>
+                  • Use{' '}
+                  <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded">
+                    rounded-md
+                  </code>{' '}
+                  as your default choice
+                </li>
+                <li>
+                  • Use{' '}
+                  <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded">
+                    rounded-full
+                  </code>{' '}
+                  for all circular elements
+                </li>
+                <li>
+                  • Use{' '}
+                  <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded">
+                    rounded-sm
+                  </code>{' '}
+                  for compact inline elements
+                </li>
                 <li>• Keep consistent radii on similar components</li>
               </ul>
             </div>
 
             {/* Don'ts */}
             <div>
-              <h3 className="text-label-demi text-[var(--red-magic-600)] mb-3 flex items-center gap-2">
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              <h3 className="text-label-demi text-[var(--ds-red-magic-600)] mb-3 flex items-center gap-2">
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
                 </svg>
                 Don't
               </h3>
-              <ul className="space-y-2 text-body text-[var(--neutral-base-600)]">
-                <li>• Don't use arbitrary values like <code className="bg-[var(--color-bg-tertiary)] px-1 rounded">rounded-[10px]</code></li>
-                <li>• Don't use <code className="bg-[var(--color-bg-tertiary)] px-1 rounded">rounded-xl</code> or <code className="bg-[var(--color-bg-tertiary)] px-1 rounded">rounded-2xl</code> — use <code className="bg-[var(--color-bg-tertiary)] px-1 rounded">rounded-lg</code> instead</li>
+              <ul className="space-y-2 text-body text-[var(--ds-neutral-base-600)]">
+                <li>
+                  • Don't use arbitrary values like{' '}
+                  <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded">
+                    rounded-[10px]
+                  </code>
+                </li>
+                <li>
+                  • Don't use{' '}
+                  <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded">
+                    rounded-xl
+                  </code>{' '}
+                  or{' '}
+                  <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded">
+                    rounded-2xl
+                  </code>{' '}
+                  — use{' '}
+                  <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded">
+                    rounded-lg
+                  </code>{' '}
+                  instead
+                </li>
                 <li>• Don't mix different radii on similar components</li>
               </ul>
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[var(--color-border)]">
+          <div className="pt-4 border-t border-[var(--ds-border-default)]">
             <h3 className="text-label-demi mb-2">CSS Variables</h3>
-            <p className="text-body text-[var(--neutral-base-600)] mb-3">
-              All border radius values are available as CSS variables in <code className="bg-[var(--color-bg-tertiary)] px-1 rounded">src/index.css</code>:
+            <p className="text-body text-[var(--ds-neutral-base-600)] mb-3">
+              All border radius values are available as CSS variables in{' '}
+              <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded">
+                src/index.css
+              </code>
+              :
             </p>
-            <pre className="bg-[var(--neutral-base-900)] text-[var(--neutral-base-200)] p-4 rounded-lg text-body-sm font-mono overflow-x-auto">
-{`--radius-sm: 4px;     /* Small */
+            <pre className="bg-[var(--ds-neutral-base-900)] text-[var(--ds-neutral-base-200)] p-4 rounded-lg text-body-sm font-mono overflow-x-auto">
+              {`--radius-sm: 4px;     /* Small */
 --radius-md: 8px;     /* Medium - DEFAULT */
 --radius-lg: 12px;    /* Large */
 --radius-full: 9999px; /* Round */
@@ -211,5 +281,5 @@ export function BorderRadiusGallery() {
         </CardContent>
       </Card>
     </div>
-  );
+  )
 }

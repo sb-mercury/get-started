@@ -6,8 +6,8 @@ import { Icon } from '@/components/ui/icon';
 import { faSquare, faLayerGroup, faPalette, faFont, faGrip } from '@/icons';
 
 export function DesignSystemOverview() {
-  const uiComponents = componentRegistry.filter(c => c.category === 'ui');
-  const coreComponents = componentRegistry.filter(c => c.category === 'core');
+  const uiComponents = componentRegistry.filter(c => c.category === 'ui')
+  const coreComponents = componentRegistry.filter(c => c.category === 'core')
 
   return (
     <div className="ds-page-stack">
@@ -15,8 +15,8 @@ export function DesignSystemOverview() {
       <div className="border-b border-border pb-8">
         <h1 className="text-title-main mb-4">Design System</h1>
         <p className="text-body-lg text-muted-foreground max-w-2xl">
-          A comprehensive collection of reusable components, colors, and typography styles 
-          that ensure consistency across the Mercury Vibe application.
+          A comprehensive collection of reusable components, colors, and typography
+          styles that ensure consistency across the Mercury Vibe application.
         </p>
       </div>
 
@@ -122,14 +122,20 @@ export function DesignSystemOverview() {
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
-              {uiComponents.slice(0, 5).map((component) => (
-                <div key={component.name} className="flex items-center justify-between py-2 border-b border-border last:border-0">
+              {uiComponents.slice(0, 5).map(component => (
+                <div
+                  key={component.name}
+                  className="flex items-center justify-between py-2 border-b border-border last:border-0"
+                >
                   <span className="text-body-sm">{component.name}</span>
                   <Badge type="pearl">{component.variants.length} variants</Badge>
                 </div>
               ))}
               {uiComponents.length > 5 && (
-                <Link to="/components/list" className="text-body-sm text-primary hover:underline inline-block mt-2">
+                <Link
+                  to="/components/list"
+                  className="text-body-sm text-primary hover:underline inline-block mt-2"
+                >
                   View all {uiComponents.length} UI components →
                 </Link>
               )}
@@ -147,14 +153,20 @@ export function DesignSystemOverview() {
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
-              {coreComponents.slice(0, 5).map((component) => (
-                <div key={component.name} className="flex items-center justify-between py-2 border-b border-border last:border-0">
+              {coreComponents.slice(0, 5).map(component => (
+                <div
+                  key={component.name}
+                  className="flex items-center justify-between py-2 border-b border-border last:border-0"
+                >
                   <span className="text-body-sm">{component.name}</span>
                   <Badge type="pearl">{component.variants.length} variants</Badge>
                 </div>
               ))}
               {coreComponents.length > 5 && (
-                <Link to="/components/list" className="text-body-sm text-primary hover:underline inline-block mt-2">
+                <Link
+                  to="/components/list"
+                  className="text-body-sm text-primary hover:underline inline-block mt-2"
+                >
                   View all {coreComponents.length} core components →
                 </Link>
               )}
@@ -192,5 +204,5 @@ export function DesignSystemOverview() {
         </CardContent>
       </Card>
     </div>
-  );
+  )
 }

@@ -1,29 +1,38 @@
-"use client"
+'use client'
 
-import * as React from "react"
-import { cn } from "@/lib/utils"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { InlineCombobox, type ComboboxOption } from "@/components/ui/inline-combobox"
-import { ToggleSwitch } from "@/components/ui/toggle-switch"
-import { DSButton } from "@/components/ui/ds-button"
-import { type GroupByOption, groupByOptions as groupByOptionsFromButton } from "@/components/ui/group-by-button"
+} from '@/components/ui/dropdown-menu'
+import {DSButton} from '@/components/ui/ds-button'
+import {
+  groupByOptions as groupByOptionsFromButton,
+  type GroupByOption,
+} from '@/components/ui/group-by-button'
+import {InlineCombobox, type ComboboxOption} from '@/components/ui/inline-combobox'
+import {ToggleSwitch} from '@/components/ui/toggle-switch'
+import {cn} from '@/lib/utils'
+import * as React from 'react'
 
 // ============================================================================
 // Icons
 // ============================================================================
 
-function SlidersIcon({ className, style }: { className?: string; style?: React.CSSProperties }) {
+function SlidersIcon({
+  className,
+  style,
+}: {
+  className?: string
+  style?: React.CSSProperties
+}) {
   return (
     <svg
       style={{
-        width: "11px",
-        height: "11px",
+        width: '11px',
+        height: '11px',
         flexShrink: 0,
-        color: "var(--ds-icon-default)",
+        color: 'var(--ds-icon-default)',
         ...(style ?? {}),
       }}
       className={className}
@@ -35,14 +44,20 @@ function SlidersIcon({ className, style }: { className?: string; style?: React.C
   )
 }
 
-function LineChartIcon({ className, style }: { className?: string; style?: React.CSSProperties }) {
+function LineChartIcon({
+  className,
+  style,
+}: {
+  className?: string
+  style?: React.CSSProperties
+}) {
   return (
     <svg
       style={{
-        width: "13px",
-        height: "13px",
+        width: '13px',
+        height: '13px',
         flexShrink: 0,
-        color: "var(--ds-icon-default)",
+        color: 'var(--ds-icon-default)',
         ...(style ?? {}),
       }}
       className={className}
@@ -54,14 +69,20 @@ function LineChartIcon({ className, style }: { className?: string; style?: React
   )
 }
 
-function ColumnsIcon({ className, style }: { className?: string; style?: React.CSSProperties }) {
+function ColumnsIcon({
+  className,
+  style,
+}: {
+  className?: string
+  style?: React.CSSProperties
+}) {
   return (
     <svg
       style={{
-        width: "13px",
-        height: "13px",
+        width: '13px',
+        height: '13px',
         flexShrink: 0,
-        color: "var(--ds-icon-default)",
+        color: 'var(--ds-icon-default)',
         ...(style ?? {}),
       }}
       className={className}
@@ -73,14 +94,20 @@ function ColumnsIcon({ className, style }: { className?: string; style?: React.C
   )
 }
 
-function ClockIcon({ className, style }: { className?: string; style?: React.CSSProperties }) {
+function ClockIcon({
+  className,
+  style,
+}: {
+  className?: string
+  style?: React.CSSProperties
+}) {
   return (
     <svg
       style={{
-        width: "13px",
-        height: "13px",
+        width: '13px',
+        height: '13px',
         flexShrink: 0,
-        color: "var(--ds-icon-default)",
+        color: 'var(--ds-icon-default)',
         ...(style ?? {}),
       }}
       className={className}
@@ -92,14 +119,20 @@ function ClockIcon({ className, style }: { className?: string; style?: React.CSS
   )
 }
 
-function ChevronRightIcon({ className, style }: { className?: string; style?: React.CSSProperties }) {
+function ChevronRightIcon({
+  className,
+  style,
+}: {
+  className?: string
+  style?: React.CSSProperties
+}) {
   return (
     <svg
       style={{
-        width: "13px",
-        height: "13px",
+        width: '13px',
+        height: '13px',
         flexShrink: 0,
-        color: "var(--ds-icon-default)",
+        color: 'var(--ds-icon-default)',
         ...(style ?? {}),
       }}
       className={className}
@@ -116,10 +149,16 @@ function ChevronRightIcon({ className, style }: { className?: string; style?: Re
 // ============================================================================
 
 // GroupByOption is imported from group-by-button.tsx
-export type { GroupByOption }
-export type SortByOption = "date" | "amount" | "merchant"
-export type SortDirection = "new-to-old" | "old-to-new" | "high-to-low" | "low-to-high" | "a-to-z" | "z-to-a"
-export type TimeZone = "PST" | "EST" | "CST" | "MST" | "UTC"
+export type {GroupByOption}
+export type SortByOption = 'date' | 'amount' | 'merchant'
+export type SortDirection =
+  | 'new-to-old'
+  | 'old-to-new'
+  | 'high-to-low'
+  | 'low-to-high'
+  | 'a-to-z'
+  | 'z-to-a'
+export type TimeZone = 'PST' | 'EST' | 'CST' | 'MST' | 'UTC'
 
 export interface DisplaySettings {
   groupBy: GroupByOption
@@ -141,7 +180,7 @@ export interface DisplaySettingsMenuProps {
   /** Additional className */
   className?: string
   /** Button variant */
-  buttonVariant?: "icon" | "button"
+  buttonVariant?: 'icon' | 'button'
   /** Trigger element (for custom triggers) */
   trigger?: React.ReactNode
 }
@@ -154,24 +193,24 @@ export interface DisplaySettingsMenuProps {
 const groupByOptions = groupByOptionsFromButton
 
 const sortByOptions: ComboboxOption[] = [
-  { value: "date", label: "Date" },
-  { value: "amount", label: "Amount" },
-  { value: "merchant", label: "Merchant" },
+  {value: 'date', label: 'Date'},
+  {value: 'amount', label: 'Amount'},
+  {value: 'merchant', label: 'Merchant'},
 ]
 
 const sortDirectionOptionsForDate: ComboboxOption[] = [
-  { value: "new-to-old", label: "New to Old" },
-  { value: "old-to-new", label: "Old to New" },
+  {value: 'new-to-old', label: 'New to Old'},
+  {value: 'old-to-new', label: 'Old to New'},
 ]
 
 const sortDirectionOptionsForAmount: ComboboxOption[] = [
-  { value: "high-to-low", label: "High to Low" },
-  { value: "low-to-high", label: "Low to High" },
+  {value: 'high-to-low', label: 'High to Low'},
+  {value: 'low-to-high', label: 'Low to High'},
 ]
 
 const sortDirectionOptionsForMerchant: ComboboxOption[] = [
-  { value: "a-to-z", label: "A to Z" },
-  { value: "z-to-a", label: "Z to A" },
+  {value: 'a-to-z', label: 'A to Z'},
+  {value: 'z-to-a', label: 'Z to A'},
 ]
 
 // Time zone options reserved for future use
@@ -190,7 +229,10 @@ const sortDirectionOptionsForMerchant: ComboboxOption[] = [
 function MenuDivider() {
   return (
     <div className="flex items-center justify-center w-full px-3 py-2">
-      <div className="w-full" style={{ height: 1, backgroundColor: "var(--color-border-default)" }} />
+      <div
+        className="w-full"
+        style={{height: 1, backgroundColor: 'var(--ds-border-default)'}}
+      />
     </div>
   )
 }
@@ -207,31 +249,29 @@ interface MenuRowProps {
   className?: string
 }
 
-function MenuRow({ icon, label, rightContent, onClick, className }: MenuRowProps) {
-  const Component = onClick ? "button" : "div"
-  
+function MenuRow({icon, label, rightContent, onClick, className}: MenuRowProps) {
+  const Component = onClick ? 'button' : 'div'
+
   return (
     <Component
-      type={onClick ? "button" : undefined}
+      type={onClick ? 'button' : undefined}
       onClick={onClick}
       className={cn(
-        "ds-display-settings-menu-row flex items-center justify-between w-full px-2 py-2 rounded-md",
-        onClick && "cursor-pointer",
-        className
+        'ds-display-settings-menu-row flex items-center justify-between w-full px-2 py-2 rounded-md',
+        onClick && 'cursor-pointer',
+        className,
       )}
     >
       <div className="flex items-center gap-1">
         {icon && (
           <span
             className="flex items-center justify-center w-6 h-6"
-            style={{ color: "var(--ds-icon-secondary)" }}
+            style={{color: 'var(--ds-icon-secondary)'}}
           >
             {icon}
           </span>
         )}
-        <span className="text-body whitespace-nowrap">
-          {label}
-        </span>
+        <span className="text-body whitespace-nowrap">{label}</span>
       </div>
       {rightContent}
     </Component>
@@ -248,22 +288,22 @@ export function DisplaySettingsMenu({
   open,
   onOpenChange,
   className,
-  buttonVariant = "icon",
+  buttonVariant = 'icon',
   trigger,
 }: DisplaySettingsMenuProps) {
   const [internalOpen, setInternalOpen] = React.useState(false)
-  
+
   const isControlled = open !== undefined
   const isOpen = isControlled ? open : internalOpen
   const setIsOpen = isControlled ? onOpenChange : setInternalOpen
 
   const getSortDirectionOptions = (sortBy: SortByOption): ComboboxOption[] => {
     switch (sortBy) {
-      case "date":
+      case 'date':
         return sortDirectionOptionsForDate
-      case "amount":
+      case 'amount':
         return sortDirectionOptionsForAmount
-      case "merchant":
+      case 'merchant':
         return sortDirectionOptionsForMerchant
       default:
         return sortDirectionOptionsForDate
@@ -271,60 +311,62 @@ export function DisplaySettingsMenu({
   }
 
   const handleGroupByChange = (value: string) => {
-    onSettingsChange({ ...settings, groupBy: value as GroupByOption })
+    onSettingsChange({...settings, groupBy: value as GroupByOption})
   }
 
   const handleSortByChange = (value: string) => {
     const newSortBy = value as SortByOption
     // Reset sort direction when sort by changes
-    const defaultDirection: SortDirection = 
-      newSortBy === "date" ? "new-to-old" :
-      newSortBy === "amount" ? "high-to-low" :
-      "a-to-z"
-    onSettingsChange({ ...settings, sortBy: newSortBy, sortDirection: defaultDirection })
+    const defaultDirection: SortDirection =
+      newSortBy === 'date'
+        ? 'new-to-old'
+        : newSortBy === 'amount'
+          ? 'high-to-low'
+          : 'a-to-z'
+    onSettingsChange({
+      ...settings,
+      sortBy: newSortBy,
+      sortDirection: defaultDirection,
+    })
   }
 
   const handleSortDirectionChange = (value: string) => {
-    onSettingsChange({ ...settings, sortDirection: value as SortDirection })
+    onSettingsChange({...settings, sortDirection: value as SortDirection})
   }
 
   const handleShowGraphChange = (checked: boolean) => {
-    onSettingsChange({ ...settings, showGraph: checked })
+    onSettingsChange({...settings, showGraph: checked})
   }
 
-  const defaultTrigger = buttonVariant === "button" ? (
-    <DSButton
-      variant="tertiary"
-      size="small"
-      leadingIcon={<SlidersIcon />}
-      data-state={isOpen ? "open" : "closed"}
-    >
-      Display
-    </DSButton>
-  ) : (
-    <DSButton
-      variant="tertiary"
-      size="small"
-      iconOnly
-      data-state={isOpen ? "open" : "closed"}
-    >
-      <SlidersIcon />
-    </DSButton>
-  )
+  const defaultTrigger =
+    buttonVariant === 'button' ? (
+      <DSButton
+        variant="tertiary"
+        size="small"
+        leadingIcon={<SlidersIcon />}
+        data-state={isOpen ? 'open' : 'closed'}
+      >
+        Display
+      </DSButton>
+    ) : (
+      <DSButton
+        variant="tertiary"
+        size="small"
+        iconOnly
+        data-state={isOpen ? 'open' : 'closed'}
+      >
+        <SlidersIcon />
+      </DSButton>
+    )
 
   return (
     <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
-      <DropdownMenuTrigger asChild>
-        {trigger || defaultTrigger}
-      </DropdownMenuTrigger>
+      <DropdownMenuTrigger asChild>{trigger || defaultTrigger}</DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
         sideOffset={4}
-        style={{ width: 280, backgroundColor: "var(--ds-bg-default)", border: "none" }}
-        className={cn(
-          "p-1 rounded-md shadow-lg",
-          className
-        )}
+        style={{width: 280, backgroundColor: 'var(--ds-bg-default)', border: 'none'}}
+        className={cn('p-1 rounded-md shadow-lg', className)}
       >
         {/* Group by section */}
         <div className="px-2 pt-2 pb-0">
@@ -377,10 +419,12 @@ export function DisplaySettingsMenu({
         <MenuRow
           icon={<ColumnsIcon />}
           label="Columns"
-          rightContent={<ChevronRightIcon style={{ color: "var(--ds-icon-secondary)" }} />}
+          rightContent={
+            <ChevronRightIcon style={{color: 'var(--ds-icon-secondary)'}} />
+          }
           onClick={() => {
             // TODO: Open columns submenu
-            console.log("Open columns submenu")
+            console.log('Open columns submenu')
           }}
         />
 
@@ -389,7 +433,7 @@ export function DisplaySettingsMenu({
           <div className="flex items-center gap-1">
             <span
               className="flex items-center justify-center w-6 h-6"
-              style={{ color: "var(--ds-icon-secondary)" }}
+              style={{color: 'var(--ds-icon-secondary)'}}
             >
               <ClockIcon />
             </span>
@@ -398,7 +442,7 @@ export function DisplaySettingsMenu({
               <span className="text-label ml-2">{settings.timeZone}</span>
             </div>
           </div>
-          <ChevronRightIcon style={{ color: "var(--ds-icon-secondary)" }} />
+          <ChevronRightIcon style={{color: 'var(--ds-icon-secondary)'}} />
         </div>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -410,9 +454,9 @@ export function DisplaySettingsMenu({
 // ============================================================================
 
 export const defaultDisplaySettings: DisplaySettings = {
-  groupBy: "none",
-  sortBy: "date",
-  sortDirection: "new-to-old",
+  groupBy: 'none',
+  sortBy: 'date',
+  sortDirection: 'new-to-old',
   showGraph: true,
-  timeZone: "PST",
+  timeZone: 'PST',
 }

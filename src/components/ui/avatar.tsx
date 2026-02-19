@@ -1,7 +1,6 @@
-import * as React from "react"
-import * as AvatarPrimitive from "@radix-ui/react-avatar"
-
-import { cn } from "@/lib/utils"
+import {cn} from '@/lib/utils'
+import * as AvatarPrimitive from '@radix-ui/react-avatar'
+import * as React from 'react'
 
 function Avatar({
   className,
@@ -10,8 +9,8 @@ function Avatar({
   return (
     <AvatarPrimitive.Root
       data-slot="avatar"
-      className={cn("ds-avatar", className)}
-      style={{ width: 32, height: 32 }}
+      className={cn('ds-avatar', className)}
+      style={{width: 32, height: 32}}
       {...props}
     />
   )
@@ -24,7 +23,7 @@ function AvatarImage({
   return (
     <AvatarPrimitive.Image
       data-slot="avatar-image"
-      className={cn("ds-avatar-image", className)}
+      className={cn('ds-avatar-image', className)}
       {...props}
     />
   )
@@ -37,10 +36,10 @@ function AvatarFallback({
   return (
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
-      className={cn("ds-avatar-fallback", className)}
+      className={cn('ds-avatar-fallback', className)}
       {...props}
     />
   )
 }
 
-export { Avatar, AvatarImage, AvatarFallback }
+export {Avatar, AvatarImage, AvatarFallback}

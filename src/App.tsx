@@ -12,7 +12,7 @@ function AppLayout() {
     <Layout>
       <Outlet />
     </Layout>
-  );
+  )
 }
 
 function App() {
@@ -262,7 +262,7 @@ function App() {
         </ToastProvider>
       </UIProvider>
     </DataProvider>
-  );
+  )
 }
 
-export default App;
+export default App

@@ -1,17 +1,18 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { componentRegistry, getComponentId } from '@/lib/component-registry';
+import {Badge} from '@/components/ui/badge'
+import {Button} from '@/components/ui/button'
+import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card'
+import {componentRegistry, getComponentId} from '@/lib/component-registry'
+import {useState} from 'react'
+import {Link} from 'react-router-dom'
 
 export function ComponentGallery() {
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState('')
 
-  const filteredComponents = componentRegistry.filter(comp =>
-    comp.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    comp.description.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const filteredComponents = componentRegistry.filter(
+    comp =>
+      comp.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      comp.description.toLowerCase().includes(searchTerm.toLowerCase()),
+  )
 
   return (
     <div className="ds-page-stack">
@@ -22,11 +23,10 @@ export function ComponentGallery() {
             <h1 className="text-title-main">Component Gallery</h1>
           </div>
           <div className="flex items-center gap-2">
+            <Badge type="highlight">{filteredComponents.length} Components</Badge>
             <Badge type="highlight">
-              {filteredComponents.length} Components
-            </Badge>
-            <Badge type="highlight">
-              {filteredComponents.reduce((acc, c) => acc + c.variants.length, 0)} Variants
+              {filteredComponents.reduce((acc, c) => acc + c.variants.length, 0)}{' '}
+              Variants
             </Badge>
           </div>
         </div>
@@ -36,7 +36,7 @@ export function ComponentGallery() {
             type="text"
             placeholder="Search components..."
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={e => setSearchTerm(e.target.value)}
             className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 max-w-sm"
           />
           <Button variant="outline" onClick={() => setSearchTerm('')}>
@@ -48,7 +48,9 @@ export function ComponentGallery() {
       {/* Component List */}
       {filteredComponents.length === 0 ? (
         <Card className="p-12 text-center">
-          <p className="text-body text-muted-foreground">No components found matching "{searchTerm}"</p>
+          <p className="text-body text-muted-foreground">
+            No components found matching "{searchTerm}"
+          </p>
         </Card>
       ) : (
         <div className="grid grid-cols-3 gap-6">
@@ -61,10 +63,10 @@ export function ComponentGallery() {
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-2">
-                          <CardTitle className="text-title-secondary">{component.name}</CardTitle>
-                          <Badge type="pearl">
-                            {component.category}
-                          </Badge>
+                          <CardTitle className="text-title-secondary">
+                            {component.name}
+                          </CardTitle>
+                          <Badge type="pearl">{component.category}</Badge>
                         </div>
                         <p className="text-body-sm text-muted-foreground line-clamp-2">
                           {component.description}
@@ -74,18 +76,24 @@ export function ComponentGallery() {
                   </CardHeader>
                   <CardContent>
                     <div className="flex items-center gap-2 text-tiny text-muted-foreground">
-                      <span className="text-tiny-demi">{component.variants.length} variant{component.variants.length !== 1 ? 's' : ''}</span>
+                      <span className="text-tiny-demi">
+                        {component.variants.length} variant
+                        {component.variants.length !== 1 ? 's' : ''}
+                      </span>
                       {component.usedIn.length > 0 && (
                         <>
                           <span>•</span>
-                          <span>Used in {component.usedIn.length} file{component.usedIn.length !== 1 ? 's' : ''}</span>
+                          <span>
+                            Used in {component.usedIn.length} file
+                            {component.usedIn.length !== 1 ? 's' : ''}
+                          </span>
                         </>
                       )}
                     </div>
                   </CardContent>
                 </Card>
               </Link>
-            );
+            )
           })}
         </div>
       )}
@@ -117,5 +125,5 @@ export function ComponentGallery() {
         </CardContent>
       </Card>
     </div>
-  );
+  )
 }

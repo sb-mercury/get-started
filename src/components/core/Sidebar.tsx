@@ -1,14 +1,13 @@
-import { Link, useLocation } from 'react-router-dom';
-import { useState, useEffect, useMemo } from 'react';
-import { Badge } from '@/components/ui/badge';
+import {Badge} from '@/components/ui/badge'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { Icon } from '@/components/ui/icon';
+} from '@/components/ui/dropdown-menu'
+import {Icon} from '@/components/ui/icon'
+import {useUser} from '@/hooks/useUser'
 import {
   faHome,
   faChartLine,
@@ -23,7 +22,6 @@ import {
   faRotateRight,
   faBookOpen,
   faChevronDown,
-  faChevronUp,
   faChevronLeft,
   faChevronRight,
   faLayerGroup,
@@ -230,7 +228,7 @@ export function Sidebar() {
           </div>
         </nav>
       </aside>
-    );
+    )
   }
 
   return (
@@ -473,5 +471,5 @@ export function Sidebar() {
         </Link>
       </div>
     </aside>
-  );
+  )
 }

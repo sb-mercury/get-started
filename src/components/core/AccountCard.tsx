@@ -1,25 +1,22 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import type { Account } from '@/types';
+import {Badge} from '@/components/ui/badge'
+import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card'
+import type {Account} from '@/types'
 
 interface AccountCardProps {
-  account: Account;
-  onClick?: () => void;
+  account: Account
+  onClick?: () => void
 }
 
-export function AccountCard({ account, onClick }: AccountCardProps) {
+export function AccountCard({account, onClick}: AccountCardProps) {
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: account.currency,
-    }).format(amount);
-  };
+    }).format(amount)
+  }
 
   return (
-    <Card
-      className="ds-account-card"
-      onClick={onClick}
-    >
+    <Card className="ds-account-card" onClick={onClick}>
       <CardHeader className="flex flex-row items-center justify-between pb-2">
         <CardTitle className="text-label-demi text-muted-foreground">
           {account.name}
@@ -34,12 +31,11 @@ export function AccountCard({ account, onClick }: AccountCardProps) {
           {account.accountNumber}
         </p>
         {account.apy && (
-          <p className="text-tiny mt-2" style={{ color: "var(--color-success)" }}>
+          <p className="text-tiny mt-2" style={{color: 'var(--ds-green-magic-600)'}}>
             {account.apy}% APY
           </p>
         )}
       </CardContent>
     </Card>
-  );
+  )
 }
-

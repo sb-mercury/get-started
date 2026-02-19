@@ -12,17 +12,17 @@ import { faEnvelope, faArrowUpFromBracket, faPaperPlane, faGear, faMessage, faCi
 // ============================================================================
 
 interface Bill {
-  id: string;
-  dueDate: string;
-  status: 'overdue' | 'pending' | 'scheduled' | 'paid';
-  recipient: string;
-  recipientType: 'email' | 'upload';
-  amount: number;
-  invoiceNo: string;
-  lastUpdated: string;
+  id: string
+  dueDate: string
+  status: 'overdue' | 'pending' | 'scheduled' | 'paid'
+  recipient: string
+  recipientType: 'email' | 'upload'
+  amount: number
+  invoiceNo: string
+  lastUpdated: string
 }
 
-type TabId = 'inbox' | 'needs_approval' | 'scheduled' | 'paid';
+type TabId = 'inbox' | 'needs_approval' | 'scheduled' | 'paid'
 
 // ============================================================================
 // Mock Data
@@ -35,7 +35,7 @@ const mockBills: Bill[] = [
     status: 'overdue',
     recipient: 'Debug LLC',
     recipientType: 'email',
-    amount: 220.00,
+    amount: 220.0,
     invoiceNo: 'INV-902',
     lastUpdated: '2026-01-21',
   },
@@ -45,7 +45,7 @@ const mockBills: Bill[] = [
     status: 'overdue',
     recipient: 'Nano Tech LLC',
     recipientType: 'upload',
-    amount: 1290.00,
+    amount: 1290.0,
     invoiceNo: 'INV-001',
     lastUpdated: '2026-01-21',
   },
@@ -55,11 +55,11 @@ const mockBills: Bill[] = [
     status: 'overdue',
     recipient: 'Tax Bureau Inc',
     recipientType: 'email',
-    amount: 11600.00,
+    amount: 11600.0,
     invoiceNo: 'INV-883346',
     lastUpdated: '2026-01-21',
   },
-];
+]
 
 const tabsConfig = [
   { value: 'inbox' as const, label: 'Inbox', count: 3 },
@@ -73,35 +73,35 @@ const tabsConfig = [
 // ============================================================================
 
 function formatDueDate(dateString: string): string {
-  const date = new Date(dateString);
-  const now = new Date();
-  const currentYear = now.getFullYear();
-  const dateYear = date.getFullYear();
-  
+  const date = new Date(dateString)
+  const now = new Date()
+  const currentYear = now.getFullYear()
+  const dateYear = date.getFullYear()
+
   // If it's this year and within the same month, show just the day
   if (dateYear === currentYear && date.getMonth() === now.getMonth()) {
-    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    return date.toLocaleDateString('en-US', {month: 'short', day: 'numeric'})
   }
-  
+
   // If it's this year, show month and day
   if (dateYear === currentYear) {
-    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    return date.toLocaleDateString('en-US', {month: 'short', day: 'numeric'})
   }
-  
+
   // Otherwise show month and year
-  return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  return date.toLocaleDateString('en-US', {month: 'short', year: 'numeric'})
 }
 
 function formatLastUpdated(dateString: string): string {
-  const date = new Date(dateString);
-  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const date = new Date(dateString)
+  return date.toLocaleDateString('en-US', {month: 'short', day: 'numeric'})
 }
 
-function formatAmount(amount: number): { dollars: string; cents: string } {
-  const totalCents = Math.round(amount * 100);
-  const dollars = Math.floor(totalCents / 100).toLocaleString('en-US');
-  const cents = String(totalCents % 100).padStart(2, '0');
-  return { dollars, cents };
+function formatAmount(amount: number): {dollars: string; cents: string} {
+  const totalCents = Math.round(amount * 100)
+  const dollars = Math.floor(totalCents / 100).toLocaleString('en-US')
+  const cents = String(totalCents % 100).padStart(2, '0')
+  return {dollars, cents}
 }
 
 // ============================================================================
@@ -109,43 +109,40 @@ function formatAmount(amount: number): { dollars: string; cents: string } {
 // ============================================================================
 
 interface SummaryCardProps {
-  count: number;
-  label: string;
-  amount: number;
-  highlight?: boolean;
+  count: number
+  label: string
+  amount: number
+  highlight?: boolean
 }
 
-function SummaryCard({ count, label, amount, highlight = false }: SummaryCardProps) {
-  const { dollars, cents } = formatAmount(amount);
-  
+function SummaryCard({count, label, amount, highlight = false}: SummaryCardProps) {
+  const {dollars, cents} = formatAmount(amount)
+
   return (
     <div
       className="flex flex-col gap-1 p-4 rounded-lg"
       style={{
-        border: '1px solid var(--color-border-default)',
+        border: '1px solid var(--ds-border-default)',
         backgroundColor: 'var(--ds-bg-default)',
       }}
     >
       <span
         className="text-title-main"
-        style={{ color: highlight ? 'var(--color-warning)' : 'var(--ds-text-title)' }}
+        style={{color: highlight ? 'var(--ds-orange-magic-600)' : 'var(--ds-text-title)'}}
       >
         {count}
       </span>
-      <span
-        className="text-body"
-        style={{ color: 'var(--ds-text-secondary)' }}
-      >
+      <span className="text-body" style={{color: 'var(--ds-text-secondary)'}}>
         {label}
       </span>
       <span
         className="text-body tabular-nums"
-        style={{ color: 'var(--ds-text-tertiary)' }}
+        style={{color: 'var(--ds-text-tertiary)'}}
       >
         ${dollars}.{cents}
       </span>
     </div>
-  );
+  )
 }
 
 // ============================================================================
@@ -153,26 +150,26 @@ function SummaryCard({ count, label, amount, highlight = false }: SummaryCardPro
 // ============================================================================
 
 interface RecipientCellProps {
-  recipient: string;
-  type: 'email' | 'upload';
+  recipient: string
+  type: 'email' | 'upload'
 }
 
-function RecipientCell({ recipient, type }: RecipientCellProps) {
+function RecipientCell({recipient, type}: RecipientCellProps) {
   return (
     <div className="flex items-center gap-3">
       <div
         className="flex items-center justify-center w-8 h-8 rounded-full"
-        style={{ backgroundColor: 'var(--ds-bg-secondary)' }}
+        style={{backgroundColor: 'var(--ds-bg-secondary)'}}
       >
         <Icon
           icon={type === 'email' ? faEnvelope : faCircleUp}
           size="small"
-          style={{ color: 'var(--ds-icon-secondary)' }}
+          style={{color: 'var(--ds-icon-secondary)'}}
         />
       </div>
       <span className="text-body">{recipient}</span>
     </div>
-  );
+  )
 }
 
 // ============================================================================
@@ -180,17 +177,17 @@ function RecipientCell({ recipient, type }: RecipientCellProps) {
 // ============================================================================
 
 interface AmountCellProps {
-  amount: number;
+  amount: number
 }
 
-function AmountCell({ amount }: AmountCellProps) {
-  const { dollars, cents } = formatAmount(amount);
-  
+function AmountCell({amount}: AmountCellProps) {
+  const {dollars, cents} = formatAmount(amount)
+
   return (
     <span className="text-body tabular-nums">
-      ${dollars}.<span style={{ color: 'var(--ds-text-tertiary)' }}>{cents}</span>
+      ${dollars}.<span style={{color: 'var(--ds-text-tertiary)'}}>{cents}</span>
     </span>
-  );
+  )
 }
 
 // ============================================================================
@@ -198,30 +195,33 @@ function AmountCell({ amount }: AmountCellProps) {
 // ============================================================================
 
 export function BillPay() {
-  const [activeTab, setActiveTab] = useState<TabId>('inbox');
-  const [selectedRowKeys, setSelectedRowKeys] = useState<Set<string>>(new Set());
-  const [sortState, setSortState] = useState<{ columnId: string; direction: SortDirection }>({
+  const [activeTab, setActiveTab] = useState<TabId>('inbox')
+  const [selectedRowKeys, setSelectedRowKeys] = useState<Set<string>>(new Set())
+  const [sortState, setSortState] = useState<{
+    columnId: string
+    direction: SortDirection
+  }>({
     columnId: 'lastUpdated',
     direction: 'desc',
-  });
-  const [statusFilterOpen, setStatusFilterOpen] = useState(false);
+  })
+  const [statusFilterOpen, setStatusFilterOpen] = useState(false)
 
   // Calculate summary values
   const summary = useMemo(() => {
-    const totalOutstanding = mockBills.filter(b => b.status !== 'paid').length;
+    const totalOutstanding = mockBills.filter(b => b.status !== 'paid').length
     const totalAmount = mockBills
       .filter(b => b.status !== 'paid')
-      .reduce((sum, b) => sum + b.amount, 0);
-    
-    const overdue = mockBills.filter(b => b.status === 'overdue').length;
+      .reduce((sum, b) => sum + b.amount, 0)
+
+    const overdue = mockBills.filter(b => b.status === 'overdue').length
     const overdueAmount = mockBills
       .filter(b => b.status === 'overdue')
-      .reduce((sum, b) => sum + b.amount, 0);
-    
+      .reduce((sum, b) => sum + b.amount, 0)
+
     // Due in next 7 days (none in mock data)
-    const dueNext7Days = 0;
-    const dueNext7DaysAmount = 0;
-    
+    const dueNext7Days = 0
+    const dueNext7DaysAmount = 0
+
     return {
       totalOutstanding,
       totalAmount,
@@ -229,52 +229,55 @@ export function BillPay() {
       overdueAmount,
       dueNext7Days,
       dueNext7DaysAmount,
-    };
-  }, []);
+    }
+  }, [])
 
   // Filter bills by active tab
   const filteredBills = useMemo(() => {
     switch (activeTab) {
       case 'inbox':
-        return mockBills.filter(b => b.status === 'overdue' || b.status === 'pending');
+        return mockBills.filter(
+          b => b.status === 'overdue' || b.status === 'pending',
+        )
       case 'needs_approval':
-        return mockBills.filter(b => b.status === 'pending');
+        return mockBills.filter(b => b.status === 'pending')
       case 'scheduled':
-        return mockBills.filter(b => b.status === 'scheduled');
+        return mockBills.filter(b => b.status === 'scheduled')
       case 'paid':
-        return mockBills.filter(b => b.status === 'paid');
+        return mockBills.filter(b => b.status === 'paid')
       default:
-        return mockBills;
+        return mockBills
     }
-  }, [activeTab]);
+  }, [activeTab])
 
   // Sort bills
   const sortedBills = useMemo(() => {
-    if (!sortState.direction) return filteredBills;
+    if (!sortState.direction) return filteredBills
 
     return [...filteredBills].sort((a, b) => {
-      let comparison = 0;
-      
+      let comparison = 0
+
       switch (sortState.columnId) {
         case 'dueDate':
-          comparison = new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime();
-          break;
+          comparison = new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime()
+          break
         case 'amount':
-          comparison = a.amount - b.amount;
-          break;
+          comparison = a.amount - b.amount
+          break
         case 'recipient':
-          comparison = a.recipient.localeCompare(b.recipient);
-          break;
+          comparison = a.recipient.localeCompare(b.recipient)
+          break
         case 'lastUpdated':
-          comparison = new Date(a.lastUpdated).getTime() - new Date(b.lastUpdated).getTime();
-          break;
+          comparison =
+            new Date(a.lastUpdated).getTime() - new Date(b.lastUpdated).getTime()
+          break
         default:
-          comparison = 0;
+          comparison = 0
       }
-      
-      return sortState.direction === 'asc' ? comparison : -comparison;
-    });
-  }, [filteredBills, sortState]);
+
+      return sortState.direction === 'asc' ? comparison : -comparison
+    })
+  }, [filteredBills, sortState])
 
   // Table columns
   const columns: DSTableColumn<Bill>[] = [
@@ -285,7 +288,7 @@ export function BillPay() {
       sortable: true,
       align: 'left',
       width: '100px',
-      cell: (value) => (
+      cell: value => (
         <span className="text-body">{formatDueDate(value as string)}</span>
       ),
     },
@@ -294,18 +297,18 @@ export function BillPay() {
       header: 'Status',
       accessor: 'status',
       width: '100px',
-      cell: (value) => {
-        const status = value as Bill['status'];
+      cell: value => {
+        const status = value as Bill['status']
         if (status === 'overdue') {
-          return <Badge type="warning">Overdue</Badge>;
+          return <Badge type="warning">Overdue</Badge>
         }
         if (status === 'pending') {
-          return <Badge type="neutral">Pending</Badge>;
+          return <Badge type="neutral">Pending</Badge>
         }
         if (status === 'scheduled') {
-          return <Badge type="highlight">Scheduled</Badge>;
+          return <Badge type="highlight">Scheduled</Badge>
         }
-        return <Badge type="success">Paid</Badge>;
+        return <Badge type="success">Paid</Badge>
       },
     },
     {
@@ -324,16 +327,14 @@ export function BillPay() {
       align: 'right',
       sortable: true,
       width: '120px',
-      cell: (value) => <AmountCell amount={value as number} />,
+      cell: value => <AmountCell amount={value as number} />,
     },
     {
       id: 'invoiceNo',
       header: 'Invoice no.',
       accessor: 'invoiceNo',
       width: '120px',
-      cell: (value) => (
-        <span className="text-body">{value as string}</span>
-      ),
+      cell: value => <span className="text-body">{value as string}</span>,
     },
     {
       id: 'lastUpdated',
@@ -342,15 +343,15 @@ export function BillPay() {
       sortable: true,
       width: '120px',
       align: 'right',
-      cell: (value) => (
+      cell: value => (
         <span className="text-body">{formatLastUpdated(value as string)}</span>
       ),
     },
-  ];
+  ]
 
   const handleSort = (columnId: string, direction: SortDirection) => {
-    setSortState({ columnId, direction });
-  };
+    setSortState({columnId, direction})
+  }
 
   return (
     <div className="h-full flex flex-col items-center">
@@ -467,5 +468,5 @@ export function BillPay() {
         </div>
       </div>
     </div>
-  );
+  )
 }

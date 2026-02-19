@@ -1,15 +1,11 @@
-"use client"
+'use client'
 
 import * as React from "react"
 import * as SheetPrimitive from "@radix-ui/react-dialog"
 import { Icon } from "@/components/ui/icon"
 import { faXmark } from "@/icons"
 
-import { cn } from "@/lib/utils"
-
-function Sheet({
-  ...props
-}: React.ComponentProps<typeof SheetPrimitive.Root>) {
+function Sheet({...props}: React.ComponentProps<typeof SheetPrimitive.Root>) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
 }
 
@@ -19,9 +15,7 @@ function SheetTrigger({
   return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />
 }
 
-function SheetClose({
-  ...props
-}: React.ComponentProps<typeof SheetPrimitive.Close>) {
+function SheetClose({...props}: React.ComponentProps<typeof SheetPrimitive.Close>) {
   return <SheetPrimitive.Close data-slot="sheet-close" {...props} />
 }
 
@@ -38,19 +32,21 @@ function SheetOverlay({
   return (
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
-      className={cn("ds-sheet-overlay", className)}
+      className={cn('ds-sheet-overlay', className)}
       {...props}
     />
   )
 }
 
-interface SheetContentProps extends React.ComponentProps<typeof SheetPrimitive.Content> {
-  side?: "top" | "bottom" | "left" | "right"
+interface SheetContentProps extends React.ComponentProps<
+  typeof SheetPrimitive.Content
+> {
+  side?: 'top' | 'bottom' | 'left' | 'right'
   showCloseButton?: boolean
 }
 
 function SheetContent({
-  side = "right",
+  side = 'right',
   className,
   children,
   showCloseButton = true,
@@ -62,7 +58,7 @@ function SheetContent({
       <SheetPrimitive.Content
         data-slot="sheet-content"
         data-side={side}
-        className={cn("ds-sheet-content", className)}
+        className={cn('ds-sheet-content', className)}
         {...props}
       >
         {showCloseButton && (
@@ -80,21 +76,21 @@ function SheetContent({
   )
 }
 
-function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
+function SheetHeader({className, ...props}: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="sheet-header"
-      className={cn("ds-sheet-header", className)}
+      className={cn('ds-sheet-header', className)}
       {...props}
     />
   )
 }
 
-function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
+function SheetFooter({className, ...props}: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="sheet-footer"
-      className={cn("ds-sheet-footer", className)}
+      className={cn('ds-sheet-footer', className)}
       {...props}
     />
   )
@@ -107,7 +103,7 @@ function SheetTitle({
   return (
     <SheetPrimitive.Title
       data-slot="sheet-title"
-      className={cn("ds-sheet-title text-title-secondary", className)}
+      className={cn('ds-sheet-title text-title-secondary', className)}
       {...props}
     />
   )
@@ -120,17 +116,17 @@ function SheetDescription({
   return (
     <SheetPrimitive.Description
       data-slot="sheet-description"
-      className={cn("ds-sheet-description text-body-sm", className)}
+      className={cn('ds-sheet-description text-body-sm', className)}
       {...props}
     />
   )
 }
 
-function SheetBody({ className, ...props }: React.ComponentProps<"div">) {
+function SheetBody({className, ...props}: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="sheet-body"
-      className={cn("flex-1 overflow-y-auto px-6", className)}
+      className={cn('flex-1 overflow-y-auto px-6', className)}
       {...props}
     />
   )

@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
-import SegmentedControl from './SegmentedControl';
-import { Icon } from '@/components/ui/icon';
-import { faEllipsisVertical } from '@/icons';
-import type { BreakdownItem } from '../types';
+import {Icon} from '@/components/ui/icon'
+import {faEllipsisVertical} from '@/icons'
+import React, {useState} from 'react'
+import type {BreakdownItem} from '../types'
+import SegmentedControl from './SegmentedControl'
 
 interface BreakdownModuleProps {
   title: string;
@@ -26,28 +26,30 @@ const BreakdownModule: React.FC<BreakdownModuleProps> = ({
     const formatted = new Intl.NumberFormat('en-US', {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
-    }).format(Math.abs(amount));
-    
+    }).format(Math.abs(amount))
+
     if (isNegative) {
-      return `–$${formatted}`;
+      return `–$${formatted}`
     }
-    return `$${formatted}`;
-  };
+    return `$${formatted}`
+  }
 
   return (
-    <div 
+    <div
       className="rounded-md overflow-hidden flex-1"
-      style={{ 
+      style={{
         backgroundColor: 'white',
         border: '1px solid rgba(112, 115, 147, 0.1)',
       }}
     >
       {/* Header */}
-      <div style={{ padding: '24px 24px 16px 24px' }}>
+      <div style={{padding: '24px 24px 16px 24px'}}>
         <div className="flex items-start justify-between">
           <div className="flex flex-col gap-1">
-            <span className="text-body" style={{ color: 'var(--ds-text-secondary)' }}>{title}</span>
-            <span className="text-title-main" style={{ fontWeight: 480 }}>
+            <span className="text-body" style={{color: 'var(--ds-text-secondary)'}}>
+              {title}
+            </span>
+            <span className="text-title-main" style={{fontWeight: 480}}>
               {totalAmount}
             </span>
           </div>
@@ -57,16 +59,16 @@ const BreakdownModule: React.FC<BreakdownModuleProps> = ({
               width: '32px',
               height: '32px',
               backgroundColor: 'rgba(112, 115, 147, 0.1)',
-              color: 'var(--neutral-base-700)',
+              color: 'var(--ds-neutral-base-700)',
               border: 'none',
               cursor: 'pointer',
               transition: 'background-color 0.15s',
             }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = 'rgba(112, 115, 147, 0.15)';
+            onMouseEnter={e => {
+              e.currentTarget.style.backgroundColor = 'rgba(112, 115, 147, 0.15)'
             }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = 'rgba(112, 115, 147, 0.1)';
+            onMouseLeave={e => {
+              e.currentTarget.style.backgroundColor = 'rgba(112, 115, 147, 0.1)'
             }}
             aria-label="More options"
           >
@@ -76,9 +78,9 @@ const BreakdownModule: React.FC<BreakdownModuleProps> = ({
       </div>
 
       {/* Content */}
-      <div style={{ padding: '16px 24px 24px 24px' }}>
+      <div style={{padding: '16px 24px 24px 24px'}}>
         {/* Segmented Control */}
-        <div style={{ marginBottom: '24px' }}>
+        <div style={{marginBottom: '24px'}}>
           <SegmentedControl
             options={tabs}
             value={activeTab}
@@ -98,8 +100,13 @@ const BreakdownModule: React.FC<BreakdownModuleProps> = ({
               </span>
             </div>
             {items.map((item, index) => (
-              <div key={index} style={{ padding: '4px 0' }}>
-                <span className="text-body" style={{ color: 'var(--neutral-base-700)' }}>{item.label}</span>
+              <div key={index} style={{padding: '4px 0'}}>
+                <span
+                  className="text-body"
+                  style={{color: 'var(--ds-neutral-base-700)'}}
+                >
+                  {item.label}
+                </span>
               </div>
             ))}
           </div>
@@ -152,13 +159,24 @@ const BreakdownModule: React.FC<BreakdownModuleProps> = ({
           </div>
 
           {/* Amount Column */}
-          <div className="flex flex-col gap-1 items-end" style={{ flexShrink: 0 }}>
-            <div style={{ paddingBottom: '4px', paddingTop: 0 }}>
-              <span className="text-label" style={{ color: 'var(--ds-text-secondary)', letterSpacing: '0.1px' }}>Amount</span>
+          <div className="flex flex-col gap-1 items-end" style={{flexShrink: 0}}>
+            <div style={{paddingBottom: '4px', paddingTop: 0}}>
+              <span
+                className="text-label"
+                style={{color: 'var(--ds-text-secondary)', letterSpacing: '0.1px'}}
+              >
+                Amount
+              </span>
             </div>
             {items.map((item, index) => (
-              <div key={index} style={{ padding: '4px 0' }}>
-                <span className="text-body" style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--neutral-base-700)' }}>
+              <div key={index} style={{padding: '4px 0'}}>
+                <span
+                  className="text-body"
+                  style={{
+                    fontVariantNumeric: 'tabular-nums',
+                    color: 'var(--ds-neutral-base-700)',
+                  }}
+                >
                   {formatAmount(item.amount)}
                 </span>
               </div>
@@ -167,14 +185,14 @@ const BreakdownModule: React.FC<BreakdownModuleProps> = ({
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
 interface InsightsBreakdownProps {
-  moneyInTotal: string;
-  moneyOutTotal: string;
-  moneyInItems?: BreakdownItem[];
-  moneyOutItems?: BreakdownItem[];
+  moneyInTotal: string
+  moneyOutTotal: string
+  moneyInItems?: BreakdownItem[]
+  moneyOutItems?: BreakdownItem[]
 }
 
 const InsightsBreakdown: React.FC<InsightsBreakdownProps> = ({
@@ -251,7 +269,7 @@ const InsightsBreakdown: React.FC<InsightsBreakdownProps> = ({
   };
 
   return (
-    <div className="flex gap-6 items-stretch" style={{ paddingTop: '32px' }}>
+    <div className="flex gap-6 items-stretch" style={{paddingTop: '32px'}}>
       <BreakdownModule
         title="Money In"
         totalAmount={moneyInTotal}
@@ -267,7 +285,7 @@ const InsightsBreakdown: React.FC<InsightsBreakdownProps> = ({
         isNegative={true}
       />
     </div>
-  );
-};
+  )
+}
 
-export default InsightsBreakdown;
+export default InsightsBreakdown

@@ -1,25 +1,25 @@
-import { Badge } from '@/components/ui/badge';
-import type { Transaction } from '@/types';
+import {Badge} from '@/components/ui/badge'
+import type {Transaction} from '@/types'
 
 interface TransactionRowProps {
-  transaction: Transaction;
+  transaction: Transaction
 }
 
-export function TransactionRow({ transaction }: TransactionRowProps) {
+export function TransactionRow({transaction}: TransactionRowProps) {
   const formatCurrency = (amount: number) => {
     const formatted = new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: 'USD',
-    }).format(Math.abs(amount));
-    return amount >= 0 ? `+${formatted}` : `-${formatted}`;
-  };
+    }).format(Math.abs(amount))
+    return amount >= 0 ? `+${formatted}` : `-${formatted}`
+  }
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('en-US', {
       month: 'short',
       day: 'numeric',
-    });
-  };
+    })
+  }
 
   return (
     <div className="flex items-center justify-between py-3 border-b border-border last:border-0">
@@ -35,23 +35,24 @@ export function TransactionRow({ transaction }: TransactionRowProps) {
         </div>
       </div>
       <div className="flex items-center gap-3">
-        <Badge type="neutral">
-          {transaction.category}
-        </Badge>
+        <Badge type="neutral">{transaction.category}</Badge>
         <div className="text-right">
           <p
             className="text-label-demi"
             style={{
               color:
-                transaction.amount >= 0 ? "var(--color-success)" : "var(--color-text-primary)",
+                transaction.amount >= 0
+                  ? 'var(--ds-green-magic-600)'
+                  : 'var(--ds-neutral-base-900)',
             }}
           >
             {formatCurrency(transaction.amount)}
           </p>
-          <p className="text-tiny text-muted-foreground">{formatDate(transaction.date)}</p>
+          <p className="text-tiny text-muted-foreground">
+            {formatDate(transaction.date)}
+          </p>
         </div>
       </div>
     </div>
-  );
+  )
 }
-

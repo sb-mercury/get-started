@@ -11,25 +11,28 @@ import { useTransactions } from '@/hooks';
 import type { Transaction } from '@/types';
 
 // Account metadata for routing/bank info
-const ACCOUNT_METADATA: Record<string, {
-  routingNumber: string;
-  accountNumber: string;
-  bankName: string;
-  bankAddress: string[];
-}> = {
+const ACCOUNT_METADATA: Record<
+  string,
+  {
+    routingNumber: string
+    accountNumber: string
+    bankName: string
+    bankAddress: string[]
+  }
+> = {
   'ops-payroll': {
     routingNumber: '132456789',
     accountNumber: '1038',
     bankName: 'Choice Financial Group',
     bankAddress: ['4501 23rd Avenue S', 'Fargo, ND 58104'],
   },
-  'ap': {
+  ap: {
     routingNumber: '132456789',
     accountNumber: '2847',
     bankName: 'Choice Financial Group',
     bankAddress: ['4501 23rd Avenue S', 'Fargo, ND 58104'],
   },
-  'ar': {
+  ar: {
     routingNumber: '132456789',
     accountNumber: '5912',
     bankName: 'Choice Financial Group',
@@ -47,30 +50,32 @@ const ACCOUNT_METADATA: Record<string, {
     bankName: 'Choice Financial Group',
     bankAddress: ['4501 23rd Avenue S', 'Fargo, ND 58104'],
   },
-};
+}
 
 // Transaction method types for display
-const TRANSACTION_METHODS: Record<string, { label: string; icon: 'arrow-left' | 'arrow-right' | 'card' }> = {
-  'working-capital': { label: 'Working Capital Loan Payment', icon: 'arrow-left' },
-  'transfer-in': { label: 'Transfer', icon: 'arrow-right' },
-  'transfer-out': { label: 'Transfer', icon: 'arrow-left' },
-  'card': { label: '', icon: 'card' },
-};
-
+const TRANSACTION_METHODS: Record<
+  string,
+  {label: string; icon: 'arrow-left' | 'arrow-right' | 'card'}
+> = {
+  'working-capital': {label: 'Working Capital Loan Payment', icon: 'arrow-left'},
+  'transfer-in': {label: 'Transfer', icon: 'arrow-right'},
+  'transfer-out': {label: 'Transfer', icon: 'arrow-left'},
+  card: {label: '', icon: 'card'},
+}
 
 // Copy button component
-function CopyButton({ value }: { value: string }) {
-  const [copied, setCopied] = useState(false);
+function CopyButton({value}: {value: string}) {
+  const [copied, setCopied] = useState(false)
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(value);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      await navigator.clipboard.writeText(value)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
     } catch (err) {
-      console.error('Failed to copy:', err);
+      console.error('Failed to copy:', err)
     }
-  };
+  }
 
   return (
     <button
@@ -91,30 +96,30 @@ function CopyButton({ value }: { value: string }) {
         style={{ color: copied ? 'var(--color-success)' : 'var(--ds-icon-primary)' }}
       />
     </button>
-  );
+  )
 }
 
 // Transaction row interface
 interface TransactionRow {
-  id: string;
-  date: string;
-  merchant: string;
-  amount: number;
-  method: string;
-  cardHolder?: string;
-  isMercuryTransfer?: boolean;
+  id: string
+  date: string
+  merchant: string
+  amount: number
+  method: string
+  cardHolder?: string
+  isMercuryTransfer?: boolean
 }
 
 export function AccountDetail() {
-  const { accountId } = useParams<{ accountId: string }>();
-  const { getAccountBalances } = useDataSettings();
-  const { transactions } = useTransactions(accountId);
-  const [showAccountNumber, setShowAccountNumber] = useState(false);
+  const {accountId} = useParams<{accountId: string}>()
+  const {getAccountBalances} = useDataSettings()
+  const {transactions} = useTransactions(accountId)
+  const [showAccountNumber, setShowAccountNumber] = useState(false)
 
   // Get account data
-  const accounts = getAccountBalances();
-  const account = accounts.find(acc => acc.id === accountId);
-  const metadata = accountId ? ACCOUNT_METADATA[accountId] : null;
+  const accounts = getAccountBalances()
+  const account = accounts.find(acc => acc.id === accountId)
+  const metadata = accountId ? ACCOUNT_METADATA[accountId] : null
 
   // Format balance
   const balanceParts = account ? formatBalanceParts(account.balance) : { dollars: '0', cents: '00' };
@@ -123,32 +128,32 @@ export function AccountDetail() {
   const currentBalanceParts = formatBalanceParts(currentAmount);
   const apyLabel = account?.type === 'savings' ? '0.001%' : '—';
 
-  // Transform transactions for table
   const tableData: TransactionRow[] = useMemo(() => {
     return transactions.slice(0, 5).map((txn: Transaction) => {
-      const date = new Date(txn.date);
-      const formattedDate = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      const date = new Date(txn.date)
+      const formattedDate = date.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+      })
 
-      // Determine if it's a Mercury transfer
-      const isMercuryTransfer = txn.merchant.toLowerCase().includes('mercury') || 
-                                txn.merchant.toLowerCase().includes('from ar') ||
-                                txn.merchant.toLowerCase().includes('from ap');
+      const isMercuryTransfer =
+        txn.merchant.toLowerCase().includes('mercury') ||
+        txn.merchant.toLowerCase().includes('from ar') ||
+        txn.merchant.toLowerCase().includes('from ap')
 
-      // Determine method based on transaction type and amount
-      let method = 'card';
-      let cardHolder = '';
+      let method = 'card'
+      let cardHolder = ''
 
       if (txn.type === 'transfer' || isMercuryTransfer) {
-        method = txn.amount > 0 ? 'transfer-in' : 'transfer-out';
+        method = txn.amount > 0 ? 'transfer-in' : 'transfer-out'
       } else if (txn.type === 'debit' && !isMercuryTransfer) {
-        // Card transaction - extract card holder from merchant if available
-        const parts = txn.merchant.split(' - ');
+        const parts = txn.merchant.split(' - ')
         if (parts.length > 1) {
-          cardHolder = parts[1];
+          cardHolder = parts[1]
         } else {
-          cardHolder = `${txn.merchant.slice(0, 1).toUpperCase()}. ••${Math.floor(Math.random() * 9000 + 1000)}`;
+          cardHolder = cardHolderCacheRef.current[txn.merchant] || ''
         }
-        method = 'card';
+        method = 'card'
       }
 
       return {
@@ -159,9 +164,9 @@ export function AccountDetail() {
         method,
         cardHolder,
         isMercuryTransfer,
-      };
-    });
-  }, [transactions]);
+      }
+    })
+  }, [transactions])
 
   // Table columns
   const columns: DSTableColumn<TransactionRow>[] = [
@@ -170,8 +175,8 @@ export function AccountDetail() {
       header: 'Date',
       accessor: 'date',
       width: '100px',
-      cell: (value) => (
-        <span className="text-body" style={{ color: 'var(--ds-text-secondary)' }}>
+      cell: value => (
+        <span className="text-body" style={{color: 'var(--ds-text-secondary)'}}>
           {value as string}
         </span>
       ),
@@ -179,11 +184,11 @@ export function AccountDetail() {
     {
       id: 'toFrom',
       header: 'To/From',
-      accessor: (row) => row.merchant,
+      accessor: row => row.merchant,
       cell: (_, row) => (
         <div className="flex items-center gap-3">
           <DSAvatar type="trx" name={row.merchant} size="small" />
-          <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>
+          <span className="text-body" style={{color: 'var(--ds-text-default)'}}>
             {row.merchant}
           </span>
         </div>
@@ -195,26 +200,26 @@ export function AccountDetail() {
       accessor: 'amount',
       align: 'right',
       width: '140px',
-      cell: (value) => {
-        const amount = value as number;
-        const isNegative = amount < 0;
-        const absAmount = Math.abs(amount);
+      cell: value => {
+        const amount = value as number
+        const isNegative = amount < 0
+        const absAmount = Math.abs(amount)
         const formatted = absAmount.toLocaleString('en-US', {
           minimumFractionDigits: 2,
           maximumFractionDigits: 2,
-        });
-        
+        })
+
         return (
-          <span 
-            className="text-body" 
-            style={{ 
-              color: isNegative ? 'var(--ds-text-default)' : 'var(--color-success)',
+          <span
+            className="text-body"
+            style={{
+              color: isNegative ? 'var(--ds-text-default)' : 'var(--ds-green-magic-600)',
               fontVariantNumeric: 'tabular-nums',
             }}
           >
             {isNegative ? `−$${formatted}` : `$${formatted}`}
           </span>
-        );
+        )
       },
     },
     {
@@ -223,60 +228,67 @@ export function AccountDetail() {
       accessor: 'method',
       width: '200px',
       cell: (value, row) => {
-        const method = value as string;
-        
+        const method = value as string
+
         if (method === 'card') {
           return (
             <div className="flex items-center gap-2">
-              <Icon icon={faCreditCard} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
-              <span className="text-body" style={{ color: 'var(--ds-text-secondary)' }}>
+              <Icon
+                icon={faCreditCard}
+                size="small"
+                style={{color: 'var(--ds-icon-secondary)'}}
+              />
+              <span
+                className="text-body"
+                style={{color: 'var(--ds-text-secondary)'}}
+              >
                 {row.cardHolder}
               </span>
             </div>
-          );
+          )
         }
 
-        const methodInfo = TRANSACTION_METHODS[method];
-        if (!methodInfo) return null;
+        const methodInfo = TRANSACTION_METHODS[method]
+        if (!methodInfo) return null
 
         return (
           <div className="flex items-center gap-2">
-            <Icon 
-              icon={methodInfo.icon === 'arrow-left' ? faArrowLeft : faArrowRight} 
-              size="small" 
-              style={{ color: 'var(--ds-icon-secondary)' }} 
+            <Icon
+              icon={methodInfo.icon === 'arrow-left' ? faArrowLeft : faArrowRight}
+              size="small"
+              style={{color: 'var(--ds-icon-secondary)'}}
             />
-            <span className="text-body" style={{ color: 'var(--ds-text-secondary)' }}>
+            <span className="text-body" style={{color: 'var(--ds-text-secondary)'}}>
               {methodInfo.label}
             </span>
           </div>
-        );
+        )
       },
     },
-  ];
+  ]
 
   if (!account || !metadata) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-body text-muted-foreground">Account not found</div>
       </div>
-    );
+    )
   }
 
   return (
-    <div className="flex flex-col w-full" style={{ maxWidth: 968, margin: '0 auto' }}>
+    <div className="flex flex-col w-full" style={{maxWidth: 968, margin: '0 auto'}}>
       {/* Page Title */}
-      <h1 className="text-title-main" style={{ marginBottom: 24 }}>
+      <h1 className="text-title-main" style={{marginBottom: 24}}>
         {account.name}
       </h1>
 
       {/* Cards Row */}
-      <div className="flex gap-4" style={{ marginBottom: 32 }}>
+      <div className="flex gap-4" style={{marginBottom: 32}}>
         {/* Balance Card */}
         <div
           className="account-detail-balance-card flex flex-col rounded-lg flex-1 self-start"
           style={{
-            border: '1px solid var(--color-border-default)',
+            border: '1px solid var(--ds-border-default)',
             backgroundColor: 'var(--ds-bg-default)',
           }}
         >
@@ -348,15 +360,25 @@ export function AccountDetail() {
               </span>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="text-label" style={{ color: 'var(--ds-text-tertiary)' }}>
+              <span
+                className="text-label"
+                style={{color: 'var(--ds-text-tertiary)'}}
+              >
                 Type
               </span>
-              <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>
-                {account.type === 'checking' ? 'Checking' : account.type === 'savings' ? 'Savings' : account.type}
+              <span className="text-body" style={{color: 'var(--ds-text-default)'}}>
+                {account.type === 'checking'
+                  ? 'Checking'
+                  : account.type === 'savings'
+                    ? 'Savings'
+                    : account.type}
               </span>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="text-label" style={{ color: 'var(--ds-text-tertiary)' }}>
+              <span
+                className="text-label"
+                style={{color: 'var(--ds-text-tertiary)'}}
+              >
                 Current
               </span>
               <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>
@@ -383,7 +405,7 @@ export function AccountDetail() {
             <Link
               to="#"
               className="flex items-center gap-1 text-body"
-              style={{ color: 'var(--ds-text-primary)' }}
+              style={{color: 'var(--ds-text-primary)'}}
             >
               <span>Set up an auto transfer rule</span>
               <Icon icon={faChevronRight} size="small" style={{ color: 'inherit' }} />
@@ -396,7 +418,7 @@ export function AccountDetail() {
           className="account-detail-info-card flex flex-col rounded-lg"
           style={{
             width: 340,
-            border: '1px solid var(--color-border-default)',
+            border: '1px solid var(--ds-border-default)',
             backgroundColor: 'var(--ds-bg-default)',
           }}
         >
@@ -406,7 +428,7 @@ export function AccountDetail() {
               Routing number
             </span>
             <div className="flex items-center gap-2">
-              <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>
+              <span className="text-body" style={{color: 'var(--ds-text-default)'}}>
                 {metadata.routingNumber}
               </span>
               <CopyButton value={metadata.routingNumber} />
@@ -416,13 +438,16 @@ export function AccountDetail() {
           {/* Account Number */}
           <div className="account-detail-info-row flex items-center justify-between">
             <div className="flex items-center gap-1">
-              <span className="text-body" style={{ color: 'var(--ds-text-secondary)' }}>
+              <span
+                className="text-body"
+                style={{color: 'var(--ds-text-secondary)'}}
+              >
                 Account number
               </span>
               <button
                 onClick={() => setShowAccountNumber(!showAccountNumber)}
                 className="flex items-center justify-center"
-                style={{ 
+                style={{
                   color: 'var(--ds-icon-secondary)',
                   background: 'transparent',
                   border: 'none',
@@ -437,28 +462,39 @@ export function AccountDetail() {
               <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>
                 {showAccountNumber ? `${metadata.routingNumber}${metadata.accountNumber}` : `•••••••${metadata.accountNumber}`}
               </span>
-              <CopyButton value={`${metadata.routingNumber}${metadata.accountNumber}`} />
+              <CopyButton
+                value={`${metadata.routingNumber}${metadata.accountNumber}`}
+              />
             </div>
           </div>
 
           {/* Bank Name */}
           <div className="account-detail-info-row account-detail-bank-row flex items-start justify-between">
             <div className="flex items-center gap-1">
-              <span className="text-body" style={{ color: 'var(--ds-text-secondary)' }}>
+              <span
+                className="text-body"
+                style={{color: 'var(--ds-text-secondary)'}}
+              >
                 Bank
               </span>
               <Icon icon={faCircleQuestion} size="small" style={{ color: 'var(--ds-icon-tertiary)' }} />
             </div>
             <div className="flex flex-col items-end gap-1 account-detail-bank-lines">
               <div className="flex items-center gap-2">
-                <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>
+                <span
+                  className="text-body"
+                  style={{color: 'var(--ds-text-default)'}}
+                >
                   {metadata.bankName}
                 </span>
                 <CopyButton value={metadata.bankName} />
               </div>
               {metadata.bankAddress.map((line, idx) => (
                 <div key={idx} className="flex items-center gap-2">
-                  <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>
+                  <span
+                    className="text-body"
+                    style={{color: 'var(--ds-text-default)'}}
+                  >
                     {line}
                   </span>
                   {idx === metadata.bankAddress.length - 1 && (
@@ -491,7 +527,7 @@ export function AccountDetail() {
       {/* Recent Transactions Section */}
       <div className="flex flex-col">
         {/* Header */}
-        <div className="flex items-center gap-4" style={{ marginBottom: 16 }}>
+        <div className="flex items-center gap-4" style={{marginBottom: 16}}>
           <h2 className="text-title-secondary">Recent transactions</h2>
           <Link
             to="/transactions"
@@ -509,11 +545,11 @@ export function AccountDetail() {
         <DSTable
           columns={columns}
           data={tableData}
-          getRowKey={(row) => row.id}
+          getRowKey={row => row.id}
           variant="centered"
           emptyMessage="No recent transactions"
         />
       </div>
     </div>
-  );
+  )
 }

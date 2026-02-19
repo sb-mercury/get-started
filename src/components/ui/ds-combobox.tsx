@@ -1,19 +1,19 @@
-"use client"
+'use client'
 
-import * as React from "react"
-import { cn } from "@/lib/utils"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from '@/components/ui/dropdown-menu'
+import {cn} from '@/lib/utils'
+import * as React from 'react'
 
 // ============================================================================
 // DSCombobox Types
 // ============================================================================
 
-export type DSComboboxVariant = "default" | "inline"
+export type DSComboboxVariant = 'default' | 'inline'
 
 export interface ComboboxOption {
   value: string
@@ -51,18 +51,18 @@ export interface DSComboboxProps {
   /** Additional className for the trigger */
   triggerClassName?: string
   /** Align dropdown to trigger */
-  align?: "start" | "center" | "end"
+  align?: 'start' | 'center' | 'end'
 }
 
 // ============================================================================
 // Icon Components
 // ============================================================================
 
-function ChevronDownIcon({ className }: { className?: string }) {
+function ChevronDownIcon({className}: {className?: string}) {
   return (
     <svg
       className={className}
-      style={{ width: 13, height: 13 }}
+      style={{width: 13, height: 13}}
       viewBox="0 0 13 13"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -78,11 +78,11 @@ function ChevronDownIcon({ className }: { className?: string }) {
   )
 }
 
-function ClearIcon({ className }: { className?: string }) {
+function ClearIcon({className}: {className?: string}) {
   return (
     <svg
       className={className}
-      style={{ width: 13, height: 13 }}
+      style={{width: 13, height: 13}}
       viewBox="0 0 13 13"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -98,11 +98,11 @@ function ClearIcon({ className }: { className?: string }) {
   )
 }
 
-function WarningIcon({ className }: { className?: string }) {
+function WarningIcon({className}: {className?: string}) {
   return (
     <svg
       className={className}
-      style={{ width: 12, height: 12 }}
+      style={{width: 12, height: 12}}
       viewBox="0 0 12 12"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -128,10 +128,10 @@ function WarningIcon({ className }: { className?: string }) {
 // ============================================================================
 
 function DSCombobox({
-  variant = "default",
+  variant = 'default',
   label,
   value,
-  placeholder = "Select...",
+  placeholder = 'Select...',
   options,
   onChange,
   helpText,
@@ -141,48 +141,48 @@ function DSCombobox({
   clearable = false,
   containerClassName,
   triggerClassName,
-  align = "start",
+  align = 'start',
 }: DSComboboxProps) {
   const [open, setOpen] = React.useState(false)
   const [isHovered, setIsHovered] = React.useState(false)
 
-  const selectedOption = options.find((opt) => opt.value === value)
+  const selectedOption = options.find(opt => opt.value === value)
   const displayValue = selectedOption?.label || placeholder
   const hasValue = !!selectedOption
   const hasError = error || !!errorMessage
 
   const currentState = disabled
-    ? "disabled"
+    ? 'disabled'
     : hasError
-      ? "error"
+      ? 'error'
       : open
-        ? "focus"
+        ? 'focus'
         : isHovered
-          ? "hover"
-          : "default"
+          ? 'hover'
+          : 'default'
 
   const labelStateClass =
-    currentState === "focus"
-      ? "ds-combobox-label-focus"
-      : currentState === "error"
-        ? "ds-combobox-label-error"
-        : currentState === "disabled"
-          ? "ds-combobox-label-disabled"
-          : ""
+    currentState === 'focus'
+      ? 'ds-combobox-label-focus'
+      : currentState === 'error'
+        ? 'ds-combobox-label-error'
+        : currentState === 'disabled'
+          ? 'ds-combobox-label-disabled'
+          : ''
 
   const triggerBaseClass =
-    variant === "inline" ? "ds-inline-combobox-trigger" : "ds-combobox-trigger"
+    variant === 'inline' ? 'ds-inline-combobox-trigger' : 'ds-combobox-trigger'
 
   const triggerStateClass =
-    currentState === "error"
-      ? "error"
-      : currentState === "disabled"
-        ? "disabled"
-        : currentState === "focus"
-          ? variant === "inline"
-            ? "open"
-            : "focus"
-          : ""
+    currentState === 'error'
+      ? 'error'
+      : currentState === 'disabled'
+        ? 'disabled'
+        : currentState === 'focus'
+          ? variant === 'inline'
+            ? 'open'
+            : 'focus'
+          : ''
 
   const handleSelect = (optionValue: string) => {
     if (!disabled) {
@@ -194,23 +194,19 @@ function DSCombobox({
   const handleClear = (e: React.MouseEvent) => {
     e.preventDefault()
     e.stopPropagation()
-    onChange?.("")
+    onChange?.('')
     setOpen(false)
   }
 
   return (
     <div
       className={cn(
-        "flex flex-col gap-1 w-full",
-        currentState === "disabled" && "opacity-60 pointer-events-none",
-        containerClassName
+        'flex flex-col gap-1 w-full',
+        currentState === 'disabled' && 'opacity-60 pointer-events-none',
+        containerClassName,
       )}
     >
-      {label && (
-        <label className={cn("text-label", labelStateClass)}>
-          {label}
-        </label>
-      )}
+      {label && <label className={cn('text-label', labelStateClass)}>{label}</label>}
       <DropdownMenu open={open} onOpenChange={disabled ? undefined : setOpen}>
         <DropdownMenuTrigger asChild disabled={disabled}>
           <button
@@ -224,25 +220,22 @@ function DSCombobox({
           >
             <span
               className={cn(
-                "text-body truncate flex-1 text-left",
-                !hasValue && "ds-combobox-placeholder"
+                'text-body truncate flex-1 text-left',
+                !hasValue && 'ds-combobox-placeholder',
               )}
             >
               {displayValue}
             </span>
             <div className="flex items-center shrink-0">
               {clearable && hasValue && !disabled && isHovered ? (
-                <span
-                  onClick={handleClear}
-                  className="ds-combobox-clear"
-                >
+                <span onClick={handleClear} className="ds-combobox-clear">
                   <ClearIcon />
                 </span>
               ) : (
                 <ChevronDownIcon
                   className={cn(
-                    "ds-combobox-chevron shrink-0 transition-transform duration-200",
-                    open && "rotate-180"
+                    'ds-combobox-chevron shrink-0 transition-transform duration-200',
+                    open && 'rotate-180',
                   )}
                 />
               )}
@@ -254,15 +247,15 @@ function DSCombobox({
           className="ds-combobox-content"
           sideOffset={4}
         >
-          {options.map((option) => (
+          {options.map(option => (
             <DropdownMenuItem
               key={option.value}
               onClick={() => handleSelect(option.value)}
               disabled={option.disabled}
               className={cn(
-                "ds-combobox-item",
-                option.value === value && "selected",
-                option.disabled && "disabled"
+                'ds-combobox-item',
+                option.value === value && 'selected',
+                option.disabled && 'disabled',
               )}
             >
               {option.label}
@@ -273,10 +266,8 @@ function DSCombobox({
       {(helpText || errorMessage) && (
         <span
           className={cn(
-            "ds-combobox-help text-tiny flex items-center gap-1",
-            hasError
-              ? "ds-combobox-help-error"
-              : "ds-combobox-help-default"
+            'ds-combobox-help text-tiny flex items-center gap-1',
+            hasError ? 'ds-combobox-help-error' : 'ds-combobox-help-default',
           )}
         >
           {hasError && <WarningIcon className="shrink-0" />}
@@ -291,6 +282,4 @@ function DSCombobox({
 // Exports
 // ============================================================================
 
-export {
-  DSCombobox,
-}
+export {DSCombobox}

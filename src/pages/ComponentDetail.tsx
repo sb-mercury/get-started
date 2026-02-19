@@ -1,43 +1,48 @@
-import { useParams, Link } from 'react-router-dom';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
-import { 
-  componentRegistry, 
-  getComponentById,
-  dsTableVariantComponents,
-  dsTableDetailPanelVariantComponents,
-  inlineComboboxVariantComponents,
-  dsTableToolbarVariantComponents,
-  dsButtonVariantComponents,
-  monthlySummaryVariantComponents,
-  dsTextInputVariantComponents,
-  dsComboboxVariantComponents,
-  dsCheckboxVariantComponents,
-  dsRadioGroupVariantComponents,
+import {Badge} from '@/components/ui/badge'
+import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card'
+import {Separator} from '@/components/ui/separator'
+import {
   chipVariantComponents,
+  componentRegistry,
+  dsButtonVariantComponents,
+  dsCheckboxVariantComponents,
+  dsComboboxVariantComponents,
+  dsRadioGroupVariantComponents,
+  dsTableDetailPanelVariantComponents,
+  dsTableToolbarVariantComponents,
+  dsTableVariantComponents,
+  dsTextInputVariantComponents,
+  getComponentById,
   iconVariantComponents,
-  type ComponentInfo
-} from '@/lib/component-registry';
+  inlineComboboxVariantComponents,
+  monthlySummaryVariantComponents,
+  type ComponentInfo,
+} from '@/lib/component-registry'
+import {Link, useParams} from 'react-router-dom'
 
 export function ComponentDetail() {
-  const { componentId } = useParams<{ componentId: string }>();
-  
+  const {componentId} = useParams<{componentId: string}>()
+
   if (!componentId) {
     return (
       <div className="ds-page-stack">
         <div>
           <h1 className="text-title-main">Component Not Found</h1>
-          <p className="text-body text-muted-foreground mt-2">No component ID provided.</p>
-          <Link to="/components" className="text-primary hover:underline mt-4 inline-block">
+          <p className="text-body text-muted-foreground mt-2">
+            No component ID provided.
+          </p>
+          <Link
+            to="/components"
+            className="text-primary hover:underline mt-4 inline-block"
+          >
             ← Back to Components
           </Link>
         </div>
       </div>
-    );
+    )
   }
 
-  const component = getComponentById(componentRegistry, componentId);
+  const component = getComponentById(componentRegistry, componentId)
 
   if (!component) {
     return (
@@ -47,16 +52,19 @@ export function ComponentDetail() {
           <p className="text-body text-muted-foreground mt-2">
             Component "{componentId}" does not exist.
           </p>
-          <Link to="/components" className="text-primary hover:underline mt-4 inline-block">
+          <Link
+            to="/components"
+            className="text-primary hover:underline mt-4 inline-block"
+          >
             ← Back to Components
           </Link>
         </div>
       </div>
-    );
+    )
   }
 
   const renderComponentPreview = (info: ComponentInfo) => {
-    const Component = info.component;
+    const Component = info.component
 
     return (
       <Card key={info.name} className="overflow-hidden">
@@ -65,11 +73,11 @@ export function ComponentDetail() {
             <div className="flex-1">
               <div className="flex items-center gap-2 mb-2">
                 <CardTitle className="text-title-secondary">{info.name}</CardTitle>
-                <Badge type="pearl">
-                  {info.category}
-                </Badge>
+                <Badge type="pearl">{info.category}</Badge>
               </div>
-              <p className="text-body-sm text-muted-foreground">{info.description}</p>
+              <p className="text-body-sm text-muted-foreground">
+                {info.description}
+              </p>
             </div>
           </div>
           <div className="flex items-center gap-2 mt-3 text-tiny text-muted-foreground">
@@ -86,31 +94,39 @@ export function ComponentDetail() {
           {info.variants.map((variant, idx) => {
             // For components with stateful demos, use the variant-specific demo component
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            let VariantComponent: React.ComponentType<any> = Component;
+            let VariantComponent: React.ComponentType<any> = Component
             if (info.name === 'DSTable') {
-              VariantComponent = dsTableVariantComponents[variant.name] || Component;
+              VariantComponent = dsTableVariantComponents[variant.name] || Component
             } else if (info.name === 'DSTableDetailPanel') {
-              VariantComponent = dsTableDetailPanelVariantComponents[variant.name] || Component;
+              VariantComponent =
+                dsTableDetailPanelVariantComponents[variant.name] || Component
             } else if (info.name === 'InlineCombobox') {
-              VariantComponent = inlineComboboxVariantComponents[variant.name] || Component;
+              VariantComponent =
+                inlineComboboxVariantComponents[variant.name] || Component
             } else if (info.name === 'DSTableToolbar') {
-              VariantComponent = dsTableToolbarVariantComponents[variant.name] || Component;
+              VariantComponent =
+                dsTableToolbarVariantComponents[variant.name] || Component
             } else if (info.name === 'DSButton') {
-              VariantComponent = dsButtonVariantComponents[variant.name] || Component;
+              VariantComponent = dsButtonVariantComponents[variant.name] || Component
             } else if (info.name === 'MonthlySummary') {
-              VariantComponent = monthlySummaryVariantComponents[variant.name] || Component;
+              VariantComponent =
+                monthlySummaryVariantComponents[variant.name] || Component
             } else if (info.name === 'DSTextInput') {
-              VariantComponent = dsTextInputVariantComponents[variant.name] || Component;
+              VariantComponent =
+                dsTextInputVariantComponents[variant.name] || Component
             } else if (info.name === 'DSCombobox') {
-              VariantComponent = dsComboboxVariantComponents[variant.name] || Component;
+              VariantComponent =
+                dsComboboxVariantComponents[variant.name] || Component
             } else if (info.name === 'DSCheckbox') {
-              VariantComponent = dsCheckboxVariantComponents[variant.name] || Component;
+              VariantComponent =
+                dsCheckboxVariantComponents[variant.name] || Component
             } else if (info.name === 'DSRadioGroup') {
-              VariantComponent = dsRadioGroupVariantComponents[variant.name] || Component;
+              VariantComponent =
+                dsRadioGroupVariantComponents[variant.name] || Component
             } else if (info.name === 'Chip') {
-              VariantComponent = chipVariantComponents[variant.name] || Component;
+              VariantComponent = chipVariantComponents[variant.name] || Component
             } else if (info.name === 'Icon') {
-              VariantComponent = iconVariantComponents[variant.name] || Component;
+              VariantComponent = iconVariantComponents[variant.name] || Component
             }
 
             return (
@@ -119,7 +135,9 @@ export function ComponentDetail() {
                   <div className="flex items-center gap-2 mb-1">
                     <h4 className="text-label-demi">{variant.name}</h4>
                   </div>
-                  <p className="text-tiny text-muted-foreground">{variant.description}</p>
+                  <p className="text-tiny text-muted-foreground">
+                    {variant.description}
+                  </p>
                 </div>
 
                 {/* Component Preview */}
@@ -128,7 +146,17 @@ export function ComponentDetail() {
                     <div className="scale-75 origin-top-left w-[133.33%]">
                       <Component {...variant.props} />
                     </div>
-                  ) : info.name === 'DSTable' || info.name === 'InlineCombobox' || info.name === 'DSTableToolbar' || info.name === 'DSButton' || info.name === 'MonthlySummary' || info.name === 'DSTextInput' || info.name === 'DSCombobox' || info.name === 'DSCheckbox' || info.name === 'DSRadioGroup' || info.name === 'Chip' || info.name === 'Icon' ? (
+                  ) : info.name === 'DSTable' ||
+                    info.name === 'InlineCombobox' ||
+                    info.name === 'DSTableToolbar' ||
+                    info.name === 'DSButton' ||
+                    info.name === 'MonthlySummary' ||
+                    info.name === 'DSTextInput' ||
+                    info.name === 'DSCombobox' ||
+                    info.name === 'DSCheckbox' ||
+                    info.name === 'DSRadioGroup' ||
+                    info.name === 'Chip' ||
+                    info.name === 'Icon' ? (
                     <VariantComponent />
                   ) : (
                     <Component {...variant.props} />
@@ -137,12 +165,12 @@ export function ComponentDetail() {
 
                 {idx < info.variants.length - 1 && <Separator className="mt-6" />}
               </div>
-            );
+            )
           })}
         </CardContent>
       </Card>
-    );
-  };
+    )
+  }
 
   return (
     <div className="ds-page-stack">
@@ -150,7 +178,10 @@ export function ComponentDetail() {
       <div className="border-b border-border pb-6">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <Link to="/components" className="text-body-sm text-muted-foreground hover:text-foreground mb-2 inline-block">
+            <Link
+              to="/components"
+              className="text-body-sm text-muted-foreground hover:text-foreground mb-2 inline-block"
+            >
               ← Back to Components
             </Link>
             <h1 className="text-title-main">{component.name}</h1>
@@ -161,5 +192,5 @@ export function ComponentDetail() {
       {/* Component Preview */}
       {renderComponentPreview(component)}
     </div>
-  );
+  )
 }

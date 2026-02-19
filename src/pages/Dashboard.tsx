@@ -13,27 +13,27 @@ import { OverlayPanel } from '@/components/core';
 
 // Chart settings interface
 interface ChartSettings {
-  slopeDirection: 'up' | 'down';
-  pointCount: number;
-  smoothing: number; // 0 = jagged, 100 = very smooth
-  gradientOpacity: number; // 0-100
-  gradientTopColor: string;
-  gradientBottomColor: string;
+  slopeDirection: 'up' | 'down'
+  pointCount: number
+  smoothing: number // 0 = jagged, 100 = very smooth
+  gradientOpacity: number // 0-100
+  gradientTopColor: string
+  gradientBottomColor: string
 }
 
 // Time period options for the filter
-const TIME_PERIODS = ['30', '60', '90', 'YTD', 'Last 12', 'Custom'] as const;
-type TimePeriod = typeof TIME_PERIODS[number];
+const TIME_PERIODS = ['30', '60', '90', 'YTD', 'Last 12', 'Custom'] as const
+type TimePeriod = (typeof TIME_PERIODS)[number]
 
 // Data summary tabs type
-type DataTab = 'Net Cashflow' | 'Mercury Balance';
+type DataTab = 'Net Cashflow' | 'Mercury Balance'
 
 // Net cashflow data for each time period
 interface NetCashflowData {
-  total: string;
-  moneyIn: string;
-  moneyOut: string;
-  xAxisLabels: string[];
+  total: string
+  moneyIn: string
+  moneyOut: string
+  xAxisLabels: string[]
 }
 
 // X-axis labels by period (static)
@@ -41,545 +41,664 @@ const X_AXIS_LABELS_BY_PERIOD: Record<TimePeriod, string[]> = {
   '30': ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Today'],
   '60': ['Nov 15', 'Nov 30', 'Dec 15', 'Dec 31', 'Today'],
   '90': ['Oct', 'Nov', 'Dec', 'Jan', 'Today'],
-  'YTD': ['Jan', 'Apr', 'Jul', 'Oct', 'Today'],
-  'Last 12': ['Jan \'25', 'Apr', 'Jul', 'Oct', 'Today'],
-  'Custom': ['Jan', 'Apr', 'Jul', 'Oct', 'Today'],
-};
+  YTD: ['Jan', 'Apr', 'Jul', 'Oct', 'Today'],
+  'Last 12': ["Jan '25", 'Apr', 'Jul', 'Oct', 'Today'],
+  Custom: ['Jan', 'Apr', 'Jul', 'Oct', 'Today'],
+}
 
 // Period multipliers for scaling cash flow (longer periods = bigger numbers)
 const PERIOD_MULTIPLIERS: Record<TimePeriod, number> = {
   '30': 0.03,
   '60': 0.06,
   '90': 0.08,
-  'YTD': 0.10,
+  YTD: 0.1,
   'Last 12': 0.15,
-  'Custom': 0.10,
-};
+  Custom: 0.1,
+}
 
 // Format number as compact currency (e.g., $82K, $1.2M)
 function formatCompactCurrency(amount: number, includeSign = false): string {
-  const absAmount = Math.abs(amount);
-  const sign = amount < 0 ? '−' : (includeSign && amount > 0 ? '+' : '');
-  
+  const absAmount = Math.abs(amount)
+  const sign = amount < 0 ? '−' : includeSign && amount > 0 ? '+' : ''
+
   if (absAmount >= 1000000) {
-    return `${sign}$${(absAmount / 1000000).toFixed(1)}M`;
+    return `${sign}$${(absAmount / 1000000).toFixed(1)}M`
   }
   if (absAmount >= 1000) {
-    return `${sign}$${(absAmount / 1000).toFixed(absAmount >= 100000 ? 0 : 1)}K`;
+    return `${sign}$${(absAmount / 1000).toFixed(absAmount >= 100000 ? 0 : 1)}K`
   }
-  return `${sign}$${absAmount.toFixed(0)}`;
+  return `${sign}$${absAmount.toFixed(0)}`
 }
 
 // Generate dynamic cash flow data based on balance and cash flow direction
 function generateCashFlowData(
   totalBalance: number,
   cashFlowDirection: number, // -100 to 100
-  period: TimePeriod
+  period: TimePeriod,
 ): NetCashflowData {
-  const multiplier = PERIOD_MULTIPLIERS[period];
-  const baseAmount = totalBalance * multiplier;
-  
+  const multiplier = PERIOD_MULTIPLIERS[period]
+  const baseAmount = totalBalance * multiplier
+
   // Cash flow direction affects the ratio of money in vs money out
   // -100 = very negative (more out than in)
   // 0 = neutral (roughly equal)
   // +100 = very positive (more in than out)
-  const directionFactor = cashFlowDirection / 100; // -1 to 1
-  
+  const directionFactor = cashFlowDirection / 100 // -1 to 1
+
   // Calculate money in and money out
   // Neutral: moneyIn slightly higher than moneyOut for positive net
   // Negative: moneyOut much higher than moneyIn
   // Positive: moneyIn much higher than moneyOut
-  const moneyIn = baseAmount * (0.8 + directionFactor * 0.6); // 0.2 to 1.4 of base
-  const moneyOut = baseAmount * (0.6 - directionFactor * 0.4); // 0.2 to 1.0 of base
-  const netCashFlow = moneyIn - moneyOut;
-  
+  const moneyIn = baseAmount * (0.8 + directionFactor * 0.6) // 0.2 to 1.4 of base
+  const moneyOut = baseAmount * (0.6 - directionFactor * 0.4) // 0.2 to 1.0 of base
+  const netCashFlow = moneyIn - moneyOut
+
   return {
     total: formatCompactCurrency(netCashFlow, true),
     moneyIn: formatCompactCurrency(moneyIn),
     moneyOut: formatCompactCurrency(-moneyOut),
     xAxisLabels: X_AXIS_LABELS_BY_PERIOD[period],
-  };
+  }
 }
 
 // Chart point type
 interface ChartPoint {
-  x: number;
-  y: number;
+  x: number
+  y: number
 }
 
 // Generate a chart path based on settings
-function generateChartPath(settings: ChartSettings): { 
-  linePath: string; 
-  areaPath: string; 
-  points: ChartPoint[];
+function generateChartPath(settings: ChartSettings): {
+  linePath: string
+  areaPath: string
+  points: ChartPoint[]
 } {
-  const width = 1026;
-  const height = 230;
-  const { pointCount, smoothing, slopeDirection } = settings;
-  
+  const width = 1026
+  const height = 230
+  const {pointCount, smoothing, slopeDirection} = settings
+
   // Generate random-ish points with trend
-  const points: ChartPoint[] = [];
-  const segmentWidth = width / (pointCount - 1);
-  
+  const points: ChartPoint[] = []
+  const segmentWidth = width / (pointCount - 1)
+
   // Base trend: up means y decreases (going up on screen), down means y increases
-  const trendSlope = slopeDirection === 'up' ? -0.4 : 0.4;
-  const baseY = slopeDirection === 'up' ? 170 : 80;
-  
+  const trendSlope = slopeDirection === 'up' ? -0.4 : 0.4
+  const baseY = slopeDirection === 'up' ? 170 : 80
+
   // Seed-based pseudo-random for consistency
   const seededRandom = (seed: number) => {
-    const x = Math.sin(seed * 12.9898) * 43758.5453;
-    return x - Math.floor(x);
-  };
-  
-  for (let i = 0; i < pointCount; i++) {
-    const x = i * segmentWidth;
-    const trendY = baseY + (trendSlope * (i / (pointCount - 1)) * (height - 60));
-    const noise = (seededRandom(i * 7 + pointCount) - 0.5) * 80;
-    const y = Math.max(40, Math.min(190, trendY + noise));
-    points.push({ x, y });
+    const x = Math.sin(seed * 12.9898) * 43758.5453
+    return x - Math.floor(x)
   }
-  
+
+  for (let i = 0; i < pointCount; i++) {
+    const x = i * segmentWidth
+    const trendY = baseY + trendSlope * (i / (pointCount - 1)) * (height - 60)
+    const noise = (seededRandom(i * 7 + pointCount) - 0.5) * 80
+    const y = Math.max(40, Math.min(190, trendY + noise))
+    points.push({x, y})
+  }
+
   // Build path with smoothing (bezier curves)
-  const smoothingFactor = smoothing / 100; // 0 = sharp corners, 1 = very smooth
-  
-  let linePath = `M${points[0].x} ${points[0].y}`;
-  
+  const smoothingFactor = smoothing / 100 // 0 = sharp corners, 1 = very smooth
+
+  let linePath = `M${points[0].x} ${points[0].y}`
+
   if (smoothingFactor < 0.1) {
     // Very jagged - use straight lines
     for (let i = 1; i < points.length; i++) {
-      linePath += ` L${points[i].x} ${points[i].y}`;
+      linePath += ` L${points[i].x} ${points[i].y}`
     }
   } else {
     // Use bezier curves for smoothing
     for (let i = 1; i < points.length; i++) {
-      const prev = points[i - 1];
-      const curr = points[i];
-      const next = points[i + 1];
-      const prevPrev = points[i - 2];
-      
+      const prev = points[i - 1]
+      const curr = points[i]
+      const next = points[i + 1]
+      const prevPrev = points[i - 2]
+
       // Calculate control points
-      const tension = 0.3 * smoothingFactor;
-      
-      let cp1x, cp1y, cp2x, cp2y;
-      
+      const tension = 0.3 * smoothingFactor
+
+      let cp1x, cp1y, cp2x, cp2y
+
       if (i === 1) {
-        cp1x = prev.x + (curr.x - prev.x) * tension;
-        cp1y = prev.y + (curr.y - prev.y) * tension;
+        cp1x = prev.x + (curr.x - prev.x) * tension
+        cp1y = prev.y + (curr.y - prev.y) * tension
       } else {
-        cp1x = prev.x + (curr.x - prevPrev.x) * tension;
-        cp1y = prev.y + (curr.y - prevPrev.y) * tension;
+        cp1x = prev.x + (curr.x - prevPrev.x) * tension
+        cp1y = prev.y + (curr.y - prevPrev.y) * tension
       }
-      
+
       if (i === points.length - 1 || !next) {
-        cp2x = curr.x - (curr.x - prev.x) * tension;
-        cp2y = curr.y - (curr.y - prev.y) * tension;
+        cp2x = curr.x - (curr.x - prev.x) * tension
+        cp2y = curr.y - (curr.y - prev.y) * tension
       } else {
-        cp2x = curr.x - (next.x - prev.x) * tension;
-        cp2y = curr.y - (next.y - prev.y) * tension;
+        cp2x = curr.x - (next.x - prev.x) * tension
+        cp2y = curr.y - (next.y - prev.y) * tension
       }
-      
-      linePath += ` C${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${curr.x} ${curr.y}`;
+
+      linePath += ` C${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${curr.x} ${curr.y}`
     }
   }
-  
+
   // Area path closes the shape
-  const areaPath = `${linePath} L${width} ${height} L0 ${height} Z`;
-  
-  return { linePath, areaPath, points };
+  const areaPath = `${linePath} L${width} ${height} L0 ${height} Z`
+
+  return {linePath, areaPath, points}
 }
 
 export function Dashboard() {
-  const { user, isLoading: userLoading } = useUser();
-  const [selectedPeriod, setSelectedPeriod] = useState<TimePeriod>('YTD');
-  const [selectedTab, setSelectedTab] = useState<DataTab>('Net Cashflow');
-  
+  const {user, isLoading: userLoading} = useUser()
+  const [selectedPeriod, setSelectedPeriod] = useState<TimePeriod>('YTD')
+  const [selectedTab, setSelectedTab] = useState<DataTab>('Net Cashflow')
+
   // Chart settings state
   const [chartSettings, setChartSettings] = useState<ChartSettings>({
     slopeDirection: 'up',
     pointCount: 12,
     smoothing: 70,
     gradientOpacity: 15,
-    gradientTopColor: 'var(--purple-magic-400)',
-    gradientBottomColor: 'var(--purple-magic-400)',
-  });
-  
+    gradientTopColor: 'var(--ds-purple-magic-400)',
+    gradientBottomColor: 'var(--ds-purple-magic-400)',
+  })
+
   // Generate chart paths based on settings and selected tab
-  const { linePath, areaPath, points: chartPoints } = useMemo(
-    () => {
-      if (selectedTab === 'Mercury Balance') {
-        // For Mercury Balance, generate a smoother upward trending chart
-        const balanceSettings: ChartSettings = {
-          ...chartSettings,
-          slopeDirection: 'up', // Balance should trend upward
-          smoothing: 85, // Smoother line for balance view
-          pointCount: Math.max(8, chartSettings.pointCount - 2), // Slightly fewer points
-        };
-        return generateChartPath(balanceSettings);
+  const {
+    linePath,
+    areaPath,
+    points: chartPoints,
+  } = useMemo(() => {
+    if (selectedTab === 'Mercury Balance') {
+      // For Mercury Balance, generate a smoother upward trending chart
+      const balanceSettings: ChartSettings = {
+        ...chartSettings,
+        slopeDirection: 'up', // Balance should trend upward
+        smoothing: 85, // Smoother line for balance view
+        pointCount: Math.max(8, chartSettings.pointCount - 2), // Slightly fewer points
       }
-      return generateChartPath(chartSettings);
-    },
-    [chartSettings, selectedTab]
-  );
-  
+      return generateChartPath(balanceSettings)
+    }
+    return generateChartPath(chartSettings)
+  }, [chartSettings, selectedTab])
+
   // Select evenly distributed points for the primary dots (max 6 dots)
   const dotPoints = useMemo(() => {
-    const numDots = Math.min(6, chartPoints.length);
-    const result: ChartPoint[] = [];
+    const numDots = Math.min(6, chartPoints.length)
+    const result: ChartPoint[] = []
     for (let i = 0; i < numDots; i++) {
-      const index = Math.round((i / (numDots - 1)) * (chartPoints.length - 1));
-      result.push(chartPoints[index]);
+      const index = Math.round((i / (numDots - 1)) * (chartPoints.length - 1))
+      result.push(chartPoints[index])
     }
-    return result;
-  }, [chartPoints]);
+    return result
+  }, [chartPoints])
 
   // Insight detail type
   interface InsightDetail {
-    summary: string;
-    type: 'spend' | 'revenue';
-    source: string;
-    amount: number;
-    category: string;
-    date: string;
-    description: string;
-    trend: string;
+    summary: string
+    type: 'spend' | 'revenue'
+    source: string
+    amount: number
+    category: string
+    date: string
+    description: string
+    trend: string
   }
 
-  // Generate random insights for each dot point
+  const dotInsightsRef = useRef<InsightDetail[] | null>(null)
+
   const dotInsights = useMemo((): InsightDetail[] => {
+    if (
+      dotInsightsRef.current &&
+      dotInsightsRef.current.length === dotPoints.length
+    ) {
+      return dotInsightsRef.current
+    }
+
     const spendSources = [
-      { name: 'OpenAI', category: 'Software & SaaS', desc: 'API usage charges for GPT-4 and embeddings' },
-      { name: 'AWS', category: 'Infrastructure', desc: 'EC2 instances, S3 storage, and data transfer' },
-      { name: 'Gusto', category: 'Payroll', desc: 'Bi-weekly payroll processing and benefits' },
-      { name: 'Google Ads', category: 'Marketing', desc: 'Search and display advertising campaigns' },
-      { name: 'Slack', category: 'Software & SaaS', desc: 'Team communication platform subscription' },
-      { name: 'Figma', category: 'Software & SaaS', desc: 'Design tool licenses for product team' },
-      { name: 'Notion', category: 'Software & SaaS', desc: 'Team workspace and documentation' },
-      { name: 'Vercel', category: 'Infrastructure', desc: 'Frontend hosting and edge functions' },
-      { name: 'GitHub', category: 'Software & SaaS', desc: 'Code repository and CI/CD minutes' },
-    ];
+      {
+        name: 'OpenAI',
+        category: 'Software & SaaS',
+        desc: 'API usage charges for GPT-4 and embeddings',
+      },
+      {
+        name: 'AWS',
+        category: 'Infrastructure',
+        desc: 'EC2 instances, S3 storage, and data transfer',
+      },
+      {
+        name: 'Gusto',
+        category: 'Payroll',
+        desc: 'Bi-weekly payroll processing and benefits',
+      },
+      {
+        name: 'Google Ads',
+        category: 'Marketing',
+        desc: 'Search and display advertising campaigns',
+      },
+      {
+        name: 'Slack',
+        category: 'Software & SaaS',
+        desc: 'Team communication platform subscription',
+      },
+      {
+        name: 'Figma',
+        category: 'Software & SaaS',
+        desc: 'Design tool licenses for product team',
+      },
+      {
+        name: 'Notion',
+        category: 'Software & SaaS',
+        desc: 'Team workspace and documentation',
+      },
+      {
+        name: 'Vercel',
+        category: 'Infrastructure',
+        desc: 'Frontend hosting and edge functions',
+      },
+      {
+        name: 'GitHub',
+        category: 'Software & SaaS',
+        desc: 'Code repository and CI/CD minutes',
+      },
+    ]
     const revenueSources = [
-      { name: 'Stripe', category: 'Product Revenue', desc: 'Customer subscription payments' },
-      { name: 'Invoice #4521', category: 'Services', desc: 'Consulting engagement with Acme Corp' },
-      { name: 'Shopify', category: 'Product Revenue', desc: 'E-commerce platform sales' },
-      { name: 'Client deposit', category: 'Services', desc: 'Project retainer from Beta LLC' },
-      { name: 'Square', category: 'Product Revenue', desc: 'Point of sale transactions' },
-      { name: 'PayPal', category: 'Product Revenue', desc: 'International customer payments' },
-    ];
+      {
+        name: 'Stripe',
+        category: 'Product Revenue',
+        desc: 'Customer subscription payments',
+      },
+      {
+        name: 'Invoice #4521',
+        category: 'Services',
+        desc: 'Consulting engagement with Acme Corp',
+      },
+      {
+        name: 'Shopify',
+        category: 'Product Revenue',
+        desc: 'E-commerce platform sales',
+      },
+      {
+        name: 'Client deposit',
+        category: 'Services',
+        desc: 'Project retainer from Beta LLC',
+      },
+      {
+        name: 'Square',
+        category: 'Product Revenue',
+        desc: 'Point of sale transactions',
+      },
+      {
+        name: 'PayPal',
+        category: 'Product Revenue',
+        desc: 'International customer payments',
+      },
+    ]
     const trends = [
       'This is 12% higher than your monthly average',
-      'Consistent with last month\'s spending',
+      "Consistent with last month's spending",
       'This represents a 23% increase from last period',
       'Trending 8% below your typical spend',
       'New vendor added this quarter',
       'Part of your recurring monthly expenses',
-    ];
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    
-    return dotPoints.map(() => {
-      const isSpend = Math.random() > 0.4; // 60% chance of spend
-      const amount = isSpend 
-        ? Math.round((Math.random() * 15 + 1) * 1000) 
-        : Math.round((Math.random() * 20 + 2) * 1000);
-      const day = Math.floor(Math.random() * 28) + 1;
-      const month = months[Math.floor(Math.random() * 12)];
-      
-      if (isSpend) {
-        const sourceData = spendSources[Math.floor(Math.random() * spendSources.length)];
-        return {
-          summary: `–$${(amount / 1000).toFixed(1)}K to ${sourceData.name}`,
-          type: 'spend' as const,
-          source: sourceData.name,
-          amount,
-          category: sourceData.category,
-          date: `${month} ${day}`,
-          description: sourceData.desc,
-          trend: trends[Math.floor(Math.random() * trends.length)],
-        };
-      } else {
-        const sourceData = revenueSources[Math.floor(Math.random() * revenueSources.length)];
-        return {
-          summary: `+$${(amount / 1000).toFixed(1)}K from ${sourceData.name}`,
-          type: 'revenue' as const,
-          source: sourceData.name,
-          amount,
-          category: sourceData.category,
-          date: `${month} ${day}`,
-          description: sourceData.desc,
-          trend: trends[Math.floor(Math.random() * trends.length)],
-        };
-      }
-    });
-  }, [dotPoints]);
+    ]
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ]
+
+    const generateInsights = () => {
+      return dotPoints.map(() => {
+        const isSpend = Math.random() > 0.4
+        const amount = isSpend
+          ? Math.round((Math.random() * 15 + 1) * 1000)
+          : Math.round((Math.random() * 20 + 2) * 1000)
+        const day = Math.floor(Math.random() * 28) + 1
+        const month = months[Math.floor(Math.random() * 12)]
+
+        if (isSpend) {
+          const sourceData =
+            spendSources[Math.floor(Math.random() * spendSources.length)]
+          return {
+            summary: `–$${(amount / 1000).toFixed(1)}K to ${sourceData.name}`,
+            type: 'spend' as const,
+            source: sourceData.name,
+            amount,
+            category: sourceData.category,
+            date: `${month} ${day}`,
+            description: sourceData.desc,
+            trend: trends[Math.floor(Math.random() * trends.length)],
+          }
+        } else {
+          const sourceData =
+            revenueSources[Math.floor(Math.random() * revenueSources.length)]
+          return {
+            summary: `+$${(amount / 1000).toFixed(1)}K from ${sourceData.name}`,
+            type: 'revenue' as const,
+            source: sourceData.name,
+            amount,
+            category: sourceData.category,
+            date: `${month} ${day}`,
+            description: sourceData.desc,
+            trend: trends[Math.floor(Math.random() * trends.length)],
+          }
+        }
+      })
+    }
+
+    const insights = generateInsights()
+    dotInsightsRef.current = insights
+    return insights
+  }, [dotPoints.length])
 
   // Chart hover state
-  const chartRef = useRef<HTMLDivElement>(null);
-  const pathRef = useRef<SVGPathElement>(null);
-  const [isHoveringChart, setIsHoveringChart] = useState(false);
-  const [hoverX, setHoverX] = useState(0);
-  const [hoverProgress, setHoverProgress] = useState(0); // 0 to 1
-  const [hoverPointOnLine, setHoverPointOnLine] = useState({ x: 0, y: 100 });
-  const [hoveredDotIndex, setHoveredDotIndex] = useState<number | null>(null);
-  const [insightPanelOpen, setInsightPanelOpen] = useState(false);
-  const [selectedInsightIndex, setSelectedInsightIndex] = useState<number | null>(null);
-  const [insightChatInput, setInsightChatInput] = useState('');
+  const chartRef = useRef<HTMLDivElement>(null)
+  const pathRef = useRef<SVGPathElement>(null)
+  const [isHoveringChart, setIsHoveringChart] = useState(false)
+  const [hoverX, setHoverX] = useState(0)
+  const [hoverProgress, setHoverProgress] = useState(0) // 0 to 1
+  const [hoverPointOnLine, setHoverPointOnLine] = useState({x: 0, y: 100})
+  const [hoveredDotIndex, setHoveredDotIndex] = useState<number | null>(null)
+  const [insightPanelOpen, setInsightPanelOpen] = useState(false)
+  const [selectedInsightIndex, setSelectedInsightIndex] = useState<number | null>(
+    null,
+  )
+  const [insightChatInput, setInsightChatInput] = useState('')
 
   // Drag selection state
-  const [isDragging, setIsDragging] = useState(false);
-  const [dragStartProgress, setDragStartProgress] = useState(0);
-  const [dragEndProgress, setDragEndProgress] = useState(0);
+  const [isDragging, setIsDragging] = useState(false)
+  const [dragStartProgress, setDragStartProgress] = useState(0)
+  const [dragEndProgress, setDragEndProgress] = useState(0)
 
   // Helper to get progress from mouse event
-  const getProgressFromEvent = (e: React.MouseEvent<HTMLDivElement> | MouseEvent) => {
-    if (!chartRef.current) return 0;
-    const rect = chartRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    return Math.max(0, Math.min(1, x / rect.width));
-  };
+  const getProgressFromEvent = (
+    e: React.MouseEvent<HTMLDivElement> | MouseEvent,
+  ) => {
+    if (!chartRef.current) return 0
+    const rect = chartRef.current.getBoundingClientRect()
+    const x = e.clientX - rect.left
+    return Math.max(0, Math.min(1, x / rect.width))
+  }
 
   // Helper to find point on path at given progress
   const getPointOnPath = (progress: number) => {
-    if (!pathRef.current) return { x: 0, y: 100 };
-    
-    const path = pathRef.current;
-    const totalLength = path.getTotalLength();
-    const targetX = progress * 1026; // SVG viewBox width
-    let low = 0;
-    let high = totalLength;
-    let bestPoint = path.getPointAtLength(0);
-    
+    if (!pathRef.current) return {x: 0, y: 100}
+
+    const path = pathRef.current
+    const totalLength = path.getTotalLength()
+    const targetX = progress * 1026 // SVG viewBox width
+    let low = 0
+    let high = totalLength
+    let bestPoint = path.getPointAtLength(0)
+
     for (let i = 0; i < 20; i++) {
-      const mid = (low + high) / 2;
-      const point = path.getPointAtLength(mid);
-      
+      const mid = (low + high) / 2
+      const point = path.getPointAtLength(mid)
+
       if (Math.abs(point.x - targetX) < 0.5) {
-        bestPoint = point;
-        break;
+        bestPoint = point
+        break
       }
-      
+
       if (point.x < targetX) {
-        low = mid;
+        low = mid
       } else {
-        high = mid;
+        high = mid
       }
-      bestPoint = point;
+      bestPoint = point
     }
-    
-    return { x: bestPoint.x, y: bestPoint.y };
-  };
+
+    return {x: bestPoint.x, y: bestPoint.y}
+  }
 
   // Handle chart mouse move - use the actual SVG path to get exact position
   const handleChartMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!chartRef.current || !pathRef.current) return;
-    const rect = chartRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const progress = Math.max(0, Math.min(1, x / rect.width));
-    setHoverX(x);
-    setHoverProgress(progress);
-    
-    const point = getPointOnPath(progress);
-    setHoverPointOnLine(point);
+    if (!chartRef.current || !pathRef.current) return
+    const rect = chartRef.current.getBoundingClientRect()
+    const x = e.clientX - rect.left
+    const progress = Math.max(0, Math.min(1, x / rect.width))
+    setHoverX(x)
+    setHoverProgress(progress)
+
+    const point = getPointOnPath(progress)
+    setHoverPointOnLine(point)
 
     // Check if hovering near a dot point (within 15px threshold)
-    const hoverXInSVG = progress * 1026; // Convert to SVG coordinates
-    const dotThreshold = 15; // pixels in SVG space
-    let foundDotIndex: number | null = null;
-    
+    const hoverXInSVG = progress * 1026 // Convert to SVG coordinates
+    const dotThreshold = 15 // pixels in SVG space
+    let foundDotIndex: number | null = null
+
     for (let i = 0; i < dotPoints.length; i++) {
-      const dotX = dotPoints[i].x;
+      const dotX = dotPoints[i].x
       if (Math.abs(hoverXInSVG - dotX) < dotThreshold) {
-        foundDotIndex = i;
-        break;
+        foundDotIndex = i
+        break
       }
     }
-    setHoveredDotIndex(foundDotIndex);
+    setHoveredDotIndex(foundDotIndex)
 
     // Update drag end if dragging
     if (isDragging) {
-      setDragEndProgress(progress);
+      setDragEndProgress(progress)
     }
-  };
+  }
 
   // Handle mouse down to start dragging
   const handleChartMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    const progress = getProgressFromEvent(e);
-    setIsDragging(true);
-    setDragStartProgress(progress);
-    setDragEndProgress(progress);
-  };
+    const progress = getProgressFromEvent(e)
+    setIsDragging(true)
+    setDragStartProgress(progress)
+    setDragEndProgress(progress)
+  }
 
   // Handle mouse up to end dragging
   const handleChartMouseUp = () => {
-    setIsDragging(false);
-    setDragStartProgress(0);
-    setDragEndProgress(0);
-  };
+    setIsDragging(false)
+    setDragStartProgress(0)
+    setDragEndProgress(0)
+  }
 
   // Global mouse up listener to catch mouse up outside chart
   useEffect(() => {
     const handleGlobalMouseUp = () => {
       if (isDragging) {
-        setIsDragging(false);
-        setDragStartProgress(0);
-        setDragEndProgress(0);
+        setIsDragging(false)
+        setDragStartProgress(0)
+        setDragEndProgress(0)
       }
-    };
+    }
 
     if (isDragging) {
-      window.addEventListener('mouseup', handleGlobalMouseUp);
+      window.addEventListener('mouseup', handleGlobalMouseUp)
     }
 
     return () => {
-      window.removeEventListener('mouseup', handleGlobalMouseUp);
-    };
-  }, [isDragging]);
+      window.removeEventListener('mouseup', handleGlobalMouseUp)
+    }
+  }, [isDragging])
 
   // Calculate selection bounds (always left to right)
-  const selectionStart = Math.min(dragStartProgress, dragEndProgress);
-  const selectionEnd = Math.max(dragStartProgress, dragEndProgress);
+  const selectionStart = Math.min(dragStartProgress, dragEndProgress)
+  const selectionEnd = Math.max(dragStartProgress, dragEndProgress)
 
   // Get exact date from progress (0-1) based on selected time period
   // Date ranges match the x-axis labels displayed on the chart
   const getDateFromProgress = (progress: number): string => {
-    const today = new Date();
-    let startDate: Date;
-    
+    const today = new Date()
+    let startDate: Date
+
     // Calculate start date based on period - matching x-axis label ranges
     switch (selectedPeriod) {
       case '30':
         // 30 days: ~4 weeks back (Week 1 to Today)
-        startDate = new Date(today);
-        startDate.setDate(today.getDate() - 30);
-        break;
+        startDate = new Date(today)
+        startDate.setDate(today.getDate() - 30)
+        break
       case '60':
         // 60 days: Nov 15 to Today (labels show Nov 15, Nov 30, Dec 15, Dec 31, Today)
-        startDate = new Date(today);
-        startDate.setDate(today.getDate() - 60);
-        break;
+        startDate = new Date(today)
+        startDate.setDate(today.getDate() - 60)
+        break
       case '90':
         // 90 days: Oct to Today (labels show Oct, Nov, Dec, Jan, Today)
-        startDate = new Date(today);
-        startDate.setDate(today.getDate() - 90);
-        break;
+        startDate = new Date(today)
+        startDate.setDate(today.getDate() - 90)
+        break
       case 'YTD':
         // YTD: Labels show Jan, Apr, Jul, Oct, Today - spanning ~12 months
         // Use Jan 1 of previous year to match the chart's visual range
-        startDate = new Date(today.getFullYear() - 1, 0, 1);
-        break;
+        startDate = new Date(today.getFullYear() - 1, 0, 1)
+        break
       case 'Last 12':
         // Last 12: Labels show Jan '25, Apr, Jul, Oct, Today - 12 months back
-        startDate = new Date(today);
-        startDate.setFullYear(today.getFullYear() - 1);
-        break;
+        startDate = new Date(today)
+        startDate.setFullYear(today.getFullYear() - 1)
+        break
       case 'Custom':
       default:
         // Custom: Same as YTD range
-        startDate = new Date(today.getFullYear() - 1, 0, 1);
-        break;
+        startDate = new Date(today.getFullYear() - 1, 0, 1)
+        break
     }
-    
+
     // Interpolate between start and end date
-    const totalMs = today.getTime() - startDate.getTime();
-    const targetMs = startDate.getTime() + (totalMs * progress);
-    const targetDate = new Date(targetMs);
-    
+    const totalMs = today.getTime() - startDate.getTime()
+    const targetMs = startDate.getTime() + totalMs * progress
+    const targetDate = new Date(targetMs)
+
     // Format as "Mon DD" (e.g., "Jan 15")
-    return targetDate.toLocaleDateString('en-US', { 
-      month: 'short', 
-      day: 'numeric' 
-    });
-  };
+    return targetDate.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+    })
+  }
 
   // Calculate selected date range labels
-  const selectionStartDate = isDragging ? getDateFromProgress(selectionStart) : '';
-  const selectionEndDate = isDragging ? getDateFromProgress(selectionEnd) : '';
+  const selectionStartDate = isDragging ? getDateFromProgress(selectionStart) : ''
+  const selectionEndDate = isDragging ? getDateFromProgress(selectionEnd) : ''
 
   // Get dynamic balance from DataContext
-  const { settings: dataSettings, formattedTotalBalance } = useDataSettings();
+  const {settings: dataSettings, formattedTotalBalance} = useDataSettings()
 
   // Calculate interpolated Net Cashflow values for drag selection only
   const getDragInterpolatedValues = useMemo(() => {
-    const data = generateCashFlowData(dataSettings.totalBalance, dataSettings.cashFlowDirection, selectedPeriod);
-    
+    const data = generateCashFlowData(
+      dataSettings.totalBalance,
+      dataSettings.cashFlowDirection,
+      selectedPeriod,
+    )
+
     // Parse the total value (remove $ and K/M suffix)
     const parseValue = (str: string) => {
-      const cleaned = str.replace(/[−+$,]/g, '');
-      const multiplier = cleaned.includes('M') ? 1000000 : cleaned.includes('K') ? 1000 : 1;
-      return parseFloat(cleaned.replace(/[KM]/g, '')) * multiplier;
-    };
-    
-    const totalValue = parseValue(data.total);
-    const moneyInValue = parseValue(data.moneyIn);
-    const moneyOutValue = parseValue(data.moneyOut);
-    
+      const cleaned = str.replace(/[−+$,]/g, '')
+      const multiplier = cleaned.includes('M')
+        ? 1000000
+        : cleaned.includes('K')
+          ? 1000
+          : 1
+      return parseFloat(cleaned.replace(/[KM]/g, '')) * multiplier
+    }
+
+    const totalValue = parseValue(data.total)
+    const moneyInValue = parseValue(data.moneyIn)
+    const moneyOutValue = parseValue(data.moneyOut)
+
     // Format values back
     const formatValue = (val: number, prefix: string = '$') => {
-      const absVal = Math.abs(val);
+      const absVal = Math.abs(val)
       if (absVal >= 1000000) {
-        return `${prefix}${(val / 1000000).toFixed(1)}M`;
+        return `${prefix}${(val / 1000000).toFixed(1)}M`
       } else if (absVal >= 1000) {
-        return `${prefix}${(val / 1000).toFixed(0)}K`;
+        return `${prefix}${(val / 1000).toFixed(0)}K`
       }
-      return `${prefix}${val.toFixed(0)}`;
-    };
+      return `${prefix}${val.toFixed(0)}`
+    }
 
     // Only calculate when dragging with a valid selection
     if (isDragging && selectionEnd > selectionStart) {
-      const rangeSize = selectionEnd - selectionStart;
+      const rangeSize = selectionEnd - selectionStart
       // Scale values proportionally to the range size
-      const scaledTotal = totalValue * rangeSize;
-      const scaledMoneyIn = moneyInValue * rangeSize;
-      const scaledMoneyOut = moneyOutValue * rangeSize;
-      
+      const scaledTotal = totalValue * rangeSize
+      const scaledMoneyIn = moneyInValue * rangeSize
+      const scaledMoneyOut = moneyOutValue * rangeSize
+
       return {
         total: formatValue(scaledTotal),
         moneyIn: formatValue(scaledMoneyIn),
         moneyOut: formatValue(scaledMoneyOut, '−$'),
         xAxisLabels: data.xAxisLabels,
-      };
+      }
     }
-    
+
     // Return static values when not dragging
-    return data;
-  }, [selectedPeriod, isDragging, selectionStart, selectionEnd, dataSettings.totalBalance, dataSettings.cashFlowDirection]);
-  
+    return data
+  }, [
+    selectedPeriod,
+    isDragging,
+    selectionStart,
+    selectionEnd,
+    dataSettings.totalBalance,
+    dataSettings.cashFlowDirection,
+  ])
+
   // Generate dynamic cash flow data based on settings
-  const dynamicCashFlowData = useMemo(() => 
-    generateCashFlowData(dataSettings.totalBalance, dataSettings.cashFlowDirection, selectedPeriod),
-    [dataSettings.totalBalance, dataSettings.cashFlowDirection, selectedPeriod]
-  );
-  
+  const dynamicCashFlowData = useMemo(
+    () =>
+      generateCashFlowData(
+        dataSettings.totalBalance,
+        dataSettings.cashFlowDirection,
+        selectedPeriod,
+      ),
+    [dataSettings.totalBalance, dataSettings.cashFlowDirection, selectedPeriod],
+  )
+
   // Update chart direction based on cash flow direction
   useEffect(() => {
-    const newDirection = dataSettings.cashFlowDirection >= 0 ? 'up' : 'down';
+    const newDirection = dataSettings.cashFlowDirection >= 0 ? 'up' : 'down'
     if (chartSettings.slopeDirection !== newDirection) {
-      setChartSettings(prev => ({ ...prev, slopeDirection: newDirection }));
+      setChartSettings(prev => ({...prev, slopeDirection: newDirection}))
     }
-  }, [dataSettings.cashFlowDirection]);
-  
+  }, [dataSettings.cashFlowDirection])
+
   // Calculate interpolated Mercury Balance based on hover progress
   const interpolatedMercuryBalance = useMemo(() => {
     // Scale balance based on progress (start from smaller values)
-    const scaledBalance = dataSettings.totalBalance * (0.2 + hoverProgress * 0.8);
+    const scaledBalance = dataSettings.totalBalance * (0.2 + hoverProgress * 0.8)
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: 'USD',
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
-    }).format(scaledBalance);
-  }, [hoverProgress, dataSettings.totalBalance]);
+    }).format(scaledBalance)
+  }, [hoverProgress, dataSettings.totalBalance])
 
   // Display values for Net Cashflow - only use interpolated when dragging
-  const displayValues = isDragging ? getDragInterpolatedValues : dynamicCashFlowData;
-  
+  const displayValues = isDragging ? getDragInterpolatedValues : dynamicCashFlowData
+
   // Display value for Mercury Balance - interpolate when hovering (not dragging)
-  const displayMercuryBalance = (isHoveringChart && !isDragging) ? interpolatedMercuryBalance : formattedTotalBalance;
+  const displayMercuryBalance =
+    isHoveringChart && !isDragging
+      ? interpolatedMercuryBalance
+      : formattedTotalBalance
 
   if (userLoading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="animate-pulse text-body text-muted-foreground">Loading...</div>
+        <div className="animate-pulse text-body text-muted-foreground">
+          Loading...
+        </div>
       </div>
-    );
+    )
   }
 
   return (
@@ -589,35 +708,34 @@ export function Dashboard() {
         {/* Header with Welcome and Time Period Tabs */}
         <div
           className="flex items-center justify-center w-full"
-          style={{ paddingTop: 24, paddingBottom: 16 }}
+          style={{paddingTop: 24, paddingBottom: 16}}
         >
           <div
             className="flex items-center justify-between"
-            style={{ width: 1024, height: 36 }}
+            style={{width: 1024, height: 36}}
           >
             {/* Welcome Title */}
-            <h1 className="text-title-main">
-              Welcome {user?.firstName}
-            </h1>
+            <h1 className="text-title-main">Welcome {user?.firstName}</h1>
 
             {/* Time Period Tabs */}
             <div className="flex items-center overflow-clip">
               <div className="flex items-center gap-[2px]">
-                {TIME_PERIODS.map((period) => (
+                {TIME_PERIODS.map(period => (
                   <button
                     key={period}
                     onClick={() => setSelectedPeriod(period)}
                     className={cn(
                       'ds-time-period-tab',
-                      selectedPeriod === period && 'active'
+                      selectedPeriod === period && 'active',
                     )}
                   >
                     <span
                       className="text-label"
                       style={{
-                        color: selectedPeriod === period
-                          ? 'var(--ds-text-emphasized)'
-                          : 'var(--ds-text-tertiary)',
+                        color:
+                          selectedPeriod === period
+                            ? 'var(--ds-text-emphasized)'
+                            : 'var(--ds-text-tertiary)',
                       }}
                     >
                       {period}
@@ -626,7 +744,7 @@ export function Dashboard() {
                       <Icon
                         icon={faChevronDown}
                         size="small"
-                        style={{ color: 'var(--ds-icon-secondary)' }}
+                        style={{color: 'var(--ds-icon-secondary)'}}
                       />
                     )}
                   </button>
@@ -639,7 +757,7 @@ export function Dashboard() {
         {/* Overview Section with Chart */}
         <div
           className="flex flex-col items-center justify-between w-full overflow-clip relative"
-          style={{ height: 440, isolation: 'isolate' }}
+          style={{height: 440, isolation: 'isolate'}}
         >
           {/* Dot grid background with contained fade overlays */}
           <div
@@ -653,7 +771,7 @@ export function Dashboard() {
             <div
               className="absolute inset-0"
               style={{
-                backgroundImage: `radial-gradient(circle, var(--neutral-base-300) 1px, transparent 1px)`,
+                backgroundImage: `radial-gradient(circle, var(--ds-neutral-base-300) 1px, transparent 1px)`,
                 backgroundSize: '20px 20px',
                 opacity: 0.5,
               }}
@@ -663,7 +781,8 @@ export function Dashboard() {
               className="absolute bottom-0 left-0 right-0"
               style={{
                 height: 80,
-                background: 'linear-gradient(to top, var(--neutral-base-0) 0%, transparent 100%)',
+                background:
+                  'linear-gradient(to top, var(--ds-neutral-base-000) 0%, transparent 100%)',
               }}
             />
           </div>
@@ -671,12 +790,13 @@ export function Dashboard() {
           {/* Data Summary Header (Insights) */}
           <div
             className="flex flex-col items-center w-full z-[30]"
-            style={{ borderTop: '1px solid var(--color-border-default)', position: 'relative', backgroundColor: 'var(--ds-bg-default)' }}
+            style={{
+              borderTop: '1px solid var(--ds-border-default)',
+              position: 'relative',
+              backgroundColor: 'var(--ds-bg-default)',
+            }}
           >
-            <div
-              className="flex flex-col items-start"
-              style={{ width: 1024 }}
-            >
+            <div className="flex flex-col items-start" style={{width: 1024}}>
               <div className="flex items-start gap-2 w-full">
                 <div className="flex items-center gap-6">
                   {/* Net Cashflow Tab */}
@@ -685,15 +805,16 @@ export function Dashboard() {
                       onClick={() => setSelectedTab('Net Cashflow')}
                       className={cn(
                         'ds-data-summary-tab',
-                        selectedTab === 'Net Cashflow' && 'active'
+                        selectedTab === 'Net Cashflow' && 'active',
                       )}
                     >
                       <span
                         className="text-label"
                         style={{
-                          color: selectedTab === 'Net Cashflow'
-                            ? 'var(--ds-text-default)'
-                            : 'var(--ds-text-secondary)',
+                          color:
+                            selectedTab === 'Net Cashflow'
+                              ? 'var(--ds-text-default)'
+                              : 'var(--ds-text-secondary)',
                         }}
                       >
                         Net Cashflow
@@ -719,15 +840,18 @@ export function Dashboard() {
                         {/* Money In/Out */}
                         <div className="flex items-center gap-4">
                           {/* Money In */}
-                          <div className="flex items-center gap-[6px]" style={{ height: 24 }}>
+                          <div
+                            className="flex items-center gap-[6px]"
+                            style={{height: 24}}
+                          >
                             <Icon
                               icon={faArrowUpRight}
                               size="small"
-                              style={{ color: 'var(--ds-icon-success)' }}
+                              style={{color: 'var(--ds-icon-success)'}}
                             />
                             <span
                               className="text-body-sm"
-                              style={{ 
+                              style={{
                                 color: 'var(--ds-text-default)',
                                 fontVariantNumeric: 'tabular-nums',
                                 minWidth: 55,
@@ -738,15 +862,18 @@ export function Dashboard() {
                             </span>
                           </div>
                           {/* Money Out */}
-                          <div className="flex items-center gap-[6px]" style={{ height: 24 }}>
+                          <div
+                            className="flex items-center gap-[6px]"
+                            style={{height: 24}}
+                          >
                             <Icon
                               icon={faArrowDownRight}
                               size="small"
-                              style={{ color: 'var(--ds-icon-error)' }}
+                              style={{color: 'var(--ds-icon-error)'}}
                             />
                             <span
                               className="text-body-sm"
-                              style={{ 
+                              style={{
                                 color: 'var(--ds-text-default)',
                                 fontVariantNumeric: 'tabular-nums',
                                 minWidth: 55,
@@ -767,15 +894,16 @@ export function Dashboard() {
                       onClick={() => setSelectedTab('Mercury Balance')}
                       className={cn(
                         'ds-data-summary-tab',
-                        selectedTab === 'Mercury Balance' && 'active'
+                        selectedTab === 'Mercury Balance' && 'active',
                       )}
                     >
                       <span
                         className="text-label"
                         style={{
-                          color: selectedTab === 'Mercury Balance'
-                            ? 'var(--ds-text-default)'
-                            : 'var(--ds-text-secondary)',
+                          color:
+                            selectedTab === 'Mercury Balance'
+                              ? 'var(--ds-text-default)'
+                              : 'var(--ds-text-secondary)',
                         }}
                       >
                         Mercury Balance
@@ -799,10 +927,13 @@ export function Dashboard() {
                           </span>
                         </div>
                         {/* Cash/Treasury breakdown */}
-                        <div className="flex items-center justify-center" style={{ height: 24 }}>
+                        <div
+                          className="flex items-center justify-center"
+                          style={{height: 24}}
+                        >
                           <span
                             className="text-body-sm"
-                            style={{ color: 'var(--ds-text-secondary)' }}
+                            style={{color: 'var(--ds-text-secondary)'}}
                           >
                             75% Cash · 25% Treasury
                           </span>
@@ -827,25 +958,26 @@ export function Dashboard() {
           >
             {/* Default x-axis labels - hidden when dragging, faded when hovering */}
             {!isDragging && (
-              <div 
+              <div
                 className="flex items-start justify-between"
                 style={{
                   opacity: isHoveringChart ? 0.2 : 1,
                   transition: 'opacity 150ms ease',
                 }}
               >
-                {displayValues.xAxisLabels.map((label) => (
+                {displayValues.xAxisLabels.map(label => (
                   <div
                     key={label}
                     className="flex flex-col items-center gap-[3px] relative"
-                    style={{ width: 38 }}
+                    style={{width: 38}}
                   >
                     <span
                       className="text-label text-center"
                       style={{
-                        color: label === 'Today'
-                          ? 'var(--ds-text-default)'
-                          : 'var(--ds-text-secondary)',
+                        color:
+                          label === 'Today'
+                            ? 'var(--ds-text-default)'
+                            : 'var(--ds-text-secondary)',
                       }}
                     >
                       {label}
@@ -859,7 +991,7 @@ export function Dashboard() {
                           left: 19,
                           width: 1,
                           height: 238,
-                          background: `linear-gradient(to top, var(--color-border-default) 0%, transparent 100%)`,
+                          background: `linear-gradient(to top, var(--ds-border-default) 0%, transparent 100%)`,
                         }}
                       />
                     )}
@@ -867,8 +999,6 @@ export function Dashboard() {
                 ))}
               </div>
             )}
-
-
           </div>
 
           {/* Chart Area - extends from left edge to Today marker */}
@@ -886,8 +1016,8 @@ export function Dashboard() {
             onMouseEnter={() => setIsHoveringChart(true)}
             onMouseLeave={() => {
               if (!isDragging) {
-                setIsHoveringChart(false);
-                setHoveredDotIndex(null);
+                setIsHoveringChart(false)
+                setHoveredDotIndex(null)
               }
             }}
             onMouseMove={handleChartMouseMove}
@@ -904,13 +1034,14 @@ export function Dashboard() {
                   top: 0,
                   bottom: 0,
                   width: 1,
-                  background: 'linear-gradient(to bottom, transparent 0%, var(--purple-magic-600) 25%)',
+                  background:
+                    'linear-gradient(to bottom, transparent 0%, var(--ds-purple-magic-600) 25%)',
                   pointerEvents: 'none',
                   zIndex: 10,
                 }}
               />
             )}
-            
+
             {/* Hover dot on line - hide while dragging */}
             {isHoveringChart && !isDragging && (
               <div
@@ -922,7 +1053,7 @@ export function Dashboard() {
                   width: 10,
                   height: 10,
                   borderRadius: '50%',
-                  backgroundColor: 'var(--purple-magic-600)',
+                  backgroundColor: 'var(--ds-purple-magic-600)',
                   border: '2px solid white',
                   boxShadow: '0 2px 4px rgba(0,0,0,0.2)',
                   pointerEvents: 'none',
@@ -945,7 +1076,7 @@ export function Dashboard() {
               >
                 <span
                   className="text-label text-center whitespace-nowrap"
-                  style={{ color: 'var(--ds-text-secondary)' }}
+                  style={{color: 'var(--ds-text-secondary)'}}
                 >
                   {getDateFromProgress(hoverProgress)}
                 </span>
@@ -963,7 +1094,7 @@ export function Dashboard() {
                     top: 0,
                     bottom: 0,
                     width: 2,
-                    backgroundColor: 'var(--purple-magic-600)',
+                    backgroundColor: 'var(--ds-purple-magic-600)',
                     pointerEvents: 'none',
                     zIndex: 12,
                   }}
@@ -976,7 +1107,7 @@ export function Dashboard() {
                     top: 0,
                     bottom: 0,
                     width: 2,
-                    backgroundColor: 'var(--purple-magic-600)',
+                    backgroundColor: 'var(--ds-purple-magic-600)',
                     pointerEvents: 'none',
                     zIndex: 12,
                     transform: 'translateX(-2px)',
@@ -995,7 +1126,7 @@ export function Dashboard() {
                 >
                   <span
                     className="text-label text-center whitespace-nowrap"
-                    style={{ color: 'var(--ds-text-secondary)' }}
+                    style={{color: 'var(--ds-text-secondary)'}}
                   >
                     {selectionStartDate}
                   </span>
@@ -1013,7 +1144,7 @@ export function Dashboard() {
                 >
                   <span
                     className="text-label text-center whitespace-nowrap"
-                    style={{ color: 'var(--ds-text-secondary)' }}
+                    style={{color: 'var(--ds-text-secondary)'}}
                   >
                     {selectionEndDate}
                   </span>
@@ -1080,35 +1211,32 @@ export function Dashboard() {
               viewBox="0 0 1026 230"
               fill="none"
               preserveAspectRatio="none"
-              style={{ pointerEvents: 'none', position: 'relative', zIndex: 2 }}
+              style={{pointerEvents: 'none', position: 'relative', zIndex: 2}}
             >
               <defs>
                 {/* Chart area gradient (top to bottom) */}
                 <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop 
-                    offset="0%" 
-                    stopColor={chartSettings.gradientTopColor} 
-                    stopOpacity={chartSettings.gradientOpacity / 100} 
+                  <stop
+                    offset="0%"
+                    stopColor={chartSettings.gradientTopColor}
+                    stopOpacity={chartSettings.gradientOpacity / 100}
                   />
-                  <stop 
-                    offset="100%" 
-                    stopColor={chartSettings.gradientBottomColor} 
-                    stopOpacity={0.02} 
+                  <stop
+                    offset="100%"
+                    stopColor={chartSettings.gradientBottomColor}
+                    stopOpacity={0.02}
                   />
                 </linearGradient>
               </defs>
-              
+
               {/* Area fill */}
-              <path
-                d={areaPath}
-                fill="url(#chartGradient)"
-              />
-              
+              <path d={areaPath} fill="url(#chartGradient)" />
+
               {/* Line */}
               <path
                 ref={pathRef}
                 d={linePath}
-                stroke="var(--purple-magic-600)"
+                stroke="var(--ds-purple-magic-600)"
                 strokeWidth="2"
                 fill="none"
                 strokeLinecap="round"
@@ -1120,10 +1248,10 @@ export function Dashboard() {
             {dotPoints.map((point, index) => (
               <div
                 key={index}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSelectedInsightIndex(index);
-                  setInsightPanelOpen(true);
+                onClick={e => {
+                  e.stopPropagation()
+                  setSelectedInsightIndex(index)
+                  setInsightPanelOpen(true)
                 }}
                 style={{
                   position: 'absolute',
@@ -1146,11 +1274,18 @@ export function Dashboard() {
                     width: 8,
                     height: 8,
                     borderRadius: '50%',
-                    backgroundColor: hoveredDotIndex === index ? 'var(--purple-magic-700)' : 'var(--ds-bg-primary)',
+                    backgroundColor:
+                      hoveredDotIndex === index
+                        ? 'var(--ds-purple-magic-700)'
+                        : 'var(--ds-bg-primary)',
                     border: '2px solid white',
                     transition: 'transform 150ms ease, background-color 150ms ease',
-                    boxShadow: hoveredDotIndex === index ? '0 2px 8px rgba(0,0,0,0.15)' : 'none',
-                    transform: hoveredDotIndex === index ? 'scale(1.25)' : 'scale(1)',
+                    boxShadow:
+                      hoveredDotIndex === index
+                        ? '0 2px 8px rgba(0,0,0,0.15)'
+                        : 'none',
+                    transform:
+                      hoveredDotIndex === index ? 'scale(1.25)' : 'scale(1)',
                   }}
                 />
               </div>
@@ -1169,9 +1304,10 @@ export function Dashboard() {
                   WebkitBackdropFilter: 'blur(20px)',
                   color: 'var(--ds-text-default)',
                   padding: '6px 12px',
-                  borderRadius: 'var(--radius-md)',
+                   borderRadius: 'var(--ds-border-radius-medium)',
                   border: '1px solid rgba(255, 255, 255, 0.4)',
-                  boxShadow: '0 4px 16px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04)',
+                  boxShadow:
+                    '0 4px 16px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04)',
                   pointerEvents: 'none',
                   zIndex: 20,
                   whiteSpace: 'nowrap',
@@ -1186,15 +1322,18 @@ export function Dashboard() {
       </div>
 
       {/* Demo Settings FAB */}
-      <DemoSettingsFAB settings={chartSettings} onSettingsChange={setChartSettings} />
+      <DemoSettingsFAB
+        settings={chartSettings}
+        onSettingsChange={setChartSettings}
+      />
 
       {/* Insight Detail Panel */}
       {insightPanelOpen && selectedInsightIndex !== null && (
         <InsightPanel
           insight={dotInsights[selectedInsightIndex]}
           onClose={() => {
-            setInsightPanelOpen(false);
-            setSelectedInsightIndex(null);
+            setInsightPanelOpen(false)
+            setSelectedInsightIndex(null)
           }}
           chatInput={insightChatInput}
           onChatInputChange={setInsightChatInput}
@@ -1207,71 +1346,79 @@ export function Dashboard() {
       {/* Time Sensitive Section */}
       <TimeSensitiveSection />
     </div>
-  );
+  )
 }
 
 // Demo Settings FAB Component
 interface DemoSettingsFABProps {
-  settings: ChartSettings;
-  onSettingsChange: (settings: ChartSettings) => void;
+  settings: ChartSettings
+  onSettingsChange: (settings: ChartSettings) => void
 }
 
-function DemoSettingsFAB({ settings, onSettingsChange }: DemoSettingsFABProps) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [dataSettingsOpen, setDataSettingsOpen] = useState(true);
-  const [chartSettingsOpen, setChartSettingsOpen] = useState(false);
-  const [gradientSettingsOpen, setGradientSettingsOpen] = useState(false);
-  const { settings: dataSettings, updateSettings, formattedTotalBalance, cashFlowLabel } = useDataSettings();
+function DemoSettingsFAB({settings, onSettingsChange}: DemoSettingsFABProps) {
+  const [isOpen, setIsOpen] = useState(false)
+  const [dataSettingsOpen, setDataSettingsOpen] = useState(true)
+  const [chartSettingsOpen, setChartSettingsOpen] = useState(false)
+  const [gradientSettingsOpen, setGradientSettingsOpen] = useState(false)
+  const {
+    settings: dataSettings,
+    updateSettings,
+    formattedTotalBalance,
+    cashFlowLabel,
+  } = useDataSettings()
 
   const handleSlopeChange = (direction: 'up' | 'down') => {
-    onSettingsChange({ ...settings, slopeDirection: direction });
-  };
+    onSettingsChange({...settings, slopeDirection: direction})
+  }
 
   const handlePointCountChange = (value: number) => {
-    onSettingsChange({ ...settings, pointCount: Math.max(3, Math.min(30, value)) });
-  };
+    onSettingsChange({...settings, pointCount: Math.max(3, Math.min(30, value))})
+  }
 
   const handleSmoothingChange = (value: number) => {
-    onSettingsChange({ ...settings, smoothing: Math.max(0, Math.min(100, value)) });
-  };
+    onSettingsChange({...settings, smoothing: Math.max(0, Math.min(100, value))})
+  }
 
   const handleGradientOpacityChange = (value: number) => {
-    onSettingsChange({ ...settings, gradientOpacity: Math.max(0, Math.min(100, value)) });
-  };
+    onSettingsChange({
+      ...settings,
+      gradientOpacity: Math.max(0, Math.min(100, value)),
+    })
+  }
 
   const handleTopColorChange = (color: string) => {
-    onSettingsChange({ ...settings, gradientTopColor: color });
-  };
+    onSettingsChange({...settings, gradientTopColor: color})
+  }
 
   const handleBottomColorChange = (color: string) => {
-    onSettingsChange({ ...settings, gradientBottomColor: color });
-  };
+    onSettingsChange({...settings, gradientBottomColor: color})
+  }
 
   // Balance slider uses logarithmic scale for better UX
   // $100 = 0, $10M = 100
   const balanceToSlider = (balance: number): number => {
-    const minLog = Math.log10(100);
-    const maxLog = Math.log10(10000000);
-    const currentLog = Math.log10(balance);
-    return ((currentLog - minLog) / (maxLog - minLog)) * 100;
-  };
+    const minLog = Math.log10(100)
+    const maxLog = Math.log10(10000000)
+    const currentLog = Math.log10(balance)
+    return ((currentLog - minLog) / (maxLog - minLog)) * 100
+  }
 
   const sliderToBalance = (slider: number): number => {
-    const minLog = Math.log10(100);
-    const maxLog = Math.log10(10000000);
-    const logValue = minLog + (slider / 100) * (maxLog - minLog);
-    return Math.round(Math.pow(10, logValue));
-  };
+    const minLog = Math.log10(100)
+    const maxLog = Math.log10(10000000)
+    const logValue = minLog + (slider / 100) * (maxLog - minLog)
+    return Math.round(Math.pow(10, logValue))
+  }
 
-  const balanceSliderValue = balanceToSlider(dataSettings.totalBalance);
+  const balanceSliderValue = balanceToSlider(dataSettings.totalBalance)
 
   const colorOptions = [
-    { label: 'Purple', value: 'var(--purple-magic-400)' },
-    { label: 'Blue', value: 'var(--blue-magic-400)' },
-    { label: 'Green', value: 'var(--green-magic-400)' },
-    { label: 'Orange', value: 'var(--orange-magic-400)' },
-    { label: 'Red', value: 'var(--red-magic-400)' },
-  ];
+    {label: 'Purple', value: 'var(--ds-purple-magic-400)'},
+    {label: 'Blue', value: 'var(--ds-blue-magic-400)'},
+    {label: 'Green', value: 'var(--ds-green-magic-400)'},
+    {label: 'Orange', value: 'var(--ds-orange-magic-400)'},
+    {label: 'Red', value: 'var(--ds-red-magic-400)'},
+  ]
 
   return (
     <>
@@ -1281,9 +1428,9 @@ function DemoSettingsFAB({ settings, onSettingsChange }: DemoSettingsFABProps) {
         className="ds-demo-settings-fab"
         aria-label="Demo settings"
       >
-        <Icon 
-          icon={isOpen ? faXmark : faSliders} 
-          style={{ color: 'var(--orange-magic-600)' }} 
+        <Icon
+          icon={isOpen ? faXmark : faSliders}
+          style={{color: 'var(--ds-orange-magic-600)'}}
         />
       </button>
 
@@ -1291,10 +1438,13 @@ function DemoSettingsFAB({ settings, onSettingsChange }: DemoSettingsFABProps) {
       {isOpen && (
         <div className="ds-demo-settings-panel">
           {/* Header */}
-          <div className="flex items-center justify-between" style={{ marginBottom: 16 }}>
-            <span 
+          <div
+            className="flex items-center justify-between"
+            style={{marginBottom: 16}}
+          >
+            <span
               className="text-body-demi"
-              style={{ color: 'var(--ds-text-default)' }}
+              style={{color: 'var(--ds-text-default)'}}
             >
               Demo Settings
             </span>
@@ -1303,17 +1453,21 @@ function DemoSettingsFAB({ settings, onSettingsChange }: DemoSettingsFABProps) {
               className="ds-chart-settings-close"
               aria-label="Close settings"
             >
-              <Icon icon={faXmark} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
+              <Icon
+                icon={faXmark}
+                size="small"
+                style={{color: 'var(--ds-icon-secondary)'}}
+              />
             </button>
           </div>
 
           {/* Data Settings Section */}
-          <div 
-            className="ds-chart-settings-section" 
-            style={{ 
-              borderBottom: '1px solid var(--color-border-default)',
+          <div
+            className="ds-chart-settings-section"
+            style={{
+              borderBottom: '1px solid var(--ds-border-default)',
               paddingBottom: dataSettingsOpen ? 12 : 0,
-              marginBottom: 12 
+              marginBottom: 12,
             }}
           >
             <button
@@ -1321,24 +1475,26 @@ function DemoSettingsFAB({ settings, onSettingsChange }: DemoSettingsFABProps) {
               className="ds-settings-toggle-header"
             >
               <span className="ds-chart-settings-label">Data Settings</span>
-              <Icon 
-                icon={faChevronDown} 
-                size="small" 
-                style={{ 
+              <Icon
+                icon={faChevronDown}
+                size="small"
+                style={{
                   color: 'var(--ds-icon-secondary)',
                   transform: dataSettingsOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                  transition: 'transform 150ms ease'
-                }} 
+                  transition: 'transform 150ms ease',
+                }}
               />
             </button>
 
             {dataSettingsOpen && (
-              <div style={{ marginTop: 8 }}>
+              <div style={{marginTop: 8}}>
                 {/* Balance Slider */}
-                <div style={{ marginBottom: 12 }}>
+                <div style={{marginBottom: 12}}>
                   <div className="flex items-center justify-between">
                     <span className="ds-chart-settings-sublabel">Total Balance</span>
-                    <span className="ds-chart-settings-value">{formattedTotalBalance}</span>
+                    <span className="ds-chart-settings-value">
+                      {formattedTotalBalance}
+                    </span>
                   </div>
                   <input
                     type="range"
@@ -1346,30 +1502,41 @@ function DemoSettingsFAB({ settings, onSettingsChange }: DemoSettingsFABProps) {
                     max="100"
                     step="0.5"
                     value={balanceSliderValue}
-                    onChange={(e) => {
-                      const newBalance = sliderToBalance(parseFloat(e.target.value));
-                      updateSettings({ totalBalance: newBalance });
+                    onChange={e => {
+                      const newBalance = sliderToBalance(parseFloat(e.target.value))
+                      updateSettings({totalBalance: newBalance})
                     }}
                     className="ds-chart-settings-slider"
                   />
-                  <div className="flex justify-between" style={{ marginTop: 4 }}>
-                    <span className="text-micro" style={{ color: 'var(--ds-text-tertiary)' }}>$100</span>
-                    <span className="text-micro" style={{ color: 'var(--ds-text-tertiary)' }}>$10M</span>
+                  <div className="flex justify-between" style={{marginTop: 4}}>
+                    <span
+                      className="text-micro"
+                      style={{color: 'var(--ds-text-tertiary)'}}
+                    >
+                      $100
+                    </span>
+                    <span
+                      className="text-micro"
+                      style={{color: 'var(--ds-text-tertiary)'}}
+                    >
+                      $10M
+                    </span>
                   </div>
                 </div>
 
                 {/* Cash Flow Slider */}
-                <div style={{ marginBottom: 12 }}>
+                <div style={{marginBottom: 12}}>
                   <div className="flex items-center justify-between">
                     <span className="ds-chart-settings-sublabel">Cash Flow</span>
-                    <span 
+                    <span
                       className="ds-chart-settings-value"
-                      style={{ 
-                        color: dataSettings.cashFlowDirection < -33 
-                          ? 'var(--color-error)' 
-                          : dataSettings.cashFlowDirection > 33 
-                            ? 'var(--color-success)' 
-                            : 'var(--ds-text-secondary)'
+                      style={{
+                        color:
+                          dataSettings.cashFlowDirection < -33
+                            ? 'var(--ds-red-magic-600)'
+                            : dataSettings.cashFlowDirection > 33
+                              ? 'var(--ds-green-magic-600)'
+                              : 'var(--ds-text-secondary)',
                       }}
                     >
                       {cashFlowLabel}
@@ -1382,43 +1549,75 @@ function DemoSettingsFAB({ settings, onSettingsChange }: DemoSettingsFABProps) {
                       max="100"
                       step="1"
                       value={dataSettings.cashFlowDirection}
-                      onChange={(e) => {
-                        updateSettings({ cashFlowDirection: parseInt(e.target.value) });
+                      onChange={e => {
+                        updateSettings({cashFlowDirection: parseInt(e.target.value)})
                       }}
                       className="ds-chart-settings-slider ds-cashflow-slider"
                     />
                   </div>
-                  <div className="flex justify-between" style={{ marginTop: 4 }}>
-                    <span className="text-micro" style={{ color: 'var(--color-error)' }}>Negative</span>
-                    <span className="text-micro" style={{ color: 'var(--ds-text-tertiary)' }}>Neutral</span>
-                    <span className="text-micro" style={{ color: 'var(--color-success)' }}>Positive</span>
+                  <div className="flex justify-between" style={{marginTop: 4}}>
+                    <span
+                      className="text-micro"
+                      style={{color: 'var(--ds-red-magic-600)'}}
+                    >
+                      Negative
+                    </span>
+                    <span
+                      className="text-micro"
+                      style={{color: 'var(--ds-text-tertiary)'}}
+                    >
+                      Neutral
+                    </span>
+                    <span
+                      className="text-micro"
+                      style={{color: 'var(--ds-green-magic-600)'}}
+                    >
+                      Positive
+                    </span>
                   </div>
                 </div>
 
                 {/* Quick Presets */}
                 <div>
                   <span className="ds-chart-settings-sublabel">Quick Presets</span>
-                  <div className="flex flex-wrap gap-2" style={{ marginTop: 8 }}>
+                  <div className="flex flex-wrap gap-2" style={{marginTop: 8}}>
                     <button
-                      onClick={() => updateSettings({ totalBalance: 100000, cashFlowDirection: -50 })}
+                      onClick={() =>
+                        updateSettings({
+                          totalBalance: 100000,
+                          cashFlowDirection: -50,
+                        })
+                      }
                       className="ds-preset-btn"
                     >
                       Startup
                     </button>
                     <button
-                      onClick={() => updateSettings({ totalBalance: 1000000, cashFlowDirection: 0 })}
+                      onClick={() =>
+                        updateSettings({totalBalance: 1000000, cashFlowDirection: 0})
+                      }
                       className="ds-preset-btn"
                     >
                       Growing
                     </button>
                     <button
-                      onClick={() => updateSettings({ totalBalance: 5000000, cashFlowDirection: 50 })}
+                      onClick={() =>
+                        updateSettings({
+                          totalBalance: 5000000,
+                          cashFlowDirection: 50,
+                        })
+                      }
                       className="ds-preset-btn"
                     >
                       Established
                     </button>
                     <button
-                      onClick={() => updateSettings({ totalBalance: 10000000, cashFlowDirection: 75 })}
+                      onClick={() =>
+                        updateSettings({
+                          totalBalance: 10000000,
+                          cashFlowDirection: 75,
+                        })
+                      }
                       className="ds-preset-btn"
                     >
                       Enterprise
@@ -1430,12 +1629,12 @@ function DemoSettingsFAB({ settings, onSettingsChange }: DemoSettingsFABProps) {
           </div>
 
           {/* Chart Settings Section */}
-          <div 
+          <div
             className="ds-chart-settings-section"
-            style={{ 
-              borderBottom: '1px solid var(--color-border-default)',
+            style={{
+              borderBottom: '1px solid var(--ds-border-default)',
               paddingBottom: chartSettingsOpen ? 12 : 0,
-              marginBottom: 12 
+              marginBottom: 12,
             }}
           >
             <button
@@ -1443,28 +1642,28 @@ function DemoSettingsFAB({ settings, onSettingsChange }: DemoSettingsFABProps) {
               className="ds-settings-toggle-header"
             >
               <span className="ds-chart-settings-label">Chart Settings</span>
-              <Icon 
-                icon={faChevronDown} 
-                size="small" 
-                style={{ 
+              <Icon
+                icon={faChevronDown}
+                size="small"
+                style={{
                   color: 'var(--ds-icon-secondary)',
                   transform: chartSettingsOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                  transition: 'transform 150ms ease'
-                }} 
+                  transition: 'transform 150ms ease',
+                }}
               />
             </button>
 
             {chartSettingsOpen && (
-              <div style={{ marginTop: 8 }}>
+              <div style={{marginTop: 8}}>
                 {/* Slope Direction */}
-                <div style={{ marginBottom: 12 }}>
+                <div style={{marginBottom: 12}}>
                   <span className="ds-chart-settings-sublabel">Slope Direction</span>
-                  <div className="flex gap-2" style={{ marginTop: 4 }}>
+                  <div className="flex gap-2" style={{marginTop: 4}}>
                     <button
                       onClick={() => handleSlopeChange('up')}
                       className={cn(
                         'ds-chart-settings-toggle',
-                        settings.slopeDirection === 'up' && 'active'
+                        settings.slopeDirection === 'up' && 'active',
                       )}
                     >
                       <Icon icon={faArrowTrendUp} size="small" />
@@ -1474,7 +1673,7 @@ function DemoSettingsFAB({ settings, onSettingsChange }: DemoSettingsFABProps) {
                       onClick={() => handleSlopeChange('down')}
                       className={cn(
                         'ds-chart-settings-toggle',
-                        settings.slopeDirection === 'down' && 'active'
+                        settings.slopeDirection === 'down' && 'active',
                       )}
                     >
                       <Icon icon={faArrowTrendDown} size="small" />
@@ -1484,33 +1683,37 @@ function DemoSettingsFAB({ settings, onSettingsChange }: DemoSettingsFABProps) {
                 </div>
 
                 {/* Point Count */}
-                <div style={{ marginBottom: 12 }}>
+                <div style={{marginBottom: 12}}>
                   <div className="flex items-center justify-between">
                     <span className="ds-chart-settings-sublabel">Line Points</span>
-                    <span className="ds-chart-settings-value">{settings.pointCount}</span>
+                    <span className="ds-chart-settings-value">
+                      {settings.pointCount}
+                    </span>
                   </div>
                   <input
                     type="range"
                     min="3"
                     max="30"
                     value={settings.pointCount}
-                    onChange={(e) => handlePointCountChange(parseInt(e.target.value))}
+                    onChange={e => handlePointCountChange(parseInt(e.target.value))}
                     className="ds-chart-settings-slider"
                   />
                 </div>
 
                 {/* Smoothing */}
-                <div style={{ marginBottom: 12 }}>
+                <div style={{marginBottom: 12}}>
                   <div className="flex items-center justify-between">
                     <span className="ds-chart-settings-sublabel">Smoothing</span>
-                    <span className="ds-chart-settings-value">{settings.smoothing}%</span>
+                    <span className="ds-chart-settings-value">
+                      {settings.smoothing}%
+                    </span>
                   </div>
                   <input
                     type="range"
                     min="0"
                     max="100"
                     value={settings.smoothing}
-                    onChange={(e) => handleSmoothingChange(parseInt(e.target.value))}
+                    onChange={e => handleSmoothingChange(parseInt(e.target.value))}
                     className="ds-chart-settings-slider"
                   />
                 </div>
@@ -1525,48 +1728,54 @@ function DemoSettingsFAB({ settings, onSettingsChange }: DemoSettingsFABProps) {
               className="ds-settings-toggle-header"
             >
               <span className="ds-chart-settings-label">Gradient</span>
-              <Icon 
-                icon={faChevronDown} 
-                size="small" 
-                style={{ 
+              <Icon
+                icon={faChevronDown}
+                size="small"
+                style={{
                   color: 'var(--ds-icon-secondary)',
-                  transform: gradientSettingsOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                  transition: 'transform 150ms ease'
-                }} 
+                  transform: gradientSettingsOpen
+                    ? 'rotate(180deg)'
+                    : 'rotate(0deg)',
+                  transition: 'transform 150ms ease',
+                }}
               />
             </button>
 
             {gradientSettingsOpen && (
-              <div style={{ marginTop: 8 }}>
+              <div style={{marginTop: 8}}>
                 {/* Gradient Opacity */}
-                <div style={{ marginBottom: 12 }}>
+                <div style={{marginBottom: 12}}>
                   <div className="flex items-center justify-between">
                     <span className="ds-chart-settings-sublabel">Opacity</span>
-                    <span className="ds-chart-settings-value">{settings.gradientOpacity}%</span>
+                    <span className="ds-chart-settings-value">
+                      {settings.gradientOpacity}%
+                    </span>
                   </div>
                   <input
                     type="range"
                     min="0"
                     max="100"
                     value={settings.gradientOpacity}
-                    onChange={(e) => handleGradientOpacityChange(parseInt(e.target.value))}
+                    onChange={e =>
+                      handleGradientOpacityChange(parseInt(e.target.value))
+                    }
                     className="ds-chart-settings-slider"
                   />
                 </div>
 
                 {/* Top Color */}
-                <div style={{ marginBottom: 12 }}>
+                <div style={{marginBottom: 12}}>
                   <span className="ds-chart-settings-sublabel">Top Color</span>
-                  <div className="flex gap-1 flex-wrap" style={{ marginTop: 4 }}>
-                    {colorOptions.map((color) => (
+                  <div className="flex gap-1 flex-wrap" style={{marginTop: 4}}>
+                    {colorOptions.map(color => (
                       <button
                         key={color.value + '-top'}
                         onClick={() => handleTopColorChange(color.value)}
                         className={cn(
                           'ds-chart-settings-color-btn',
-                          settings.gradientTopColor === color.value && 'active'
+                          settings.gradientTopColor === color.value && 'active',
                         )}
-                        style={{ backgroundColor: color.value }}
+                        style={{backgroundColor: color.value}}
                         title={color.label}
                       />
                     ))}
@@ -1576,16 +1785,16 @@ function DemoSettingsFAB({ settings, onSettingsChange }: DemoSettingsFABProps) {
                 {/* Bottom Color */}
                 <div>
                   <span className="ds-chart-settings-sublabel">Bottom Color</span>
-                  <div className="flex gap-1 flex-wrap" style={{ marginTop: 4 }}>
-                    {colorOptions.map((color) => (
+                  <div className="flex gap-1 flex-wrap" style={{marginTop: 4}}>
+                    {colorOptions.map(color => (
                       <button
                         key={color.value + '-bottom'}
                         onClick={() => handleBottomColorChange(color.value)}
                         className={cn(
                           'ds-chart-settings-color-btn',
-                          settings.gradientBottomColor === color.value && 'active'
+                          settings.gradientBottomColor === color.value && 'active',
                         )}
-                        style={{ backgroundColor: color.value }}
+                        style={{backgroundColor: color.value}}
                         title={color.label}
                       />
                     ))}
@@ -1597,45 +1806,49 @@ function DemoSettingsFAB({ settings, onSettingsChange }: DemoSettingsFABProps) {
         </div>
       )}
     </>
-  );
+  )
 }
 
 // Insight Panel Component
 interface InsightPanelProps {
   insight: {
-    summary: string;
-    type: 'spend' | 'revenue';
-    source: string;
-    amount: number;
-    category: string;
-    date: string;
-    description: string;
-    trend: string;
-  };
-  onClose: () => void;
-  chatInput: string;
-  onChatInputChange: (value: string) => void;
+    summary: string
+    type: 'spend' | 'revenue'
+    source: string
+    amount: number
+    category: string
+    date: string
+    description: string
+    trend: string
+  }
+  onClose: () => void
+  chatInput: string
+  onChatInputChange: (value: string) => void
 }
 
-function InsightPanel({ insight, onClose, chatInput, onChatInputChange }: InsightPanelProps) {
+function InsightPanel({
+  insight,
+  onClose,
+  chatInput,
+  onChatInputChange,
+}: InsightPanelProps) {
   const formatAmount = (amount: number) => {
     if (amount >= 1000) {
-      return `$${(amount / 1000).toFixed(1)}K`;
+      return `$${(amount / 1000).toFixed(1)}K`
     }
-    return `$${amount.toLocaleString()}`;
-  };
+    return `$${amount.toLocaleString()}`
+  }
 
   // Header actions for the panel
   const headerActions = (
-    <DSButton
-      variant="tertiary"
-      size="small"
-      iconOnly
-      aria-label="History"
-    >
-      <Icon icon={faClock} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
+    <DSButton variant="tertiary" size="small" iconOnly aria-label="History">
+      <Icon
+        icon={faClock}
+        size="small"
+        style={{color: 'var(--ds-icon-secondary)'}}
+      />
     </DSButton>
-  );
+  )
 
   // Footer with chat input
   const footer = (
@@ -1646,17 +1859,15 @@ function InsightPanel({ insight, onClose, chatInput, onChatInputChange }: Insigh
           className="ds-chat-composer-field"
           placeholder="Ask a follow-up question..."
           value={chatInput}
-          onChange={(e) => onChatInputChange(e.target.value)}
+          onChange={e => onChatInputChange(e.target.value)}
         />
       </div>
       <div className="ds-chat-composer-actions">
-        <DSButton
-          variant="tertiary"
-          size="large"
-          iconOnly
-          aria-label="Upload"
-        >
-          <Icon icon={faArrowUpFromLine} style={{ color: 'var(--ds-icon-secondary)' }} />
+        <DSButton variant="tertiary" size="large" iconOnly aria-label="Upload">
+          <Icon
+            icon={faArrowUpFromLine}
+            style={{color: 'var(--ds-icon-secondary)'}}
+          />
         </DSButton>
         <DSButton
           variant="primary"
@@ -1665,15 +1876,19 @@ function InsightPanel({ insight, onClose, chatInput, onChatInputChange }: Insigh
           aria-label="Send"
           disabled={!chatInput.trim()}
         >
-          <Icon icon={faArrowUp} size="small" style={{ color: 'var(--ds-icon-on-primary)' }} />
+          <Icon
+            icon={faArrowUp}
+            size="small"
+            style={{color: 'var(--ds-icon-on-primary)'}}
+          />
         </DSButton>
       </div>
     </div>
-  );
+  )
 
   return (
     <OverlayPanel
-      isOpen={true}
+      isOpen
       onClose={onClose}
       title={insight.type === 'spend' ? 'Spend Insight' : 'Revenue Insight'}
       headerActions={headerActions}
@@ -1681,32 +1896,45 @@ function InsightPanel({ insight, onClose, chatInput, onChatInputChange }: Insigh
     >
       {/* User's implied question */}
       <div className="ds-chat-panel-message-bubble">
-        <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>
+        <span className="text-body" style={{color: 'var(--ds-text-default)'}}>
           Tell me more about this {insight.type === 'spend' ? 'expense' : 'income'}
         </span>
       </div>
 
       {/* AI Response */}
-      <div className="flex flex-col gap-4" style={{ marginTop: 16 }}>
+      <div className="flex flex-col gap-4" style={{marginTop: 16}}>
         {/* Summary Card */}
         <div
           className="rounded-lg p-4"
           style={{
-            backgroundColor: insight.type === 'spend' ? 'var(--red-base-50)' : 'var(--green-base-50)',
-            border: `1px solid ${insight.type === 'spend' ? 'var(--red-base-200)' : 'var(--green-base-200)'}`,
+            backgroundColor:
+              insight.type === 'spend'
+                ? 'var(--ds-red-base-050)'
+                : 'var(--ds-green-base-050)',
+            border: `1px solid ${insight.type === 'spend' ? 'var(--ds-red-base-200)' : 'var(--ds-green-base-200)'}`,
           }}
         >
-          <div className="flex items-center justify-between" style={{ marginBottom: 12 }}>
-            <span className="text-label-demi" style={{ color: 'var(--ds-text-default)' }}>
+          <div
+            className="flex items-center justify-between"
+            style={{marginBottom: 12}}
+          >
+            <span
+              className="text-label-demi"
+              style={{color: 'var(--ds-text-default)'}}
+            >
               {insight.source}
             </span>
             <span
               className="text-body-demi"
               style={{
-                color: insight.type === 'spend' ? 'var(--color-error)' : 'var(--color-success)',
+                color:
+                  insight.type === 'spend'
+                    ? 'var(--ds-red-magic-600)'
+                    : 'var(--ds-green-magic-600)',
               }}
             >
-              {insight.type === 'spend' ? '−' : '+'}{formatAmount(insight.amount)}
+              {insight.type === 'spend' ? '−' : '+'}
+              {formatAmount(insight.amount)}
             </span>
           </div>
           <div className="flex items-center gap-2">
@@ -1720,38 +1948,48 @@ function InsightPanel({ insight, onClose, chatInput, onChatInputChange }: Insigh
             >
               {insight.category}
             </span>
-            <span className="text-tiny" style={{ color: 'var(--ds-text-tertiary)' }}>
+            <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
               {insight.date}
             </span>
           </div>
         </div>
 
         {/* Description */}
-        <p className="text-body" style={{ color: 'var(--ds-text-default)' }}>
+        <p className="text-body" style={{color: 'var(--ds-text-default)'}}>
           <strong>{insight.source}</strong> — {insight.description}
         </p>
 
         {/* Trend insight */}
         <div
           className="flex items-start gap-3 rounded-md p-3"
-          style={{ backgroundColor: 'var(--ds-bg-secondary)' }}
+          style={{backgroundColor: 'var(--ds-bg-secondary)'}}
         >
           <Icon
             icon={insight.type === 'spend' ? faArrowUpRight : faArrowDownRight}
             size="small"
             style={{
-              color: insight.type === 'spend' ? 'var(--color-error)' : 'var(--color-success)',
+              color:
+                insight.type === 'spend'
+                  ? 'var(--ds-red-magic-600)'
+                  : 'var(--ds-green-magic-600)',
               marginTop: 2,
             }}
           />
-          <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>
+          <span className="text-body" style={{color: 'var(--ds-text-default)'}}>
             {insight.trend}
           </span>
         </div>
 
         {/* Suggested actions */}
         <div>
-          <span className="text-label-demi" style={{ color: 'var(--ds-text-secondary)', display: 'block', marginBottom: 8 }}>
+          <span
+            className="text-label-demi"
+            style={{
+              color: 'var(--ds-text-secondary)',
+              display: 'block',
+              marginBottom: 8,
+            }}
+          >
             Suggested actions
           </span>
           <div className="flex flex-col gap-2">
@@ -1759,30 +1997,54 @@ function InsightPanel({ insight, onClose, chatInput, onChatInputChange }: Insigh
               <>
                 <button className="ds-insight-action-btn">
                   <span>View all {insight.source} transactions</span>
-                  <Icon icon={faArrowUpRight} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
+                  <Icon
+                    icon={faArrowUpRight}
+                    size="small"
+                    style={{color: 'var(--ds-icon-secondary)'}}
+                  />
                 </button>
                 <button className="ds-insight-action-btn">
                   <span>Compare to budget</span>
-                  <Icon icon={faArrowUpRight} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
+                  <Icon
+                    icon={faArrowUpRight}
+                    size="small"
+                    style={{color: 'var(--ds-icon-secondary)'}}
+                  />
                 </button>
                 <button className="ds-insight-action-btn">
                   <span>Set up spend alert</span>
-                  <Icon icon={faArrowUpRight} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
+                  <Icon
+                    icon={faArrowUpRight}
+                    size="small"
+                    style={{color: 'var(--ds-icon-secondary)'}}
+                  />
                 </button>
               </>
             ) : (
               <>
                 <button className="ds-insight-action-btn">
                   <span>View {insight.source} details</span>
-                  <Icon icon={faArrowUpRight} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
+                  <Icon
+                    icon={faArrowUpRight}
+                    size="small"
+                    style={{color: 'var(--ds-icon-secondary)'}}
+                  />
                 </button>
                 <button className="ds-insight-action-btn">
                   <span>See revenue trends</span>
-                  <Icon icon={faArrowUpRight} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
+                  <Icon
+                    icon={faArrowUpRight}
+                    size="small"
+                    style={{color: 'var(--ds-icon-secondary)'}}
+                  />
                 </button>
                 <button className="ds-insight-action-btn">
                   <span>Create invoice</span>
-                  <Icon icon={faArrowUpRight} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
+                  <Icon
+                    icon={faArrowUpRight}
+                    size="small"
+                    style={{color: 'var(--ds-icon-secondary)'}}
+                  />
                 </button>
               </>
             )}
@@ -1790,27 +2052,30 @@ function InsightPanel({ insight, onClose, chatInput, onChatInputChange }: Insigh
         </div>
       </div>
     </OverlayPanel>
-  );
+  )
 }
 
 // Note: Depository accounts data now comes from DataContext
 
 // Bar heights for treasury chart (simulated data)
 const TREASURY_BAR_HEIGHTS = [
-  23, 16, 23, 16, 23, 16, 23, 16, 16, 23, 16, 23, 23, 12, 12, 12, 16, 16, 23, 16, 26, 16, 32, 40, 48, 40
-];
+  23, 16, 23, 16, 23, 16, 23, 16, 16, 23, 16, 23, 23, 12, 12, 12, 16, 16, 23, 16, 26,
+  16, 32, 40, 48, 40,
+]
 
 // Filter tabs for transactions
-const TRANSACTION_FILTERS = ['Recent', 'Expenses', 'Revenue', 'Marketing'] as const;
-type TransactionFilter = typeof TRANSACTION_FILTERS[number];
+const TRANSACTION_FILTERS = ['Recent', 'Expenses', 'Revenue', 'Marketing'] as const
+type TransactionFilter = (typeof TRANSACTION_FILTERS)[number]
 
 function DashboardCards() {
-  const [selectedFilter, setSelectedFilter] = useState<TransactionFilter>('Recent');
-  const { transactions } = useTransactions();
-  const { getAccountBalances } = useDataSettings();
-  
+  const [selectedFilter, setSelectedFilter] = useState<TransactionFilter>('Recent')
+  const {transactions} = useTransactions()
+  const {getAccountBalances} = useDataSettings()
+
   // Get dynamic account balances (exclude credit and treasury - treasury has its own section)
-  const depositoryAccounts = getAccountBalances().filter(acc => acc.type !== 'credit' && acc.type !== 'treasury');
+  const depositoryAccounts = getAccountBalances().filter(
+    acc => acc.type !== 'credit' && acc.type !== 'treasury',
+  )
 
   // Format currency
   const formatCurrency = (amount: number) => {
@@ -1819,24 +2084,27 @@ function DashboardCards() {
       currency: 'USD',
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
-    }).format(amount);
-  };
-  
+    }).format(amount)
+  }
+
   // Calculate depository total (excluding credit)
-  const depositoryTotal = depositoryAccounts.reduce((sum, acc) => sum + acc.balance, 0);
+  const depositoryTotal = depositoryAccounts.reduce(
+    (sum, acc) => sum + acc.balance,
+    0,
+  )
 
   return (
     <div
       className="flex items-center justify-center w-full"
-      style={{ paddingTop: 24, paddingBottom: 48 }}
+      style={{paddingTop: 24, paddingBottom: 48}}
     >
-      <div className="flex gap-6" style={{ width: 1024 }}>
+      <div className="flex gap-6" style={{width: 1024}}>
         {/* Left Column - Account Breakdown Card */}
         <div
           className="flex flex-col rounded-lg overflow-clip"
           style={{
             width: 500,
-            border: '1px solid var(--color-border-default)',
+            border: '1px solid var(--ds-border-default)',
           }}
         >
           {/* Depository Accounts Section */}
@@ -1851,20 +2119,23 @@ function DashboardCards() {
             }}
           >
             {/* Header */}
-            <div className="flex items-start justify-between" style={{ paddingLeft: 8, paddingRight: 8 }}>
+            <div
+              className="flex items-start justify-between"
+              style={{paddingLeft: 8, paddingRight: 8}}
+            >
               <div className="flex flex-col gap-1">
                 {/* Title with hint icon */}
                 <div className="flex items-center gap-1">
                   <span
                     className="text-body"
-                    style={{ color: 'var(--ds-text-default)' }}
+                    style={{color: 'var(--ds-text-default)'}}
                   >
                     Depository Accounts
                   </span>
                   <Icon
                     icon={faCircleQuestion}
                     size="small"
-                    style={{ color: 'var(--ds-icon-tertiary)' }}
+                    style={{color: 'var(--ds-icon-tertiary)'}}
                   />
                 </div>
                 {/* Total Balance */}
@@ -1882,58 +2153,58 @@ function DashboardCards() {
               </div>
               {/* Action Buttons using DSButton */}
               <div className="flex items-center gap-2">
-                <DSButton
-                  variant="secondary"
-                  size="small"
-                  iconOnly
-                >
-                  <Icon icon={faArrowRightArrowLeft} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
+                <DSButton variant="secondary" size="small" iconOnly>
+                  <Icon
+                    icon={faArrowRightArrowLeft}
+                    size="small"
+                    style={{color: 'var(--ds-icon-secondary)'}}
+                  />
                 </DSButton>
-                <DSButton
-                  variant="secondary"
-                  size="small"
-                  iconOnly
-                >
-                  <Icon icon={faPlus} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
+                <DSButton variant="secondary" size="small" iconOnly>
+                  <Icon
+                    icon={faPlus}
+                    size="small"
+                    style={{color: 'var(--ds-icon-secondary)'}}
+                  />
                 </DSButton>
               </div>
             </div>
 
             {/* Account List */}
-            <div className="flex flex-col" style={{ width: 458 }}>
+            <div className="flex flex-col" style={{width: 458}}>
               {depositoryAccounts.map((account, index) => {
-                const hasDetailPage = account.type !== 'treasury';
+                const hasDetailPage = account.type !== 'treasury'
                 const rowContent = (
                   <div
                     className={`flex items-center gap-3 rounded-md ${hasDetailPage ? 'ds-account-row' : ''}`}
-                    style={{ padding: 8 }}
+                    style={{padding: 8}}
                   >
                     <div className="flex flex-1 items-center gap-4">
                       <span
                         className="text-body flex-1"
-                        style={{ color: 'var(--ds-text-default)' }}
+                        style={{color: 'var(--ds-text-default)'}}
                       >
                         {account.name}
                       </span>
                       <span
                         className="text-body flex-1 text-right"
-                        style={{ color: 'var(--ds-text-default)' }}
+                        style={{color: 'var(--ds-text-default)'}}
                       >
                         {formatCurrency(account.balance)}
                       </span>
                     </div>
                   </div>
-                );
+                )
 
                 if (hasDetailPage) {
                   return (
                     <Link key={account.id || index} to={`/accounts/${account.id}`}>
                       {rowContent}
                     </Link>
-                  );
+                  )
                 }
 
-                return <div key={account.id || index}>{rowContent}</div>;
+                return <div key={account.id || index}>{rowContent}</div>
               })}
             </div>
           </div>
@@ -1943,7 +2214,7 @@ function DashboardCards() {
             className="flex flex-col gap-6"
             style={{
               backgroundColor: 'var(--ds-bg-default)',
-              borderTop: '1px solid var(--color-border-default)',
+              borderTop: '1px solid var(--ds-border-default)',
               paddingTop: 16,
               paddingBottom: 24,
               paddingLeft: 24,
@@ -1957,14 +2228,14 @@ function DashboardCards() {
                 <div className="flex items-center gap-1">
                   <span
                     className="text-body"
-                    style={{ color: 'var(--ds-text-default)' }}
+                    style={{color: 'var(--ds-text-default)'}}
                   >
                     Treasury Account
                   </span>
                   <Icon
                     icon={faCircleQuestion}
                     size="small"
-                    style={{ color: 'var(--ds-icon-tertiary)' }}
+                    style={{color: 'var(--ds-icon-tertiary)'}}
                   />
                 </div>
                 {/* Balance */}
@@ -1982,26 +2253,23 @@ function DashboardCards() {
                 {/* Percentage */}
                 <span
                   className="text-tiny"
-                  style={{ color: 'var(--ds-text-tertiary)' }}
+                  style={{color: 'var(--ds-text-tertiary)'}}
                 >
                   75% of total balance
                 </span>
               </div>
               {/* Action Button using DSButton */}
-              <DSButton
-                variant="secondary"
-                size="small"
-                iconOnly
-              >
-                <Icon icon={faArrowRightArrowLeft} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
+              <DSButton variant="secondary" size="small" iconOnly>
+                <Icon
+                  icon={faArrowRightArrowLeft}
+                  size="small"
+                  style={{color: 'var(--ds-icon-secondary)'}}
+                />
               </DSButton>
             </div>
 
             {/* Bar Chart */}
-            <div
-              className="flex items-end gap-px w-full"
-              style={{ height: 48 }}
-            >
+            <div className="flex items-end gap-px w-full" style={{height: 48}}>
               {TREASURY_BAR_HEIGHTS.map((height, index) => (
                 <div
                   key={index}
@@ -2022,7 +2290,7 @@ function DashboardCards() {
           style={{
             width: 500,
             backgroundColor: 'var(--ds-bg-default)',
-            border: '1px solid var(--color-border-default)',
+            border: '1px solid var(--ds-border-default)',
             paddingTop: 24,
             paddingBottom: 16,
             paddingLeft: 16,
@@ -2031,7 +2299,7 @@ function DashboardCards() {
         >
           {/* Filter Chips */}
           <div className="flex items-center gap-2">
-            {TRANSACTION_FILTERS.map((filter) => (
+            {TRANSACTION_FILTERS.map(filter => (
               <Chip
                 key={filter}
                 label={filter}
@@ -2044,45 +2312,51 @@ function DashboardCards() {
 
           {/* Transactions List */}
           <div className="flex flex-col w-full">
-            {transactions.slice(0, 8).map((txn) => {
+            {transactions.slice(0, 8).map(txn => {
               // Format date as "Mon DD"
-              const date = new Date(txn.date);
-              const formattedDate = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+              const date = new Date(txn.date)
+              const formattedDate = date.toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+              })
 
               // Format amount
-              const absAmount = Math.abs(txn.amount);
+              const absAmount = Math.abs(txn.amount)
               const formattedAmount = absAmount.toLocaleString('en-US', {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2,
-              });
+              })
 
               return (
                 <div
                   key={txn.id}
                   className="flex items-center w-full ds-transaction-row"
-                  style={{ 
-                    height: 49, 
-                    borderBottom: '1px solid var(--color-border-default)',
+                  style={{
+                    height: 49,
+                    borderBottom: '1px solid var(--ds-border-default)',
                     paddingLeft: 8,
                     paddingRight: 8,
                   }}
                 >
                   {/* Date Column */}
-                  <div style={{ width: 64, flexShrink: 0 }}>
+                  <div style={{width: 64, flexShrink: 0}}>
                     <span
                       className="text-body"
-                      style={{ color: 'var(--ds-text-secondary)' }}
+                      style={{color: 'var(--ds-text-secondary)'}}
                     >
                       {formattedDate}
                     </span>
                   </div>
 
                   {/* Avatar + Name Column */}
-                  <div className="flex items-center gap-3 flex-1" style={{ minWidth: 0, overflow: 'hidden' }}>
+                  <div
+                    className="flex items-center gap-3 flex-1"
+                    style={{minWidth: 0, overflow: 'hidden'}}
+                  >
                     <DSAvatar type="trx" name={txn.merchant} size="small" />
                     <span
                       className="text-body"
-                      style={{ 
+                      style={{
                         color: 'var(--ds-text-default)',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
@@ -2094,23 +2368,23 @@ function DashboardCards() {
                   </div>
 
                   {/* Amount Column */}
-                  <div 
-                    className="text-right" 
-                    style={{ 
-                      width: 100, 
+                  <div
+                    className="text-right"
+                    style={{
+                      width: 100,
                       flexShrink: 0,
                       fontVariantNumeric: 'tabular-nums',
                     }}
                   >
                     <span
                       className="text-body"
-                      style={{ color: 'var(--ds-text-default)' }}
+                      style={{color: 'var(--ds-text-default)'}}
                     >
                       ${formattedAmount}
                     </span>
                   </div>
                 </div>
-              );
+              )
             })}
           </div>
 
@@ -2126,7 +2400,7 @@ function DashboardCards() {
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 // Receipt icon for Time Sensitive section

@@ -1,4 +1,4 @@
-"use client"
+'use client'
 
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -11,84 +11,78 @@ import { DSTableDetailPanel, type DetailPanelField } from "./ds-table-detail-pan
 // DSTable Variants
 // ============================================================================
 
-const dsTableVariants = cva(
-  "w-full caption-bottom table-fixed border-collapse",
-  {
-    variants: {
-      size: {
-        sm: "text-tiny",
-        md: "text-body",
-        lg: "text-body-lg",
-      },
-      variant: {
-        default: "",
-        striped: "ds-table-striped",
-        bordered: "border border-border rounded-lg overflow-hidden",
-        fullWidth: "ds-table-full-width", // Full width with no side borders
-        centered: "", // Centered with max-width 968px (container handles width)
-      },
+const dsTableVariants = cva('w-full caption-bottom table-fixed border-collapse', {
+  variants: {
+    size: {
+      sm: 'text-tiny',
+      md: 'text-body',
+      lg: 'text-body-lg',
     },
-    defaultVariants: {
-      size: "md",
-      variant: "default",
+    variant: {
+      default: '',
+      striped: 'ds-table-striped',
+      bordered: 'border border-border rounded-lg overflow-hidden',
+      fullWidth: 'ds-table-full-width', // Full width with no side borders
+      centered: '', // Centered with max-width 968px (container handles width)
     },
-  }
-)
+  },
+  defaultVariants: {
+    size: 'md',
+    variant: 'default',
+  },
+})
 
-const dsTableHeaderVariants = cva(
-  "ds-table-header-cell",
-  {
-    variants: {
-      size: {
-        sm: "h-10 py-2",
-        md: "h-11 py-2.5",
-        lg: "h-12 py-3",
-      },
-      sortable: {
-        true: "cursor-pointer select-none ds-table-header-sortable",
-        false: "",
-      },
-      isFirst: {
-        true: "pl-4",
-        false: "pl-3",
-      },
-      isLast: {
-        true: "pr-4",
-        false: "pr-3",
-      },
-      isFirstCentered: {
-        true: "ds-table-first-centered",
-        false: "",
-      },
+const dsTableHeaderVariants = cva('ds-table-header-cell', {
+  variants: {
+    size: {
+      sm: 'h-10 py-2',
+      md: 'h-11 py-2.5',
+      lg: 'h-12 py-3',
     },
-    defaultVariants: {
-      size: "md",
-      sortable: false,
-      isFirst: false,
-      isLast: false,
-      isFirstCentered: false,
+    sortable: {
+      true: 'cursor-pointer select-none ds-table-header-sortable',
+      false: '',
     },
-  }
-)
+    isFirst: {
+      true: 'pl-4',
+      false: 'pl-3',
+    },
+    isLast: {
+      true: 'pr-4',
+      false: 'pr-3',
+    },
+    isFirstCentered: {
+      true: 'ds-table-first-centered',
+      false: '',
+    },
+  },
+  defaultVariants: {
+    size: 'md',
+    sortable: false,
+    isFirst: false,
+    isLast: false,
+    isFirstCentered: false,
+  },
+})
 
 const dsTableRowVariants = cva(
-  "group border-b border-border transition-colors bg-background cursor-pointer relative",
+  'group border-b border-border transition-colors bg-background cursor-pointer relative',
   {
     variants: {
       interactive: {
-        true: "",
-        false: "",
+        true: '',
+        false: '',
       },
       selected: {
-        true: "ds-table-row-selected",
-        false: "",
+        true: 'ds-table-row-selected',
+        false: '',
       },
       extendedHover: {
         // Centered tables use per-cell hover background + rounded edges (see render below)
         // Hide the hovered row border + the "top border" (previous row's bottom border)
         // so only the hover container border remains visible.
-        true: "ds-table-row-extended-hover",
-        false: "ds-table-row-hover",
+        true: 'ds-table-row-extended-hover',
+        false: 'ds-table-row-hover',
       },
     },
     defaultVariants: {
@@ -96,57 +90,57 @@ const dsTableRowVariants = cva(
       selected: false,
       extendedHover: false,
     },
-  }
+  },
 )
 
 const dsTableCellVariants = cva(
   // Body row height: 64px (border is on <tr>, so not included here)
-  "ds-table-body-cell",
+  'ds-table-body-cell',
   {
     variants: {
       size: {
         // Row height is controlled via `.ds-table-body-cell { height: 50px; }` in CSS.
         // Keep vertical padding at 0 so rows are exactly 50px excluding the <tr> border.
-        sm: "py-0",
-        md: "py-0",
-        lg: "py-0",
+        sm: 'py-0',
+        md: 'py-0',
+        lg: 'py-0',
       },
       align: {
-        left: "text-left",
-        center: "text-center",
-        right: "text-right",
+        left: 'text-left',
+        center: 'text-center',
+        right: 'text-right',
       },
       isFirst: {
-        true: "pl-4",
-        false: "pl-3",
+        true: 'pl-4',
+        false: 'pl-3',
       },
       isLast: {
-        true: "pr-4",
-        false: "pr-3",
+        true: 'pr-4',
+        false: 'pr-3',
       },
       isFirstCentered: {
-        true: "ds-table-first-centered",
-        false: "",
+        true: 'ds-table-first-centered',
+        false: '',
       },
     },
     defaultVariants: {
-      size: "md",
-      align: "left",
+      size: 'md',
+      align: 'left',
       isFirst: false,
       isLast: false,
       isFirstCentered: false,
     },
-  }
+  },
 )
 
 // ============================================================================
 // Column Header Icons (SVG)
 // ============================================================================
 
-function ArrowUpIcon({ className }: { className?: string }) {
+function ArrowUpIcon({className}: {className?: string}) {
   return (
     <svg
-      className={cn("ds-table-sort-icon", className)}
+      className={cn('ds-table-sort-icon', className)}
       viewBox="0 0 384 512"
       fill="currentColor"
     >
@@ -155,10 +149,10 @@ function ArrowUpIcon({ className }: { className?: string }) {
   )
 }
 
-function ArrowDownIcon({ className }: { className?: string }) {
+function ArrowDownIcon({className}: {className?: string}) {
   return (
     <svg
-      className={cn("ds-table-sort-icon", className)}
+      className={cn('ds-table-sort-icon', className)}
       viewBox="0 0 384 512"
       fill="currentColor"
     >
@@ -167,10 +161,10 @@ function ArrowDownIcon({ className }: { className?: string }) {
   )
 }
 
-function ArrowUpDownIcon({ className }: { className?: string }) {
+function ArrowUpDownIcon({className}: {className?: string}) {
   return (
     <svg
-      className={cn("ds-table-sort-icon", className)}
+      className={cn('ds-table-sort-icon', className)}
       viewBox="0 0 576 512"
       fill="currentColor"
     >
@@ -185,40 +179,36 @@ function ArrowUpDownIcon({ className }: { className?: string }) {
 
 interface ColumnLabelProps {
   title: string
-  sortState?: "none" | "asc" | "desc"
+  sortState?: 'none' | 'asc' | 'desc'
   sortable?: boolean
-  aligned?: "left" | "center" | "right"
+  aligned?: 'left' | 'center' | 'right'
   onClick?: () => void
 }
 
-function ColumnLabel({ 
-  title, 
-  sortState = "none", 
-  sortable = false, 
-  aligned = "left",
-  onClick 
+function ColumnLabel({
+  title,
+  sortState = 'none',
+  sortable = false,
+  aligned = 'left',
+  onClick,
 }: ColumnLabelProps) {
-  const isRightAligned = aligned === "right"
+  const isRightAligned = aligned === 'right'
 
   // Container uses negative margin to allow hover bg to extend beyond text alignment
   // Padding matches Figma: left-aligned 6px/2px, right-aligned 2px/6px
   const containerClasses = cn(
-    "group inline-flex items-center overflow-clip rounded-sm transition-colors",
-    sortable && "cursor-pointer ds-column-label-sortable"
+    'group inline-flex items-center overflow-clip rounded-sm transition-colors',
+    sortable && 'cursor-pointer ds-column-label-sortable',
   )
-  
-  const textElement = (
-    <span className="ds-column-label-text">
-      {title}
-    </span>
-  )
-  
+
+  const textElement = <span className="ds-column-label-text">{title}</span>
+
   // Icon container is always 24x24, but content varies based on sort state
   const iconContainer = (
     <span className="flex items-center justify-center w-6 h-6 shrink-0">
-      {sortState === "asc" ? (
+      {sortState === 'asc' ? (
         <ArrowUpIcon className="text-ds-700" />
-      ) : sortState === "desc" ? (
+      ) : sortState === 'desc' ? (
         <ArrowDownIcon className="text-ds-700" />
       ) : sortable ? (
         // Figma: show arrow-up-arrow-down on hover when not sorted
@@ -226,12 +216,12 @@ function ColumnLabel({
       ) : null}
     </span>
   )
-  
+
   return (
     <span
       className={containerClasses}
       onClick={onClick}
-      role={sortable ? "button" : undefined}
+      role={sortable ? 'button' : undefined}
       tabIndex={sortable ? 0 : undefined}
     >
       {isRightAligned ? (
@@ -251,14 +241,14 @@ function ColumnLabel({
 
 // Legacy SortIcon for backwards compatibility
 interface SortIconProps {
-  direction: "asc" | "desc" | null
+  direction: 'asc' | 'desc' | null
 }
 
-function SortIcon({ direction }: SortIconProps) {
-  if (direction === "asc") {
+function SortIcon({direction}: SortIconProps) {
+  if (direction === 'asc') {
     return <ArrowUpIcon className="ml-1 text-ds-700" />
   }
-  if (direction === "desc") {
+  if (direction === 'desc') {
     return <ArrowDownIcon className="ml-1 text-ds-700" />
   }
   return null
@@ -268,7 +258,7 @@ function SortIcon({ direction }: SortIconProps) {
 // Types
 // ============================================================================
 
-export type SortDirection = "asc" | "desc" | null
+export type SortDirection = 'asc' | 'desc' | null
 
 export interface DSTableColumn<T> {
   /** Unique identifier for the column */
@@ -278,7 +268,7 @@ export interface DSTableColumn<T> {
   /** Key to access data from row object, or render function */
   accessor: keyof T | ((row: T) => React.ReactNode)
   /** Column alignment */
-  align?: "left" | "center" | "right"
+  align?: 'left' | 'center' | 'right'
   /** Column width (CSS value) */
   width?: string
   /** Whether this column is sortable */
@@ -291,34 +281,36 @@ export interface DSTableColumn<T> {
 // Money column helpers
 // ============================================================================
 
-function isAmountColumn(column: Pick<DSTableColumn<unknown>, "id" | "header">) {
+function isAmountColumn(column: Pick<DSTableColumn<unknown>, 'id' | 'header'>) {
   const id = column.id.toLowerCase()
   const header = column.header.toLowerCase()
-  return id.includes("amount") || header.includes("amount")
+  return id.includes('amount') || header.includes('amount')
 }
 
-function isMoneyLikeColumnName(column: Pick<DSTableColumn<unknown>, "id" | "header">) {
+function isMoneyLikeColumnName(
+  column: Pick<DSTableColumn<unknown>, 'id' | 'header'>,
+) {
   const id = column.id.toLowerCase()
   const header = column.header.toLowerCase()
 
   // Broader than "amount" to cover real-world money fields (e.g. "spentThisMonth")
   const tokens = [
-    "amount",
-    "spent",
-    "total",
-    "balance",
-    "price",
-    "cost",
-    "fee",
-    "paid",
-    "due",
-    "payment",
-    "revenue",
-    "income",
-    "expense",
+    'amount',
+    'spent',
+    'total',
+    'balance',
+    'price',
+    'cost',
+    'fee',
+    'paid',
+    'due',
+    'payment',
+    'revenue',
+    'income',
+    'expense',
   ]
 
-  return tokens.some((t) => id.includes(t) || header.includes(t))
+  return tokens.some(t => id.includes(t) || header.includes(t))
 }
 
 function parseMoneyString(value: string): number | null {
@@ -326,15 +318,15 @@ function parseMoneyString(value: string): number | null {
   if (!raw) return null
 
   // Handle "(123.45)" as negative
-  const isParensNegative = raw.startsWith("(") && raw.endsWith(")")
+  const isParensNegative = raw.startsWith('(') && raw.endsWith(')')
   const normalized = (isParensNegative ? raw.slice(1, -1) : raw)
-    .replaceAll("−", "-")
-    .replaceAll(",", "")
-    .replaceAll("$", "")
+    .replaceAll('−', '-')
+    .replaceAll(',', '')
+    .replaceAll('$', '')
     .trim()
 
   // Strip everything except digits, sign, and decimal point
-  const cleaned = normalized.replace(/[^\d.+-]/g, "")
+  const cleaned = normalized.replace(/[^\d.+-]/g, '')
   if (!cleaned) return null
 
   const parsed = Number.parseFloat(cleaned)
@@ -344,8 +336,8 @@ function parseMoneyString(value: string): number | null {
 }
 
 function coerceMoneyValue(value: unknown): number | null {
-  if (typeof value === "number" && Number.isFinite(value)) return value
-  if (typeof value === "string") return parseMoneyString(value)
+  if (typeof value === 'number' && Number.isFinite(value)) return value
+  if (typeof value === 'string') return parseMoneyString(value)
   return null
 }
 
@@ -389,8 +381,7 @@ export interface DSTableDetailPanelRenderContext<T> {
   close: () => void
 }
 
-export interface DSTableProps<T>
-  extends VariantProps<typeof dsTableVariants> {
+export interface DSTableProps<T> extends VariantProps<typeof dsTableVariants> {
   /** Array of column definitions */
   columns: DSTableColumn<T>[]
   /** Array of data rows */
@@ -408,7 +399,7 @@ export interface DSTableProps<T>
   /** Callback when sort changes */
   onSort?: (columnId: string, direction: SortDirection) => void
   /** Current sort state */
-  sortState?: { columnId: string; direction: SortDirection }
+  sortState?: {columnId: string; direction: SortDirection}
   /** Show loading skeleton */
   loading?: boolean
   /** Number of skeleton rows to show when loading */
@@ -426,7 +417,9 @@ export interface DSTableProps<T>
   /** Callback when selection changes */
   onSelectionChange?: (selectedKeys: Set<string>) => void
   /** Optional renderer to show a row detail panel (click row to toggle) */
-  renderDetailPanel?: (context: DSTableDetailPanelRenderContext<T>) => React.ReactNode
+  renderDetailPanel?: (
+    context: DSTableDetailPanelRenderContext<T>,
+  ) => React.ReactNode
   /** Callback fired when the detail panel open state changes */
   onDetailPanelOpenChange?: (open: boolean, row: T | null) => void
   /** Initial row key to open detail panel for on mount */
@@ -444,15 +437,15 @@ function DSTableComponent<T>(
     getRowKey,
     className,
     tableClassName,
-    size = "md",
-    variant = "default",
+    size = 'md',
+    variant = 'default',
     onRowClick,
     selectedRowKey,
     onSort,
     sortState,
     loading = false,
     loadingRowCount = 5,
-    emptyMessage = "No data available",
+    emptyMessage = 'No data available',
     emptyComponent,
     stickyHeader = false,
     selectable = false,
@@ -462,12 +455,14 @@ function DSTableComponent<T>(
     onDetailPanelOpenChange,
     initialDetailRowKey,
   }: DSTableProps<T>,
-  ref: React.ForwardedRef<HTMLTableElement>
+  ref: React.ForwardedRef<HTMLTableElement>,
 ) {
   // `detailPanelOpenRow` controls whether the panel is open.
   // `detailPanelRenderRow` keeps the last selected row mounted so the panel can animate out smoothly.
   const [detailPanelOpenRow, setDetailPanelOpenRow] = React.useState<T | null>(null)
-  const [detailPanelRenderRow, setDetailPanelRenderRow] = React.useState<T | null>(null)
+  const [detailPanelRenderRow, setDetailPanelRenderRow] = React.useState<T | null>(
+    null,
+  )
 
   const closeDetailPanel = React.useCallback(() => {
     setDetailPanelOpenRow(null)
@@ -521,7 +516,7 @@ function DSTableComponent<T>(
     if (!detailPanelRenderRow) return
 
     const selectedKey = getRowKey(detailPanelRenderRow)
-    const stillExists = data.some((row) => getRowKey(row) === selectedKey)
+    const stillExists = data.some(row => getRowKey(row) === selectedKey)
 
     if (!stillExists) {
       setDetailPanelOpenRow(null)
@@ -538,7 +533,7 @@ function DSTableComponent<T>(
     if (!initialDetailRowKey || initialDetailRowProcessed.current) return
     if (data.length === 0) return
 
-    const initialRow = data.find((row) => getRowKey(row) === initialDetailRowKey)
+    const initialRow = data.find(row => getRowKey(row) === initialDetailRowKey)
     if (initialRow) {
       initialDetailRowProcessed.current = true
       setDetailPanelOpenRow(initialRow)
@@ -550,12 +545,13 @@ function DSTableComponent<T>(
   const handleHeaderClick = (column: DSTableColumn<T>) => {
     if (!column.sortable || !onSort) return
 
-    const currentDirection = sortState?.columnId === column.id ? sortState.direction : null
-    let newDirection: SortDirection = "asc"
+    const currentDirection =
+      sortState?.columnId === column.id ? sortState.direction : null
+    let newDirection: SortDirection = 'asc'
 
-    if (currentDirection === "asc") {
-      newDirection = "desc"
-    } else if (currentDirection === "desc") {
+    if (currentDirection === 'asc') {
+      newDirection = 'desc'
+    } else if (currentDirection === 'desc') {
       newDirection = null
     }
 
@@ -575,16 +571,18 @@ function DSTableComponent<T>(
       // This is important for columns like "Spent this month" where the cell renderer formats "$...".
       for (const row of data) {
         const rawValue =
-          typeof column.accessor === "function" ? column.accessor(row) : row[column.accessor]
+          typeof column.accessor === 'function'
+            ? column.accessor(row)
+            : row[column.accessor]
 
-        if (typeof rawValue === "string" && rawValue.includes("$")) {
+        if (typeof rawValue === 'string' && rawValue.includes('$')) {
           ids.add(column.id)
           break
         }
 
         if (column.cell) {
           const rendered = column.cell(rawValue, row)
-          if (typeof rendered === "string" && rendered.includes("$")) {
+          if (typeof rendered === 'string' && rendered.includes('$')) {
             ids.add(column.id)
             break
           }
@@ -638,14 +636,18 @@ function DSTableComponent<T>(
   }
 
   // Selection helpers
-  const allRowKeys = React.useMemo(() => data.map(row => getRowKey(row)), [data, getRowKey])
-  const allSelected = allRowKeys.length > 0 && allRowKeys.every(key => selectedRowKeys.has(key))
+  const allRowKeys = React.useMemo(
+    () => data.map(row => getRowKey(row)),
+    [data, getRowKey],
+  )
+  const allSelected =
+    allRowKeys.length > 0 && allRowKeys.every(key => selectedRowKeys.has(key))
   const someSelected = allRowKeys.some(key => selectedRowKeys.has(key))
   const indeterminate = someSelected && !allSelected
 
   const handleSelectAll = () => {
     if (!onSelectionChange) return
-    
+
     if (allSelected) {
       // Deselect all
       onSelectionChange(new Set())
@@ -657,7 +659,7 @@ function DSTableComponent<T>(
 
   const handleSelectRow = (rowKey: string) => {
     if (!onSelectionChange) return
-    
+
     const newSelectedKeys = new Set(selectedRowKeys)
     if (newSelectedKeys.has(rowKey)) {
       newSelectedKeys.delete(rowKey)
@@ -667,12 +669,12 @@ function DSTableComponent<T>(
     onSelectionChange(newSelectedKeys)
   }
 
-  const isCentered = variant === "centered"
-  
+  const isCentered = variant === 'centered'
+
   const containerClasses = cn(
-    "relative",
-    isCentered ? "ds-table-centered-container" : "w-full",
-    className
+    'relative',
+    isCentered ? 'ds-table-centered-container' : 'w-full',
+    className,
   )
 
   // Loading skeleton
@@ -681,31 +683,31 @@ function DSTableComponent<T>(
       <div
         data-slot="ds-table-container"
         className={containerClasses}
-        style={{ ["--ds-table-detail-panel-duration" as never]: "200ms" }}
+        style={{['--ds-table-detail-panel-duration' as never]: '200ms'}}
       >
         <table
           ref={ref}
           data-slot="ds-table"
-          className={cn(dsTableVariants({ size, variant }), tableClassName)}
+          className={cn(dsTableVariants({size, variant}), tableClassName)}
         >
           <thead
             data-slot="ds-table-header"
             className={cn(
-              "border-b border-border",
-              stickyHeader && "sticky top-0 z-10 bg-background"
+              'border-b border-border',
+              stickyHeader && 'sticky top-0 z-10 bg-background',
             )}
           >
             <tr>
               {selectable && (
                 <th
                   className={cn(
-                    dsTableHeaderVariants({ 
-                      size, 
+                    dsTableHeaderVariants({
+                      size,
                       sortable: false,
                       isFirst: true,
                       isLast: false,
                     }),
-                    "ds-table-checkbox-col"
+                    'ds-table-checkbox-col',
                   )}
                 >
                   <DSCheckbox labelStyle="none" disabled />
@@ -714,35 +716,40 @@ function DSTableComponent<T>(
               {columns.map((column, colIdx) => {
                 const isFirstColumn = !selectable && colIdx === 0
                 const shouldUseCenteredPadding = isCentered && isFirstColumn
-                const align = (moneyColumnIds.has(column.id) || isAmountColumn(column)) ? "right" : column.align
-                
+                const align =
+                  moneyColumnIds.has(column.id) || isAmountColumn(column)
+                    ? 'right'
+                    : column.align
+
                 return (
                   <th
                     key={column.id}
                     className={cn(
-                      dsTableHeaderVariants({ 
-                        size, 
+                      dsTableHeaderVariants({
+                        size,
                         sortable: false,
                         isFirst: isFirstColumn && !shouldUseCenteredPadding,
                         isLast: colIdx === columns.length - 1,
                         isFirstCentered: shouldUseCenteredPadding,
                       }),
-                      align === "right" && "text-right",
-                      align === "center" && "text-center"
+                      align === 'right' && 'text-right',
+                      align === 'center' && 'text-center',
                     )}
-                    style={{ width: column.width }}
+                    style={{width: column.width}}
                   >
-                    {align === "right" || align === "center" ? (
-                      <div className={cn(
-                        "flex w-full",
-                        align === "center" && "justify-center",
-                        align === "right" && "justify-end"
-                      )}>
+                    {align === 'right' || align === 'center' ? (
+                      <div
+                        className={cn(
+                          'flex w-full',
+                          align === 'center' && 'justify-center',
+                          align === 'right' && 'justify-end',
+                        )}
+                      >
                         <ColumnLabel
                           title={column.header}
                           sortable={false}
                           sortState="none"
-                          aligned={align === "right" ? "right" : "center"}
+                          aligned={align === 'right' ? 'right' : 'center'}
                         />
                       </div>
                     ) : (
@@ -759,21 +766,21 @@ function DSTableComponent<T>(
             </tr>
           </thead>
           <tbody data-slot="ds-table-body">
-            {Array.from({ length: loadingRowCount }).map((_, rowIdx) => (
-              <tr 
-                key={rowIdx} 
-                className={dsTableRowVariants({ extendedHover: isCentered })}
+            {Array.from({length: loadingRowCount}).map((_, rowIdx) => (
+              <tr
+                key={rowIdx}
+                className={dsTableRowVariants({extendedHover: isCentered})}
               >
                 {selectable && (
                   <td
                     className={cn(
-                      dsTableCellVariants({ 
-                        size, 
-                        align: "left",
+                      dsTableCellVariants({
+                        size,
+                        align: 'left',
                         isFirst: true,
                         isLast: false,
                       }),
-                      "ds-table-checkbox-col"
+                      'ds-table-checkbox-col',
                     )}
                   >
                     <div className="ds-table-skeleton-checkbox ds-table-skeleton-bg rounded-md animate-pulse" />
@@ -782,26 +789,31 @@ function DSTableComponent<T>(
                 {columns.map((column, colIdx) => {
                   const isFirstColumn = !selectable && colIdx === 0
                   const shouldUseCenteredPadding = isCentered && isFirstColumn
-                  const align = (moneyColumnIds.has(column.id) || isAmountColumn(column)) ? "right" : column.align
-                  
+                  const align =
+                    moneyColumnIds.has(column.id) || isAmountColumn(column)
+                      ? 'right'
+                      : column.align
+
                   return (
                     <td
                       key={column.id}
                       className={cn(
-                        dsTableCellVariants({ 
-                          size, 
+                        dsTableCellVariants({
+                          size,
                           align,
                           isFirst: isFirstColumn && !shouldUseCenteredPadding,
                           isLast: colIdx === columns.length - 1,
                           isFirstCentered: shouldUseCenteredPadding,
-                        })
+                        }),
                       )}
                     >
-                      <div className={cn(
-                        "h-5 ds-table-skeleton-bg rounded-md animate-pulse",
-                        align === "right" && "ml-auto w-3/4",
-                        align === "center" && "mx-auto w-1/2"
-                      )} />
+                      <div
+                        className={cn(
+                          'h-5 ds-table-skeleton-bg rounded-md animate-pulse',
+                          align === 'right' && 'ml-auto w-3/4',
+                          align === 'center' && 'mx-auto w-1/2',
+                        )}
+                      />
                     </td>
                   )
                 })}
@@ -819,31 +831,31 @@ function DSTableComponent<T>(
       <div
         data-slot="ds-table-container"
         className={containerClasses}
-        style={{ ["--ds-table-detail-panel-duration" as never]: "200ms" }}
+        style={{['--ds-table-detail-panel-duration' as never]: '200ms'}}
       >
         <table
           ref={ref}
           data-slot="ds-table"
-          className={cn(dsTableVariants({ size, variant }), tableClassName)}
+          className={cn(dsTableVariants({size, variant}), tableClassName)}
         >
           <thead
             data-slot="ds-table-header"
             className={cn(
-              "border-b border-border",
-              stickyHeader && "sticky top-0 z-10 bg-background"
+              'border-b border-border',
+              stickyHeader && 'sticky top-0 z-10 bg-background',
             )}
           >
             <tr>
               {selectable && (
                 <th
                   className={cn(
-                    dsTableHeaderVariants({ 
-                      size, 
+                    dsTableHeaderVariants({
+                      size,
                       sortable: false,
                       isFirst: true,
                       isLast: false,
                     }),
-                    "ds-table-checkbox-col"
+                    'ds-table-checkbox-col',
                   )}
                 >
                   <DSCheckbox labelStyle="none" disabled />
@@ -851,35 +863,40 @@ function DSTableComponent<T>(
               )}
               {columns.map((column, colIdx) => {
                 const isFirstColumn = !selectable && colIdx === 0
-                const align = (moneyColumnIds.has(column.id) || isAmountColumn(column)) ? "right" : column.align
-                
+                const align =
+                  moneyColumnIds.has(column.id) || isAmountColumn(column)
+                    ? 'right'
+                    : column.align
+
                 return (
                   <th
                     key={column.id}
                     className={cn(
-                      dsTableHeaderVariants({ 
-                        size, 
+                      dsTableHeaderVariants({
+                        size,
                         sortable: false,
                         isFirst: isFirstColumn,
                         isLast: colIdx === columns.length - 1,
                         isFirstCentered: isCentered && isFirstColumn,
                       }),
-                      align === "right" && "text-right",
-                      align === "center" && "text-center"
+                      align === 'right' && 'text-right',
+                      align === 'center' && 'text-center',
                     )}
-                    style={{ width: column.width }}
+                    style={{width: column.width}}
                   >
-                    {align === "right" || align === "center" ? (
-                      <div className={cn(
-                        "flex w-full",
-                        align === "center" && "justify-center",
-                        align === "right" && "justify-end"
-                      )}>
+                    {align === 'right' || align === 'center' ? (
+                      <div
+                        className={cn(
+                          'flex w-full',
+                          align === 'center' && 'justify-center',
+                          align === 'right' && 'justify-end',
+                        )}
+                      >
                         <ColumnLabel
                           title={column.header}
                           sortable={column.sortable}
                           sortState="none"
-                          aligned={align === "right" ? "right" : "center"}
+                          aligned={align === 'right' ? 'right' : 'center'}
                         />
                       </div>
                     ) : (
@@ -908,33 +925,33 @@ function DSTableComponent<T>(
   return (
     <div
       data-slot="ds-table-container"
-      className={cn(containerClasses, "relative")}
-      data-all-selected={selectable && allSelected ? "true" : undefined}
-      style={{ ["--ds-table-detail-panel-duration" as never]: "200ms" }}
+      className={cn(containerClasses, 'relative')}
+      data-all-selected={selectable && allSelected ? 'true' : undefined}
+      style={{['--ds-table-detail-panel-duration' as never]: '200ms'}}
     >
       <table
         ref={ref}
         data-slot="ds-table"
-        className={cn(dsTableVariants({ size, variant }), tableClassName)}
+        className={cn(dsTableVariants({size, variant}), tableClassName)}
       >
         <thead
           data-slot="ds-table-header"
           className={cn(
-            "border-b border-border",
-            stickyHeader && "sticky top-0 z-10 bg-background"
+            'border-b border-border',
+            stickyHeader && 'sticky top-0 z-10 bg-background',
           )}
         >
           <tr>
             {selectable && (
               <th
                 className={cn(
-                  dsTableHeaderVariants({ 
-                    size, 
+                  dsTableHeaderVariants({
+                    size,
                     sortable: false,
                     isFirst: true,
                     isLast: false,
                   }),
-                  "ds-table-checkbox-col"
+                  'ds-table-checkbox-col',
                 )}
               >
                 <DSCheckbox
@@ -949,46 +966,66 @@ function DSTableComponent<T>(
             {columns.map((column, colIdx) => {
               const isSorted = sortState?.columnId === column.id
               const sortDirection = isSorted ? sortState.direction : null
-              const sortStateValue = sortDirection === "asc" ? "asc" : sortDirection === "desc" ? "desc" : "none"
+              const sortStateValue =
+                sortDirection === 'asc'
+                  ? 'asc'
+                  : sortDirection === 'desc'
+                    ? 'desc'
+                    : 'none'
               const isFirstColumn = !selectable && colIdx === 0
               const shouldUseCenteredPadding = isCentered && isFirstColumn
-              const align = (moneyColumnIds.has(column.id) || isAmountColumn(column)) ? "right" : column.align
+              const align =
+                moneyColumnIds.has(column.id) || isAmountColumn(column)
+                  ? 'right'
+                  : column.align
 
               return (
                 <th
                   key={column.id}
                   className={cn(
-                  dsTableHeaderVariants({ 
-                    size, 
-                    sortable: false, // Remove default sortable styling, handled by ColumnLabel
-                    isFirst: isFirstColumn && !shouldUseCenteredPadding,
-                    isLast: colIdx === columns.length - 1,
-                    isFirstCentered: shouldUseCenteredPadding,
-                  }),
-                    align === "right" && "text-right",
-                    align === "center" && "text-center"
+                    dsTableHeaderVariants({
+                      size,
+                      sortable: false, // Remove default sortable styling, handled by ColumnLabel
+                      isFirst: isFirstColumn && !shouldUseCenteredPadding,
+                      isLast: colIdx === columns.length - 1,
+                      isFirstCentered: shouldUseCenteredPadding,
+                    }),
+                    align === 'right' && 'text-right',
+                    align === 'center' && 'text-center',
                   )}
-                  style={{ width: column.width }}
+                  style={{width: column.width}}
                   aria-sort={
-                    sortDirection === "asc"
-                      ? "ascending"
-                      : sortDirection === "desc"
-                      ? "descending"
-                      : undefined
+                    sortDirection === 'asc'
+                      ? 'ascending'
+                      : sortDirection === 'desc'
+                        ? 'descending'
+                        : undefined
                   }
                 >
-                  {align === "right" || align === "center" ? (
-                    <div className={cn(
-                      "flex w-full",
-                      align === "center" && "justify-center",
-                      align === "right" && "justify-end"
-                    )}>
+                  {align === 'right' || align === 'center' ? (
+                    <div
+                      className={cn(
+                        'flex w-full',
+                        align === 'center' && 'justify-center',
+                        align === 'right' && 'justify-end',
+                      )}
+                    >
                       <ColumnLabel
                         title={column.header}
                         sortable={column.sortable}
                         sortState={sortStateValue}
-                        aligned={align === "right" ? "right" : align === "center" ? "center" : "left"}
-                        onClick={column.sortable ? () => handleHeaderClick(column) : undefined}
+                        aligned={
+                          align === 'right'
+                            ? 'right'
+                            : align === 'center'
+                              ? 'center'
+                              : 'left'
+                        }
+                        onClick={
+                          column.sortable
+                            ? () => handleHeaderClick(column)
+                            : undefined
+                        }
                       />
                     </div>
                   ) : (
@@ -997,7 +1034,9 @@ function DSTableComponent<T>(
                       sortable={column.sortable}
                       sortState={sortStateValue}
                       aligned="left"
-                      onClick={column.sortable ? () => handleHeaderClick(column) : undefined}
+                      onClick={
+                        column.sortable ? () => handleHeaderClick(column) : undefined
+                      }
                     />
                   )}
                 </th>
@@ -1021,7 +1060,7 @@ function DSTableComponent<T>(
                 selected: !isCentered && isSelected,
                 extendedHover: isCentered,
               }),
-              isLastRow && "border-b-0"
+              isLastRow && 'border-b-0',
             )
 
             return (
@@ -1030,27 +1069,28 @@ function DSTableComponent<T>(
                 data-slot="ds-table-row"
                 className={finalClassName}
                 onClick={() => handleRowClick(row)}
-                data-state={isSelected ? "selected" : undefined}
+                data-state={isSelected ? 'selected' : undefined}
               >
                 {selectable && (
                   <td
                     data-slot="ds-table-cell"
                     className={cn(
-                      dsTableCellVariants({ 
-                        size, 
-                        align: "left",
+                      dsTableCellVariants({
+                        size,
+                        align: 'left',
                         isFirst: true,
                         isLast: false,
                       }),
-                      "ds-table-checkbox-col",
-                      isCentered && "ds-table-cell-hover-layer ds-table-cell-hover-first"
+                      'ds-table-checkbox-col',
+                      isCentered &&
+                        'ds-table-cell-hover-layer ds-table-cell-hover-first',
                     )}
-                    onClick={(e) => e.stopPropagation()}
+                    onClick={e => e.stopPropagation()}
                   >
                     <span
                       className={cn(
-                        "ds-table-checkbox-content",
-                        isCentered ? "ds-table-cell-content" : "relative z-10"
+                        'ds-table-checkbox-content',
+                        isCentered ? 'ds-table-cell-content' : 'relative z-10',
                       )}
                     >
                       <DSCheckbox
@@ -1066,38 +1106,50 @@ function DSTableComponent<T>(
                   const isFirstColumn = !selectable && colIdx === 0
                   const shouldUseCenteredPadding = isCentered && isFirstColumn
                   const isLastColumn = colIdx === columns.length - 1
-                  const align = (moneyColumnIds.has(column.id) || isAmountColumn(column)) ? "right" : column.align
-                  
+                  const align =
+                    moneyColumnIds.has(column.id) || isAmountColumn(column)
+                      ? 'right'
+                      : column.align
+
                   // Determine cell hover layer class for centered tables
-                  let cellHoverLayerClass = ""
+                  let cellHoverLayerClass = ''
                   if (isCentered) {
                     if (isFirstColumn && isLastColumn) {
-                      cellHoverLayerClass = "ds-table-cell-hover-layer ds-table-cell-hover-only"
+                      cellHoverLayerClass =
+                        'ds-table-cell-hover-layer ds-table-cell-hover-only'
                     } else if (isFirstColumn) {
-                      cellHoverLayerClass = "ds-table-cell-hover-layer ds-table-cell-hover-first"
+                      cellHoverLayerClass =
+                        'ds-table-cell-hover-layer ds-table-cell-hover-first'
                     } else if (isLastColumn) {
-                      cellHoverLayerClass = "ds-table-cell-hover-layer ds-table-cell-hover-last"
+                      cellHoverLayerClass =
+                        'ds-table-cell-hover-layer ds-table-cell-hover-last'
                     } else {
-                      cellHoverLayerClass = "ds-table-cell-hover-layer ds-table-cell-hover-middle"
+                      cellHoverLayerClass =
+                        'ds-table-cell-hover-layer ds-table-cell-hover-middle'
                     }
                   }
-                  
+
                   return (
                     <td
                       key={column.id}
                       data-slot="ds-table-cell"
                       className={cn(
-                        dsTableCellVariants({ 
-                          size, 
+                        dsTableCellVariants({
+                          size,
                           align,
                           isFirst: isFirstColumn && !shouldUseCenteredPadding,
                           isLast: isLastColumn,
                           isFirstCentered: shouldUseCenteredPadding,
                         }),
-                        cellHoverLayerClass
+                        cellHoverLayerClass,
                       )}
                     >
-                      <span className={cn("block truncate", isCentered && "ds-table-cell-content")}>
+                      <span
+                        className={cn(
+                          'block truncate',
+                          isCentered && 'ds-table-cell-content',
+                        )}
+                      >
                         {renderCellContent(row, column)}
                       </span>
                     </td>
@@ -1124,7 +1176,7 @@ function DSTableComponent<T>(
 
 // Forward ref with generic support
 export const DSTable = React.forwardRef(DSTableComponent) as <T>(
-  props: DSTableProps<T> & { ref?: React.ForwardedRef<HTMLTableElement> }
+  props: DSTableProps<T> & {ref?: React.ForwardedRef<HTMLTableElement>},
 ) => React.ReactElement
 
 // ============================================================================
@@ -1143,7 +1195,7 @@ export function DSTableContainer({
   return (
     <div
       data-slot="ds-table-container"
-      className={cn("relative w-full overflow-x-auto", className)}
+      className={cn('relative w-full overflow-x-auto', className)}
       {...props}
     >
       {children}
@@ -1152,19 +1204,15 @@ export function DSTableContainer({
 }
 
 interface DSTableRootProps
-  extends React.HTMLAttributes<HTMLTableElement>,
+  extends
+    React.HTMLAttributes<HTMLTableElement>,
     VariantProps<typeof dsTableVariants> {}
 
-export function DSTableRoot({
-  className,
-  size,
-  variant,
-  ...props
-}: DSTableRootProps) {
+export function DSTableRoot({className, size, variant, ...props}: DSTableRootProps) {
   return (
     <table
       data-slot="ds-table"
-      className={cn(dsTableVariants({ size, variant }), className)}
+      className={cn(dsTableVariants({size, variant}), className)}
       {...props}
     />
   )
@@ -1174,18 +1222,14 @@ interface DSTableHeaderProps extends React.HTMLAttributes<HTMLTableSectionElemen
   sticky?: boolean
 }
 
-export function DSTableHeader({
-  className,
-  sticky,
-  ...props
-}: DSTableHeaderProps) {
+export function DSTableHeader({className, sticky, ...props}: DSTableHeaderProps) {
   return (
     <thead
       data-slot="ds-table-header"
       className={cn(
-        "ds-table-header-bg border-b border-border",
-        sticky && "sticky top-0 z-10",
-        className
+        'ds-table-header-bg border-b border-border',
+        sticky && 'sticky top-0 z-10',
+        className,
       )}
       {...props}
     />
@@ -1196,17 +1240,12 @@ export function DSTableBody({
   className,
   ...props
 }: React.HTMLAttributes<HTMLTableSectionElement>) {
-  return (
-    <tbody
-      data-slot="ds-table-body"
-      className={className}
-      {...props}
-    />
-  )
+  return <tbody data-slot="ds-table-body" className={className} {...props} />
 }
 
 interface DSTableRowProps
-  extends React.HTMLAttributes<HTMLTableRowElement>,
+  extends
+    React.HTMLAttributes<HTMLTableRowElement>,
     VariantProps<typeof dsTableRowVariants> {}
 
 export function DSTableRow({
@@ -1219,16 +1258,17 @@ export function DSTableRow({
   return (
     <tr
       data-slot="ds-table-row"
-      className={cn(dsTableRowVariants({ interactive, selected }), className)}
+      className={cn(dsTableRowVariants({interactive, selected}), className)}
       style={style}
-      data-state={selected ? "selected" : undefined}
+      data-state={selected ? 'selected' : undefined}
       {...props}
     />
   )
 }
 
 interface DSTableHeadProps
-  extends React.ThHTMLAttributes<HTMLTableCellElement>,
+  extends
+    React.ThHTMLAttributes<HTMLTableCellElement>,
     VariantProps<typeof dsTableHeaderVariants> {}
 
 export function DSTableHead({
@@ -1240,26 +1280,22 @@ export function DSTableHead({
   return (
     <th
       data-slot="ds-table-head"
-      className={cn(dsTableHeaderVariants({ size, sortable }), className)}
+      className={cn(dsTableHeaderVariants({size, sortable}), className)}
       {...props}
     />
   )
 }
 
 interface DSTableCellProps
-  extends Omit<React.TdHTMLAttributes<HTMLTableCellElement>, 'align'>,
+  extends
+    Omit<React.TdHTMLAttributes<HTMLTableCellElement>, 'align'>,
     VariantProps<typeof dsTableCellVariants> {}
 
-export function DSTableCell({
-  className,
-  size,
-  align,
-  ...props
-}: DSTableCellProps) {
+export function DSTableCell({className, size, align, ...props}: DSTableCellProps) {
   return (
     <td
       data-slot="ds-table-cell"
-      className={cn(dsTableCellVariants({ size, align }), className)}
+      className={cn(dsTableCellVariants({size, align}), className)}
       {...props}
     />
   )
@@ -1273,8 +1309,8 @@ export function DSTableFooter({
     <tfoot
       data-slot="ds-table-footer"
       className={cn(
-        "ds-table-footer-bg border-t border-border font-medium",
-        className
+        'ds-table-footer-bg border-t border-border font-medium',
+        className,
       )}
       {...props}
     />

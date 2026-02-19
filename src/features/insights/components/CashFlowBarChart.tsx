@@ -49,9 +49,9 @@ const formatXAxisMonthLabel = (raw: string): string => {
 };
 
 interface CashFlowData {
-  month: string;
-  moneyIn: number;
-  moneyOut: number;
+  month: string
+  moneyIn: number
+  moneyOut: number
 }
 
 interface CashFlowBarChartProps {
@@ -74,24 +74,24 @@ interface CashFlowBarChartProps {
 }
 
 interface TooltipData {
-  x: number;
-  y: number;
-  category: string;
-  moneyIn: number;
-  moneyOut: number;
+  x: number
+  y: number
+  category: string
+  moneyIn: number
+  moneyOut: number
 }
 
 const defaultData: CashFlowData[] = [
-  { month: 'Jan', moneyIn: 10500, moneyOut: -5000 },
-  { month: 'Feb', moneyIn: 8000, moneyOut: -9500 },
-  { month: 'Mar', moneyIn: 8000, moneyOut: -5500 },
-  { month: 'Apr', moneyIn: 7000, moneyOut: -8500 },
-  { month: 'May', moneyIn: 10000, moneyOut: -11000 },
-  { month: 'Jun', moneyIn: 7000, moneyOut: -7000 },
-  { month: 'Jul', moneyIn: 10500, moneyOut: -5500 },
-  { month: 'Aug', moneyIn: 9500, moneyOut: -6000 },
-  { month: 'Sep', moneyIn: 9000, moneyOut: -10000 },
-];
+  {month: 'Jan', moneyIn: 10500, moneyOut: -5000},
+  {month: 'Feb', moneyIn: 8000, moneyOut: -9500},
+  {month: 'Mar', moneyIn: 8000, moneyOut: -5500},
+  {month: 'Apr', moneyIn: 7000, moneyOut: -8500},
+  {month: 'May', moneyIn: 10000, moneyOut: -11000},
+  {month: 'Jun', moneyIn: 7000, moneyOut: -7000},
+  {month: 'Jul', moneyIn: 10500, moneyOut: -5500},
+  {month: 'Aug', moneyIn: 9500, moneyOut: -6000},
+  {month: 'Sep', moneyIn: 9000, moneyOut: -10000},
+]
 
 // Helper function to generate bar path for money-in (upward bars)
 const generateMoneyInPath = (
@@ -230,22 +230,22 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
     
     window.addEventListener('resize', debouncedResize);
     return () => {
-      window.removeEventListener('resize', debouncedResize);
-      clearTimeout(resizeTimeout);
-    };
-  }, [updateDimensions]);
+      window.removeEventListener('resize', debouncedResize)
+      clearTimeout(resizeTimeout)
+    }
+  }, [updateDimensions])
 
   useEffect(() => {
     return () => {
-      gradientRootsRef.current.forEach((root) => {
+      gradientRootsRef.current.forEach(root => {
         try {
-          root.unmount();
+          root.unmount()
         } catch {
           // Ignore unmount errors
         }
-      });
-    };
-  }, []);
+      })
+    }
+  }, [])
 
   // Effect for rendering static chart elements (grid, axes, zero line)
   useEffect(() => {
@@ -253,24 +253,25 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
     if (!svgElement) return;
 
     const safeRemoveChildren = (element: Element | null) => {
-      if (!element) return;
+      if (!element) return
       try {
         while (element.firstChild) {
-          element.removeChild(element.firstChild);
+          element.removeChild(element.firstChild)
         }
       } catch {
         // Ignore DOM manipulation errors
       }
-    };
+    }
 
-    safeRemoveChildren(svgElement);
+    safeRemoveChildren(svgElement)
 
     const chartWidth = dimensions.width - margin.left - margin.right;
     const chartHeight = dimensions.height - margin.top - margin.bottom;
 
-    const svg = d3.select(svgElement)
+    const svg = d3
+      .select(svgElement)
       .attr('width', dimensions.width)
-      .attr('height', dimensions.height);
+      .attr('height', dimensions.height)
 
     const chart = svg.append('g')
       .attr('class', 'chart-group')
@@ -286,12 +287,15 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
     const scaledMaxValue = maxValue * 1.3;
     const yScale = d3.scaleLinear()
       .domain([-scaledMaxValue, scaledMaxValue])
-      .range([chartHeight, 0]);
+      .range([chartHeight, 0])
 
-    const tickCount = 6;
-    const customTicks = d3.ticks(-scaledMaxValue, scaledMaxValue, tickCount);
-    const zeroLineY = yScale(0);
-    const tickPositions = customTicks.map(tick => yScale(tick));
+    const tickCount = 6
+    const customTicks = d3.ticks(-scaledMaxValue, scaledMaxValue, tickCount)
+    const zeroLineY = yScale(0)
+    const tickPositions = customTicks.map(tick => yScale(tick))
+
+    const dotSpacing = 20
+    const dotRadius = 1
 
     // Render dot grid
     const dotSpacing = 20;
@@ -350,16 +354,17 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
       .tickSize(0)
       .tickFormat((d) => formatXAxisMonthLabel(String(d)));
 
-    chart.append('g')
+    chart
+      .append('g')
       .attr('class', 'x-axis')
       .attr('transform', `translate(0, ${chartHeight + 24})`)
       .call(xAxis)
       .selectAll('text')
-      .style('font-family', 'var(--font-sans)')
+      .style('font-family', 'var(--ds-font-family-text)')
       .style('font-size', '12px')
-      .style('fill', '#6b7280');
+      .style('fill', '#6b7280')
 
-    chart.select('.x-axis .domain').remove();
+    chart.select('.x-axis .domain').remove()
 
     // Render zero line
     chart.append('line')
@@ -654,10 +659,10 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
               y: topY + margin.top - 10,
               category: d.month,
               moneyIn: d.moneyIn,
-              moneyOut: d.moneyOut
-            });
+              moneyOut: d.moneyOut,
+            })
           }
-          setHoveredMonth(d.month);
+          setHoveredMonth(d.month)
         })
         .on('mouseleave', function() {
           setTooltip(null);
@@ -690,17 +695,17 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
       }
     };
 
-    gradientRootsRef.current.forEach((root) => {
+    gradientRootsRef.current.forEach(root => {
       try {
-        root.unmount();
+        root.unmount()
       } catch {
         // Ignore unmount errors
       }
-    });
-    gradientRootsRef.current = [];
+    })
+    gradientRootsRef.current = []
 
-    safeRemoveChildren(gradientOutElement);
-    safeRemoveChildren(gradientInElement);
+    safeRemoveChildren(gradientOutElement)
+    safeRemoveChildren(gradientInElement)
 
     if (gradientSettingsMoneyOut && gradientOutElement) {
       const gradientContainer = d3.select(gradientOutElement);
@@ -728,8 +733,8 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
             .node();
           
           if (cardContainer) {
-            const root = createRoot(cardContainer);
-            gradientRootsRef.current.push(root);
+            const root = createRoot(cardContainer)
+            gradientRootsRef.current.push(root)
             root.render(
               <GradientCard
                 width={barWidth}
@@ -756,7 +761,7 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
             }
           }
         }
-      });
+      })
     }
 
     if (gradientSettingsMoneyIn && gradientInElement) {
@@ -785,8 +790,8 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
             .node();
           
           if (cardContainer) {
-            const root = createRoot(cardContainer);
-            gradientRootsRef.current.push(root);
+            const root = createRoot(cardContainer)
+            gradientRootsRef.current.push(root)
             root.render(
               <GradientCardMoneyIn
                 width={barWidth}
@@ -816,7 +821,7 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
             }
           }
         }
-      });
+      })
     }
 
     // Update refs for next render
@@ -824,9 +829,9 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
     previousDataRef.current = [...data];
 
     return () => {
-      gradientRootsRef.current.forEach((root) => {
+      gradientRootsRef.current.forEach(root => {
         try {
-          root.unmount();
+          root.unmount()
         } catch {
           // Ignore unmount errors
         }
@@ -838,91 +843,96 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
 
   // Delta line effect
   useEffect(() => {
-    const svgElement = deltaLineSvgRef.current;
-    if (!svgElement || !data.length) return;
+    const svgElement = deltaLineSvgRef.current
+    if (!svgElement || !data.length) return
 
     const clearDeltaLine = () => {
       try {
         while (svgElement.firstChild) {
-          svgElement.removeChild(svgElement.firstChild);
+          svgElement.removeChild(svgElement.firstChild)
         }
       } catch {
         // Ignore DOM manipulation errors
       }
-    };
+    }
 
-    clearDeltaLine();
+    clearDeltaLine()
 
     const cashflowLineEnabled = showCashflowLine ?? chartOptions.showCashflowLine;
     if (!cashflowLineEnabled) return clearDeltaLine;
 
-    const margin = { top: 20, right: 40, bottom: 50, left: 80 };
-    const chartWidth = dimensions.width - margin.left - margin.right;
-    const chartHeight = dimensions.height - margin.top - margin.bottom;
+    const margin = {top: 20, right: 40, bottom: 50, left: 80}
+    const chartWidth = dimensions.width - margin.left - margin.right
+    const chartHeight = dimensions.height - margin.top - margin.bottom
 
-    const svg = d3.select(svgElement)
+    const svg = d3
+      .select(svgElement)
       .attr('width', dimensions.width)
-      .attr('height', dimensions.height);
+      .attr('height', dimensions.height)
 
-    const chart = svg.append('g')
-      .attr('transform', `translate(${margin.left}, ${margin.top})`);
+    const chart = svg
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
 
-    const xScale = d3.scaleBand()
+    const xScale = d3
+      .scaleBand()
       .domain(data.map(d => d.month))
       .range([0, chartWidth])
-      .padding(0.3);
+      .padding(0.3)
 
-    const maxValue = d3.max(data, d => Math.max(Math.abs(d.moneyIn), Math.abs(d.moneyOut))) || 15000;
-    const scaledMaxValue = maxValue * 1.3;
-    const yScale = d3.scaleLinear()
+    const maxValue =
+      d3.max(data, d => Math.max(Math.abs(d.moneyIn), Math.abs(d.moneyOut))) || 15000
+    const scaledMaxValue = maxValue * 1.3
+    const yScale = d3
+      .scaleLinear()
       .domain([-scaledMaxValue, scaledMaxValue])
-      .range([chartHeight, 0]);
+      .range([chartHeight, 0])
 
     const deltaData = data.map(d => ({
       month: d.month,
-      delta: d.moneyIn + d.moneyOut
-    }));
+      delta: d.moneyIn + d.moneyOut,
+    }))
 
-    const defs = svg.append('defs');
-    
+    const defs = svg.append('defs')
+
     // Use chart group coordinate system (0 to chartHeight)
-    const zeroY = yScale(0);
-    const topY = 0;
-    const bottomY = chartHeight;
-    
-    const lineGradient = defs.append('linearGradient')
+    const zeroY = yScale(0)
+    const topY = 0
+    const bottomY = chartHeight
+
+    const lineGradient = defs
+      .append('linearGradient')
       .attr('id', 'delta-line-gradient')
       .attr('gradientUnits', 'userSpaceOnUse')
       .attr('x1', 0)
       .attr('y1', topY)
       .attr('x2', 0)
-      .attr('y2', bottomY);
-    
-    const zeroLinePercent = ((zeroY - topY) / (bottomY - topY)) * 100;
-    
-    // Blue for positive values (above zero line, which is visually ABOVE in SVG coords)
-    lineGradient.append('stop')
-      .attr('offset', '0%')
-      .attr('stop-color', '#4F46E5');
-    
-    // Subtle gradient transition around zero line
-    lineGradient.append('stop')
-      .attr('offset', `${Math.max(0, zeroLinePercent - 2)}%`)
-      .attr('stop-color', '#4F46E5');
-    
-    lineGradient.append('stop')
-      .attr('offset', `${Math.min(100, zeroLinePercent + 2)}%`)
-      .attr('stop-color', '#E879A9');
-    
-    // Red/pink for negative values (below zero line)
-    lineGradient.append('stop')
-      .attr('offset', '100%')
-      .attr('stop-color', '#BE3A5C');
+      .attr('y2', bottomY)
 
-    const lineGenerator = d3.line<{ month: string; delta: number }>()
+    const zeroLinePercent = ((zeroY - topY) / (bottomY - topY)) * 100
+
+    // Blue for positive values (above zero line, which is visually ABOVE in SVG coords)
+    lineGradient.append('stop').attr('offset', '0%').attr('stop-color', '#4F46E5')
+
+    // Subtle gradient transition around zero line
+    lineGradient
+      .append('stop')
+      .attr('offset', `${Math.max(0, zeroLinePercent - 2)}%`)
+      .attr('stop-color', '#4F46E5')
+
+    lineGradient
+      .append('stop')
+      .attr('offset', `${Math.min(100, zeroLinePercent + 2)}%`)
+      .attr('stop-color', '#E879A9')
+
+    // Red/pink for negative values (below zero line)
+    lineGradient.append('stop').attr('offset', '100%').attr('stop-color', '#BE3A5C')
+
+    const lineGenerator = d3
+      .line<{month: string; delta: number}>()
       .x(d => (xScale(d.month) || 0) + xScale.bandwidth() / 2)
       .y(d => yScale(d.delta))
-      .curve(d3.curveLinear);
+      .curve(d3.curveLinear)
 
     // Create area generator for the fill
     const areaGenerator = d3.area<{ month: string; delta: number }>()
@@ -1036,28 +1046,30 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
       .attr('fill', 'none')
       .attr('stroke', 'url(#delta-line-gradient)')
       .attr('stroke-width', 2)
-      .attr('d', lineGenerator);
+      .attr('d', lineGenerator)
 
     deltaData.forEach(d => {
-      const x = (xScale(d.month) || 0) + xScale.bandwidth() / 2;
-      const y = yScale(d.delta);
-      const isPositive = d.delta >= 0;
-      const dotColor = isPositive ? '#4F46E5' : '#BE3A5C';
-      
-      chart.append('circle')
+      const x = (xScale(d.month) || 0) + xScale.bandwidth() / 2
+      const y = yScale(d.delta)
+      const isPositive = d.delta >= 0
+      const dotColor = isPositive ? '#4F46E5' : '#BE3A5C'
+
+      chart
+        .append('circle')
         .attr('class', 'delta-dot-bg')
         .attr('cx', x)
         .attr('cy', y)
         .attr('r', 4)
-        .style('fill', 'white');
-      
-      chart.append('circle')
+        .style('fill', 'white')
+
+      chart
+        .append('circle')
         .attr('class', 'delta-dot')
         .attr('cx', x)
         .attr('cy', y)
         .attr('r', 2)
-        .style('fill', dotColor);
-    });
+        .style('fill', dotColor)
+    })
 
     return clearDeltaLine;
 
@@ -1065,81 +1077,88 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
 
   // Hover opacity effect
   useEffect(() => {
-    if (!svgRef.current) return;
+    if (!svgRef.current) return
 
-    const svg = d3.select(svgRef.current);
-    
-    svg.selectAll('.bar-money-in, .bar-money-out').each(function() {
-      const element = d3.select(this);
-      const month = element.attr('data-month');
+    const svg = d3.select(svgRef.current)
+
+    svg.selectAll('.bar-money-in, .bar-money-out').each(function () {
+      const element = d3.select(this)
+      const month = element.attr('data-month')
       if (hoveredMonth === null) {
-        element.style('opacity', 1);
+        element.style('opacity', 1)
       } else {
-        element.style('opacity', month === hoveredMonth ? 1 : 0.1);
+        element.style('opacity', month === hoveredMonth ? 1 : 0.1)
       }
-    });
+    })
 
     if (gradientContainerMoneyOutRef.current) {
       d3.select(gradientContainerMoneyOutRef.current)
         .selectAll('.gradient-bar-money-out')
-        .each(function() {
-          const element = d3.select(this);
-          const month = element.attr('data-month');
+        .each(function () {
+          const element = d3.select(this)
+          const month = element.attr('data-month')
           if (hoveredMonth === null) {
-            element.style('opacity', 1);
+            element.style('opacity', 1)
           } else {
-            element.style('opacity', month === hoveredMonth ? 1 : 0.1);
+            element.style('opacity', month === hoveredMonth ? 1 : 0.1)
           }
-        });
+        })
     }
 
     if (gradientContainerMoneyInRef.current) {
       d3.select(gradientContainerMoneyInRef.current)
         .selectAll('.gradient-bar-money-in')
-        .each(function() {
-          const element = d3.select(this);
-          const month = element.attr('data-month');
+        .each(function () {
+          const element = d3.select(this)
+          const month = element.attr('data-month')
           if (hoveredMonth === null) {
-            element.style('opacity', 1);
+            element.style('opacity', 1)
           } else {
-            element.style('opacity', month === hoveredMonth ? 1 : 0.1);
+            element.style('opacity', month === hoveredMonth ? 1 : 0.1)
           }
-        });
+        })
     }
-  }, [hoveredMonth]);
+  }, [hoveredMonth])
 
   // Generate mini timeline months - show relevant months based on selection
   const miniTimelineMonths = React.useMemo(() => {
-    const months: { label: string; date: Date; isSelected: boolean; year: number }[] = [];
-    const startDate = selectionStart || new Date();
-    const endDate = selectionEnd || new Date();
-    
+    const months: {label: string; date: Date; isSelected: boolean; year: number}[] =
+      []
+    const startDate = selectionStart || new Date()
+    const endDate = selectionEnd || new Date()
+
     // Determine the year range to show
-    const startYear = startDate.getFullYear();
-    const endYear = endDate.getFullYear();
-    
+    const startYear = startDate.getFullYear()
+    const endYear = endDate.getFullYear()
+
     // Show months from start year to end year, plus buffer months on each side
     for (let year = startYear; year <= endYear; year++) {
       for (let i = 0; i < 12; i++) {
-        const date = new Date(year, i, 1);
-        const monthLabel = date.toLocaleString('default', { month: 'short' });
-        const monthEnd = new Date(date.getFullYear(), date.getMonth() + 1, 0);
-        const monthStart = new Date(date.getFullYear(), date.getMonth(), 1);
-        const isInSelection = monthEnd >= startDate && monthStart <= endDate;
-        months.push({ label: monthLabel, date, isSelected: isInSelection, year });
+        const date = new Date(year, i, 1)
+        const monthLabel = date.toLocaleString('default', {month: 'short'})
+        const monthEnd = new Date(date.getFullYear(), date.getMonth() + 1, 0)
+        const monthStart = new Date(date.getFullYear(), date.getMonth(), 1)
+        const isInSelection = monthEnd >= startDate && monthStart <= endDate
+        months.push({label: monthLabel, date, isSelected: isInSelection, year})
       }
     }
-    
-    return months;
-  }, [selectionStart, selectionEnd]);
+
+    return months
+  }, [selectionStart, selectionEnd])
 
   // Format selection range for display
   const selectionRangeText = React.useMemo(() => {
-    if (!selectionStart || !selectionEnd) return '';
-    const startStr = selectionStart.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    const endStr = selectionEnd.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    return `${startStr} - ${endStr}`;
-  }, [selectionStart, selectionEnd]);
+    if (!selectionStart || !selectionEnd) return ''
+    const startStr = selectionStart.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+    })
+    const endStr = selectionEnd.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+    })
+    return `${startStr} - ${endStr}`
+  }, [selectionStart, selectionEnd])
 
   return (
     <div 
@@ -1153,19 +1172,24 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
     >
       {/* Mini Timeline */}
       {showMiniTimeline && (
-        <div style={{ marginBottom: '16px', position: 'relative' }}>
-          <div 
+        <div style={{marginBottom: '16px', position: 'relative'}}>
+          <div
             className="flex items-center justify-end"
-            style={{ 
+            style={{
               position: 'relative',
               gap: '0px',
             }}
           >
             {/* Month labels with selection highlight */}
             {miniTimelineMonths.map((month, index) => {
-              const isFirstSelected = month.isSelected && (index === 0 || !miniTimelineMonths[index - 1].isSelected);
-              const isLastSelected = month.isSelected && (index === miniTimelineMonths.length - 1 || !miniTimelineMonths[index + 1].isSelected);
-              
+              const isFirstSelected =
+                month.isSelected &&
+                (index === 0 || !miniTimelineMonths[index - 1].isSelected)
+              const isLastSelected =
+                month.isSelected &&
+                (index === miniTimelineMonths.length - 1 ||
+                  !miniTimelineMonths[index + 1].isSelected)
+
               return (
                 <div
                   key={`${month.year}-${month.label}`}
@@ -1182,7 +1206,7 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
                         left: '0',
                         top: '-6px',
                         transform: 'translateY(-100%)',
-                        backgroundColor: 'var(--purple-magic-600)',
+                        backgroundColor: 'var(--ds-purple-magic-600)',
                         color: 'white',
                         padding: '4px 10px',
                         fontWeight: 500,
@@ -1197,15 +1221,18 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
                     className="text-tiny"
                     style={{
                       padding: '6px 10px',
-                      color: month.isSelected ? 'white' : 'var(--neutral-base-400)',
-                      backgroundColor: month.isSelected ? 'var(--purple-magic-600)' : 'transparent',
-                      borderRadius: isFirstSelected && isLastSelected 
-                        ? 'var(--radius-full)' 
-                        : isFirstSelected 
-                          ? 'var(--radius-full) 0 0 var(--radius-full)' 
-                          : isLastSelected 
-                            ? '0 var(--radius-full) var(--radius-full) 0' 
-                            : '0',
+                      color: month.isSelected ? 'white' : 'var(--ds-neutral-base-400)',
+                      backgroundColor: month.isSelected
+                        ? 'var(--ds-purple-magic-600)'
+                        : 'transparent',
+                      borderRadius:
+                        isFirstSelected && isLastSelected
+                          ? 'var(--ds-border-radius-round)'
+                          : isFirstSelected
+                            ? 'var(--ds-border-radius-round) 0 0 var(--ds-border-radius-round)'
+                            : isLastSelected
+                              ? '0 var(--ds-border-radius-round) var(--ds-border-radius-round) 0'
+                              : '0',
                       fontWeight: month.isSelected ? 500 : 400,
                       transition: 'all 0.15s ease',
                       whiteSpace: 'nowrap',
@@ -1214,7 +1241,7 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
                     {month.label}
                   </div>
                 </div>
-              );
+              )
             })}
           </div>
         </div>
@@ -1291,41 +1318,41 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
           className={`w-full h-auto ${!(showBars ?? chartOptions.showBars) ? 'bars-hidden' : ''}`} 
           style={{ minWidth: '600px' }} 
         />
-        <div 
-          ref={gradientContainerMoneyOutRef} 
-          style={{ 
-            position: 'absolute', 
-            top: 0, 
-            left: 0, 
-            width: '100%', 
+        <div
+          ref={gradientContainerMoneyOutRef}
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
             height: '100%',
             pointerEvents: 'none',
             display: (showBars ?? chartOptions.showBars) ? 'block' : 'none'
           }} 
         />
-        <div 
-          ref={gradientContainerMoneyInRef} 
-          style={{ 
-            position: 'absolute', 
-            top: 0, 
-            left: 0, 
-            width: '100%', 
+        <div
+          ref={gradientContainerMoneyInRef}
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
             height: '100%',
             pointerEvents: 'none',
             display: (showBars ?? chartOptions.showBars) ? 'block' : 'none'
           }} 
         />
-        <svg 
+        <svg
           ref={deltaLineSvgRef}
-          style={{ 
-            position: 'absolute', 
-            top: 0, 
-            left: 0, 
-            width: '100%', 
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
             height: '100%',
             pointerEvents: 'none',
-            minWidth: '600px'
-          }} 
+            minWidth: '600px',
+          }}
         />
         {/* Tooltip */}
         {tooltip && enableHover && (
@@ -1338,51 +1365,70 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
               zIndex: 50,
             }}
           >
-            <div 
+            <div
               className="rounded-md"
-              style={{ 
-                backgroundColor: 'var(--neutral-base-800)', 
-                color: 'white', 
+              style={{
+                backgroundColor: 'var(--ds-neutral-base-800)',
+                color: 'white',
                 boxShadow: '0 10px 25px rgba(0,0,0,0.2)',
                 padding: '8px 12px',
                 whiteSpace: 'nowrap',
               }}
             >
-              <div className="text-tiny" style={{ fontWeight: 500, color: 'var(--neutral-base-300)', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              <div
+                className="text-tiny"
+                style={{
+                  fontWeight: 500,
+                  color: 'var(--ds-neutral-base-300)',
+                  marginBottom: '6px',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.05em',
+                }}
+              >
                 {categoryLabel}: {tooltip.category}
               </div>
               <div className="flex flex-col gap-1">
                 <div className="flex items-center gap-2 text-body-sm">
-                  <div 
-                    className="rounded-sm flex-shrink-0" 
-                    style={{ 
-                      width: '8px', 
-                      height: '8px', 
-                      backgroundColor: gradientSettingsMoneyIn?.topGradientColor || '#b6a8ff' 
+                  <div
+                    className="rounded-sm flex-shrink-0"
+                    style={{
+                      width: '8px',
+                      height: '8px',
+                      backgroundColor:
+                        gradientSettingsMoneyIn?.topGradientColor || '#b6a8ff',
                     }}
                   />
-                  <span style={{ color: 'var(--neutral-base-400)' }}>Money In:</span>
-                  <span style={{ fontWeight: 500, color: 'var(--green-magic-400)' }}>
-                    ${Math.abs(tooltip.moneyIn).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  <span style={{color: 'var(--ds-neutral-base-400)'}}>Money In:</span>
+                  <span style={{fontWeight: 500, color: 'var(--ds-green-magic-400)'}}>
+                    $
+                    {Math.abs(tooltip.moneyIn).toLocaleString('en-US', {
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2,
+                    })}
                   </span>
                 </div>
                 <div className="flex items-center gap-2 text-body-sm">
-                  <div 
-                    className="rounded-sm flex-shrink-0" 
-                    style={{ 
-                      width: '8px', 
-                      height: '8px', 
-                      backgroundColor: gradientSettingsMoneyOut?.baseColor || '#1e1b4b' 
+                  <div
+                    className="rounded-sm flex-shrink-0"
+                    style={{
+                      width: '8px',
+                      height: '8px',
+                      backgroundColor:
+                        gradientSettingsMoneyOut?.baseColor || '#1e1b4b',
                     }}
                   />
-                  <span style={{ color: 'var(--neutral-base-400)' }}>Money Out:</span>
-                  <span style={{ fontWeight: 500, color: 'var(--red-magic-400)' }}>
-                    –${Math.abs(tooltip.moneyOut).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  <span style={{color: 'var(--ds-neutral-base-400)'}}>Money Out:</span>
+                  <span style={{fontWeight: 500, color: 'var(--ds-red-magic-400)'}}>
+                    –$
+                    {Math.abs(tooltip.moneyOut).toLocaleString('en-US', {
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2,
+                    })}
                   </span>
                 </div>
               </div>
               {/* Tooltip arrow */}
-              <div 
+              <div
                 style={{
                   position: 'absolute',
                   left: '50%',
@@ -1392,7 +1438,7 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
                   height: 0,
                   borderLeft: '6px solid transparent',
                   borderRight: '6px solid transparent',
-                  borderTop: '6px solid var(--neutral-base-800)'
+                  borderTop: '6px solid var(--ds-neutral-base-800)',
                 }}
               />
             </div>
@@ -1400,7 +1446,7 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
         )}
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default CashFlowBarChart;
+export default CashFlowBarChart

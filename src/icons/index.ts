@@ -1,14 +1,18 @@
 /**
  * Font Awesome Pro 7.1.0 Icon Definitions
- * 
+ *
  * This file is auto-generated from the FA Pro metadata.
  * Run `node src/icons/generate-icons.cjs` to regenerate.
- * 
+ *
  * @fortawesome/fontawesome-pro License - Commercial License
  * Copyright 2025 Fonticons, Inc.
  */
 
-import type { IconDefinition, IconPrefix, IconName } from '@fortawesome/fontawesome-svg-core';
+import type {
+  IconDefinition,
+  IconName,
+  IconPrefix,
+} from '@fortawesome/fontawesome-svg-core'
 
 // Helper to create icon definitions
 function createIcon(
@@ -18,13 +22,13 @@ function createIcon(
   height: number,
   ligatures: string[],
   unicode: string,
-  svgPathData: string | string[]
+  svgPathData: string | string[],
 ): IconDefinition {
   return {
     prefix,
     iconName,
     icon: [width, height, ligatures, unicode, svgPathData],
-  };
+  }
 }
 
 // Regular Style Icons (far)
@@ -169,4 +173,8 @@ export const faThumbsDown: IconDefinition = createIcon('fas' as IconPrefix, 'thu
 export const faUniversity: IconDefinition = createIcon('fas' as IconPrefix, 'building-columns' as IconName, 512, 512, [], 'f19c', "M271.9 20.2c-9.8-5.6-21.9-5.6-31.8 0l-224 128c-12.6 7.2-18.8 22-15.1 36S17.5 208 32 208l32 0 0 208 0 0-51.2 38.4C4.7 460.4 0 469.9 0 480 0 497.7 14.3 512 32 512l448 0c17.7 0 32-14.3 32-32 0-10.1-4.7-19.6-12.8-25.6l-51.2-38.4 0-208 32 0c14.5 0 27.2-9.8 30.9-23.8s-2.5-28.8-15.1-36l-224-128zM400 208l0 208-64 0 0-208 64 0zm-112 0l0 208-64 0 0-208 64 0zm-112 0l0 208-64 0 0-208 64 0zM256 96a32 32 0 1 1 0 64 32 32 0 1 1 0-64z");
 
 // Re-export types from fontawesome-svg-core for convenience
-export type { IconDefinition, IconPrefix, IconName } from '@fortawesome/fontawesome-svg-core';
+export type {
+  IconDefinition,
+  IconPrefix,
+  IconName,
+} from '@fortawesome/fontawesome-svg-core'

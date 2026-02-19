@@ -1,28 +1,28 @@
-"use client"
+'use client'
 
-import * as React from "react"
-import { cn } from "@/lib/utils"
-import { DSCombobox, type ComboboxOption } from "@/components/ui/ds-combobox"
-import { DSButton } from "@/components/ui/ds-button"
-import { Icon } from "@/components/ui/icon"
-import { faLink, faFile, faCircleCheck } from "@/icons"
-import type { Transaction } from "@/types"
-import { OverlayPanel } from "./OverlayPanel"
+import {DSButton} from '@/components/ui/ds-button'
+import {DSCombobox, type ComboboxOption} from '@/components/ui/ds-combobox'
+import {Icon} from '@/components/ui/icon'
+import {faCircleCheck, faFile, faLink} from '@/icons'
+import {cn} from '@/lib/utils'
+import type {Transaction} from '@/types'
+import * as React from 'react'
+import {OverlayPanel} from './OverlayPanel'
 
 // ============================================================================
 // Option Data
 // ============================================================================
 
 const categoryOptions: ComboboxOption[] = [
-  { value: "grocery", label: "Grocery" },
-  { value: "software", label: "Software" },
-  { value: "marketing", label: "Marketing" },
-  { value: "payroll", label: "Payroll" },
-  { value: "office-supplies", label: "Office Supplies" },
-  { value: "utilities", label: "Utilities" },
-  { value: "professional-services", label: "Professional Services" },
-  { value: "equipment", label: "Equipment" },
-  { value: "other-travel", label: "Other Travel" },
+  {value: 'grocery', label: 'Grocery'},
+  {value: 'software', label: 'Software'},
+  {value: 'marketing', label: 'Marketing'},
+  {value: 'payroll', label: 'Payroll'},
+  {value: 'office-supplies', label: 'Office Supplies'},
+  {value: 'utilities', label: 'Utilities'},
+  {value: 'professional-services', label: 'Professional Services'},
+  {value: 'equipment', label: 'Equipment'},
+  {value: 'other-travel', label: 'Other Travel'},
 ]
 
 // ============================================================================
@@ -59,31 +59,31 @@ interface MoneyAmountHeadlineProps {
   className?: string
 }
 
-function MoneyAmountHeadline({ amount, className }: MoneyAmountHeadlineProps) {
+function MoneyAmountHeadline({amount, className}: MoneyAmountHeadlineProps) {
   const isPositive = amount >= 0
   const absAmount = Math.abs(amount)
   const totalCents = Math.round(absAmount * 100)
   const dollars = Math.floor(totalCents / 100)
-  const cents = String(totalCents % 100).padStart(2, "0")
-  const formattedDollars = dollars.toLocaleString("en-US")
-  const prefix = isPositive ? "" : "−"
+  const cents = String(totalCents % 100).padStart(2, '0')
+  const formattedDollars = dollars.toLocaleString('en-US')
+  const prefix = isPositive ? '' : '−'
 
   return (
     <span
       className={cn(
-        "text-title-main font-display tabular-nums whitespace-nowrap",
-        className
+        'text-title-main font-display tabular-nums whitespace-nowrap',
+        className,
       )}
-      style={{ 
-        color: isPositive ? "var(--color-success)" : "var(--ds-text-title)",
+      style={{
+        color: isPositive ? 'var(--ds-green-magic-600)' : 'var(--ds-text-title)',
       }}
     >
       <span>{prefix}$</span>
       <span>{formattedDollars}</span>
-      <span 
-        className="text-body-sm-demi align-top" 
-        style={{ 
-          position: 'relative', 
+      <span
+        className="text-body-sm-demi align-top"
+        style={{
+          position: 'relative',
           top: '2px',
         }}
       >
@@ -93,23 +93,17 @@ function MoneyAmountHeadline({ amount, className }: MoneyAmountHeadlineProps) {
   )
 }
 
-function FieldLabel({ children }: { children: React.ReactNode }) {
+function FieldLabel({children}: {children: React.ReactNode}) {
   return (
-    <label 
-      className="text-label"
-      style={{ color: 'var(--ds-text-secondary)' }}
-    >
+    <label className="text-label" style={{color: 'var(--ds-text-secondary)'}}>
       {children}
     </label>
   )
 }
 
-function FieldValue({ children }: { children: React.ReactNode }) {
+function FieldValue({children}: {children: React.ReactNode}) {
   return (
-    <div 
-      className="text-body-sm"
-      style={{ color: 'var(--ds-text-default)' }}
-    >
+    <div className="text-body-sm" style={{color: 'var(--ds-text-default)'}}>
       {children}
     </div>
   )
@@ -120,23 +114,30 @@ function FieldValue({ children }: { children: React.ReactNode }) {
 // ============================================================================
 
 interface TimelineStepProps {
-  type: "first" | "last"
+  type: 'first' | 'last'
   title: string
   datetime: string
   attribution?: string
 }
 
-function TimelineStep({ type, title, datetime, attribution }: TimelineStepProps) {
+function TimelineStep({type, title, datetime, attribution}: TimelineStepProps) {
   return (
     <div className="flex gap-4 items-start w-full">
       {/* Progress indicator */}
       <div className="flex flex-col items-center shrink-0">
-        {type === "first" ? (
+        {type === 'first' ? (
           <>
-            <div className="flex items-start" style={{ paddingTop: 2, paddingBottom: 2 }}>
+            <div
+              className="flex items-start"
+              style={{paddingTop: 2, paddingBottom: 2}}
+            >
               <div
                 className="rounded-full"
-                style={{ width: 8, height: 8, backgroundColor: "var(--ds-icon-primary)" }}
+                style={{
+                  width: 8,
+                  height: 8,
+                  backgroundColor: 'var(--ds-icon-primary)',
+                }}
               />
             </div>
             <div
@@ -144,24 +145,33 @@ function TimelineStep({ type, title, datetime, attribution }: TimelineStepProps)
                 width: 2,
                 flex: 1,
                 minHeight: 16,
-                backgroundColor: "var(--ds-icon-primary)",
+                backgroundColor: 'var(--ds-icon-primary)',
               }}
             />
           </>
         ) : (
           <>
-            <div style={{ width: 2, height: 16, backgroundColor: "var(--color-border-default)" }} />
-            <div className="flex items-start" style={{ paddingTop: 2, paddingBottom: 2 }}>
-              <div style={{ width: 8, height: 11, position: "relative" }}>
+            <div
+              style={{
+                width: 2,
+                height: 16,
+                backgroundColor: 'var(--ds-border-default)',
+              }}
+            />
+            <div
+              className="flex items-start"
+              style={{paddingTop: 2, paddingBottom: 2}}
+            >
+              <div style={{width: 8, height: 11, position: 'relative'}}>
                 <svg
                   viewBox="0 0 8 11"
                   fill="none"
-                  style={{ width: 8, height: 11, display: "block" }}
+                  style={{width: 8, height: 11, display: 'block'}}
                   aria-hidden="true"
                 >
                   <path
                     d="M4 0C1.79086 0 0 1.79086 0 4C0 6.5 4 11 4 11C4 11 8 6.5 8 4C8 1.79086 6.20914 0 4 0Z"
-                    fill="var(--color-border-default)"
+                    fill="var(--ds-border-default)"
                   />
                 </svg>
               </div>
@@ -169,23 +179,23 @@ function TimelineStep({ type, title, datetime, attribution }: TimelineStepProps)
           </>
         )}
       </div>
-      
+
       {/* Content */}
-      <div 
+      <div
         className="flex flex-col flex-1 min-w-0"
-        style={{ gap: 2, ...(type === "last" ? { paddingTop: '16px' } : {}) }}
+        style={{gap: 2, ...(type === 'last' ? {paddingTop: '16px'} : {})}}
       >
-        <div 
+        <div
           className="text-body-demi truncate"
-          style={{ color: 'var(--ds-text-title)' }}
+          style={{color: 'var(--ds-text-title)'}}
         >
           {title}
         </div>
-        <div 
+        <div
           className="flex gap-1 items-start flex-wrap text-tiny"
-          style={{ 
+          style={{
             color: 'var(--ds-text-secondary)',
-            letterSpacing: '0.2px'
+            letterSpacing: '0.2px',
           }}
         >
           <span>{datetime}</span>
@@ -194,7 +204,7 @@ function TimelineStep({ type, title, datetime, attribution }: TimelineStepProps)
               <span>–</span>
               <div className="flex gap-1">
                 <span>Sent by</span>
-                <span style={{ fontWeight: 480 }}>{attribution}</span>
+                <span style={{fontWeight: 480}}>{attribution}</span>
               </div>
             </>
           )}
@@ -213,46 +223,54 @@ interface FileAttachmentProps {
   uploaded?: boolean
 }
 
-function FileAttachment({ filename, uploaded = true }: FileAttachmentProps) {
+function FileAttachment({filename, uploaded = true}: FileAttachmentProps) {
   return (
-    <div 
+    <div
       className="flex items-center gap-3 p-4 rounded-lg border"
-      style={{ 
-        borderColor: 'var(--color-border-default)',
-        backgroundColor: 'var(--ds-bg-default)'
+      style={{
+        borderColor: 'var(--ds-border-default)',
+        backgroundColor: 'var(--ds-bg-default)',
       }}
     >
       {/* File preview placeholder */}
-      <div 
+      <div
         className="rounded-md flex items-center justify-center border"
-        style={{ 
+        style={{
           width: 56,
           height: 72,
-          backgroundColor: 'var(--neutral-base-100)',
-          borderColor: 'var(--color-border-default)'
+          backgroundColor: 'var(--ds-neutral-base-100)',
+          borderColor: 'var(--ds-border-default)',
         }}
       >
-        <div 
+        <div
           className="text-micro text-center px-1"
-          style={{ color: 'var(--ds-text-tertiary)' }}
+          style={{color: 'var(--ds-text-tertiary)'}}
         >
           PDF
         </div>
       </div>
-      
+
       {/* File info */}
       <div className="flex-1 flex items-center justify-between min-w-0">
         <div className="flex items-center gap-2 min-w-0">
-          <Icon icon={faFile} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
-          <span 
+          <Icon
+            icon={faFile}
+            size="small"
+            style={{color: 'var(--ds-icon-secondary)'}}
+          />
+          <span
             className="text-body-sm truncate"
-            style={{ color: 'var(--ds-text-default)' }}
+            style={{color: 'var(--ds-text-default)'}}
           >
             {filename}
           </span>
         </div>
         {uploaded && (
-          <Icon icon={faCircleCheck} size="small" style={{ color: 'var(--green-magic-600)' }} />
+          <Icon
+            icon={faCircleCheck}
+            size="small"
+            style={{color: 'var(--ds-green-magic-600)'}}
+          />
         )}
       </div>
     </div>
@@ -268,23 +286,23 @@ export function TransactionDetailPanel({
   isOpen,
   onClose,
   className,
-  getAccountType = (id) => id,
+  getAccountType = id => id,
   categoryOptions: propCategoryOptions,
   categoryValue,
   onCategoryChange,
 }: TransactionDetailPanelProps) {
   // Form state
-  const [notes, setNotes] = React.useState("")
-  const [internalCategory, setInternalCategory] = React.useState("")
-  
+  const [notes, setNotes] = React.useState('')
+  const [internalCategory, setInternalCategory] = React.useState('')
+
   // Reset form when transaction changes
   React.useEffect(() => {
     if (transaction) {
-      setNotes("")
-      setInternalCategory(transaction.category || "")
+      setNotes('')
+      setInternalCategory(transaction.category || '')
     }
   }, [transaction?.id])
-  
+
   // Handle category change
   const handleCategoryChange = (newValue: string) => {
     setInternalCategory(newValue)
@@ -295,13 +313,15 @@ export function TransactionDetailPanel({
 
   const formatDateTime = (dateString: string) => {
     const date = new Date(dateString)
-    const month = date.toLocaleDateString('en-US', { month: 'short' })
+    const month = date.toLocaleDateString('en-US', {month: 'short'})
     const day = date.getDate()
-    const time = date.toLocaleTimeString('en-US', {
-      hour: 'numeric',
-      minute: '2-digit',
-      hour12: true,
-    }).toLowerCase()
+    const time = date
+      .toLocaleTimeString('en-US', {
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+      })
+      .toLowerCase()
     return `${month} ${day} at ${time}`
   }
 
@@ -315,22 +335,17 @@ export function TransactionDetailPanel({
   const headerActions = (
     <>
       {/* Copy Link */}
-      <DSButton
-        variant="tertiary"
-        size="small"
-        iconOnly
-        aria-label="Copy link"
-      >
-        <Icon icon={faLink} style={{ color: "var(--ds-icon-secondary)" }} />
+      <DSButton variant="tertiary" size="small" iconOnly aria-label="Copy link">
+        <Icon icon={faLink} style={{color: 'var(--ds-icon-secondary)'}} />
       </DSButton>
-      
+
       {/* Divider */}
-      <div 
+      <div
         className="h-5 w-px"
-        style={{ backgroundColor: 'var(--color-border-default)' }}
+        style={{backgroundColor: 'var(--ds-border-default)'}}
       />
     </>
-  );
+  )
 
   return (
     <OverlayPanel
@@ -343,11 +358,11 @@ export function TransactionDetailPanel({
       {transaction && (
         <>
           {/* Hero Section */}
-          <div 
+          <div
             className="flex flex-col gap-4"
-            style={{ 
+            style={{
               padding: '24px',
-              backgroundColor: 'var(--ds-bg-default)'
+              backgroundColor: 'var(--ds-bg-default)',
             }}
           >
             {/* Money Amount */}
@@ -359,13 +374,17 @@ export function TransactionDetailPanel({
             <div className="flex flex-col w-full">
               <TimelineStep
                 type="first"
-                title={isIncoming ? transaction.merchant : "Pending"}
+                title={isIncoming ? transaction.merchant : 'Pending'}
                 datetime={formatDateTime(transaction.date)}
                 attribution="First L."
               />
               <TimelineStep
                 type="last"
-                title={isIncoming ? getAccountType(transaction.accountId) : `${transaction.merchant} ••1111`}
+                title={
+                  isIncoming
+                    ? getAccountType(transaction.accountId)
+                    : `${transaction.merchant} ••1111`
+                }
                 datetime={formatDateTime(transaction.date)}
                 attribution="First L."
               />
@@ -373,12 +392,12 @@ export function TransactionDetailPanel({
           </div>
 
           {/* Fields Section */}
-          <div 
+          <div
             className="flex flex-col gap-5"
-            style={{ 
+            style={{
               padding: '24px',
-              borderTop: '1px solid var(--color-border-default)',
-              backgroundColor: 'var(--ds-bg-default)'
+              borderTop: '1px solid var(--ds-border-default)',
+              backgroundColor: 'var(--ds-bg-default)',
             }}
           >
             {/* Recipient memo */}
@@ -403,7 +422,7 @@ export function TransactionDetailPanel({
                 className="detail-panel-textarea"
                 placeholder="Add a note"
                 value={notes}
-                onChange={(e) => setNotes(e.target.value)}
+                onChange={e => setNotes(e.target.value)}
                 rows={2}
               />
             </div>
@@ -418,7 +437,8 @@ export function TransactionDetailPanel({
             <div className="flex flex-col gap-1">
               <FieldLabel>Bank description</FieldLabel>
               <FieldValue>
-                {transaction.description || 'Send Money transition initiated on Mercury'}
+                {transaction.description ||
+                  'Send Money transition initiated on Mercury'}
               </FieldValue>
             </div>
           </div>

@@ -1,26 +1,22 @@
-import { useState } from 'react';
-import { InlineCombobox } from '@/components/ui/inline-combobox';
-import { FilterMenuButton, type FilterValues } from '@/components/ui/filter-menu';
-import { categoryOptions } from '../sample-data';
+import {FilterMenuButton, type FilterValues} from '@/components/ui/filter-menu'
+import {InlineCombobox} from '@/components/ui/inline-combobox'
+import {useState} from 'react'
+import {categoryOptions} from '../sample-data'
 
 // InlineCombobox Demo Components
 export function InlineComboboxDefaultDemo() {
-  const [value, setValue] = useState('other-travel');
+  const [value, setValue] = useState('other-travel')
   return (
-    <div style={{ minHeight: 200 }}>
-      <InlineCombobox
-        value={value}
-        options={categoryOptions}
-        onChange={setValue}
-      />
+    <div style={{minHeight: 200}}>
+      <InlineCombobox value={value} options={categoryOptions} onChange={setValue} />
     </div>
-  );
+  )
 }
 
 export function InlineComboboxPlaceholderDemo() {
-  const [value, setValue] = useState<string | undefined>(undefined);
+  const [value, setValue] = useState<string | undefined>(undefined)
   return (
-    <div style={{ minHeight: 200 }}>
+    <div style={{minHeight: 200}}>
       <InlineCombobox
         value={value}
         options={categoryOptions}
@@ -28,13 +24,13 @@ export function InlineComboboxPlaceholderDemo() {
         placeholder="Select category"
       />
     </div>
-  );
+  )
 }
 
 export function InlineComboboxErrorDemo() {
-  const [value, setValue] = useState('software');
+  const [value, setValue] = useState('software')
   return (
-    <div style={{ minHeight: 200 }}>
+    <div style={{minHeight: 200}}>
       <InlineCombobox
         value={value}
         options={categoryOptions}
@@ -42,35 +38,31 @@ export function InlineComboboxErrorDemo() {
         error
       />
     </div>
-  );
+  )
 }
 
 export function InlineComboboxDisabledDemo() {
   return (
-    <div style={{ minHeight: 200 }}>
-      <InlineCombobox
-        value="marketing"
-        options={categoryOptions}
-        disabled
-      />
+    <div style={{minHeight: 200}}>
+      <InlineCombobox value="marketing" options={categoryOptions} disabled />
     </div>
-  );
+  )
 }
 
 export const inlineComboboxVariantComponents: Record<string, React.ComponentType> = {
-  'Default': InlineComboboxDefaultDemo,
-  'Placeholder': InlineComboboxPlaceholderDemo,
+  Default: InlineComboboxDefaultDemo,
+  Placeholder: InlineComboboxPlaceholderDemo,
   'Error State': InlineComboboxErrorDemo,
-  'Disabled': InlineComboboxDisabledDemo,
-};
+  Disabled: InlineComboboxDisabledDemo,
+}
 
 // FilterMenu Demo Components
 export function FilterMenuDefaultDemo() {
-  const [values, setValues] = useState<FilterValues>({});
+  const [values, setValues] = useState<FilterValues>({})
   return (
     <div
       className="border rounded-md p-4 bg-white"
-      style={{ borderColor: "var(--color-border-default)", minHeight: 400 }}
+      style={{borderColor: 'var(--ds-border-default)', minHeight: 400}}
     >
       <FilterMenuButton
         values={values}
@@ -78,28 +70,26 @@ export function FilterMenuDefaultDemo() {
         viewName="Monthly In"
       />
     </div>
-  );
+  )
 }
 
 export function FilterMenuWithDateFilterDemo() {
   const [values, setValues] = useState<FilterValues>({
     datePreset: 'this_month',
-  });
+  })
   return (
     <div
       className="border rounded-md p-4 bg-white"
-      style={{ borderColor: "var(--color-border-default)", minHeight: 400 }}
+      style={{borderColor: 'var(--ds-border-default)', minHeight: 400}}
     >
       <FilterMenuButton
         values={values}
         onValuesChange={setValues}
         viewName="Filtered View"
       />
-      <p className="mt-4 text-body-sm">
-        Date filter active: {values.datePreset}
-      </p>
+      <p className="mt-4 text-body-sm">Date filter active: {values.datePreset}</p>
     </div>
-  );
+  )
 }
 
 export function FilterMenuWithAmountFilterDemo() {
@@ -107,11 +97,11 @@ export function FilterMenuWithAmountFilterDemo() {
     datePreset: 'last_month',
     amountMin: 100,
     amountMax: 5000,
-  });
+  })
   return (
     <div
       className="border rounded-md p-4 bg-white"
-      style={{ borderColor: "var(--color-border-default)", minHeight: 400 }}
+      style={{borderColor: 'var(--ds-border-default)', minHeight: 400}}
     >
       <FilterMenuButton
         values={values}
@@ -119,21 +109,22 @@ export function FilterMenuWithAmountFilterDemo() {
         viewName="High Value Transactions"
       />
       <p className="mt-4 text-body-sm">
-        Active filters: {values.datePreset}, Amount: ${values.amountMin} - ${values.amountMax}
+        Active filters: {values.datePreset}, Amount: ${values.amountMin} - $
+        {values.amountMax}
       </p>
     </div>
-  );
+  )
 }
 
 export function FilterMenuWithCategoriesFilterDemo() {
   const [values, setValues] = useState<FilterValues>({
     categoryFilterMode: 'all',
     categories: ['Software & Subscriptions', 'Marketing & Advertising'],
-  });
+  })
   return (
     <div
       className="border rounded-md p-4 bg-white"
-      style={{ borderColor: "var(--color-border-default)", minHeight: 400 }}
+      style={{borderColor: 'var(--ds-border-default)', minHeight: 400}}
     >
       <FilterMenuButton
         values={values}
@@ -144,12 +135,12 @@ export function FilterMenuWithCategoriesFilterDemo() {
         Active categories: {values.categories?.join(', ') || 'None'}
       </p>
     </div>
-  );
+  )
 }
 
 export const filterMenuVariantComponents: Record<string, React.ComponentType> = {
-  'Default': FilterMenuDefaultDemo,
+  Default: FilterMenuDefaultDemo,
   'With Date Filter': FilterMenuWithDateFilterDemo,
   'With Multiple Filters': FilterMenuWithAmountFilterDemo,
   'With Categories Filter': FilterMenuWithCategoriesFilterDemo,
-};
+}

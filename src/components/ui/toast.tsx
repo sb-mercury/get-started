@@ -1,6 +1,6 @@
-"use client"
+'use client'
 
-import * as React from "react"
+import * as React from 'react'
 
 // ============================================================================
 // Toast Types
@@ -29,8 +29,8 @@ export interface ToastProps {
 // Toast Component
 // ============================================================================
 
-export function Toast({ toast, onDismiss }: ToastProps) {
-  const { id, message, interpolateValue, action, duration = 5000 } = toast
+export function Toast({toast, onDismiss}: ToastProps) {
+  const {id, message, interpolateValue, action, duration = 5000} = toast
 
   // Auto-dismiss after duration
   React.useEffect(() => {
@@ -71,7 +71,7 @@ export function Toast({ toast, onDismiss }: ToastProps) {
 
 interface ToastContextValue {
   toasts: ToastData[]
-  showToast: (toast: Omit<ToastData, "id">) => void
+  showToast: (toast: Omit<ToastData, 'id'>) => void
   dismissToast: (id: string) => void
 }
 
@@ -80,7 +80,7 @@ const ToastContext = React.createContext<ToastContextValue | null>(null)
 export function useToast() {
   const context = React.useContext(ToastContext)
   if (!context) {
-    throw new Error("useToast must be used within a ToastProvider")
+    throw new Error('useToast must be used within a ToastProvider')
   }
   return context
 }
@@ -89,21 +89,21 @@ export function useToast() {
 // Toast Provider
 // ============================================================================
 
-export function ToastProvider({ children }: { children: React.ReactNode }) {
+export function ToastProvider({children}: {children: React.ReactNode}) {
   const [toasts, setToasts] = React.useState<ToastData[]>([])
 
-  const showToast = React.useCallback((toast: Omit<ToastData, "id">) => {
+  const showToast = React.useCallback((toast: Omit<ToastData, 'id'>) => {
     const id = `toast-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
-    setToasts((prev) => [...prev, { ...toast, id }])
+    setToasts(prev => [...prev, {...toast, id}])
   }, [])
 
   const dismissToast = React.useCallback((id: string) => {
-    setToasts((prev) => prev.filter((t) => t.id !== id))
+    setToasts(prev => prev.filter(t => t.id !== id))
   }, [])
 
   const value = React.useMemo(
-    () => ({ toasts, showToast, dismissToast }),
-    [toasts, showToast, dismissToast]
+    () => ({toasts, showToast, dismissToast}),
+    [toasts, showToast, dismissToast],
   )
 
   return (
@@ -123,12 +123,12 @@ interface ToastContainerProps {
   onDismiss: (id: string) => void
 }
 
-function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
+function ToastContainer({toasts, onDismiss}: ToastContainerProps) {
   if (toasts.length === 0) return null
 
   return (
     <div className="ds-toast-container">
-      {toasts.map((toast) => (
+      {toasts.map(toast => (
         <Toast key={toast.id} toast={toast} onDismiss={onDismiss} />
       ))}
     </div>

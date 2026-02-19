@@ -1,20 +1,20 @@
-import React from 'react';
+import React from 'react'
 
 interface GradientCardMoneyInProps {
-  width?: number;
-  height?: number;
-  topGradientColor?: string;
-  bottomGradientColor?: string;
-  topGlowColor?: string;
-  bottomGlowColor?: string;
-  topGlowOpacity?: number;
-  bottomGlowOpacity?: number;
-  topBlurIntensity?: number;
-  bottomBlurIntensity?: number;
-  topGlowSize?: number;
-  bottomGlowSize?: number;
-  topGlowOffset?: number;
-  bottomGlowOffset?: number;
+  width?: number
+  height?: number
+  topGradientColor?: string
+  bottomGradientColor?: string
+  topGlowColor?: string
+  bottomGlowColor?: string
+  topGlowOpacity?: number
+  bottomGlowOpacity?: number
+  topBlurIntensity?: number
+  bottomBlurIntensity?: number
+  topGlowSize?: number
+  bottomGlowSize?: number
+  topGlowOffset?: number
+  bottomGlowOffset?: number
 }
 
 /**
@@ -36,37 +36,37 @@ const GradientCardMoneyIn: React.FC<GradientCardMoneyInProps> = ({
   topGlowOffset = 0,
   bottomGlowOffset = 0,
 }) => {
-  const REF_WIDTH = 88;
-  const REF_HEIGHT = 92;
-  
-  const scaleX = width / REF_WIDTH;
-  const scaleY = height / REF_HEIGHT;
-  
-  const borderRadius = 8 * Math.min(scaleX, scaleY);
-  
-  const topBlurAmount = Math.max(50, 50 * scaleY * topBlurIntensity);
-  const bottomBlurAmount = Math.max(50, 50 * scaleY * bottomBlurIntensity);
-  
+  const REF_WIDTH = 88
+  const REF_HEIGHT = 92
+
+  const scaleX = width / REF_WIDTH
+  const scaleY = height / REF_HEIGHT
+
+  const borderRadius = 8 * Math.min(scaleX, scaleY)
+
+  const topBlurAmount = Math.max(50, 50 * scaleY * topBlurIntensity)
+  const bottomBlurAmount = Math.max(50, 50 * scaleY * bottomBlurIntensity)
+
   const topEllipse = {
     cx: width / 2,
-    cy: (height * 0.5) + topGlowOffset,
+    cy: height * 0.5 + topGlowOffset,
     rx: width * 0.8 * topGlowSize,
     ry: height * 0.5 * topGlowSize,
-  };
-  
+  }
+
   const bottomEllipse = {
     cx: width / 2,
-    cy: (height * 0.85) + bottomGlowOffset,
+    cy: height * 0.85 + bottomGlowOffset,
     rx: width * 0.8 * bottomGlowSize,
     ry: height * 0.4 * bottomGlowSize,
-  };
-  
-  const instanceId = React.useId();
-  const clipId = `clip-money-in-${instanceId}`;
-  const topBlurFilterId = `blur-top-money-in-${instanceId}`;
-  const bottomBlurFilterId = `blur-bottom-money-in-${instanceId}`;
-  const gradientId = `gradient-money-in-${instanceId}`;
-  
+  }
+
+  const instanceId = React.useId()
+  const clipId = `clip-money-in-${instanceId}`
+  const topBlurFilterId = `blur-top-money-in-${instanceId}`
+  const bottomBlurFilterId = `blur-bottom-money-in-${instanceId}`
+  const gradientId = `gradient-money-in-${instanceId}`
+
   return (
     <svg
       width={width}
@@ -87,7 +87,7 @@ const GradientCardMoneyIn: React.FC<GradientCardMoneyInProps> = ({
           <stop offset="0%" stopColor={topGradientColor} />
           <stop offset="100%" stopColor={bottomGradientColor} />
         </linearGradient>
-        
+
         <filter
           id={topBlurFilterId}
           x="-100%"
@@ -99,7 +99,7 @@ const GradientCardMoneyIn: React.FC<GradientCardMoneyInProps> = ({
         >
           <feGaussianBlur stdDeviation={topBlurAmount} in="SourceGraphic" />
         </filter>
-        
+
         <filter
           id={bottomBlurFilterId}
           x="-100%"
@@ -111,7 +111,7 @@ const GradientCardMoneyIn: React.FC<GradientCardMoneyInProps> = ({
         >
           <feGaussianBlur stdDeviation={bottomBlurAmount} in="SourceGraphic" />
         </filter>
-        
+
         <clipPath id={clipId}>
           <path
             d={`
@@ -126,7 +126,7 @@ const GradientCardMoneyIn: React.FC<GradientCardMoneyInProps> = ({
           />
         </clipPath>
       </defs>
-      
+
       <g clipPath={`url(#${clipId})`}>
         <rect
           x="0"
@@ -135,7 +135,7 @@ const GradientCardMoneyIn: React.FC<GradientCardMoneyInProps> = ({
           height={height}
           fill={`url(#${gradientId})`}
         />
-        
+
         <ellipse
           cx={topEllipse.cx}
           cy={topEllipse.cy}
@@ -145,7 +145,7 @@ const GradientCardMoneyIn: React.FC<GradientCardMoneyInProps> = ({
           opacity={topGlowOpacity}
           filter={`url(#${topBlurFilterId})`}
         />
-        
+
         <ellipse
           cx={bottomEllipse.cx}
           cy={bottomEllipse.cy}
@@ -157,7 +157,7 @@ const GradientCardMoneyIn: React.FC<GradientCardMoneyInProps> = ({
         />
       </g>
     </svg>
-  );
-};
+  )
+}
 
-export default GradientCardMoneyIn;
+export default GradientCardMoneyIn

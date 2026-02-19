@@ -22,16 +22,21 @@ import type { Transaction } from '@/types';
 
 // Import from features module
 import {
-  MoneyAmount,
-  TransactionAvatar,
   AttachmentButton,
+  categoryOptions,
   formatDate,
   getAccountType,
   getMethod,
   hasAttachment,
-  categoryOptions,
+  MoneyAmount,
   quickFilters,
-} from '@/features/transactions';
+  TransactionAvatar,
+} from '@/features/transactions'
+import {useTransactions} from '@/hooks'
+import {cn} from '@/lib/utils'
+import type {Transaction} from '@/types'
+import {useCallback, useMemo, useRef, useState} from 'react'
+import {useSearchParams} from 'react-router-dom'
 
 const DATA_VIEWS_STORAGE_KEY = 'mercury-transaction-data-views';
 
@@ -97,39 +102,49 @@ function loadDataViewsFromStorage(): DataView[] {
 }
 
 export function Transactions() {
-  const [searchParams] = useSearchParams();
-  const initialTransactionId = searchParams.get('id');
-  const { transactions, isLoading } = useTransactions();
-  const { showToast } = useToast();
+  const [searchParams] = useSearchParams()
+  const initialTransactionId = searchParams.get('id')
+  const {transactions, isLoading} = useTransactions()
+  const {showToast} = useToast()
   // Sort state - derived from sortValue for the table
-  const [sortValue, setSortValue] = useState<SortValue>({ field: 'date', direction: 'desc' });
-  
+  const [sortValue, setSortValue] = useState<SortValue>({
+    field: 'date',
+    direction: 'desc',
+  })
+
   // Convert toolbar sortValue to table sortState format
-  const sortState = useMemo(() => ({
-    columnId: sortValue.field,
-    direction: sortValue.direction as SortDirection
-  }), [sortValue]);
-  
+  const sortState = useMemo(
+    () => ({
+      columnId: sortValue.field,
+      direction: sortValue.direction as SortDirection,
+    }),
+    [sortValue],
+  )
+
   // Track category values per transaction (in a real app this would be in the data/API)
-  const [categoryValues, setCategoryValues] = useState<Record<string, string>>({});
-  
+  const [categoryValues, setCategoryValues] = useState<Record<string, string>>({})
+
   // Date filter state
-  const [datePreset, setDatePreset] = useState<DatePreset>('all_time');
-  const [dateRange, setDateRange] = useState<DateRange>({});
-  
+  const [datePreset, setDatePreset] = useState<DatePreset>('all_time')
+  const [dateRange, setDateRange] = useState<DateRange>({})
+
   // Keyword filter state
-  const [keywordSearch, setKeywordSearch] = useState('');
-  const [selectedKeywords, setSelectedKeywords] = useState<string[]>([]);
-  
+  const [keywordSearch, setKeywordSearch] = useState('')
+  const [selectedKeywords, setSelectedKeywords] = useState<string[]>([])
+
   // Amount filter state
-  const [amountFilterValues, setAmountFilterValues] = useState<AmountFilterValues>({});
-  
+  const [amountFilterValues, setAmountFilterValues] = useState<AmountFilterValues>(
+    {},
+  )
+
   // Row selection state
-  const [selectedRowKeys, setSelectedRowKeys] = useState<Set<string>>(new Set());
-  
+  const [selectedRowKeys, setSelectedRowKeys] = useState<Set<string>>(new Set())
+
   // Display settings state
-  const [displaySettings, setDisplaySettings] = useState<DisplaySettings>(defaultDisplaySettings);
-  
+  const [displaySettings, setDisplaySettings] = useState<DisplaySettings>(
+    defaultDisplaySettings,
+  )
+
   // Filter menu values state
   const [filterValues, setFilterValues] = useState<FilterValues>({});
   
@@ -153,46 +168,51 @@ export function Transactions() {
   }, [dataViews]);
   
   // Monthly summary expanded state
-  const [summaryExpanded, setSummaryExpanded] = useState(false);
-  
+  const [summaryExpanded, setSummaryExpanded] = useState(false)
+
   // Expanded groups state for grouped view
-  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set());
-  
+  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set())
+
   // Calculate monthly summary values from transactions
   const monthlySummary = useMemo(() => {
     const moneyIn = transactions
       .filter(t => t.amount > 0)
-      .reduce((sum, t) => sum + t.amount, 0);
+      .reduce((sum, t) => sum + t.amount, 0)
     const moneyOut = transactions
       .filter(t => t.amount < 0)
-      .reduce((sum, t) => sum + Math.abs(t.amount), 0);
-    const netChange = moneyIn - moneyOut;
-    
-    return { netChange, moneyIn, moneyOut };
-  }, [transactions]);
-  
+      .reduce((sum, t) => sum + Math.abs(t.amount), 0)
+    const netChange = moneyIn - moneyOut
+
+    return {netChange, moneyIn, moneyOut}
+  }, [transactions])
+
   const handleCategoryChange = (transactionId: string, newValue: string) => {
     setCategoryValues(prev => ({
       ...prev,
-      [transactionId]: newValue
-    }));
-    
+      [transactionId]: newValue,
+    }))
+
     // Show toast notification when category is applied
     if (newValue) {
-      const categoryLabel = categoryOptions.find(opt => opt.value === newValue)?.label || newValue;
+      const categoryLabel =
+        categoryOptions.find(opt => opt.value === newValue)?.label || newValue
       showToast({
-        message: "Similar transactions will now use [Category]. Want to update past ones?",
+        message:
+          'Similar transactions will now use [Category]. Want to update past ones?',
         interpolateValue: categoryLabel,
         action: {
-          label: "Review and Update",
+          label: 'Review and Update',
           onClick: () => {
-            console.log("Review and update past transactions with category:", categoryLabel);
+            console.log(
+              'Review and update past transactions with category:',
+              categoryLabel,
+            )
           },
         },
         duration: 6000,
-      });
+      })
     }
-  };
+  }
 
   // Wrapped filter setters that clear active data view when user changes filters
   const handleFilterValuesChange = useCallback((values: FilterValues) => {
@@ -298,10 +318,8 @@ export function Transactions() {
       accessor: 'date',
       sortable: true,
       width: '80px',
-      cell: (value) => (
-        <span className="text-body">
-          {formatDate(value as string)}
-        </span>
+      cell: value => (
+        <span className="text-body">{formatDate(value as string)}</span>
       ),
     },
     {
@@ -323,25 +341,21 @@ export function Transactions() {
       align: 'right',
       sortable: true,
       width: '120px',
-      cell: (value) => <MoneyAmount amount={value as number} />,
+      cell: value => <MoneyAmount amount={value as number} />,
     },
     {
       id: 'account',
       header: 'Account',
-      accessor: (row) => getAccountType(row.accountId),
+      accessor: row => getAccountType(row.accountId),
       sortable: true,
-      cell: (value) => (
-        <span className="text-body">{value as string}</span>
-      ),
+      cell: value => <span className="text-body">{value as string}</span>,
     },
     {
       id: 'method',
       header: 'Method',
-      accessor: (row) => getMethod(row),
+      accessor: row => getMethod(row),
       sortable: true,
-      cell: (value) => (
-        <span className="text-body">{value as string}</span>
-      ),
+      cell: value => <span className="text-body">{value as string}</span>,
     },
     {
       id: 'category',
@@ -349,12 +363,12 @@ export function Transactions() {
       accessor: 'category',
       sortable: true,
       cell: (value, row) => (
-        <div onClick={(e) => e.stopPropagation()}>
+        <div onClick={e => e.stopPropagation()}>
           <DSCombobox
             variant="inline"
             value={categoryValues[row.id] || (value as string)}
             options={categoryOptions}
-            onChange={(newValue) => handleCategoryChange(row.id, newValue)}
+            onChange={newValue => handleCategoryChange(row.id, newValue)}
             placeholder="Select category"
             triggerClassName="w-full"
           />
@@ -364,30 +378,33 @@ export function Transactions() {
     {
       id: 'attachments',
       header: 'Attachments',
-      accessor: (row) => hasAttachment(row.id),
+      accessor: row => hasAttachment(row.id),
       width: '100px',
       align: 'center',
-      cell: (_, row) => (
-        <AttachmentButton hasAttachment={hasAttachment(row.id)} />
-      ),
+      cell: (_, row) => <AttachmentButton hasAttachment={hasAttachment(row.id)} />,
     },
-  ];
+  ]
 
   const filteredTransactions = useMemo(() => {
     const normalizedSelectedCategories =
-      filterValues.categories?.map((c) => c.toLowerCase().trim()).filter(Boolean) ?? []
+      filterValues.categories?.map(c => c.toLowerCase().trim()).filter(Boolean) ?? []
 
-    const categoryFilterMode = filterValues.categoryFilterMode ?? "all"
+    const categoryFilterMode = filterValues.categoryFilterMode ?? 'all'
 
     // Filter transactions based on keyword search (searches To/From column) + category filters
-    return transactions.filter((transaction) => {
+    return transactions.filter(transaction => {
       // Category filtering
-      const effectiveCategory = (categoryValues[transaction.id] ?? transaction.category ?? "").trim()
+      const effectiveCategory = (
+        categoryValues[transaction.id] ??
+        transaction.category ??
+        ''
+      ).trim()
       const isCategorized =
-        effectiveCategory.length > 0 && effectiveCategory.toLowerCase() !== "uncategorized"
+        effectiveCategory.length > 0 &&
+        effectiveCategory.toLowerCase() !== 'uncategorized'
 
-      if (categoryFilterMode === "categorized" && !isCategorized) return false
-      if (categoryFilterMode === "uncategorized" && isCategorized) return false
+      if (categoryFilterMode === 'categorized' && !isCategorized) return false
+      if (categoryFilterMode === 'uncategorized' && isCategorized) return false
 
       if (normalizedSelectedCategories.length > 0) {
         const effectiveLower = effectiveCategory.toLowerCase()
@@ -406,14 +423,17 @@ export function Transactions() {
       // Check if keyword search matches merchant (To/From) or description
       if (keywordSearch) {
         const searchLower = keywordSearch.toLowerCase()
-        if (merchantLower.includes(searchLower) || descriptionLower.includes(searchLower)) {
+        if (
+          merchantLower.includes(searchLower) ||
+          descriptionLower.includes(searchLower)
+        ) {
           return true
         }
       }
 
       // Check if any selected keyword matches merchant (To/From) or description
       if (selectedKeywords.length > 0) {
-        const matchesSelectedKeyword = selectedKeywords.some((keyword) => {
+        const matchesSelectedKeyword = selectedKeywords.some(keyword => {
           const k = keyword.toLowerCase()
           return merchantLower.includes(k) || descriptionLower.includes(k)
         })
@@ -425,155 +445,161 @@ export function Transactions() {
       // If we have search criteria but no matches, exclude
       return false
     })
-  }, [transactions, keywordSearch, selectedKeywords, filterValues.categoryFilterMode, filterValues.categories, categoryValues])
+  }, [
+    transactions,
+    keywordSearch,
+    selectedKeywords,
+    filterValues.categoryFilterMode,
+    filterValues.categories,
+    categoryValues,
+  ])
 
   // Sort filtered transactions based on current sort state
   const sortedTransactions = [...filteredTransactions].sort((a, b) => {
-    if (!sortState || !sortState.direction) return 0;
-    
-    const { columnId, direction } = sortState;
-    let comparison = 0;
-    
+    if (!sortState || !sortState.direction) return 0
+
+    const {columnId, direction} = sortState
+    let comparison = 0
+
     switch (columnId) {
       case 'date':
-        comparison = new Date(a.date).getTime() - new Date(b.date).getTime();
-        break;
+        comparison = new Date(a.date).getTime() - new Date(b.date).getTime()
+        break
       case 'amount':
-        comparison = a.amount - b.amount;
-        break;
+        comparison = a.amount - b.amount
+        break
       case 'merchant':
       case 'description':
         // Sort by merchant name (the To/From column)
-        comparison = a.merchant.localeCompare(b.merchant);
-        break;
+        comparison = a.merchant.localeCompare(b.merchant)
+        break
       case 'category':
         // Use custom category value if set, otherwise use transaction category
         {
-          const catA = categoryValues[a.id] || a.category;
-          const catB = categoryValues[b.id] || b.category;
-          comparison = catA.localeCompare(catB);
+          const catA = categoryValues[a.id] || a.category
+          const catB = categoryValues[b.id] || b.category
+          comparison = catA.localeCompare(catB)
         }
-        break;
+        break
       case 'account':
-        comparison = getAccountType(a.accountId).localeCompare(getAccountType(b.accountId));
-        break;
+        comparison = getAccountType(a.accountId).localeCompare(
+          getAccountType(b.accountId),
+        )
+        break
       case 'method':
-        comparison = getMethod(a).localeCompare(getMethod(b));
-        break;
+        comparison = getMethod(a).localeCompare(getMethod(b))
+        break
       default:
-        comparison = 0;
+        comparison = 0
     }
-    
-    return direction === 'asc' ? comparison : -comparison;
-  });
-  
+
+    return direction === 'asc' ? comparison : -comparison
+  })
+
   // Group transactions when groupBy is not "none"
   const groupedTransactions = useMemo((): GroupedData<Transaction>[] => {
-    if (displaySettings.groupBy === "none") return [];
-    
-    const groupBy = displaySettings.groupBy;
-    
+    if (displaySettings.groupBy === 'none') return []
+
+    const groupBy = displaySettings.groupBy
+
     const getGroupKey = (transaction: Transaction): string => {
       switch (groupBy) {
-        case "account":
-          return getAccountType(transaction.accountId);
-        case "category":
-          return categoryValues[transaction.id] || transaction.category;
-        case "method":
-          return getMethod(transaction);
-        case "date":
-          // Group by month
-          {
-            const date = new Date(transaction.date);
-            return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
-          }
+        case 'account':
+          return getAccountType(transaction.accountId)
+        case 'category':
+          return categoryValues[transaction.id] || transaction.category
+        case 'method':
+          return getMethod(transaction)
+        case 'date': { // Group by month
+          const date = new Date(transaction.date)
+          return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
+        }
         default:
-          return "Other";
+          return 'Other'
       }
-    };
-    
+    }
+
     const getGroupLabel = (transaction: Transaction): string => {
       switch (groupBy) {
-        case "account":
-          return getAccountType(transaction.accountId);
-        case "category":
-          return categoryValues[transaction.id] || transaction.category;
-        case "method":
-          return getMethod(transaction);
-        case "date":
-          {
-            const date = new Date(transaction.date);
-            return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-          }
+        case 'account':
+          return getAccountType(transaction.accountId)
+        case 'category':
+          return categoryValues[transaction.id] || transaction.category
+        case 'method':
+          return getMethod(transaction)
+        case 'date': {
+          const date = new Date(transaction.date)
+          return date.toLocaleDateString('en-US', {month: 'long', year: 'numeric'})
+        }
         default:
-          return "Other";
+          return 'Other'
       }
-    };
-    
+    }
+
     return groupTransactions(
       sortedTransactions,
-      groupBy as "account" | "category" | "method" | "date",
+      groupBy as 'account' | 'category' | 'method' | 'date',
       getGroupKey,
-      getGroupLabel
-    );
-  }, [sortedTransactions, displaySettings.groupBy, categoryValues]);
-  
+      getGroupLabel,
+    )
+  }, [sortedTransactions, displaySettings.groupBy, categoryValues])
+
   // Handler for toggling group expansion
   const handleToggleGroup = (groupKey: string) => {
     setExpandedGroups(prev => {
-      const newSet = new Set(prev);
+      const newSet = new Set(prev)
       if (newSet.has(groupKey)) {
-        newSet.delete(groupKey);
+        newSet.delete(groupKey)
       } else {
-        newSet.add(groupKey);
+        newSet.add(groupKey)
       }
-      return newSet;
-    });
-  };
-  
+      return newSet
+    })
+  }
+
   // Handler for "Expand group" link click
   const handleExpandGroup = (groupKey: string) => {
-    setExpandedGroups(prev => new Set(prev).add(groupKey));
-  };
-  
+    setExpandedGroups(prev => new Set(prev).add(groupKey))
+  }
+
   // Helper to format date/time for timeline
   const formatDateTime = (dateString: string) => {
     const date = new Date(dateString)
-    const month = date.toLocaleDateString('en-US', { month: 'short' })
+    const month = date.toLocaleDateString('en-US', {month: 'short'})
     const day = date.getDate()
-    const time = date.toLocaleTimeString('en-US', {
-      hour: 'numeric',
-      minute: '2-digit',
-      hour12: true,
-    }).toLowerCase()
+    const time = date
+      .toLocaleTimeString('en-US', {
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+      })
+      .toLowerCase()
     return `${month} ${day} at ${time}`
   }
 
   // Money amount headline component
-  const MoneyAmountHeadline = ({ amount }: { amount: number }) => {
+  const MoneyAmountHeadline = ({amount}: {amount: number}) => {
     const isPositive = amount >= 0
     const absAmount = Math.abs(amount)
     const totalCents = Math.round(absAmount * 100)
     const dollars = Math.floor(totalCents / 100)
-    const cents = String(totalCents % 100).padStart(2, "0")
-    const formattedDollars = dollars.toLocaleString("en-US")
-    const prefix = isPositive ? "" : "−"
+    const cents = String(totalCents % 100).padStart(2, '0')
+    const formattedDollars = dollars.toLocaleString('en-US')
+    const prefix = isPositive ? '' : '−'
 
     return (
       <span
-        className={cn(
-          "text-title-main font-display tabular-nums whitespace-nowrap"
-        )}
-        style={{ 
-          color: isPositive ? "var(--color-success)" : "var(--ds-text-title)",
+        className={cn('text-title-main font-display tabular-nums whitespace-nowrap')}
+        style={{
+          color: isPositive ? 'var(--ds-green-magic-600)' : 'var(--ds-text-title)',
         }}
       >
         <span>{prefix}$</span>
         <span>{formattedDollars}</span>
-        <span 
-          className="text-body-sm-demi align-top" 
-          style={{ 
-            position: 'relative', 
+        <span
+          className="text-body-sm-demi align-top"
+          style={{
+            position: 'relative',
             top: '2px',
           }}
         >
@@ -584,77 +610,94 @@ export function Transactions() {
   }
 
   // Ref to track current selected keys for stable callbacks
-  const selectedKeysRef = useRef(selectedRowKeys);
-  selectedKeysRef.current = selectedRowKeys;
+  const selectedKeysRef = useRef(selectedRowKeys)
+  selectedKeysRef.current = selectedRowKeys
 
   // Stable callback for dismissing selection
   const handleBulkDismiss = useCallback(() => {
-    setSelectedRowKeys(new Set());
-  }, []);
+    setSelectedRowKeys(new Set())
+  }, [])
 
   // Stable callback for category change
-  const handleBulkCategoryChange = useCallback((value: string) => {
-    // Use ref to access current selected keys
-    const keysToUpdate = Array.from(selectedKeysRef.current);
-    
-    // Apply the selected category to all selected transactions
-    setCategoryValues((prevValues) => {
-      const newCategoryValues = { ...prevValues };
-      keysToUpdate.forEach((key) => {
-        newCategoryValues[key] = value;
-      });
-      return newCategoryValues;
-    });
+  const handleBulkCategoryChange = useCallback(
+    (value: string) => {
+      // Use ref to access current selected keys
+      const keysToUpdate = Array.from(selectedKeysRef.current)
 
-    // Show toast notification for bulk category change
-    if (value) {
-      const categoryLabel =
-        categoryOptions.find((opt) => opt.value === value)?.label || value;
-      showToast({
-        message:
-          "Similar transactions will now use [Category]. Want to update past ones?",
-        interpolateValue: categoryLabel,
-        action: {
-          label: "Review and Update",
-          onClick: () => {
-            console.log(
-              "Review and update past transactions with category:",
-              categoryLabel
-            );
+      // Apply the selected category to all selected transactions
+      setCategoryValues(prevValues => {
+        const newCategoryValues = {...prevValues}
+        keysToUpdate.forEach(key => {
+          newCategoryValues[key] = value
+        })
+        return newCategoryValues
+      })
+
+      // Show toast notification for bulk category change
+      if (value) {
+        const categoryLabel =
+          categoryOptions.find(opt => opt.value === value)?.label || value
+        showToast({
+          message:
+            'Similar transactions will now use [Category]. Want to update past ones?',
+          interpolateValue: categoryLabel,
+          action: {
+            label: 'Review and Update',
+            onClick: () => {
+              console.log(
+                'Review and update past transactions with category:',
+                categoryLabel,
+              )
+            },
           },
-        },
-        duration: 6000,
-      });
-    }
-  }, [showToast]);
+          duration: 6000,
+        })
+      }
+    },
+    [showToast],
+  )
 
   // Stable overflow actions
-  const bulkOverflowActions = useMemo(() => [
-    {
-      label: "Export selected",
-      onClick: () => console.log("Export selected", Array.from(selectedKeysRef.current)),
-    },
-    {
-      label: "Delete selected",
-      onClick: () => console.log("Delete selected", Array.from(selectedKeysRef.current)),
-    },
-  ], []);
+  const bulkOverflowActions = useMemo(
+    () => [
+      {
+        label: 'Export selected',
+        onClick: () =>
+          console.log('Export selected', Array.from(selectedKeysRef.current)),
+      },
+      {
+        label: 'Delete selected',
+        onClick: () =>
+          console.log('Delete selected', Array.from(selectedKeysRef.current)),
+      },
+    ],
+    [],
+  )
 
   // Create bulk actions object - only recalculates when selection COUNT changes
   const bulkActionsProps = useMemo(() => {
-    if (selectedRowKeys.size === 0) return undefined;
-    
+    if (selectedRowKeys.size === 0) return undefined
+
     return {
       selectedCount: selectedRowKeys.size,
       onDismiss: handleBulkDismiss,
       categoryOptions: categoryOptions,
-      categoryValue: "",
+      categoryValue: '',
       onCategoryChange: handleBulkCategoryChange,
       overflowActions: bulkOverflowActions,
-    };
-  }, [selectedRowKeys.size, handleBulkDismiss, handleBulkCategoryChange, bulkOverflowActions]);
+    }
+  }, [
+    selectedRowKeys.size,
+    handleBulkDismiss,
+    handleBulkCategoryChange,
+    bulkOverflowActions,
+  ])
 
-  const renderTransactionDetailPanel = ({ row, isOpen, close }: DSTableDetailPanelRenderContext<Transaction>) => {
+  const renderTransactionDetailPanel = ({
+    row,
+    isOpen,
+    close,
+  }: DSTableDetailPanelRenderContext<Transaction>) => {
     if (!row) return null
 
     const isIncoming = row.amount >= 0
@@ -673,7 +716,7 @@ export function Transactions() {
         type: 'combobox',
         value: categoryValues[row.id] || row.category,
         options: categoryOptions,
-        onChange: (newValue) => handleCategoryChange(row.id, newValue),
+        onChange: newValue => handleCategoryChange(row.id, newValue),
         placeholder: 'Select category',
       },
       {
@@ -694,7 +737,7 @@ export function Transactions() {
         id: 'bank-description',
         label: 'Bank description',
         type: 'text',
-        getValue: (t) => t.description || 'Send Money transition initiated on Mercury',
+        getValue: t => t.description || 'Send Money transition initiated on Mercury',
       },
     ]
 
@@ -704,7 +747,7 @@ export function Transactions() {
         isOpen={isOpen}
         onClose={close}
         title={row.merchant}
-        hero={(t) => (
+        hero={t => (
           <div className="w-full">
             <MoneyAmountHeadline amount={t.amount} />
           </div>
@@ -718,16 +761,18 @@ export function Transactions() {
           },
           {
             type: 'last',
-            title: isIncoming ? getAccountType(row.accountId) : `${row.merchant} ••1111`,
+            title: isIncoming
+              ? getAccountType(row.accountId)
+              : `${row.merchant} ••1111`,
             datetime: formatDateTime(row.date),
             attribution: 'First L.',
           },
         ]}
         fields={fields}
-        showCopyLink={true}
+        showCopyLink
       />
     )
-  };
+  }
 
   return (
     <div className="relative h-full overflow-x-hidden">
@@ -783,7 +828,7 @@ export function Transactions() {
         <div className="px-4 mb-3">
           <h1 className="text-title-main m-0">Transactions</h1>
         </div>
-        
+
         {/* Table Toolbar */}
         <div className="px-4 mb-4 border-b border-border">
           <DSTableToolbar
@@ -814,18 +859,20 @@ export function Transactions() {
             onAmountFilterChange={handleAmountFilterChange}
             showGroupButton={true}
             groupByValue={displaySettings.groupBy}
-            onGroupByChange={(value: GroupByOption) => setDisplaySettings({ ...displaySettings, groupBy: value })}
-            showSortButton={true}
+            onGroupByChange={(value: GroupByOption) =>
+              setDisplaySettings({...displaySettings, groupBy: value})
+            }
+            showSortButton
             sortValue={sortValue}
             onSortValueChange={setSortValue}
-            showDisplayButton={true}
+            showDisplayButton
             displayButtonType="icon"
             displaySettings={displaySettings}
             onDisplaySettingsChange={setDisplaySettings}
-            showExportButton={true}
+            showExportButton
           />
         </div>
-        
+
         {/* Monthly Summary */}
         <MonthlySummary
           netChange={monthlySummary.netChange}
@@ -834,29 +881,30 @@ export function Transactions() {
           expanded={summaryExpanded}
           onToggle={() => setSummaryExpanded(!summaryExpanded)}
         />
-        
+
         <div className="flex-1 overflow-auto">
-          {displaySettings.groupBy !== "none" ? (
+          {displaySettings.groupBy !== 'none' ? (
             <GroupedTable
               groups={groupedTransactions}
               expandedGroups={expandedGroups}
               onToggleGroup={handleToggleGroup}
               onExpandGroup={handleExpandGroup}
               loading={isLoading}
-              getItemKey={(item) => item.id}
-              renderItems={(items) => (
+              getItemKey={item => item.id}
+              renderItems={items => (
                 <DSTable
                   columns={transactionColumns}
                   data={items}
-                  getRowKey={(row) => row.id}
+                  getRowKey={row => row.id}
                   sortState={sortState}
                   onSort={(columnId, direction) => {
                     // Map table column ID to SortField type and update sortValue
-                    const field = columnId as SortValue['field'];
-                    setSortValue(direction 
-                      ? { field, direction } 
-                      : { field: 'date', direction: 'desc' }
-                    );
+                    const field = columnId as SortValue['field']
+                    setSortValue(
+                      direction
+                        ? {field, direction}
+                        : {field: 'date', direction: 'desc'},
+                    )
                   }}
                   renderDetailPanel={renderTransactionDetailPanel}
                   variant="fullWidth"
@@ -871,21 +919,23 @@ export function Transactions() {
             <DSTable
               columns={transactionColumns}
               data={sortedTransactions}
-              getRowKey={(row) => row.id}
+              getRowKey={row => row.id}
               loading={isLoading}
               loadingRowCount={10}
-              emptyMessage={keywordSearch || selectedKeywords.length > 0 
-                ? `No transactions found matching "${keywordSearch || selectedKeywords.join(', ')}"`
-                : "No transactions found."
+              emptyMessage={
+                keywordSearch || selectedKeywords.length > 0
+                  ? `No transactions found matching "${keywordSearch || selectedKeywords.join(', ')}"`
+                  : 'No transactions found.'
               }
               sortState={sortState}
               onSort={(columnId, direction) => {
                 // Map table column ID to SortField type and update sortValue
-                const field = columnId as SortValue['field'];
-                setSortValue(direction 
-                  ? { field, direction } 
-                  : { field: 'date', direction: 'desc' }
-                );
+                const field = columnId as SortValue['field']
+                setSortValue(
+                  direction
+                    ? {field, direction}
+                    : {field: 'date', direction: 'desc'},
+                )
               }}
               renderDetailPanel={renderTransactionDetailPanel}
               variant="fullWidth"
@@ -896,46 +946,67 @@ export function Transactions() {
             />
           )}
         </div>
-        
+
         {/* Pagination footer */}
         {!isLoading && transactions.length > 0 && (
           <div
             className="flex items-center justify-between px-4 py-3 border-t"
-            style={{ borderColor: "var(--color-border-default)" }}
+            style={{borderColor: 'var(--ds-border-default)'}}
           >
-            <span className="text-label" style={{ color: "var(--ds-text-tertiary)" }}>
-              {displaySettings.groupBy !== "none" ? (
+            <span className="text-label" style={{color: 'var(--ds-text-tertiary)'}}>
+              {displaySettings.groupBy !== 'none' ? (
                 // Grouped view: show group count and total transactions
                 <>
-                  {groupedTransactions.length > 0 ? `1-${groupedTransactions.length}` : '0'} of {groupedTransactions.length} Groups
+                  {groupedTransactions.length > 0
+                    ? `1-${groupedTransactions.length}`
+                    : '0'}{' '}
+                  of {groupedTransactions.length} Groups
                   <span className="mx-2">·</span>
                   {sortedTransactions.length.toLocaleString()} Transactions
                 </>
               ) : (
                 // Normal view: show transaction count
                 <>
-                  {sortedTransactions.length > 0 ? `1-${sortedTransactions.length}` : '0'} of {transactions.length}
-                  {(keywordSearch || selectedKeywords.length > 0) && sortedTransactions.length !== transactions.length && (
-                    <span className="text-ds-400"> (filtered)</span>
-                  )}
+                  {sortedTransactions.length > 0
+                    ? `1-${sortedTransactions.length}`
+                    : '0'}{' '}
+                  of {transactions.length}
+                  {(keywordSearch || selectedKeywords.length > 0) &&
+                    sortedTransactions.length !== transactions.length && (
+                      <span className="text-ds-400"> (filtered)</span>
+                    )}
                 </>
               )}
             </span>
             <div className="flex items-center gap-2">
-              <button 
+              <button
                 className="ds-pagination-btn w-8 h-8 flex items-center justify-center rounded-md text-ds-400"
                 disabled
               >
                 <svg className="w-4 h-4" viewBox="0 0 16 16" fill="currentColor">
-                  <path d="M10 12L6 8L10 4" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path
+                    d="M10 12L6 8L10 4"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    fill="none"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               </button>
-              <button 
+              <button
                 className="ds-pagination-btn w-8 h-8 flex items-center justify-center rounded-md text-ds-400"
                 disabled
               >
                 <svg className="w-4 h-4" viewBox="0 0 16 16" fill="currentColor">
-                  <path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path
+                    d="M6 4L10 8L6 12"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    fill="none"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               </button>
             </div>
@@ -943,5 +1014,5 @@ export function Transactions() {
         )}
       </div>
     </div>
-  );
+  )
 }

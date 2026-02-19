@@ -1,23 +1,28 @@
-"use client"
+'use client'
 
-import * as React from "react"
-import { cn } from "@/lib/utils"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { InlineCombobox, type ComboboxOption } from "@/components/ui/inline-combobox"
-import { DSButton } from "@/components/ui/ds-button"
+} from '@/components/ui/dropdown-menu'
+import {DSButton} from '@/components/ui/ds-button'
+import {InlineCombobox, type ComboboxOption} from '@/components/ui/inline-combobox'
+import {cn} from '@/lib/utils'
+import * as React from 'react'
 
 // ============================================================================
 // Icons
 // ============================================================================
 
-function ArrowDownArrowUpIcon({ className }: { className?: string }) {
+function ArrowDownArrowUpIcon({className}: {className?: string}) {
   return (
     <svg
-      style={{ width: "11px", height: "11px", flexShrink: 0, color: "var(--ds-icon-default)" }}
+      style={{
+        width: '11px',
+        height: '11px',
+        flexShrink: 0,
+        color: 'var(--ds-icon-default)',
+      }}
       className={className}
       viewBox="0 0 576 512"
       fill="currentColor"
@@ -31,8 +36,15 @@ function ArrowDownArrowUpIcon({ className }: { className?: string }) {
 // Types
 // ============================================================================
 
-export type SortField = "date" | "amount" | "description" | "category" | "account" | "merchant" | "method"
-export type SortDirection = "asc" | "desc"
+export type SortField =
+  | 'date'
+  | 'amount'
+  | 'description'
+  | 'category'
+  | 'account'
+  | 'merchant'
+  | 'method'
+export type SortDirection = 'asc' | 'desc'
 
 export interface SortValue {
   field: SortField
@@ -63,34 +75,34 @@ export interface SortButtonProps {
 // ============================================================================
 
 const defaultFieldOptions: ComboboxOption[] = [
-  { value: "date", label: "Date" },
-  { value: "amount", label: "Amount" },
-  { value: "description", label: "Description" },
-  { value: "category", label: "Category" },
-  { value: "account", label: "Account" },
+  {value: 'date', label: 'Date'},
+  {value: 'amount', label: 'Amount'},
+  {value: 'description', label: 'Description'},
+  {value: 'category', label: 'Category'},
+  {value: 'account', label: 'Account'},
 ]
 
 const defaultDirectionOptions: ComboboxOption[] = [
-  { value: "desc", label: "New to Old" },
-  { value: "asc", label: "Old to New" },
+  {value: 'desc', label: 'New to Old'},
+  {value: 'asc', label: 'Old to New'},
 ]
 
 // Direction labels that change based on field type
 const getDirectionOptions = (field: SortField): ComboboxOption[] => {
   switch (field) {
-    case "amount":
+    case 'amount':
       return [
-        { value: "desc", label: "High to Low" },
-        { value: "asc", label: "Low to High" },
+        {value: 'desc', label: 'High to Low'},
+        {value: 'asc', label: 'Low to High'},
       ]
-    case "description":
-    case "category":
-    case "account":
+    case 'description':
+    case 'category':
+    case 'account':
       return [
-        { value: "asc", label: "A to Z" },
-        { value: "desc", label: "Z to A" },
+        {value: 'asc', label: 'A to Z'},
+        {value: 'desc', label: 'Z to A'},
       ]
-    case "date":
+    case 'date':
     default:
       return defaultDirectionOptions
   }
@@ -101,48 +113,53 @@ const getDirectionOptions = (field: SortField): ComboboxOption[] => {
 // ============================================================================
 
 export function SortButton({
-  value = { field: "date", direction: "desc" },
+  value = {field: 'date', direction: 'desc'},
   onChange,
   open,
   onOpenChange,
   className,
-  tooltip = "Sort",
+  tooltip = 'Sort',
   fieldOptions = defaultFieldOptions,
   directionOptions,
 }: SortButtonProps) {
   const [internalOpen, setInternalOpen] = React.useState(false)
-  
+
   const isControlled = open !== undefined
   const isOpen = isControlled ? open : internalOpen
   const setIsOpen = isControlled ? onOpenChange : setInternalOpen
 
   // Get direction options based on current field
-  const currentDirectionOptions = directionOptions || getDirectionOptions(value.field)
+  const currentDirectionOptions =
+    directionOptions || getDirectionOptions(value.field)
 
   const handleFieldChange = (newField: string) => {
     const field = newField as SortField
     // Get appropriate direction options for new field
     const newDirectionOptions = getDirectionOptions(field)
     // Keep same direction if it exists in new options, otherwise use first option
-    const directionExists = newDirectionOptions.some(opt => opt.value === value.direction)
-    const direction = directionExists ? value.direction : (newDirectionOptions[0]?.value as SortDirection) || "desc"
-    
-    onChange?.({ field, direction })
+    const directionExists = newDirectionOptions.some(
+      opt => opt.value === value.direction,
+    )
+    const direction = directionExists
+      ? value.direction
+      : (newDirectionOptions[0]?.value as SortDirection) || 'desc'
+
+    onChange?.({field, direction})
   }
 
   const handleDirectionChange = (newDirection: string) => {
-    onChange?.({ field: value.field, direction: newDirection as SortDirection })
+    onChange?.({field: value.field, direction: newDirection as SortDirection})
   }
 
   return (
     <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
       <DropdownMenuTrigger asChild>
-        <div className={cn("relative", className)} title={tooltip}>
+        <div className={cn('relative', className)} title={tooltip}>
           <DSButton
             variant="tertiary"
             size="small"
             iconOnly
-            data-state={isOpen ? "open" : "closed"}
+            data-state={isOpen ? 'open' : 'closed'}
             className="ds-menu-trigger"
           >
             <ArrowDownArrowUpIcon />
@@ -152,16 +169,14 @@ export function SortButton({
       <DropdownMenuContent
         align="end"
         sideOffset={4}
-        style={{ width: 288, backgroundColor: "var(--ds-bg-default)", border: "none" }}
-        className={cn(
-          "px-1 pt-1 pb-2 rounded-md shadow-lg"
-        )}
+        style={{width: 288, backgroundColor: 'var(--ds-bg-default)', border: 'none'}}
+        className={cn('px-1 pt-1 pb-2 rounded-md shadow-lg')}
       >
         {/* Sort by label */}
         <div className="px-2 pt-2 pb-0">
           <span className="text-label">Sort by</span>
         </div>
-        
+
         {/* Sort field and direction comboboxes */}
         <div className="flex gap-2 px-2 py-1">
           <div className="flex-1">
@@ -190,4 +205,4 @@ export function SortButton({
 // Exports
 // ============================================================================
 
-export { defaultFieldOptions, defaultDirectionOptions, getDirectionOptions }
+export {defaultFieldOptions, defaultDirectionOptions, getDirectionOptions}

@@ -1,24 +1,24 @@
-import * as React from 'react';
-import { Icon } from '@/components/ui/icon';
+import {Icon} from '@/components/ui/icon'
 import {
-  faHome,
+  faBell,
+  faBookmark,
+  faBuilding,
   faChartBar,
   faCreditCard,
   faEnvelope,
-  faFileText,
-  faBuilding,
-  faBookmark,
-  faBell,
-  faUser,
   faFile,
-} from '@/icons';
+  faFileText,
+  faHome,
+  faUser,
+} from '@/icons'
+import * as React from 'react'
 
 // Default variant demo - shows default size icons (24x24px container, 13px icon)
 export function IconDefaultDemo() {
   return (
     <div className="flex flex-col gap-6 p-4">
       <div>
-        <div className="text-label mb-4" style={{ color: "var(--ds-text-tertiary)" }}>
+        <div className="text-label mb-4" style={{color: 'var(--ds-text-tertiary)'}}>
           Default Size (24x24px container, 13px icon)
         </div>
         <div className="flex flex-wrap gap-4 items-center">
@@ -35,7 +35,7 @@ export function IconDefaultDemo() {
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 // Small variant demo - shows small size icons (20x20px container, 11px icon)
@@ -43,7 +43,7 @@ export function IconSmallDemo() {
   return (
     <div className="flex flex-col gap-6 p-4">
       <div>
-        <div className="text-label mb-4" style={{ color: "var(--ds-text-tertiary)" }}>
+        <div className="text-label mb-4" style={{color: 'var(--ds-text-tertiary)'}}>
           Small Size (20x20px container, 11px icon)
         </div>
         <div className="flex flex-wrap gap-4 items-center">
@@ -60,11 +60,11 @@ export function IconSmallDemo() {
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 // Variant components map for ComponentDetail page
 export const iconVariantComponents: Record<string, React.ComponentType> = {
-  'Default': IconDefaultDemo,
-  'Small': IconSmallDemo,
-};
+  Default: IconDefaultDemo,
+  Small: IconSmallDemo,
+}

@@ -1,7 +1,7 @@
-"use client"
+'use client'
 
-import * as React from "react"
-import { cn } from "@/lib/utils"
+import {cn} from '@/lib/utils'
+import * as React from 'react'
 
 // ============================================================================
 // ToggleSwitch Component
@@ -17,7 +17,7 @@ export interface ToggleSwitchProps {
   /** Additional className */
   className?: string
   /** Aria label for accessibility */
-  "aria-label"?: string
+  'aria-label'?: string
 }
 
 export function ToggleSwitch({
@@ -25,7 +25,7 @@ export function ToggleSwitch({
   onChange,
   disabled = false,
   className,
-  "aria-label": ariaLabel,
+  'aria-label': ariaLabel,
 }: ToggleSwitchProps) {
   const handleClick = () => {
     if (!disabled) {
@@ -34,7 +34,7 @@ export function ToggleSwitch({
   }
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" || e.key === " ") {
+    if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault()
       handleClick()
     }
@@ -49,11 +49,8 @@ export function ToggleSwitch({
       disabled={disabled}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
-      className={cn(
-        "ds-toggle-switch",
-        className
-      )}
-      data-checked={checked ? "true" : "false"}
+      className={cn('ds-toggle-switch', className)}
+      data-checked={checked ? 'true' : 'false'}
     >
       <span className="ds-toggle-switch-thumb" />
     </button>

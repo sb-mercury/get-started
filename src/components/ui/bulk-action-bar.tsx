@@ -1,4 +1,4 @@
-"use client"
+'use client'
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
@@ -11,7 +11,13 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from '@/components/ui/dropdown-menu'
+import {DSButton} from '@/components/ui/ds-button'
+import {DSCombobox, type ComboboxOption} from '@/components/ui/ds-combobox'
+import {Icon} from '@/components/ui/icon'
+import {cn} from '@/lib/utils'
+import {faEllipsisVertical, faXmark} from '@fortawesome/free-solid-svg-icons'
+import * as React from 'react'
 
 // ============================================================================
 // Types
@@ -62,7 +68,7 @@ export function BulkActionBar({
 
   return (
     <div
-      className={cn("bulk-action-bar-container", className)}
+      className={cn('bulk-action-bar-container', className)}
       role="toolbar"
       aria-label={`${selectedCount} item${selectedCount === 1 ? '' : 's'} selected`}
     >
@@ -95,8 +101,8 @@ export function BulkActionBar({
             <DropdownMenuTrigger asChild>
               <button
                 className={cn(
-                  "bulk-action-bar-overflow-btn",
-                  overflowOpen && "open"
+                  'bulk-action-bar-overflow-btn',
+                  overflowOpen && 'open',
                 )}
                 aria-label="More actions"
               >
@@ -105,8 +111,8 @@ export function BulkActionBar({
                   size="small"
                   style={{
                     color: overflowOpen
-                      ? "var(--ds-icon-primary)"
-                      : "var(--ds-text-default)",
+                      ? 'var(--ds-icon-primary)'
+                      : 'var(--ds-text-default)',
                   }}
                 />
               </button>
@@ -149,7 +155,7 @@ export function BulkActionBar({
           <Icon
             icon={faXmark}
             size="small"
-            style={{ color: "var(--ds-text-default)" }}
+            style={{color: 'var(--ds-text-default)'}}
           />
         </DSButton>
       </div>

@@ -284,8 +284,8 @@ const Scorecard: React.FC<ScorecardProps> = ({
   }, []);
 
   return (
-    <div 
-      style={{ 
+    <div
+      style={{
         backgroundColor: 'white',
         minWidth: '240px',
         width: '100%',
@@ -308,46 +308,46 @@ const Scorecard: React.FC<ScorecardProps> = ({
         >
           Net Cashflow
         </h2>
-        <div className="text-title-hero" style={{ whiteSpace: 'nowrap' }}>
+        <div className="text-title-hero" style={{whiteSpace: 'nowrap'}}>
           {netCashflow}
         </div>
       </div>
 
       {/* Money In and Money Out - Side by Side */}
-      <div 
+      <div
         className="flex"
-        style={{ 
-          marginBottom: '20px', 
-          paddingBottom: '20px', 
-          borderBottom: '1px solid var(--color-border-default)',
+        style={{
+          marginBottom: '20px',
+          paddingBottom: '20px',
+          borderBottom: '1px solid var(--ds-border-default)',
           gap: '40px',
         }}
       >
-        <div style={{ minWidth: 0 }}>
-          <h3 
-            className="text-body-sm" 
-            style={{ 
-              marginBottom: '2px', 
+        <div style={{minWidth: 0}}>
+          <h3
+            className="text-body-sm"
+            style={{
+              marginBottom: '2px',
               color: 'var(--ds-text-secondary)',
             }}
           >
             Money in
           </h3>
-          <div className="text-title-secondary" style={{ whiteSpace: 'nowrap' }}>
+          <div className="text-title-secondary" style={{whiteSpace: 'nowrap'}}>
             {moneyIn}
           </div>
         </div>
-        <div style={{ minWidth: 0 }}>
-          <h3 
-            className="text-body-sm" 
-            style={{ 
-              marginBottom: '2px', 
+        <div style={{minWidth: 0}}>
+          <h3
+            className="text-body-sm"
+            style={{
+              marginBottom: '2px',
               color: 'var(--ds-text-secondary)',
             }}
           >
             Money out
           </h3>
-          <div className="text-title-secondary" style={{ whiteSpace: 'nowrap' }}>
+          <div className="text-title-secondary" style={{whiteSpace: 'nowrap'}}>
             {moneyOut}
           </div>
         </div>
@@ -555,7 +555,7 @@ const Scorecard: React.FC<ScorecardProps> = ({
         )}
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default Scorecard;
+export default Scorecard
