@@ -1,0 +1,390 @@
+/*
+ * Design System Mixins — Plain CSS equivalents
+ * Source: mercury-web/src/styles/mixins.css
+ *         mercury-web/src/design-system/tokens/shadows/mixins.css
+ *         mercury-web/src/design-system/tokens/loading/mixins.css
+ *         mercury-web/src/design-system/shared/DSInputLabel/mixins.css
+ *         mercury-web/src/design-system/DSTextInput/mixins.css
+ *         mercury-web/src/design-system/shared/utils/highlightText/mixins.css
+ *         mercury-web/src/design-system/DSRadioGroup/mixins.css
+ *
+ * mercury-web uses PostCSS @define-mixin / @mixin syntax.
+ * We expose the same patterns as composable CSS classes.
+ */
+
+/* =====================================================================
+   ACCESSIBILITY
+   ===================================================================== */
+
+/*
+ * Hides an element visually while keeping it accessible to screen readers.
+ * Equivalent: @mixin visually-hidden
+ * Reference: https://css-tricks.com/inclusively-hidden/
+ */
+.visually-hidden {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+  margin: -1px;
+}
+
+/*
+ * Hides outline via transparency so assistive tech still sees it
+ * in high-contrast / accessible color modes.
+ * Equivalent: @mixin transparent-outline
+ */
+.transparent-outline {
+  outline: transparent;
+}
+
+/* =====================================================================
+   FOCUS RINGS
+   ===================================================================== */
+
+/*
+ * Focus ring for interactive elements on the default background.
+ * Uses a double box-shadow: inner ring matches bg, outer ring is the
+ * focus color. Automatically respects the element's border-radius.
+ * Equivalent: @mixin focus-ring-default-background
+ *
+ * Usage:
+ *   .my-button:focus-visible { @extend .focus-ring-default-background; }
+ *   — or compose in your component CSS:
+ *   .my-button:focus-visible {
+ *     outline: transparent;
+ *     box-shadow:
+ *       0px 0px 0px 1px var(--ds-background-default),
+ *       0px 0px 0px 3px var(--ds-border-focus-ring);
+ *   }
+ */
+.focus-ring-default-background {
+  outline: transparent;
+  box-shadow:
+    0px 0px 0px 1px var(--ds-background-default),
+    0px 0px 0px 3px var(--ds-border-focus-ring);
+}
+
+/*
+ * Focus ring for interactive elements on NON-default backgrounds.
+ * Uses an ::after pseudo-element so the ring color isn't blended with
+ * the parent's background. You must set border-radius on ::after to
+ * match your element.
+ * Equivalent: @mixin focus-ring-non-default-background
+ *
+ * Usage: apply .focus-ring-non-default-bg to the focused state,
+ *        then override ::after { border-radius: ... } as needed.
+ */
+.focus-ring-non-default-bg {
+  outline: transparent;
+  position: relative;
+}
+
+.focus-ring-non-default-bg::after {
+  content: '';
+  display: block;
+  border: 2px solid var(--ds-border-focus-ring);
+  width: calc(100% + 14px);
+  height: calc(100% + 14px);
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* =====================================================================
+   SCROLLBAR HIDING
+   ===================================================================== */
+
+/*
+ * Hides scrollbars across all browsers while preserving scroll behavior.
+ * Equivalent: @mixin hide-scrollbars
+ */
+.hide-scrollbars {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE / pre-Blink Edge */
+}
+
+.hide-scrollbars::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* =====================================================================
+   TEXT UTILITIES
+   ===================================================================== */
+
+/*
+ * Single-line text truncation with ellipsis.
+ * Equivalent: @mixin ellipsis-truncation
+ * Note: .truncate in utilities.css is identical — this alias exists
+ * for parity with mercury-web's mixin name.
+ */
+.ellipsis-truncation {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/*
+ * Highlighted search match text styling.
+ * Used by highlight-text utilities to visually emphasize query matches.
+ * Equivalent: @mixin highlightText
+ */
+.highlight-text {
+  color: var(--ds-text-emphasized);
+  text-decoration: underline;
+}
+
+/* =====================================================================
+   ELEVATION / SHADOWS
+   mercury-web/src/design-system/tokens/shadows/mixins.css
+   ===================================================================== */
+
+.shadow-L1 {
+  box-shadow:
+    0px 0px 2px 0px rgba(175, 178, 206, 0.56),
+    0px 1px 4px 0px rgba(4, 4, 52, 0.1);
+}
+
+.shadow-L2 {
+  box-shadow:
+    0px 1px 4px 0px rgba(183, 187, 219, 0.14),
+    0px 0px 1px 0px rgba(175, 178, 206, 0.9),
+    0px 8px 12px 0px rgba(14, 14, 45, 0.08),
+    0px 14px 20px 0px rgba(4, 4, 52, 0.02);
+}
+
+.shadow-L3 {
+  box-shadow:
+    0px 1px 4px 0px rgba(183, 187, 219, 0.14),
+    0px 0px 1px 0px rgba(175, 178, 206, 0.9),
+    0px 8px 12px 0px rgba(14, 14, 45, 0.08),
+    0px 14px 20px 0px rgba(4, 4, 52, 0.02);
+}
+
+.shadow-L4 {
+  box-shadow:
+    0px 0px 2px 0px rgba(175, 178, 206, 0.65),
+    0px 0px 3px 0px rgba(0, 0, 0, 0.09),
+    0px 12px 16px 0px rgba(0, 0, 0, 0.01),
+    0px 22px 28px 0px rgba(0, 0, 0, 0.04);
+}
+
+/*
+ * Input-dropdown shadow — NOT part of the elevation system.
+ * Only for dropdown elements attached to an input (e.g. DSCombobox).
+ * Variation of L3 without the 3px inner glow (element already has a border).
+ */
+.shadow-input-dropdown {
+  box-shadow:
+    0px 14px 20px 0px hsla(240, 86%, 11%, 0.03),
+    0px 8px 12px 0px hsla(240, 86%, 11%, 0.03);
+}
+
+/* =====================================================================
+   LOADING / SKELETON
+   mercury-web/src/design-system/tokens/loading/mixins.css
+   ===================================================================== */
+
+@keyframes loadingPulseAnimation {
+  0% {
+    background-color: var(--ds-background-secondary);
+  }
+  100% {
+    background-color: var(--ds-background-secondary-high-contrast);
+  }
+}
+
+/*
+ * Background color that matches the initial state of the loading pulse.
+ * Apply to elements that will later animate with .loading-pulse.
+ * Equivalent: @mixin ds-loading-background
+ */
+.loading-background {
+  background-color: var(--ds-background-secondary);
+}
+
+/*
+ * Pulsing skeleton animation, as seen in DSLoadingSkeleton.
+ * Equivalent: @mixin ds-loading-pulse
+ */
+.loading-pulse {
+  animation-name: loadingPulseAnimation;
+  animation-direction: alternate;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+}
+
+/* =====================================================================
+   INPUT LABEL STATES
+   mercury-web/src/design-system/shared/DSInputLabel/mixins.css
+   ===================================================================== */
+
+/*
+ * Base input label layout and typography.
+ * Equivalent: @mixin input-label-base
+ */
+.input-label-base {
+  font-family: var(--ds-font-family-text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  color: var(--ds-text-secondary);
+  flex-direction: row;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+/* Equivalent: @mixin input-label-disabled */
+.input-label-disabled {
+  user-select: none;
+  color: var(--ds-text-disabled);
+}
+
+/* Equivalent: @mixin input-label-error */
+.input-label-error {
+  color: var(--ds-text-error);
+}
+
+/* Equivalent: @mixin input-label-focused */
+.input-label-focused {
+  font-family: var(--ds-font-family-text);
+  font-size: 13px;
+  font-weight: 480;
+  line-height: 20px;
+  letter-spacing: 0.2px;
+  color: var(--ds-text-focused);
+}
+
+/* Equivalent: @mixin input-label-focused-error */
+.input-label-focused-error {
+  font-family: var(--ds-font-family-text);
+  font-size: 13px;
+  font-weight: 480;
+  line-height: 20px;
+  letter-spacing: 0.2px;
+  color: var(--ds-text-error);
+}
+
+/* =====================================================================
+   TEXT INPUT BOX
+   mercury-web/src/design-system/DSTextInput/mixins.css
+   ===================================================================== */
+
+/*
+ * Standard padding for text input boxes.
+ * Equivalent: @mixin text-input-box-padding
+ */
+.text-input-box-padding {
+  padding: 7px 12px;
+}
+
+/*
+ * Base container styles for text input boxes.
+ * Equivalent: @mixin text-input-box-base
+ */
+.text-input-box-base {
+  border: 1px solid var(--ds-border-input);
+  border-radius: var(--ds-border-radius-medium);
+  background: var(--ds-background-input);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  flex-flow: row nowrap;
+}
+
+/* =====================================================================
+   RADIO BUTTON
+   mercury-web/src/design-system/DSRadioGroup/mixins.css
+   ===================================================================== */
+
+/*
+ * Reset browser default radio button styles.
+ * Equivalent: @mixin radio-button-reset
+ */
+.radio-button-reset {
+  appearance: none;
+  background-color: transparent;
+  margin: 0;
+}
+
+/*
+ * Focus ring pseudo-element for radio buttons.
+ * Apply to the radio input; the ::before draws the ring.
+ * Equivalent: @mixin radio-button-focus-ring-pseudo-element
+ */
+.radio-button-focus-ring::before {
+  content: '';
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  width: 24px;
+  height: 24px;
+  border-width: 2px;
+  border-style: solid;
+  border-color: var(--ds-border-focus-ring);
+  border-radius: var(--ds-border-radius-round);
+}
+
+/*
+ * Checked-state dot for radio buttons.
+ * Apply to the radio input; the ::after draws the inner dot.
+ * Equivalent: @mixin radio-button-checked-pseudo-element
+ */
+.radio-button-checked::after {
+  content: '';
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  width: 5px;
+  height: 5px;
+  background-color: var(--ds-neutral-base-000);
+  border-radius: var(--ds-border-radius-round);
+}
+
+/* =====================================================================
+   IMAGE PRELOADING
+   ===================================================================== */
+
+/*
+ * Preload background images via a hidden ::after pseudo-element.
+ * Equivalent: @mixin background-image-preloading
+ *
+ * Usage: apply this class, then set
+ *   content: url('hover-img.svg') url('active-img.svg');
+ * on the element's ::after.
+ */
+.background-image-preloading {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+
+/* =====================================================================
+   THEME SCOPING HELPERS
+   ===================================================================== */
+
+/*
+ * mercury-web uses @mixin theme-light / theme-dark to scope rules
+ * inside [data-theme='light'] / [data-theme='dark'] selectors.
+ * In plain CSS these are just the selectors themselves:
+ *
+ *   [data-theme='light'] .my-component { ... }
+ *   [data-theme='dark']  .my-component { ... }
+ *
+ * No class needed — use the attribute selectors directly.
+ */
