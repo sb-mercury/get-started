@@ -29,7 +29,6 @@ The server is running at: http://localhost:5174/
 **Set your browser window to 1440px or wider**
 
 You should see:
-
 - ✅ Panel slides in from the right as a fixed sidebar
 - ✅ Main content area shrinks to make room for panel
 - ✅ Panel has no rounded corners (flush with edges)
@@ -42,7 +41,6 @@ You should see:
 **Resize your browser window to less than 1440px**
 
 You should see:
-
 - ✅ Panel appears as a floating overlay
 - ✅ Panel has rounded corners and shadow
 - ✅ Content stays full width behind the panel
