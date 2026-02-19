@@ -28,13 +28,7 @@ import {
   faXmark,
 } from '@/icons'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
-import {
-  useDeferredValue,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react'
+import {useDeferredValue, useEffect, useMemo, useRef, useState} from 'react'
 import {useNavigate} from 'react-router-dom'
 
 interface KeyboardKeyProps {

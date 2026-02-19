@@ -524,7 +524,11 @@ const Scorecard: React.FC<ScorecardProps> = ({
                   <InsightFeedbackMenu
                     isOpen={openMenuId === insight.id}
                     onClose={() => setOpenMenuId(null)}
-                    anchorRef={getMenuButtonRef(insight.id) as React.RefObject<HTMLButtonElement>}
+                    anchorRef={
+                      getMenuButtonRef(
+                        insight.id,
+                      ) as React.RefObject<HTMLButtonElement>
+                    }
                     insightId={insight.id}
                   />
                 </div>

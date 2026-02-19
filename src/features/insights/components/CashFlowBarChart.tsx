@@ -489,7 +489,9 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
           .transition()
           .delay((_, i) => DATA_LOAD_DELAY + i * STAGGER_DELAY)
           .duration(d => {
-            const barHeight = Math.abs(yScale((d as {moneyIn: number}).moneyIn) - zeroY)
+            const barHeight = Math.abs(
+              yScale((d as {moneyIn: number}).moneyIn) - zeroY,
+            )
             return calculateDuration(barHeight, chartHeight)
           })
           .ease(ANIMATION_EASING)
@@ -513,7 +515,9 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
           .transition()
           .delay((_, i) => DATA_LOAD_DELAY + i * STAGGER_DELAY)
           .duration(d => {
-            const barHeight = Math.abs(yScale((d as {moneyIn: number}).moneyIn) - zeroY)
+            const barHeight = Math.abs(
+              yScale((d as {moneyIn: number}).moneyIn) - zeroY,
+            )
             return calculateDuration(barHeight, chartHeight)
           })
           .ease(ANIMATION_EASING)
@@ -546,7 +550,9 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
           .transition()
           .delay((_, i) => DATA_LOAD_DELAY + i * STAGGER_DELAY)
           .duration(d => {
-            const barHeight = Math.abs(yScale((d as {moneyIn: number}).moneyIn) - zeroY)
+            const barHeight = Math.abs(
+              yScale((d as {moneyIn: number}).moneyIn) - zeroY,
+            )
             return calculateDuration(barHeight, chartHeight)
           })
           .ease(ANIMATION_EASING)
@@ -594,7 +600,9 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
           .transition()
           .delay((_, i) => DATA_LOAD_DELAY + i * STAGGER_DELAY)
           .duration(d => {
-            const barHeight = Math.abs(yScale((d as {moneyOut: number}).moneyOut) - zeroY)
+            const barHeight = Math.abs(
+              yScale((d as {moneyOut: number}).moneyOut) - zeroY,
+            )
             return calculateDuration(barHeight, chartHeight)
           })
           .ease(ANIMATION_EASING)
@@ -618,7 +626,9 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
           .transition()
           .delay((_, i) => DATA_LOAD_DELAY + i * STAGGER_DELAY)
           .duration(d => {
-            const barHeight = Math.abs(yScale((d as {moneyOut: number}).moneyOut) - zeroY)
+            const barHeight = Math.abs(
+              yScale((d as {moneyOut: number}).moneyOut) - zeroY,
+            )
             return calculateDuration(barHeight, chartHeight)
           })
           .ease(ANIMATION_EASING)
@@ -651,7 +661,9 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
           .transition()
           .delay((_, i) => DATA_LOAD_DELAY + i * STAGGER_DELAY)
           .duration(d => {
-            const barHeight = Math.abs(yScale((d as {moneyOut: number}).moneyOut) - zeroY)
+            const barHeight = Math.abs(
+              yScale((d as {moneyOut: number}).moneyOut) - zeroY,
+            )
             return calculateDuration(barHeight, chartHeight)
           })
           .ease(ANIMATION_EASING)
