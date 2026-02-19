@@ -1,0 +1,272 @@
+/* ============================================================================
+   DSSelect — CSS Module
+   Visual parity with mercury-web/src/design-system/DSSelect/styles.module.css
+   ============================================================================ */
+
+.selectWrapper {
+  --active-item-z-index: 2;
+  --inactive-item-z-index: 1;
+  --listbox-animation-duration: 150ms;
+  --listbox-max-height: 600px;
+}
+
+.selectWrapper:focus-within .label {
+  font-family: var(--ds-font-family-text);
+  font-size: 13px;
+  font-weight: 480;
+  line-height: 20px;
+  letter-spacing: 0.2px;
+}
+
+.selectWrapper:focus-within .label:not(.error) {
+  color: var(--ds-text-focused);
+}
+
+/* ---- Label ---- */
+
+.label {
+  font-family: var(--ds-font-family-text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  color: var(--ds-text-secondary);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.label.disabled {
+  user-select: none;
+  color: var(--ds-text-disabled);
+}
+
+.label.error {
+  color: var(--ds-text-error);
+}
+
+.hiddenLabel {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+  margin: -1px;
+}
+
+/* ---- Trigger ---- */
+
+.select {
+  align-items: center;
+  background: var(--ds-background-input);
+  border-radius: var(--ds-border-radius-medium);
+  border: 1px solid var(--ds-border-input);
+  display: flex;
+  height: 40px;
+  justify-content: space-between;
+  padding: 8px 12px;
+  user-select: none;
+  width: 100%;
+}
+
+.select.error {
+  border-color: var(--ds-border-input-error);
+}
+
+.select:hover {
+  background: var(--ds-background-input-hovered);
+  box-shadow: var(--ds-box-shadow-input-hovered);
+}
+
+.select[aria-disabled='true'] {
+  opacity: 0.5;
+}
+
+.select[aria-expanded='true'],
+.select:focus,
+.select[data-focus-visible] {
+  background: var(--ds-background-input);
+  outline: transparent;
+  box-shadow:
+    0px 0px 0px 1px var(--ds-background-default),
+    0px 0px 0px 3px var(--ds-border-focus-ring);
+}
+
+.select[aria-expanded='true'] .caretIcon,
+.select:focus .caretIcon,
+.select[data-focus-visible] .caretIcon {
+  transform: rotate(180deg);
+}
+
+/* ---- Displayed value ---- */
+
+.displayedValue {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- Popover ---- */
+
+.selectPopover {
+  box-shadow:
+    0px 1px 4px 0px rgba(183, 187, 219, 0.14),
+    0px 0px 1px 0px rgba(175, 178, 206, 0.9),
+    0px 8px 12px 0px rgba(14, 14, 45, 0.08),
+    0px 14px 20px 0px rgba(4, 4, 52, 0.02);
+  background: var(--ds-background-surface-floating);
+  border-radius: var(--ds-border-radius-medium);
+  display: flex;
+  flex-direction: column;
+  max-height: 600px;
+  overflow: hidden;
+  position: relative;
+  z-index: var(--popup-menu-z-index, 50);
+  animation: var(--listbox-animation-duration) ease-in-out fadeOutSlide;
+  animation-fill-mode: forwards;
+}
+
+.selectPopover.open {
+  animation: var(--listbox-animation-duration) ease-in-out fadeInSlide;
+}
+
+.selectPopover:focus-visible,
+.selectPopover[data-focus-visible] {
+  outline: transparent;
+}
+
+/* ---- Items ---- */
+
+.selectItem {
+  border-radius: var(--ds-border-radius-small);
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.selectItem:first-child {
+  padding-top: 4px;
+}
+
+.selectItem:last-child {
+  padding-bottom: 4px;
+}
+
+.selectItemVisual {
+  border-radius: var(--ds-border-radius-small);
+  display: grid;
+  min-height: 40px;
+  gap: 0 8px;
+  grid-template-areas:
+    'icon label'
+    '_ subLabel';
+  grid-template-columns: 16px auto;
+  padding: 8px 12px;
+  position: relative;
+  user-select: none;
+  z-index: var(--inactive-item-z-index);
+}
+
+.selectItem:hover .selectItemVisual {
+  background: var(--ds-background-default-hovered);
+}
+
+.selectItem[data-active-item] .selectItemVisual {
+  background: var(--ds-background-default-hovered);
+  z-index: var(--active-item-z-index);
+  outline: transparent;
+  box-shadow:
+    0px 0px 0px 1px var(--ds-background-default),
+    0px 0px 0px 3px var(--ds-border-focus-ring);
+}
+
+.selectItemIcon {
+  align-self: center;
+  color: var(--ds-icon-primary);
+  font-size: 13px;
+  grid-area: icon;
+  justify-self: center;
+}
+
+.selectItemLabel {
+  grid-area: label;
+}
+
+.selectItemSubLabel {
+  grid-area: subLabel;
+}
+
+/* ---- Help text & error ---- */
+
+.selectError {
+  margin-top: 4px;
+}
+
+.selectHelpText {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--ds-font-family-text);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.2px;
+  color: var(--ds-text-tertiary);
+}
+
+.errorContainer {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.errorIcon {
+  flex-shrink: 0;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--ds-icon-error);
+}
+
+.errorMessage {
+  font-family: var(--ds-font-family-text);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.2px;
+  color: var(--ds-text-error);
+}
+
+/* ---- Disabled wrapper ---- */
+
+.disabled {
+  pointer-events: none;
+}
+
+/* ---- Animations ---- */
+
+@keyframes fadeInSlide {
+  0% {
+    max-height: 0;
+    opacity: 0;
+  }
+  100% {
+    max-height: var(--listbox-max-height);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOutSlide {
+  0% {
+    display: flex;
+    max-height: var(--listbox-max-height);
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    max-height: 0;
+    opacity: 0;
+    visibility: hidden;
+  }
+}
