@@ -1,37 +1,38 @@
-/* Arcadia Font Family - Variable Fonts */
-
-/* Arcadia Text - Regular */
 @font-face {
-  font-family: 'Arcadia';
+  font-family: 'Arcadia Text';
   src: url('/fonts/ArcadiaText-VariableVF.woff2') format('woff2-variations');
-  font-weight: 100 900;
+  font-weight: 400 500;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 
-/* Arcadia Text - Italic */
 @font-face {
-  font-family: 'Arcadia';
+  font-family: 'Arcadia Text';
   src: url('/fonts/ArcadiaTextItalic-VariableVF.woff2') format('woff2-variations');
-  font-weight: 100 900;
+  font-weight: 400 500;
   font-style: italic;
-  font-display: swap;
+  font-display: block;
 }
 
-/* Arcadia Display - Regular */
 @font-face {
   font-family: 'Arcadia Display';
   src: url('/fonts/ArcadiaDisplay-VariableVF.woff2') format('woff2-variations');
-  font-weight: 100 900;
+  font-weight: 380 500;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 
-/* Arcadia Display - Italic */
 @font-face {
   font-family: 'Arcadia Display';
   src: url('/fonts/ArcadiaDisplayItalic-VariableVF.woff2') format('woff2-variations');
-  font-weight: 100 900;
+  font-weight: 380 500;
   font-style: italic;
-  font-display: swap;
+  font-display: block;
+}
+
+@font-face {
+  font-weight: 400;
+  font-family: 'Roboto Mono';
+  src: url('/fonts/roboto-mono-latin-400-normal.woff2') format('woff2');
+  font-display: block;
 }
