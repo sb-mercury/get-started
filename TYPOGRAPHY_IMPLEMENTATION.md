@@ -161,23 +161,24 @@ Typography automatically uses design system color tokens:
 
 ### CSS Variables
 
+<!-- prettier-ignore -->
 ```css
 /* Light Mode */
---ds-text-title: #1e1e2a; /* Darkest - for titles */
---ds-text-emphasized: #1e1e2a; /* Emphasized text (same as title in light mode) */
---ds-text-default: #363644; /* Medium - for body text */
---ds-text-secondary: #535461; /* Lighter - for labels/small */
---ds-text-tertiary: #70707d; /* Tertiary - de-emphasized */
---ds-text-disabled: #9d9da8; /* Disabled text */
+--ds-text-title: #1e1e2a;       /* Darkest - for titles */
+--ds-text-emphasized: #1e1e2a;  /* Emphasized text (same as title in light mode) */
+--ds-text-default: #363644;     /* Medium - for body text */
+--ds-text-secondary: #535461;   /* Lighter - for labels/small */
+--ds-text-tertiary: #70707d;    /* Tertiary - de-emphasized */
+--ds-text-disabled: #9d9da8;    /* Disabled text */
 --ds-text-placeholder: #9d9da8; /* Placeholder text */
 
 /* Dark Mode */
---ds-text-title: #ffffff; /* White titles */
---ds-text-emphasized: #ffffff; /* Emphasized text (same as title in dark mode) */
---ds-text-default: #e5e5ea; /* Light body */
---ds-text-secondary: #a1a1aa; /* Muted text */
---ds-text-tertiary: #70707d; /* Tertiary - de-emphasized */
---ds-text-disabled: #535461; /* Disabled text */
+--ds-text-title: #ffffff;       /* White titles */
+--ds-text-emphasized: #ffffff;  /* Emphasized text (same as title in dark mode) */
+--ds-text-default: #e5e5ea;     /* Light body */
+--ds-text-secondary: #a1a1aa;   /* Muted text */
+--ds-text-tertiary: #70707d;    /* Tertiary - de-emphasized */
+--ds-text-disabled: #535461;    /* Disabled text */
 --ds-text-placeholder: #535461; /* Placeholder text */
 ```
 
