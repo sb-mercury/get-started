@@ -548,7 +548,7 @@ const Insights: React.FC = () => {
                   width: '32px',
                   height: '32px',
                   backgroundColor: 'rgba(112, 115, 147, 0.1)',
-                  color: 'var(--neutral-base-500)',
+                  color: 'var(--ds-neutral-base-500)',
                   border: 'none',
                   cursor: 'pointer',
                   transition: 'background-color 0.15s',
@@ -616,8 +616,8 @@ const Insights: React.FC = () => {
                   height: '24px',
                   transition: 'opacity 0.2s',
                   backgroundColor: 'white',
-                  border: '1px solid var(--neutral-base-200)',
-                  color: 'var(--neutral-base-600)',
+                  border: '1px solid var(--ds-neutral-base-200)',
+                  color: 'var(--ds-neutral-base-600)',
                   position: 'relative',
                   zIndex: 50,
                   opacity: isTimelineHovered ? 1 : 0.3,
@@ -699,8 +699,8 @@ const Insights: React.FC = () => {
                       height: '24px',
                       transition: 'opacity 0.2s',
                       backgroundColor: 'white',
-                      border: '1px solid var(--neutral-base-200)',
-                      color: 'var(--neutral-base-600)',
+                      border: '1px solid var(--ds-neutral-base-200)',
+                      color: 'var(--ds-neutral-base-600)',
                       position: 'relative',
                       zIndex: 50,
                       opacity: isTimelineHovered ? 1 : 0.3,
@@ -740,7 +740,7 @@ const Insights: React.FC = () => {
                 style={{
                   height: '384px',
                   color: 'var(--ds-text-tertiary)',
-                  border: '1px solid var(--color-border-default)',
+                  border: '1px solid var(--ds-border-default)',
                   backgroundColor: 'white',
                 }}
               >
@@ -751,7 +751,7 @@ const Insights: React.FC = () => {
                       style={{
                         width: '48px',
                         height: '48px',
-                        color: 'var(--neutral-base-400)',
+                        color: 'var(--ds-neutral-base-400)',
                       }}
                     />
                   </div>
@@ -763,7 +763,7 @@ const Insights: React.FC = () => {
                   </p>
                   <p
                     className="text-body-sm"
-                    style={{color: 'var(--neutral-base-400)', marginTop: '4px'}}
+                    style={{color: 'var(--ds-neutral-base-400)', marginTop: '4px'}}
                   >
                     Try selecting a different time period on the timeline above
                   </p>

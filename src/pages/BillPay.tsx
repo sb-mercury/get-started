@@ -138,13 +138,13 @@ function SummaryCard({count, label, amount, highlight = false}: SummaryCardProps
     <div
       className="flex flex-col gap-1 p-4 rounded-lg"
       style={{
-        border: '1px solid var(--color-border-default)',
+        border: '1px solid var(--ds-border-default)',
         backgroundColor: 'var(--ds-bg-default)',
       }}
     >
       <span
         className="text-title-main"
-        style={{color: highlight ? 'var(--color-warning)' : 'var(--ds-text-title)'}}
+        style={{color: highlight ? 'var(--ds-orange-magic-600)' : 'var(--ds-text-title)'}}
       >
         {count}
       </span>
@@ -205,7 +205,7 @@ function TabButton({tab, isActive, onClick}: TabButtonProps) {
       {isActive && (
         <div
           className="absolute bottom-0 left-0 right-0 h-0.5"
-          style={{backgroundColor: 'var(--color-warning)'}}
+          style={{backgroundColor: 'var(--ds-orange-magic-600)'}}
         />
       )}
     </button>
@@ -494,7 +494,7 @@ export function BillPay() {
       {/* Tabs and Email */}
       <div
         className="px-6 flex items-center justify-between border-b"
-        style={{borderColor: 'var(--color-border-default)'}}
+        style={{borderColor: 'var(--ds-border-default)'}}
       >
         <div className="flex items-center gap-6">
           {tabs.map(tab => (

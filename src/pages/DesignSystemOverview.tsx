@@ -29,7 +29,7 @@ export function DesignSystemOverview() {
                 <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
                   <FontAwesomeIcon
                     icon={faLayerGroup}
-                    className="w-5 h-5 text-[var(--purple-magic-600)]"
+                    className="w-5 h-5 text-[var(--ds-purple-magic-600)]"
                   />
                 </div>
                 <CardTitle className="text-title-secondary">Components</CardTitle>
@@ -55,7 +55,7 @@ export function DesignSystemOverview() {
                 <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
                   <FontAwesomeIcon
                     icon={faPalette}
-                    className="w-5 h-5 text-[var(--purple-magic-600)]"
+                    className="w-5 h-5 text-[var(--ds-purple-magic-600)]"
                   />
                 </div>
                 <CardTitle className="text-title-secondary">Colors</CardTitle>
@@ -74,7 +74,7 @@ export function DesignSystemOverview() {
                 <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
                   <FontAwesomeIcon
                     icon={faFont}
-                    className="w-5 h-5 text-[var(--purple-magic-600)]"
+                    className="w-5 h-5 text-[var(--ds-purple-magic-600)]"
                   />
                 </div>
                 <CardTitle className="text-title-secondary">Typography</CardTitle>
@@ -93,7 +93,7 @@ export function DesignSystemOverview() {
                 <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
                   <FontAwesomeIcon
                     icon={faSquare}
-                    className="w-5 h-5 text-[var(--purple-magic-600)]"
+                    className="w-5 h-5 text-[var(--ds-purple-magic-600)]"
                   />
                 </div>
                 <CardTitle className="text-title-secondary">Border Radius</CardTitle>

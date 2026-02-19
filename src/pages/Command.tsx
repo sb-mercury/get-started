@@ -28,7 +28,7 @@ export function Command() {
           <div
             className="absolute inset-0"
             style={{
-              backgroundImage: `radial-gradient(circle, var(--neutral-base-300) 1px, transparent 1px)`,
+              backgroundImage: `radial-gradient(circle, var(--ds-neutral-base-300) 1px, transparent 1px)`,
               backgroundSize: '20px 20px',
               opacity: 0.5,
             }}

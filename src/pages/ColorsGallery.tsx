@@ -92,13 +92,13 @@ function ColorSwatch({color, name, cssVar}: ColorSwatchProps) {
         </span>
       </div>
       <div>
-        <div className="text-label-demi text-[var(--neutral-base-700)]">{name}</div>
+        <div className="text-label-demi text-[var(--ds-neutral-base-700)]">{name}</div>
         {cssVar && (
-          <div className="text-tiny text-[var(--neutral-base-500)] font-mono mt-1">
+          <div className="text-tiny text-[var(--ds-neutral-base-500)] font-mono mt-1">
             {cssVar}
           </div>
         )}
-        <div className="text-tiny text-[var(--neutral-base-500)] font-mono">
+        <div className="text-tiny text-[var(--ds-neutral-base-500)] font-mono">
           {color.toUpperCase()}
         </div>
       </div>
@@ -120,15 +120,15 @@ function SemanticColorSwatch({
   return (
     <div className="space-y-2">
       <div
-        className="w-full h-20 rounded-md border border-[var(--color-border)]"
+        className="w-full h-20 rounded-md border border-[var(--ds-border-default)]"
         style={{backgroundColor: value}}
       />
       <div>
-        <div className="text-label-demi text-[var(--neutral-base-700)]">{name}</div>
-        <div className="text-tiny text-[var(--neutral-base-500)] font-mono mt-1">
+        <div className="text-label-demi text-[var(--ds-neutral-base-700)]">{name}</div>
+        <div className="text-tiny text-[var(--ds-neutral-base-500)] font-mono mt-1">
           {cssVar}
         </div>
-        <div className="text-tiny text-[var(--neutral-base-500)] font-mono">
+        <div className="text-tiny text-[var(--ds-neutral-base-500)] font-mono">
           {hex ? hex.toUpperCase() : '—'}
         </div>
       </div>
@@ -158,7 +158,7 @@ function ColorFamilySection({
         <CardTitle className="text-title-secondary">
           {familyName} {seriesName}
         </CardTitle>
-        <p className="text-body-sm text-[var(--neutral-base-600)] mt-1">
+        <p className="text-body-sm text-[var(--ds-neutral-base-600)] mt-1">
           {series === 'magic'
             ? 'Curated variations for interactive elements and accents'
             : 'Comprehensive gradient from light to dark'}
@@ -186,21 +186,21 @@ function SemanticColorsSection() {
       category: 'Primary Colors',
       description: 'Purple Magic series for primary actions and brand elements',
       colors: [
-        {name: 'Primary', cssVar: '--color-primary', value: 'var(--color-primary)'},
+        {name: 'Primary', cssVar: '--ds-purple-magic-600', value: 'var(--ds-purple-magic-600)'},
         {
           name: 'Primary Hover',
-          cssVar: '--color-primary-hover',
-          value: 'var(--color-primary-hover)',
+          cssVar: '--ds-purple-magic-700',
+          value: 'var(--ds-purple-magic-700)',
         },
         {
           name: 'Primary Light',
-          cssVar: '--color-primary-light',
-          value: 'var(--color-primary-light)',
+          cssVar: '--ds-purple-magic-400',
+          value: 'var(--ds-purple-magic-400)',
         },
         {
           name: 'Primary Dark',
-          cssVar: '--color-primary-dark',
-          value: 'var(--color-primary-dark)',
+          cssVar: '--ds-purple-magic-800',
+          value: 'var(--ds-purple-magic-800)',
         },
       ],
     },
@@ -208,10 +208,10 @@ function SemanticColorsSection() {
       category: 'Status Colors',
       description: 'Semantic colors for status indicators',
       colors: [
-        {name: 'Success', cssVar: '--color-success', value: 'var(--color-success)'},
-        {name: 'Warning', cssVar: '--color-warning', value: 'var(--color-warning)'},
-        {name: 'Error', cssVar: '--color-error', value: 'var(--color-error)'},
-        {name: 'Info', cssVar: '--color-info', value: 'var(--color-info)'},
+        {name: 'Success', cssVar: '--ds-green-magic-600', value: 'var(--ds-green-magic-600)'},
+        {name: 'Warning', cssVar: '--ds-orange-magic-600', value: 'var(--ds-orange-magic-600)'},
+        {name: 'Error', cssVar: '--ds-red-magic-600', value: 'var(--ds-red-magic-600)'},
+        {name: 'Info', cssVar: '--ds-blue-magic-600', value: 'var(--ds-blue-magic-600)'},
       ],
     },
     {
@@ -401,7 +401,7 @@ function SemanticColorsSection() {
             <CardTitle className="text-title-secondary">
               {section.category}
             </CardTitle>
-            <p className="text-body-sm text-[var(--neutral-base-600)] mt-1">
+            <p className="text-body-sm text-[var(--ds-neutral-base-600)] mt-1">
               {section.description}
             </p>
           </CardHeader>
@@ -438,7 +438,7 @@ export function ColorsGallery() {
     <div className="space-y-12">
       <div>
         <h1 className="text-title-hero mb-2">Color System</h1>
-        <p className="text-body-lg text-[var(--neutral-base-600)]">
+        <p className="text-body-lg text-[var(--ds-neutral-base-600)]">
           Complete color palette from the Figma Design System. Use foundational
           colors to create semantic colors for your application.
         </p>
@@ -464,32 +464,32 @@ export function ColorsGallery() {
       </section>
 
       {/* Usage Guidelines */}
-      <Card className="bg-[var(--color-bg-secondary)]">
+      <Card className="bg-[var(--ds-neutral-base-100)]">
         <CardHeader>
           <CardTitle className="text-title-secondary">Usage Guidelines</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4 text-body">
           <div>
             <h3 className="text-label-demi mb-2">Base Series</h3>
-            <p className="text-[var(--neutral-base-600)]">
+            <p className="text-[var(--ds-neutral-base-600)]">
               Use for backgrounds, surfaces, and neutral elements. Provides a
               comprehensive gradient from light to dark shades.
             </p>
           </div>
           <div>
             <h3 className="text-label-demi mb-2">Magic Series</h3>
-            <p className="text-[var(--neutral-base-600)]">
+            <p className="text-[var(--ds-neutral-base-600)]">
               Use for interactive elements, accents, and brand colors. Curated
               variations optimized for UI components.
             </p>
           </div>
           <div>
             <h3 className="text-label-demi mb-2">CSS Variables</h3>
-            <p className="text-[var(--neutral-base-600)]">
+            <p className="text-[var(--ds-neutral-base-600)]">
               All colors are available as CSS variables. Use semantic color variables
               (e.g.,{' '}
-              <code className="bg-[var(--color-bg-tertiary)] px-1 rounded-md">
-                --color-primary
+              <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded-md">
+                --ds-purple-magic-600
               </code>
               ) for consistent theming.
             </p>
