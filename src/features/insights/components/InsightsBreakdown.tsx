@@ -149,7 +149,7 @@ const BreakdownModule: React.FC<BreakdownModuleProps> = ({
                     <span
                       className="text-body"
                       style={{
-                        color: 'var(--neutral-base-700)',
+                        color: 'var(--ds-text-default)',
                         width: '40px',
                         textAlign: 'right',
                       }}
@@ -160,7 +160,7 @@ const BreakdownModule: React.FC<BreakdownModuleProps> = ({
                       className="flex-1 overflow-hidden rounded-full"
                       style={{
                         height: '5px',
-                        backgroundColor: 'var(--neutral-base-100)',
+                        backgroundColor: 'var(--ds-neutral-base-100)',
                       }}
                     >
                       <div
@@ -169,8 +169,8 @@ const BreakdownModule: React.FC<BreakdownModuleProps> = ({
                           width: `${normalizedWidth}%`,
                           marginLeft: `${normalizedOffset}%`,
                           backgroundColor: isLast
-                            ? 'var(--neutral-base-500)'
-                            : 'var(--purple-magic-600)',
+                            ? 'var(--ds-neutral-base-500)'
+                            : 'var(--ds-purple-magic-600)',
                           borderRadius: 'inherit',
                           transition: 'width 0.3s ease, margin-left 0.3s ease',
                         }}
@@ -306,7 +306,7 @@ const InsightsBreakdown: React.FC<InsightsBreakdownProps> = ({
         totalAmount={moneyOutTotal}
         tabs={['Category', 'GL Code', 'Recipient']}
         itemsByTab={moneyOutItemsByTab}
-        isNegative={true}
+        isNegative
       />
     </div>
   )

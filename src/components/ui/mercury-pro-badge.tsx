@@ -40,7 +40,7 @@ export function MercuryProBadge() {
           <Icon
             icon={faGear}
             size="small"
-            style={{color: 'var(--purple-magic-600)'}}
+            style={{color: 'var(--ds-icon-primary)'}}
           />
         }
       >
@@ -67,7 +67,7 @@ export function MercuryProBadge() {
                 <Icon
                   icon={faCheck}
                   size="small"
-                  style={{color: 'var(--purple-magic-600)'}}
+                  style={{color: 'var(--ds-icon-primary)'}}
                 />
                 <span className="text-body">{feature}</span>
               </li>

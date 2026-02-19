@@ -331,7 +331,7 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
           .attr('r', dotRadius)
           .style(
             'fill',
-            isYAxisRow ? 'var(--neutral-base-400)' : 'var(--neutral-base-300)',
+            isYAxisRow ? 'var(--ds-neutral-base-400)' : 'var(--ds-neutral-base-300)',
           )
           .style('opacity', isZeroLine ? 0 : isYAxisRow ? 0.8 : 0.4)
       }
@@ -354,7 +354,7 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
         .attr('class', 'y-axis')
         .call(yAxisLabels)
         .selectAll('text')
-        .style('font-family', 'var(--font-sans)')
+        .style('font-family', 'var(--ds-font-family-text)')
         .style('font-size', '12px')
         .style('fill', '#6b7280')
         .style('text-anchor', 'start')
@@ -396,7 +396,7 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
       .attr('x2', chartWidth)
       .attr('y1', yScale(0))
       .attr('y2', yScale(0))
-      .style('stroke', 'var(--color-border-default)')
+      .style('stroke', 'var(--ds-border-default)')
       .style('stroke-width', 1)
 
     // Create groups for bars (so they render in correct order)
@@ -1359,7 +1359,7 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
               />
               <span
                 className="text-body-sm"
-                style={{fontWeight: 500, color: 'var(--neutral-base-700)'}}
+                style={{fontWeight: 500, color: 'var(--ds-text-default)'}}
               >
                 Money In
               </span>
@@ -1375,7 +1375,7 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
               />
               <span
                 className="text-body-sm"
-                style={{fontWeight: 500, color: 'var(--neutral-base-700)'}}
+                style={{fontWeight: 500, color: 'var(--ds-text-default)'}}
               >
                 Money Out
               </span>
@@ -1392,7 +1392,7 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
                 />
                 <span
                   className="text-body-sm"
-                  style={{fontWeight: 500, color: 'var(--neutral-base-700)'}}
+                  style={{fontWeight: 500, color: 'var(--ds-text-default)'}}
                 >
                   Delta
                 </span>

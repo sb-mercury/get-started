@@ -928,7 +928,7 @@ export function Transactions() {
             onKeywordSelectionChange={handleKeywordSelectionChange}
             amountFilterValues={amountFilterValues}
             onAmountFilterChange={handleAmountFilterChange}
-            showGroupButton={true}
+            showGroupButton
             groupByValue={displaySettings.groupBy}
             onGroupByChange={(value: GroupByOption) =>
               setDisplaySettings({...displaySettings, groupBy: value})

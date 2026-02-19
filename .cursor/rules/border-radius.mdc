@@ -12,10 +12,10 @@ alwaysApply: false
 
 | Name | Value | Class | Variable | When to Use |
 |------|-------|-------|----------|-------------|
-| Small | 4px | `rounded-sm` | `var(--radius-sm)` | Only for compact elements (checkboxes, small badges) |
-| **Medium** | **8px** | **`rounded-md`** | **`var(--radius-md)`** | **DEFAULT - buttons, inputs, cards, modals, dropdowns** |
-| Large | 12px | `rounded-lg` | `var(--radius-lg)` | Only for large containers when specified |
-| Round | 9999px | `rounded-full` | `var(--radius-full)` | Only for circular elements (avatars, pills) |
+| Small | 4px | `rounded-sm` | `var(--ds-border-radius-small)` | Only for compact elements (checkboxes, small badges) |
+| **Medium** | **8px** | **`rounded-md`** | **`var(--ds-border-radius-medium)`** | **DEFAULT - buttons, inputs, cards, modals, dropdowns** |
+| Large | 12px | `rounded-lg` | `var(--ds-border-radius-large)` | Only for large containers when specified |
+| Round | 9999px | `rounded-full` | `var(--ds-border-radius-round)` | Only for circular elements (avatars, pills) |
 
 ## Rules
 

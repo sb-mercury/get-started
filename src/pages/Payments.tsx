@@ -19,7 +19,7 @@ const stats: StatCard[] = [
   },
   {
     value: '34',
-    valueColor: 'var(--color-error)',
+    valueColor: 'var(--ds-red-magic-600)',
     label: 'Overdue',
     sublabel: '$5,807.99',
   },
@@ -60,7 +60,7 @@ export function Payments() {
             className="flex flex-col gap-2 flex-1 rounded-lg"
             style={{
               padding: '20px 24px',
-              border: '1px solid var(--color-border-default)',
+              border: '1px solid var(--ds-border-default)',
               backgroundColor: 'var(--ds-bg-default)',
             }}
           >

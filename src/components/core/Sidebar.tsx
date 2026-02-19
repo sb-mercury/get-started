@@ -233,7 +233,7 @@ export function Sidebar() {
                   <button
                     className={`ds-sidebar-btn ${isActive('/components/list') ? 'active' : ''}`}
                     style={{
-                      fontFamily: 'var(--font-sans)',
+                      fontFamily: 'var(--ds-font-family-text)',
                       fontSize: '13px',
                       lineHeight: '20px',
                       padding: '4px 8px',
@@ -253,7 +253,10 @@ export function Sidebar() {
                     >
                       <button
                         className={`ds-sidebar-btn ${isComponentActive ? 'active' : ''}`}
-                        style={{fontFamily: 'var(--font-sans)', padding: '4px 8px'}}
+                        style={{
+                          fontFamily: 'var(--ds-font-family-text)',
+                          padding: '4px 8px',
+                        }}
                       >
                         <span className="ds-sidebar-btn-label">
                           {component.name}
@@ -283,7 +286,7 @@ export function Sidebar() {
               <Icon
                 icon={faChevronDown}
                 size="small"
-                style={{color: 'var(--neutral-base-500)'}}
+                style={{color: 'var(--ds-icon-secondary)'}}
               />
             </button>
           </DropdownMenuTrigger>

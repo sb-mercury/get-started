@@ -104,7 +104,9 @@ function CopyButton({value}: {value: string}) {
       <Icon
         icon={faCopy}
         size="small"
-        style={{color: copied ? 'var(--color-success)' : 'var(--ds-icon-primary)'}}
+        style={{
+          color: copied ? 'var(--ds-green-magic-600)' : 'var(--ds-icon-primary)',
+        }}
       />
     </button>
   )
@@ -450,14 +452,14 @@ export function AccountDetail() {
           {/* Auto Transfer Link */}
           <div
             style={{
-              borderTop: '1px solid var(--color-border-subtle)',
+              borderTop: '1px solid var(--ds-border-default)',
               padding: '14px 24px 0',
             }}
           >
             <Link
               to="#"
               className="flex items-center gap-1 text-body"
-              style={{color: 'var(--ds-text-primary)'}}
+              style={{color: 'var(--ds-text-link)'}}
             >
               <span>Set up an auto transfer rule</span>
               <Icon icon={faChevronRight} size="small" style={{color: 'inherit'}} />
@@ -596,7 +598,7 @@ export function AccountDetail() {
             className="ds-link ds-link-base flex items-center gap-1"
             data-variant="primary"
             data-size="default"
-            style={{color: 'var(--ds-text-primary)'}}
+            style={{color: 'var(--ds-text-link)'}}
           >
             <span className="ds-link-label text-body">View all</span>
             <Icon

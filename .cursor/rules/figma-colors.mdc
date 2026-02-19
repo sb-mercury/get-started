@@ -66,19 +66,19 @@ When implementing designs from Figma MCP, use these tables to translate Figma co
 
 | Figma Name | CSS Variable |
 |---|---|
-| `Border/Default` | `var(--color-border-default)` |
-| `Border/Emphasized` | `var(--color-border-emphasized)` |
-| `Border/On Inverted` | `var(--color-border-on-inverted)` |
-| `Border/Error` | `var(--color-border-error)` |
-| `Border/Input` | `var(--color-border-input)` |
-| `Border/Input › Emphasized` | `var(--color-border-input-emphasized)` |
-| `Border/Input › Focused` | `var(--color-border-input-focused)` |
-| `Border/Input › Focused Underline` | `var(--color-border-input-focused-underline)` |
-| `Border/_Focus Ring` | `var(--color-border-focus-ring)` |
-| `Border/Input › Error` | `var(--color-border-input-error)` |
-| `Border/Input › Error Underline` | `var(--color-border-input-error-underline)` |
-| `Border/Avatar` | `var(--color-border-avatar)` |
-| `Border/Frosted` | `var(--color-border-frosted)` |
+| `Border/Default` | `var(--ds-border-default)` |
+| `Border/Emphasized` | `var(--ds-border-emphasized)` |
+| `Border/On Inverted` | `var(--ds-border-on-inverted)` |
+| `Border/Error` | `var(--ds-border-error)` |
+| `Border/Input` | `var(--ds-border-input)` |
+| `Border/Input › Emphasized` | `var(--ds-border-input-emphasized)` |
+| `Border/Input › Focused` | `var(--ds-border-input-focused)` |
+| `Border/Input › Focused Underline` | `var(--ds-border-input-focused-underline)` |
+| `Border/_Focus Ring` | `var(--ds-border-focus-ring)` |
+| `Border/Input › Error` | `var(--ds-border-input-error)` |
+| `Border/Input › Error Underline` | `var(--ds-border-input-error-underline)` |
+| `Border/Avatar` | `var(--ds-border-avatar)` |
+| `Border/Frosted` | `var(--ds-border-frosted)` |
 
 ---
 
@@ -109,10 +109,10 @@ When implementing designs from Figma MCP, use these tables to translate Figma co
 
 | Figma Name | CSS Variable |
 |---|---|
-| `Success` | `var(--color-success)` |
-| `Warning` | `var(--color-warning)` |
-| `Error` | `var(--color-error)` |
-| `Info` | `var(--color-info)` |
+| `Success` | `var(--ds-green-magic-600)` |
+| `Warning` | `var(--ds-orange-magic-600)` |
+| `Error` | `var(--ds-red-magic-600)` |
+| `Info` | `var(--ds-blue-magic-600)` |
 
 ---
 

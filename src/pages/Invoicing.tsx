@@ -199,8 +199,8 @@ export function Invoicing() {
                 display: 'inline-block',
                 padding: '2px 10px',
                 borderRadius: 4,
-                backgroundColor: 'var(--orange-magic-600-alpha3)',
-                color: 'var(--orange-magic-700)',
+                backgroundColor: 'var(--ds-orange-magic-600-alpha-3)',
+                color: 'var(--ds-text-warning)',
               }}
             >
               Overdue
@@ -334,7 +334,7 @@ export function Invoicing() {
             className="flex-1 rounded-md"
             style={{
               padding: '16px 20px',
-              border: '1px solid var(--color-border-default)',
+              border: '1px solid var(--ds-border-default)',
             }}
           >
             <div
@@ -366,12 +366,12 @@ export function Invoicing() {
             className="flex-1 rounded-md"
             style={{
               padding: '16px 20px',
-              border: '1px solid var(--color-border-default)',
+              border: '1px solid var(--ds-border-default)',
             }}
           >
             <div
               className="text-title-main"
-              style={{color: 'var(--orange-magic-600)', marginBottom: 2}}
+              style={{color: 'var(--ds-icon-warning)', marginBottom: 2}}
             >
               $98K
             </div>
@@ -391,7 +391,7 @@ export function Invoicing() {
             className="flex-1 rounded-md"
             style={{
               padding: '16px 20px',
-              border: '1px solid var(--color-border-default)',
+              border: '1px solid var(--ds-border-default)',
             }}
           >
             <div

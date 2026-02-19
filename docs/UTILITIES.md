@@ -370,10 +370,10 @@ This design system uses **only 4 border radius values**:
 
 | Name | Value | Class | Token | When to Use |
 |------|-------|-------|-------|-------------|
-| Small | 4px | `.rounded-sm` | `--radius-sm` | Compact elements (checkboxes, small badges) |
-| **Medium** | **8px** | **`.rounded-md`** | **`--radius-md`** | **DEFAULT for most elements** |
-| Large | 12px | `.rounded-lg` | `--radius-lg` | Large containers (when specifically needed) |
-| Round | 9999px | `.rounded-full` | `--radius-full` | Circular elements (avatars, pills) |
+| Small | 4px | `.rounded-sm` | `--ds-border-radius-small` | Compact elements (checkboxes, small badges) |
+| **Medium** | **8px** | **`.rounded-md`** | **`--ds-border-radius-medium`** | **DEFAULT for most elements** |
+| Large | 12px | `.rounded-lg` | `--ds-border-radius-large` | Large containers (when specifically needed) |
+| Round | 9999px | `.rounded-full` | `--ds-border-radius-round` | Circular elements (avatars, pills) |
 
 ### Default: Use `rounded-md`
 

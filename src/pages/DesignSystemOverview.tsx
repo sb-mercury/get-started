@@ -29,7 +29,7 @@ export function DesignSystemOverview() {
                 <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
                   <Icon
                     icon={faLayerGroup}
-                    style={{color: 'var(--purple-magic-600)'}}
+                    style={{color: 'var(--ds-icon-primary)'}}
                   />
                 </div>
                 <CardTitle className="text-title-secondary">Components</CardTitle>
@@ -53,10 +53,7 @@ export function DesignSystemOverview() {
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
-                  <Icon
-                    icon={faPalette}
-                    style={{color: 'var(--purple-magic-600)'}}
-                  />
+                  <Icon icon={faPalette} style={{color: 'var(--ds-icon-primary)'}} />
                 </div>
                 <CardTitle className="text-title-secondary">Colors</CardTitle>
               </div>
@@ -72,7 +69,7 @@ export function DesignSystemOverview() {
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
-                  <Icon icon={faFont} style={{color: 'var(--purple-magic-600)'}} />
+                  <Icon icon={faFont} style={{color: 'var(--ds-icon-primary)'}} />
                 </div>
                 <CardTitle className="text-title-secondary">Typography</CardTitle>
               </div>
@@ -88,7 +85,7 @@ export function DesignSystemOverview() {
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
-                  <Icon icon={faSquare} style={{color: 'var(--purple-magic-600)'}} />
+                  <Icon icon={faSquare} style={{color: 'var(--ds-icon-primary)'}} />
                 </div>
                 <CardTitle className="text-title-secondary">Border Radius</CardTitle>
               </div>
@@ -104,7 +101,7 @@ export function DesignSystemOverview() {
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
-                  <Icon icon={faGrip} style={{color: 'var(--purple-magic-600)'}} />
+                  <Icon icon={faGrip} style={{color: 'var(--ds-icon-primary)'}} />
                 </div>
                 <CardTitle className="text-title-secondary">Icons</CardTitle>
               </div>

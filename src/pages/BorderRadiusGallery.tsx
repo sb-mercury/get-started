@@ -26,7 +26,7 @@ function RadiusSample({
           borderRadius: value,
         }}
       >
-        <span className="text-[var(--neutral-base-600)] text-tiny">{value}</span>
+        <span className="text-[var(--ds-text-secondary)] text-tiny">{value}</span>
       </div>
 
       {/* Details */}
@@ -37,21 +37,17 @@ function RadiusSample({
             {utilityClass}
           </code>
         </div>
-        <p className="text-body text-[var(--ds-neutral-base-600)] mb-3">
+        <p className="text-body text-[var(--ds-text-secondary)] mb-3">
           {description}
         </p>
         <div className="flex flex-wrap gap-4 text-tiny">
           <div>
-            <span className="text-[var(--ds-neutral-base-500)]">CSS Variable:</span>{' '}
-            <code className="font-mono text-[var(--ds-neutral-base-700)]">
-              {cssVar}
-            </code>
+            <span className="text-[var(--ds-text-tertiary)]">CSS Variable:</span>{' '}
+            <code className="font-mono text-[var(--ds-text-default)]">{cssVar}</code>
           </div>
           <div>
-            <span className="text-[var(--ds-neutral-base-500)]">Value:</span>{' '}
-            <code className="font-mono text-[var(--ds-neutral-base-700)]">
-              {value}
-            </code>
+            <span className="text-[var(--ds-text-tertiary)]">Value:</span>{' '}
+            <code className="font-mono text-[var(--ds-text-default)]">{value}</code>
           </div>
         </div>
       </div>
@@ -77,7 +73,7 @@ function UtilityClassReference() {
         <CardTitle className="text-title-secondary">
           Utility Class Reference
         </CardTitle>
-        <p className="text-body-sm text-[var(--neutral-base-600)] mt-1">
+        <p className="text-body-sm text-[var(--ds-text-secondary)] mt-1">
           Use these classes from{' '}
           <code className="bg-[var(--color-bg-tertiary)] px-1 rounded">
             utilities.css
@@ -90,13 +86,13 @@ function UtilityClassReference() {
           <table className="w-full text-left">
             <thead>
               <tr className="border-b border-[var(--color-border)]">
-                <th className="text-label-demi text-[var(--neutral-base-700)] py-3 pr-4">
+                <th className="text-label-demi text-[var(--ds-text-default)] py-3 pr-4">
                   Class
                 </th>
-                <th className="text-label-demi text-[var(--neutral-base-700)] py-3 pr-4">
+                <th className="text-label-demi text-[var(--ds-text-default)] py-3 pr-4">
                   Value
                 </th>
-                <th className="text-label-demi text-[var(--neutral-base-700)] py-3">
+                <th className="text-label-demi text-[var(--ds-text-default)] py-3">
                   Description
                 </th>
               </tr>
@@ -112,10 +108,10 @@ function UtilityClassReference() {
                       {row.class}
                     </code>
                   </td>
-                  <td className="py-3 pr-4 text-body-sm text-[var(--neutral-base-700)]">
+                  <td className="py-3 pr-4 text-body-sm text-[var(--ds-text-default)]">
                     {row.value}
                   </td>
-                  <td className="py-3 text-body-sm text-[var(--neutral-base-600)]">
+                  <td className="py-3 text-body-sm text-[var(--ds-text-secondary)]">
                     {row.description}
                   </td>
                 </tr>
@@ -134,7 +130,7 @@ export function BorderRadiusGallery() {
       name: 'Small',
       value: '4px',
       utilityClass: 'rounded-sm',
-      cssVar: '--radius-sm',
+      cssVar: '--ds-border-radius-small',
       description:
         'For compact elements like checkboxes, small badges, and inline tags',
     },
@@ -142,7 +138,7 @@ export function BorderRadiusGallery() {
       name: 'Medium',
       value: '8px',
       utilityClass: 'rounded-md',
-      cssVar: '--radius-md',
+      cssVar: '--ds-border-radius-medium',
       description:
         'DEFAULT — Most UI elements: buttons, inputs, cards, dropdowns, modals',
     },
@@ -150,7 +146,7 @@ export function BorderRadiusGallery() {
       name: 'Large',
       value: '12px',
       utilityClass: 'rounded-lg',
-      cssVar: '--radius-lg',
+      cssVar: '--ds-border-radius-large',
       description:
         'Large containers only when specifically needed: large modal dialogs, feature cards',
     },
@@ -158,7 +154,7 @@ export function BorderRadiusGallery() {
       name: 'Round',
       value: '9999px',
       utilityClass: 'rounded-full',
-      cssVar: '--radius-full',
+      cssVar: '--ds-border-radius-round',
       description:
         'Circular elements: avatars, round icon buttons, pills, status indicators',
     },
@@ -169,7 +165,7 @@ export function BorderRadiusGallery() {
       {/* Header */}
       <div>
         <h1 className="text-title-hero mb-2">Border Radius</h1>
-        <p className="text-body-lg text-[var(--ds-neutral-base-600)]">
+        <p className="text-body-lg text-[var(--ds-text-secondary)]">
           A 4-tier border radius system for visual consistency. All border radius
           values should use one of these 4 defined values.
         </p>
@@ -259,7 +255,7 @@ export function BorderRadiusGallery() {
                 </svg>
                 Don't
               </h3>
-              <ul className="space-y-2 text-body text-[var(--ds-neutral-base-600)]">
+              <ul className="space-y-2 text-body text-[var(--ds-text-secondary)]">
                 <li>
                   • Don't use arbitrary values like{' '}
                   <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded">
@@ -288,7 +284,7 @@ export function BorderRadiusGallery() {
 
           <div className="pt-4 border-t border-[var(--ds-border-default)]">
             <h3 className="text-label-demi mb-2">CSS Variables</h3>
-            <p className="text-body text-[var(--ds-neutral-base-600)] mb-3">
+            <p className="text-body text-[var(--ds-text-secondary)] mb-3">
               All border radius values are available as CSS variables in{' '}
               <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded">
                 src/index.css

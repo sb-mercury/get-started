@@ -2530,7 +2530,7 @@ function TimeSensitiveSection() {
                     className="flex items-center gap-3 rounded-md"
                     style={{
                       padding: '8px 12px',
-                      border: '1px solid var(--color-border-default)',
+                      border: '1px solid var(--ds-border-default)',
                     }}
                   >
                     {/* Merchant Info */}
@@ -2563,7 +2563,7 @@ function TimeSensitiveSection() {
                   style={{
                     padding: '8px 12px',
                     backgroundColor: 'var(--ds-bg-emphasized)',
-                    border: '1px solid var(--color-border-default)',
+                    border: '1px solid var(--ds-border-default)',
                   }}
                 >
                   {/* Sparkles Icon Avatar */}

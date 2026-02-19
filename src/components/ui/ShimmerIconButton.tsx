@@ -704,7 +704,10 @@ export function ShimmerIconButton() {
         style={{
           width: `${displaySize}px`,
           height: `${displaySize}px`,
-          borderRadius: displaySize > 48 ? 'var(--radius-lg)' : 'var(--radius-md)',
+          borderRadius:
+            displaySize > 48
+              ? 'var(--ds-border-radius-large)'
+              : 'var(--ds-border-radius-medium)',
         }}
         onClick={() => setModalOpen(true)}
         aria-label="Open shimmer details"

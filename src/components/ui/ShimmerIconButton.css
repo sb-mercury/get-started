@@ -4,19 +4,19 @@
    ============================================
 
    Color tokens consumed (pass via CSS custom properties):
-     --shimmer-color-1: var(--purple-magic-600)  -- primary vibrant purple
-     --shimmer-color-2: var(--purple-magic-300)  -- soft lavender
-     --shimmer-color-3: var(--blue-magic-400)    -- soft teal-blue
-     --shimmer-color-4: var(--purple-magic-400)  -- medium blue-purple
+     --shimmer-color-1: var(--ds-purple-magic-600)  -- primary vibrant purple
+     --shimmer-color-2: var(--ds-purple-magic-300)  -- soft lavender
+     --shimmer-color-3: var(--ds-blue-magic-400)    -- soft teal-blue
+     --shimmer-color-4: var(--ds-purple-magic-400)  -- medium blue-purple
    These can be overridden on any parent or on the element itself.
 */
 
 /* ---- Button container ---- */
 .shimmer-icon-button {
-  --shimmer-color-1: var(--purple-magic-600);
-  --shimmer-color-2: var(--purple-magic-300);
-  --shimmer-color-3: var(--blue-magic-400);
-  --shimmer-color-4: var(--purple-magic-400);
+  --shimmer-color-1: var(--ds-purple-magic-600);
+  --shimmer-color-2: var(--ds-purple-magic-300);
+  --shimmer-color-3: var(--ds-blue-magic-400);
+  --shimmer-color-4: var(--ds-purple-magic-400);
 
   position: relative;
   width: 24px;
@@ -26,7 +26,7 @@
   margin: 0;
   cursor: pointer;
   overflow: hidden;
-  border-radius: var(--radius-md); /* 8px */
+  border-radius: var(--ds-border-radius-medium); /* 8px */
   background: transparent;
   flex-shrink: 0;
   display: inline-flex;
@@ -37,7 +37,7 @@
 }
 
 .shimmer-icon-button:focus-visible {
-  outline: 2px solid var(--color-border-focus-ring);
+  outline: 2px solid var(--ds-border-focus-ring);
   outline-offset: 2px;
 }
 
@@ -80,7 +80,7 @@
 .shimmer-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: var(--color-overlay-scrim);
+  background: var(--ds-background-modal-scrim);
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -91,12 +91,12 @@
 /* Panel */
 .shimmer-modal-panel {
   background: var(--ds-bg-default);
-  border-radius: var(--radius-lg);
+  border-radius: var(--ds-border-radius-large);
   padding: var(--space-150); /* 24px */
   min-width: 320px;
   max-width: 480px;
   width: 90vw;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--ds-shadow-L2);
   position: relative;
   animation: shimmer-modal-slide-up 200ms ease-out;
 }
@@ -115,13 +115,13 @@
   height: 32px;
   border: none;
   background: var(--ds-bg-secondary);
-  border-radius: var(--radius-full);
+  border-radius: var(--ds-border-radius-round);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--ds-text-secondary);
-  font-family: var(--font-sans);
+  font-family: var(--ds-font-family-text);
   font-size: 18px;
   line-height: 1;
   transition: background-color 150ms ease;
@@ -132,7 +132,7 @@
 }
 
 .shimmer-modal-close:focus-visible {
-  outline: 2px solid var(--color-border-focus-ring);
+  outline: 2px solid var(--ds-border-focus-ring);
   outline-offset: 2px;
 }
 
@@ -193,7 +193,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-sm);
+  border-radius: var(--ds-border-radius-small);
   transition:
     color 150ms ease,
     background-color 150ms ease;
@@ -206,7 +206,7 @@
 }
 
 .shimmer-cp-toggle:focus-visible {
-  outline: 2px solid var(--color-border-focus-ring);
+  outline: 2px solid var(--ds-border-focus-ring);
   outline-offset: 2px;
 }
 
@@ -218,9 +218,9 @@
   width: 280px;
   max-height: calc(100vh - 100px);
   background: var(--ds-bg-default);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--ds-border-default);
+  border-radius: var(--ds-border-radius-large);
+  box-shadow: var(--ds-shadow-L2);
   z-index: 999;
   display: flex;
   flex-direction: column;
@@ -232,7 +232,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 10px 12px;
-  border-bottom: 1px solid var(--color-border-default);
+  border-bottom: 1px solid var(--ds-border-default);
   flex-shrink: 0;
 }
 
@@ -251,9 +251,9 @@
   background: var(--ds-bg-secondary);
   color: var(--ds-text-secondary);
   padding: 2px 8px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--ds-border-radius-small);
   cursor: pointer;
-  font-family: var(--font-sans);
+  font-family: var(--ds-font-family-text);
   transition: background-color 150ms ease;
 }
 
@@ -271,8 +271,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-sans);
+  border-radius: var(--ds-border-radius-small);
+  font-family: var(--ds-font-family-text);
   font-size: 13px;
   line-height: 1;
   transition:
@@ -316,7 +316,7 @@
   -webkit-appearance: none;
   appearance: none;
   background: var(--ds-bg-secondary-high-contrast);
-  border-radius: var(--radius-full);
+  border-radius: var(--ds-border-radius-round);
   outline: none;
   cursor: pointer;
 }
@@ -326,10 +326,10 @@
   appearance: none;
   width: 12px;
   height: 12px;
-  border-radius: var(--radius-full);
-  background: var(--purple-magic-600);
+  border-radius: var(--ds-border-radius-round);
+  background: var(--ds-purple-magic-600);
   border: 2px solid var(--ds-bg-default);
-  box-shadow: 0 0 0 1px var(--color-border-default);
+  box-shadow: 0 0 0 1px var(--ds-border-default);
   cursor: pointer;
   transition: transform 100ms ease;
 }
@@ -341,15 +341,15 @@
 .shimmer-cp__slider::-moz-range-thumb {
   width: 12px;
   height: 12px;
-  border-radius: var(--radius-full);
-  background: var(--purple-magic-600);
+  border-radius: var(--ds-border-radius-round);
+  background: var(--ds-purple-magic-600);
   border: 2px solid var(--ds-bg-default);
-  box-shadow: 0 0 0 1px var(--color-border-default);
+  box-shadow: 0 0 0 1px var(--ds-border-default);
   cursor: pointer;
 }
 
 .shimmer-cp__slider:focus-visible {
-  outline: 2px solid var(--color-border-focus-ring);
+  outline: 2px solid var(--ds-border-focus-ring);
   outline-offset: 2px;
 }
 

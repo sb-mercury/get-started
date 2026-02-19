@@ -105,7 +105,7 @@ export function SaveViewDialog({
               className="text-label"
               style={{
                 color: 'var(--ds-text-secondary)',
-                fontFamily: 'var(--font-sans)',
+                fontFamily: 'var(--ds-font-family-text)',
               }}
             >
               Name view

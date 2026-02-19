@@ -39,7 +39,7 @@ function SegmentedControl<T extends string = string>({
       className={`inline-flex rounded-md ${className}`}
       style={{
         border: '1px solid rgba(112, 115, 147, 0.16)',
-        backgroundColor: 'var(--neutral-base-50)',
+        backgroundColor: 'var(--ds-neutral-base-050)',
         opacity: disabled ? 0.5 : 1,
         pointerEvents: disabled ? 'none' : 'auto',
       }}
@@ -85,8 +85,8 @@ function SegmentedControl<T extends string = string>({
                       boxShadow: disabled ? 'none' : '0 1px 2px rgba(0, 0, 0, 0.05)',
                       fontWeight: 480,
                       color: disabled
-                        ? 'var(--neutral-base-400)'
-                        : 'var(--neutral-base-900)',
+                        ? 'var(--ds-text-disabled)'
+                        : 'var(--ds-text-emphasized)',
                       border: '1px solid rgba(112, 115, 147, 0.22)',
                       margin: '-1px',
                       zIndex: 10,
@@ -96,18 +96,18 @@ function SegmentedControl<T extends string = string>({
                       backgroundColor: 'transparent',
                       border: 'none',
                       color: disabled
-                        ? 'var(--neutral-base-300)'
-                        : 'var(--neutral-base-500)',
+                        ? 'var(--ds-neutral-base-300)'
+                        : 'var(--ds-text-tertiary)',
                     }),
               }}
               onMouseEnter={e => {
                 if (!isActive && !disabled) {
-                  e.currentTarget.style.color = 'var(--neutral-base-700)'
+                  e.currentTarget.style.color = 'var(--ds-text-default)'
                 }
               }}
               onMouseLeave={e => {
                 if (!isActive && !disabled) {
-                  e.currentTarget.style.color = 'var(--neutral-base-500)'
+                  e.currentTarget.style.color = 'var(--ds-text-tertiary)'
                 }
               }}
             >

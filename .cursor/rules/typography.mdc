@@ -10,8 +10,8 @@ alwaysApply: true
 
 ## Font Variables
 
-- `var(--font-sans)` - Arcadia (body text)
-- `var(--font-display)` - Arcadia Display (titles/headings)
+- `var(--ds-font-family-text)` - Arcadia (body text)
+- `var(--ds-font-family-display)` - Arcadia Display (titles/headings)
 
 ## Available Classes
 
@@ -41,7 +41,7 @@ alwaysApply: true
 - Use typography classes for all text
 - When using inline `fontSize`, ALWAYS include `fontFamily`:
   ```tsx
-  style={{ fontFamily: 'var(--font-sans)', fontSize: 15 }}
+  style={{ fontFamily: 'var(--ds-font-family-text)', fontSize: 15 }}
   ```
 
 **DON'T:**

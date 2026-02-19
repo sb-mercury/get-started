@@ -119,38 +119,38 @@ Semantic colors are mapped from foundational colors and available as CSS variabl
 - `--color-text-muted` → `--neutral-base-500` (light) / `--neutral-base-500` (dark)
 
 #### Status Colors
-- `--color-success` → `--green-magic-600`
-- `--color-warning` → `--orange-magic-600`
-- `--color-error` → `--red-magic-600`
-- `--color-info` → `--blue-magic-600`
+- `--ds-green-magic-600` → `--green-magic-600`
+- `--ds-orange-magic-600` → `--orange-magic-600`
+- `--ds-red-magic-600` → `--red-magic-600`
+- `--ds-blue-magic-600` → `--blue-magic-600`
 
 #### Border Colors (Semantic)
 All borders should use these semantic border colors:
 
 **Default Borders:**
-- `--color-border-default` → `--neutral-magic-600-alpha3` (light) / `--neutral-magic-400-alpha2` (dark)
-- `--color-border-emphasized` → `--neutral-magic-600-alpha4` (light) / `--neutral-magic-400-alpha3` (dark)
-- `--color-border-on-inverted` → `--neutral-base-700` (light) / `--neutral-magic-400-alpha3` (dark)
+- `--ds-border-default` → `--neutral-magic-600-alpha3` (light) / `--neutral-magic-400-alpha2` (dark)
+- `--ds-border-emphasized` → `--neutral-magic-600-alpha4` (light) / `--neutral-magic-400-alpha3` (dark)
+- `--ds-border-on-inverted` → `--neutral-base-700` (light) / `--neutral-magic-400-alpha3` (dark)
 
 **Error Borders:**
-- `--color-border-error` → `--red-magic-600-alpha5` (light) / `--red-magic-400-alpha5` (dark)
+- `--ds-border-error` → `--red-magic-600-alpha5` (light) / `--red-magic-400-alpha5` (dark)
 
 **Input Borders:**
-- `--color-border-input` → `--neutral-magic-600-alpha4` (light) / `--neutral-magic-400-alpha3` (dark)
-- `--color-border-input-emphasized` → `--neutral-magic-600-alpha5` (light) / `--neutral-magic-400-alpha5` (dark)
-- `--color-border-input-focused` → `--neutral-magic-600-alpha3` (light) / `--neutral-magic-400-alpha4` (dark)
-- `--color-border-input-focused-underline` → `--purple-magic-600` (light) / `--purple-magic-400` (dark)
-- `--color-border-input-error` → `--red-magic-600-alpha5` (light) / `--red-magic-400-alpha5` (dark)
-- `--color-border-input-error-underline` → `--red-magic-600` (light) / `--red-magic-400` (dark)
+- `--ds-border-input` → `--neutral-magic-600-alpha4` (light) / `--neutral-magic-400-alpha3` (dark)
+- `--ds-border-input-emphasized` → `--neutral-magic-600-alpha5` (light) / `--neutral-magic-400-alpha5` (dark)
+- `--ds-border-input-focused` → `--neutral-magic-600-alpha3` (light) / `--neutral-magic-400-alpha4` (dark)
+- `--ds-border-input-focused-underline` → `--purple-magic-600` (light) / `--purple-magic-400` (dark)
+- `--ds-border-input-error` → `--red-magic-600-alpha5` (light) / `--red-magic-400-alpha5` (dark)
+- `--ds-border-input-error-underline` → `--red-magic-600` (light) / `--red-magic-400` (dark)
 
 **Focus Ring:**
-- `--color-border-focus-ring` → `--purple-magic-400` (both light and dark)
+- `--ds-border-focus-ring` → `--purple-magic-400` (both light and dark)
 
 **Avatar Border:**
-- `--color-border-avatar` → `--neutral-magic-600-alpha2` (both light and dark)
+- `--ds-border-avatar` → `--neutral-magic-600-alpha2` (both light and dark)
 
 **Frosted Border:**
-- `--color-border-frosted` → `hsla(0, 0%, 100%, 0.64)` (light) / `--neutral-magic-400-alpha2` (dark)
+- `--ds-border-frosted` → `hsla(0, 0%, 100%, 0.64)` (light) / `--neutral-magic-400-alpha2` (dark)
 
 ## Creating Semantic Colors
 
@@ -167,10 +167,10 @@ When creating new semantic colors, follow these guidelines:
 /* In your component CSS */
 .my-component {
   /* Use semantic colors for borders */
-  border: 1px solid var(--color-border-default);
+  border: 1px solid var(--ds-border-default);
   
   /* Use semantic colors for text */
-  color: var(--color-text-primary);
+  color: var(--ds-text-default);
   
   /* Use foundational color directly when needed */
   background-color: var(--purple-base-100);
@@ -178,17 +178,17 @@ When creating new semantic colors, follow these guidelines:
 
 /* Input component example */
 .input {
-  border: 1px solid var(--color-border-input);
+  border: 1px solid var(--ds-border-input);
 }
 
 .input:focus {
-  border-color: var(--color-border-input-focused);
-  border-bottom-color: var(--color-border-input-focused-underline);
+  border-color: var(--ds-border-input-focused);
+  border-bottom-color: var(--ds-border-input-focused-underline);
 }
 
 .input.error {
-  border-color: var(--color-border-input-error);
-  border-bottom-color: var(--color-border-input-error-underline);
+  border-color: var(--ds-border-input-error);
+  border-bottom-color: var(--ds-border-input-error-underline);
 }
 ```
 

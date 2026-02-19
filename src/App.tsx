@@ -65,7 +65,7 @@ function App() {
                 <Route
                   path="/home"
                   element={
-                    <PageContainer fullWidth={true} className="py-8">
+                    <PageContainer fullWidth className="py-8">
                       <Dashboard />
                     </PageContainer>
                   }
@@ -193,7 +193,7 @@ function App() {
                 <Route
                   path="/payments/taxes"
                   element={
-                    <PageContainer fullWidth={true} className="py-8">
+                    <PageContainer fullWidth className="py-8">
                       <TaxesFiling />
                     </PageContainer>
                   }

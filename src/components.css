@@ -258,7 +258,7 @@ svg[data-icon] {
   cursor: pointer;
   background-color: var(--ds-bg-secondary);
   color: var(--ds-text-default);
-  font-family: var(--font-sans);
+  font-family: var(--ds-font-family-text);
   font-size: 15px;
   line-height: 24px;
   font-weight: 400;
@@ -279,7 +279,7 @@ svg[data-icon] {
   color: var(--ds-text-emphasized);
   box-shadow:
     0 0 0 1px var(--ds-bg-default),
-    0 0 0 3px var(--color-border-focus-ring);
+    0 0 0 3px var(--ds-border-focus-ring);
   z-index: 3;
   overflow: clip;
   position: relative;
@@ -325,7 +325,7 @@ svg[data-icon] {
   left: 0;
   width: 1px;
   height: 100%;
-  background-color: var(--color-border-emphasized);
+  background-color: var(--ds-border-emphasized);
 }
 
 .ds-split-btn-trigger {
@@ -356,7 +356,7 @@ svg[data-icon] {
   color: var(--ds-icon-primary);
   box-shadow:
     0 0 0 1px var(--ds-bg-default),
-    0 0 0 3px var(--color-border-focus-ring);
+    0 0 0 3px var(--ds-border-focus-ring);
   z-index: 3;
   overflow: clip;
   position: relative;
@@ -385,7 +385,7 @@ svg[data-icon] {
   padding: 4px;
   background-color: white;
   border: none;
-  border-radius: var(--radius-md);
+  border-radius: var(--ds-border-radius-medium);
   box-shadow:
     0px 1px 4px 0px rgba(183, 187, 219, 0.14),
     0px 0px 1px 0px rgba(175, 178, 206, 0.9),
@@ -902,7 +902,7 @@ svg[data-icon] {
 .ds-badge-pro {
   background-color: var(--ds-bg-default);
   color: var(--ds-text-default);
-  border: 1px solid var(--color-border-default);
+  border: 1px solid var(--ds-border-default);
   cursor: pointer;
 }
 
@@ -924,8 +924,8 @@ svg[data-icon] {
   width: 340px;
   padding: 24px;
   background-color: var(--ds-bg-default);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--ds-border-default);
+  border-radius: var(--ds-border-radius-large);
   box-shadow:
     0 8px 30px rgba(0, 0, 0, 0.08),
     0 2px 8px rgba(0, 0, 0, 0.04);
@@ -1086,20 +1086,20 @@ svg[data-icon] {
   height: 24px;
   padding: 0;
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--ds-border-radius-small);
   background: transparent;
   color: var(--ds-icon-secondary);
   cursor: pointer;
 }
 
 .data-views-action-btn:hover {
-  background-color: var(--neutral-magic-600-alpha3);
+  background-color: var(--ds-bg-secondary);
   color: var(--ds-text-default);
 }
 
 .data-views-action-btn--delete:hover {
-  background-color: var(--red-magic-600-alpha3);
-  color: var(--red-magic-600);
+  background-color: var(--ds-red-magic-600-alpha-3);
+  color: var(--ds-text-destructive);
 }
 
 .ds-dropdown-checkbox-item,
@@ -3420,7 +3420,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
   line-height: 24px;
   height: 36px;
   padding: 6px 8px;
-  border-radius: var(--radius-md);
+  border-radius: var(--ds-border-radius-medium);
   cursor: pointer;
   transition:
     background-color 150ms ease,
@@ -3672,7 +3672,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
   border: none;
   cursor: pointer;
   color: var(--ds-icon-secondary);
-  border-radius: var(--radius-sm);
+  border-radius: var(--ds-border-radius-small);
   transition:
     background-color 150ms ease,
     color 150ms ease;
@@ -4293,7 +4293,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
   display: flex;
   align-items: center;
   gap: 24px;
-  border-bottom: 1px solid var(--color-border-default);
+  border-bottom: 1px solid var(--ds-border-default);
   margin-bottom: 16px;
 }
 
@@ -4303,7 +4303,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
   background: none;
-  font-family: var(--font-sans);
+  font-family: var(--ds-font-family-text);
   font-size: 15px;
   font-weight: 400;
   line-height: 24px;
@@ -4324,7 +4324,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 
 .ds-tab-bar__tab--active {
   color: var(--ds-text-default);
-  border-bottom-color: var(--color-border-input-focused-underline);
+  border-bottom-color: var(--ds-border-input-focused-underline);
 }
 
 .ds-tab-bar__tab--active .ds-tab-bar__tab-icon {
@@ -4352,13 +4352,13 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
   min-width: 20px;
   height: 20px;
   padding: 0 6px;
-  font-family: var(--font-sans);
+  font-family: var(--ds-font-family-text);
   font-size: 12px;
   font-weight: 480;
   line-height: 20px;
   color: var(--ds-text-default);
   background-color: var(--ds-bg-secondary);
-  border-radius: var(--radius-sm);
+  border-radius: var(--ds-border-radius-small);
 }
 
 /* Underline tab (text-style tabs with active underline) */
@@ -4371,7 +4371,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
   border-top: none;
   border-left: none;
   border-right: none;
-  font-family: var(--font-sans);
+  font-family: var(--ds-font-family-text);
   font-size: 15px;
   line-height: 24px;
 }
@@ -4410,7 +4410,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
   width: 200px;
   flex-shrink: 0;
   padding: 4px 0;
-  border-right: 1px solid var(--color-border-default);
+  border-right: 1px solid var(--ds-border-default);
   padding-right: 24px;
 }
 
@@ -4418,8 +4418,8 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
   display: flex;
   align-items: center;
   padding: 8px 14px;
-  border-radius: var(--radius-md);
-  font-family: var(--font-sans);
+  border-radius: var(--ds-border-radius-medium);
+  font-family: var(--ds-font-family-text);
   font-size: 15px;
   font-weight: 400;
   line-height: 24px;
@@ -4453,7 +4453,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
   align-items: center;
   gap: 12px;
   padding: 10px 0;
-  border-bottom: 1px solid var(--color-border-default);
+  border-bottom: 1px solid var(--ds-border-default);
 }
 
 .ds-tax-doc-list-row {
@@ -4461,11 +4461,11 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
   align-items: center;
   gap: 12px;
   padding: 16px 0;
-  border-bottom: 1px solid var(--color-border-default);
+  border-bottom: 1px solid var(--ds-border-default);
 }
 
 .ds-tax-doc-list-row:last-child {
-  border-bottom: 1px solid var(--color-border-default);
+  border-bottom: 1px solid var(--ds-border-default);
 }
 
 /* 24px Icon Button Size Override (for DSButton iconOnly) */
@@ -6723,7 +6723,7 @@ body.ds-panel-open-side.ds-panel-resizing
     transform 400ms cubic-bezier(0.215, 0.61, 0.355, 1),
     background-color 150ms ease;
   padding: 8px;
-  border-radius: var(--radius-md);
+  border-radius: var(--ds-border-radius-medium);
   cursor: pointer;
 }
 
@@ -6760,8 +6760,8 @@ body.ds-panel-open-side.ds-panel-resizing
   gap: 4px;
   padding: 4px;
   background-color: var(--ds-bg-default);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--ds-border-default);
+  border-radius: var(--ds-border-radius-medium);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -6937,9 +6937,9 @@ body.ds-panel-open-side.ds-panel-resizing
   z-index: 60;
   width: 40px;
   height: 40px;
-  border-radius: var(--radius-md);
+  border-radius: var(--ds-border-radius-medium);
   background-color: var(--ds-bg-default);
-  border: 1px solid var(--color-border-default);
+  border: 1px solid var(--ds-border-default);
   color: var(--ds-icon-default);
   cursor: pointer;
   align-items: center;
@@ -6955,7 +6955,7 @@ body.ds-panel-open-side.ds-panel-resizing
 
 .mobile-hamburger-btn:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px var(--color-border-focus-ring);
+  box-shadow: 0 0 0 2px var(--ds-border-focus-ring);
 }
 
 /* Mobile Sidebar Overlay (backdrop) */
@@ -6963,7 +6963,7 @@ body.ds-panel-open-side.ds-panel-resizing
   display: none;
   position: fixed;
   inset: 0;
-  background-color: var(--color-overlay-scrim);
+  background-color: var(--ds-background-modal-scrim);
   z-index: 49;
   animation: fadeIn 200ms ease;
 }
@@ -7451,7 +7451,7 @@ body.ds-panel-open-side.ds-panel-resizing
 }
 
 .ds-icon-gallery-search:focus-within {
-  border-color: var(--ds-border-focused);
+  border-color: var(--ds-border-input-focused);
 }
 
 .ds-icon-gallery-search-input {
@@ -7460,7 +7460,7 @@ body.ds-panel-open-side.ds-panel-resizing
   background: transparent;
   width: 100%;
   color: var(--ds-text-default);
-  font-family: var(--font-sans);
+  font-family: var(--ds-font-family-text);
 }
 
 .ds-icon-gallery-search-input::placeholder {
@@ -7587,7 +7587,7 @@ body.ds-panel-open-side.ds-panel-resizing
 }
 
 .account-detail-documents-row {
-  border-top: 1px solid var(--color-border-default);
+  border-top: 1px solid var(--ds-border-default);
   margin-left: -24px;
   margin-right: -24px;
   padding: 12px 24px 12px;

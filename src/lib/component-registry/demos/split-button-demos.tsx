@@ -14,7 +14,7 @@ export function DSSplitButtonDemo() {
   return (
     <div
       className="flex flex-col gap-6 p-6 rounded-md border"
-      style={{borderColor: 'var(--color-border-emphasized)'}}
+      style={{borderColor: 'var(--ds-border-emphasized)'}}
     >
       <div className="flex flex-col gap-3">
         <h3 className="text-label-demi" style={{color: 'var(--ds-text-default)'}}>
