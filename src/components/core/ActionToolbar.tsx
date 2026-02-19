@@ -1290,7 +1290,7 @@ export function ActionToolbar({bulkActions}: ActionToolbarProps = {}) {
                             <div className="ds-chat-chart-legend-item">
                               <div
                                 className="ds-chat-chart-legend-line"
-                                style={{backgroundColor: 'var(--neutral-base-300)'}}
+                                style={{backgroundColor: 'var(--ds-neutral-base-300)'}}
                               />
                               <span
                                 className="text-label"
@@ -1346,7 +1346,7 @@ export function ActionToolbar({bulkActions}: ActionToolbarProps = {}) {
                                 y1="24"
                                 x2="390"
                                 y2="24"
-                                stroke="var(--neutral-base-200)"
+                                stroke="var(--ds-neutral-base-200)"
                                 strokeWidth="1"
                                 strokeDasharray="2 4"
                               />
@@ -1355,7 +1355,7 @@ export function ActionToolbar({bulkActions}: ActionToolbarProps = {}) {
                                 y1="64"
                                 x2="390"
                                 y2="64"
-                                stroke="var(--neutral-base-200)"
+                                stroke="var(--ds-neutral-base-200)"
                                 strokeWidth="1"
                                 strokeDasharray="2 4"
                               />
@@ -1364,7 +1364,7 @@ export function ActionToolbar({bulkActions}: ActionToolbarProps = {}) {
                                 y1="104"
                                 x2="390"
                                 y2="104"
-                                stroke="var(--neutral-base-400)"
+                                stroke="var(--ds-neutral-base-400)"
                                 strokeWidth="1"
                               />
                               <line
@@ -1372,7 +1372,7 @@ export function ActionToolbar({bulkActions}: ActionToolbarProps = {}) {
                                 y1="144"
                                 x2="390"
                                 y2="144"
-                                stroke="var(--neutral-base-200)"
+                                stroke="var(--ds-neutral-base-200)"
                                 strokeWidth="1"
                                 strokeDasharray="2 4"
                               />
@@ -1381,7 +1381,7 @@ export function ActionToolbar({bulkActions}: ActionToolbarProps = {}) {
                                 y1="184"
                                 x2="390"
                                 y2="184"
-                                stroke="var(--neutral-base-200)"
+                                stroke="var(--ds-neutral-base-200)"
                                 strokeWidth="1"
                                 strokeDasharray="2 4"
                               />
@@ -1390,7 +1390,7 @@ export function ActionToolbar({bulkActions}: ActionToolbarProps = {}) {
                               <path
                                 d="M60 60 L117 130 L174 85 L231 150 L288 125 L345 55"
                                 fill="none"
-                                stroke="var(--neutral-base-300)"
+                                stroke="var(--ds-neutral-base-300)"
                                 strokeWidth="2"
                                 strokeLinecap="round"
                                 strokeLinejoin="round"
@@ -1697,7 +1697,7 @@ export function ActionToolbar({bulkActions}: ActionToolbarProps = {}) {
                               style={{
                                 color:
                                   suggestion.type === 'action'
-                                    ? 'var(--purple-magic-600)'
+                                    ? 'var(--ds-purple-magic-600)'
                                     : 'var(--ds-icon-secondary)',
                               }}
                             />
@@ -1725,7 +1725,7 @@ export function ActionToolbar({bulkActions}: ActionToolbarProps = {}) {
                           color:
                             suggestion.type === 'transaction' &&
                             suggestion.description?.startsWith('+')
-                              ? 'var(--color-success)'
+                              ? 'var(--ds-green-magic-600)'
                               : 'var(--ds-text-tertiary)',
                         }}
                       >

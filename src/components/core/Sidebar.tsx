@@ -294,7 +294,7 @@ export function Sidebar() {
                   <button
                     className={`ds-sidebar-btn ${isActive('/components/list') ? 'active' : ''}`}
                     style={{
-                      fontFamily: 'var(--font-sans)',
+                      fontFamily: 'var(--ds-font-family-text)',
                       fontSize: '13px',
                       lineHeight: '20px',
                       padding: '4px 8px',
@@ -310,7 +310,7 @@ export function Sidebar() {
                     <Link key={component.id} to={`/components/${component.id}`}>
                       <button
                         className={`ds-sidebar-btn ${isComponentActive ? 'active' : ''}`}
-                        style={{fontFamily: 'var(--font-sans)', padding: '4px 8px'}}
+                        style={{fontFamily: 'var(--ds-font-family-text)', padding: '4px 8px'}}
                       >
                         <span className="ds-sidebar-btn-label">
                           {component.name}
@@ -345,7 +345,7 @@ export function Sidebar() {
               <Icon
                 icon={faChevronDown}
                 size="small"
-                style={{color: 'var(--neutral-base-500)'}}
+                style={{color: 'var(--ds-neutral-base-500)'}}
               />
             </button>
           </DropdownMenuTrigger>
@@ -413,7 +413,7 @@ export function Sidebar() {
                       style={{
                         width: '12px',
                         height: '12px',
-                        backgroundColor: 'var(--neutral-base-0)',
+                        backgroundColor: 'var(--ds-neutral-base-000)',
                         borderRadius: '2px',
                       }}
                     />
@@ -421,11 +421,11 @@ export function Sidebar() {
                     <Icon
                       icon={faCircle}
                       size="small"
-                      style={{color: 'var(--neutral-base-0)'}}
+                      style={{color: 'var(--ds-neutral-base-000)'}}
                     />
                   )}
                 </div>
-                <span style={{fontFamily: 'var(--font-sans)'}}>{account.name}</span>
+                <span style={{fontFamily: 'var(--ds-font-family-text)'}}>{account.name}</span>
               </DropdownMenuItem>
             ))}
 
@@ -555,7 +555,7 @@ export function Sidebar() {
                     <Link key={child.path} to={child.path}>
                       <button
                         className={`ds-sidebar-btn ds-sidebar-btn-l2 ${childActive ? 'active' : ''}`}
-                        style={{fontFamily: 'var(--font-sans)', padding: '4px 8px'}}
+                        style={{fontFamily: 'var(--ds-font-family-text)', padding: '4px 8px'}}
                       >
                         <span className="ds-sidebar-l2-indicator" />
                         <span className="ds-sidebar-btn-label">{child.label}</span>
@@ -620,7 +620,7 @@ export function Sidebar() {
                     <Link key={child.path} to={child.path}>
                       <button
                         className={`ds-sidebar-btn ds-sidebar-btn-l2 ${childActive ? 'active' : ''}`}
-                        style={{fontFamily: 'var(--font-sans)', padding: '4px 8px'}}
+                        style={{fontFamily: 'var(--ds-font-family-text)', padding: '4px 8px'}}
                       >
                         <span className="ds-sidebar-l2-indicator" />
                         <span className="ds-sidebar-btn-label">{child.label}</span>
@@ -681,7 +681,7 @@ export function Sidebar() {
                     <Link key={child.path} to={child.path}>
                       <button
                         className={`ds-sidebar-btn ds-sidebar-btn-l2 ${childActive ? 'active' : ''}`}
-                        style={{fontFamily: 'var(--font-sans)', padding: '4px 8px'}}
+                        style={{fontFamily: 'var(--ds-font-family-text)', padding: '4px 8px'}}
                       >
                         <span className="ds-sidebar-l2-indicator" />
                         <span className="ds-sidebar-btn-label">{child.label}</span>
@@ -744,7 +744,7 @@ export function Sidebar() {
                     <Link key={child.path} to={child.path}>
                       <button
                         className={`ds-sidebar-btn ds-sidebar-btn-l2 ${childActive ? 'active' : ''}`}
-                        style={{fontFamily: 'var(--font-sans)', padding: '4px 8px'}}
+                        style={{fontFamily: 'var(--ds-font-family-text)', padding: '4px 8px'}}
                       >
                         <span className="ds-sidebar-l2-indicator" />
                         <span className="ds-sidebar-btn-label">{child.label}</span>
@@ -807,7 +807,7 @@ export function Sidebar() {
                     <Link key={child.path} to={child.path}>
                       <button
                         className={`ds-sidebar-btn ds-sidebar-btn-l2 ${childActive ? 'active' : ''}`}
-                        style={{fontFamily: 'var(--font-sans)', padding: '4px 8px'}}
+                        style={{fontFamily: 'var(--ds-font-family-text)', padding: '4px 8px'}}
                       >
                         <span className="ds-sidebar-l2-indicator" />
                         <span className="ds-sidebar-btn-label">{child.label}</span>
