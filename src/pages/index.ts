@@ -5,6 +5,7 @@ export { DesignSystemOverview } from './DesignSystemOverview';
 export { TypographyGallery } from './TypographyGallery';
 export { ColorsGallery } from './ColorsGallery';
 export { BorderRadiusGallery } from './BorderRadiusGallery';
+export { IconsGallery } from './IconsGallery';
 export { Tasks } from './Tasks';
 export { Transactions } from './Transactions';
 export { Cards } from './Cards';
@@ -14,4 +15,8 @@ export { BillPay } from './BillPay';
 export { Command } from './Command';
 export { AccountDetail } from './AccountDetail';
 export { default as Insights } from './Insights';
+export { PlaceholderPage } from './PlaceholderPage';
+export { Payments } from './Payments';
+export { TaxesFiling } from './TaxesFiling';
+export { Invoicing } from './Invoicing';
 

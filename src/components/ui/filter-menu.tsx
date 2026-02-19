@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils"
 import {
   faCalendar,
   faCreditCard,
+  faBarsFilter,
   faMagnifyingGlass,
   faGreaterThanEqual,
   faDollarSign,
@@ -56,21 +57,8 @@ function ChevronDownIcon({ className }: { className?: string }) {
 //   return <Icon icon={faCircleCheck} size="small" className={className} />
 // }
 
-function FilterBarsIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      style={{ width: '11px', height: '11px' }}
-      viewBox="0 0 512 512"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="42"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M32 144h448M96 256h320M192 368h128" />
-    </svg>
-  )
+function FilterBarsIcon() {
+  return <Icon icon={faBarsFilter} size="small" style={{ color: 'inherit' }} />
 }
 
 // ============================================================================
@@ -1277,7 +1265,7 @@ export function FilterMenuTrigger({
 }: FilterMenuTriggerProps) {
   return (
     <Chip
-      leadingIcon={<FilterBarsIcon className="text-[color:var(--ds-text-secondary)]" />}
+      leadingIcon={<FilterBarsIcon />}
       label={activeFilterCount ? `Filters (${activeFilterCount})` : "Filters"}
       trailingAction="dropdown"
       isOpen={isOpen}
@@ -1300,6 +1288,10 @@ export interface FilterMenuButtonProps {
   viewName?: string
   /** Additional className */
   className?: string
+  /** Controlled open state (when set, parent controls open/close) */
+  open?: boolean
+  /** Callback when open state should change (use with open for controlled mode) */
+  onOpenChange?: (open: boolean) => void
 }
 
 export function FilterMenuButton({
@@ -1307,8 +1299,13 @@ export function FilterMenuButton({
   onValuesChange,
   viewName = "Monthly In",
   className,
+  open: controlledOpen,
+  onOpenChange,
 }: FilterMenuButtonProps) {
-  const [isOpen, setIsOpen] = useState(false)
+  const [internalOpen, setInternalOpen] = useState(false)
+  const isControlled = controlledOpen !== undefined && onOpenChange !== undefined
+  const isOpen = isControlled ? controlledOpen : internalOpen
+  const setIsOpen = isControlled ? onOpenChange : setInternalOpen
   const [internalValues, setInternalValues] = useState<FilterValues>(values)
   const anchorRef = useRef<HTMLDivElement>(null)
 

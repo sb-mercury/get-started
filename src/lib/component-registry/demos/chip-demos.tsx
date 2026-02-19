@@ -1,62 +1,24 @@
 import { useState } from 'react';
 import { Chip } from '@/components/ui/chip';
 import { DateFilter, type DatePreset, type DateRange } from '@/components/ui/date-filter-dropdown';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBookmark } from '@/icons';
+import { Icon } from '@/components/ui/icon';
+import { faBookmark, faBarsFilter, faTag, faCircle } from '@/icons';
 
-// Icon helpers
-function FilterIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      style={{ width: '11px', height: '11px' }}
-      viewBox="0 0 512 512"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="42"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M32 144h448M96 256h320M192 368h128" />
-    </svg>
-  );
+// Icon helpers (use Icon component per icons.mdc)
+function FilterIcon() {
+  return <Icon icon={faBarsFilter} size="small" style={{ color: 'inherit' }} />;
 }
 
-function BookmarkIcon({ className }: { className?: string }) {
-  return <FontAwesomeIcon icon={faBookmark} style={{ width: '13px', height: '13px' }} className={className} />;
+function BookmarkIcon() {
+  return <Icon icon={faBookmark} size="small" style={{ color: 'inherit' }} />;
 }
 
-function TagIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      style={{ width: '11px', height: '11px' }}
-      viewBox="0 0 448 512"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="35"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M21 229L229 21c9.4-9.4 24.6-9.4 33.9 0l165 165c9.4 9.4 9.4 24.6 0 33.9L241 433c-9.4 9.4-24.6 9.4-33.9 0L21 263c-9.4-9.4-9.4-24.6 0-33.9z" />
-      <circle cx="125" cy="117" r="20" fill="none" stroke="currentColor" strokeWidth="35" />
-    </svg>
-  );
+function TagIcon() {
+  return <Icon icon={faTag} size="small" style={{ color: 'inherit' }} />;
 }
 
-function CircleIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      style={{ width: '16px', height: '16px' }}
-      viewBox="0 0 512 512"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="32"
-      className={className}
-    >
-      <circle cx="256" cy="256" r="224" />
-    </svg>
-  );
+function CircleIcon() {
+  return <Icon icon={faCircle} size="small" style={{ color: 'inherit' }} />;
 }
 
 // Default variant demo
@@ -91,20 +53,12 @@ export function ChipDefaultDemo() {
         <div className="flex flex-wrap gap-2">
           <Chip 
             label="Filters" 
-            leadingIcon={
-              <span style={{ color: "var(--ds-icon-secondary)" }}>
-                <FilterIcon />
-              </span>
-            }
+            leadingIcon={<FilterIcon />}
             trailingAction="dropdown" 
           />
           <Chip 
             label="Data Views" 
-            leadingIcon={
-              <span style={{ color: "var(--ds-icon-secondary)" }}>
-                <BookmarkIcon />
-              </span>
-            }
+            leadingIcon={<BookmarkIcon />}
             trailingAction="dropdown" 
           />
         </div>
@@ -133,11 +87,7 @@ export function ChipDefaultDemo() {
           <Chip label="Label" trailingAction="none" />
           <Chip 
             label="With Icon" 
-            leadingIcon={
-              <span style={{ color: "var(--ds-icon-secondary)" }}>
-                <TagIcon />
-              </span>
-            }
+            leadingIcon={<TagIcon />}
             trailingAction="none" 
           />
         </div>
@@ -169,11 +119,7 @@ export function ChipSelectedDemo() {
           <Chip 
             variant="selected" 
             label="label" 
-            leadingIcon={
-              <span style={{ color: "var(--ds-icon-default)" }}>
-                <CircleIcon />
-              </span>
-            }
+            leadingIcon={<CircleIcon />}
             trailingAction="none" 
           />
         </div>
@@ -316,11 +262,7 @@ export function ChipAllStatesDemo() {
             <Chip label="Default" trailingAction="dropdown" />
             <Chip
               label="With Icon"
-              leadingIcon={
-                <span style={{ color: "var(--ds-icon-secondary)" }}>
-                  <FilterIcon />
-                </span>
-              }
+              leadingIcon={<FilterIcon />}
               trailingAction="dropdown"
             />
             <Chip label="No Arrow" trailingAction="none" />
@@ -352,11 +294,7 @@ export function ChipAllStatesDemo() {
             <Chip 
               variant="selected" 
               label="label" 
-              leadingIcon={
-                <span style={{ color: "var(--ds-icon-default)" }}>
-                  <CircleIcon />
-                </span>
-              }
+              leadingIcon={<CircleIcon />}
               trailingAction="none" 
             />
           </div>

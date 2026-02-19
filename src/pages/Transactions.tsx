@@ -1,13 +1,21 @@
-import { useState, useMemo, useCallback, useRef } from 'react';
+import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTransactions } from '@/hooks';
 import { DSTable, type DSTableColumn, type DSTableDetailPanelRenderContext, type SortDirection } from '@/components/ui/ds-table';
-import { DSTableToolbar, type DatePreset, type DateRange, type DisplaySettings, defaultDisplaySettings, type GroupByOption, type SortValue, type FilterValues, type AmountFilterValues } from '@/components/ui/ds-table-toolbar';
+import { DSTableToolbar, type DatePreset, type DateRange, type DisplaySettings, defaultDisplaySettings, type GroupByOption, type SortValue, type FilterValues, type AmountFilterValues, type DataView } from '@/components/ui/ds-table-toolbar';
+import { SaveViewDialog } from '@/components/ui/save-view-dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from '@/components/ui/dialog';
+import { DSButton } from '@/components/ui/ds-button';
 import { DSCombobox } from '@/components/ui/ds-combobox';
 import { MonthlySummary } from '@/components/ui/monthly-summary';
 import { GroupedTable, groupTransactions, type GroupedData } from '@/components/ui/grouped-table';
 import { DSTableDetailPanel, type DetailPanelField } from '@/components/ui/ds-table-detail-panel';
-import { ActionToolbar } from '@/components/core/ActionToolbar';
 import { useToast } from '@/components/ui/toast';
 import { cn } from '@/lib/utils';
 import type { Transaction } from '@/types';
@@ -24,6 +32,69 @@ import {
   categoryOptions,
   quickFilters,
 } from '@/features/transactions';
+
+const DATA_VIEWS_STORAGE_KEY = 'mercury-transaction-data-views';
+
+const DATE_PRESET_LABELS: Record<string, string> = {
+  last_30_days: 'Last 30 days',
+  this_month: 'This month',
+  last_month: 'Last month',
+  this_quarter: 'This quarter',
+  last_quarter: 'Last quarter',
+  this_year: 'This year',
+  last_year: 'Last year',
+  all_time: 'All time',
+  custom: 'Custom',
+};
+
+function getAppliedFilterLabels(
+  filterValues: FilterValues,
+  datePreset: DatePreset,
+  dateRange: DateRange,
+  keywordSearch: string,
+  selectedKeywords: string[],
+  amountFilterValues: AmountFilterValues
+): string[] {
+  const labels: string[] = [];
+  if (datePreset && datePreset !== 'all_time') {
+    labels.push(DATE_PRESET_LABELS[datePreset] ?? datePreset);
+  }
+  if (amountFilterValues?.direction && amountFilterValues.direction !== 'any') {
+    labels.push(amountFilterValues.direction === 'in' ? 'Money In' : 'Money Out');
+  }
+  if (filterValues.keywords?.length) {
+    filterValues.keywords.forEach((k) => labels.push(k));
+  }
+  if (keywordSearch) labels.push(keywordSearch);
+  selectedKeywords.forEach((k) => labels.push(k));
+  if (filterValues.amountDirection && filterValues.amountDirection !== 'any') {
+    labels.push(filterValues.amountDirection === 'in' ? 'Money In' : 'Money Out');
+  }
+  if (filterValues.statuses?.length) {
+    filterValues.statuses.forEach((s) => labels.push(s));
+  }
+  if (filterValues.methods?.length) {
+    filterValues.methods.forEach((m) => labels.push(m));
+  }
+  if (filterValues.categoryFilterMode && filterValues.categoryFilterMode !== 'all') {
+    labels.push(filterValues.categoryFilterMode === 'categorized' ? 'Categorized' : 'Uncategorized');
+  }
+  if (filterValues.categories?.length) {
+    filterValues.categories.forEach((c) => labels.push(c));
+  }
+  return labels;
+}
+
+function loadDataViewsFromStorage(): DataView[] {
+  try {
+    const raw = localStorage.getItem(DATA_VIEWS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
 export function Transactions() {
   const [searchParams] = useSearchParams();
@@ -61,6 +132,25 @@ export function Transactions() {
   
   // Filter menu values state
   const [filterValues, setFilterValues] = useState<FilterValues>({});
+  
+  // Filter menu open state (controlled so "+ Create view" in Data Views can open it)
+  const [filterMenuOpen, setFilterMenuOpen] = useState(false);
+  
+  // Data views (saved filter presets)
+  const [dataViews, setDataViews] = useState<DataView[]>(loadDataViewsFromStorage);
+  const [activeViewId, setActiveViewId] = useState<string | null>(null);
+  const [saveViewDialogOpen, setSaveViewDialogOpen] = useState(false);
+  const [renameViewId, setRenameViewId] = useState<string | null>(null);
+  const [renameViewName, setRenameViewName] = useState('');
+  
+  // Persist data views to localStorage when they change
+  useEffect(() => {
+    try {
+      localStorage.setItem(DATA_VIEWS_STORAGE_KEY, JSON.stringify(dataViews));
+    } catch {
+      // ignore
+    }
+  }, [dataViews]);
   
   // Monthly summary expanded state
   const [summaryExpanded, setSummaryExpanded] = useState(false);
@@ -103,6 +193,102 @@ export function Transactions() {
       });
     }
   };
+
+  // Wrapped filter setters that clear active data view when user changes filters
+  const handleFilterValuesChange = useCallback((values: FilterValues) => {
+    setActiveViewId(null);
+    setFilterValues(values);
+  }, []);
+  const handleDatePresetChange = useCallback((preset: DatePreset) => {
+    setActiveViewId(null);
+    setDatePreset(preset);
+  }, []);
+  const handleDateRangeChange = useCallback((range: DateRange) => {
+    setActiveViewId(null);
+    setDateRange(range);
+  }, []);
+  const handleKeywordSearchChange = useCallback((query: string) => {
+    setActiveViewId(null);
+    setKeywordSearch(query);
+  }, []);
+  const handleKeywordSelectionChange = useCallback((keywords: string[]) => {
+    setActiveViewId(null);
+    setSelectedKeywords(keywords);
+  }, []);
+  const handleAmountFilterChange = useCallback((values: AmountFilterValues) => {
+    setActiveViewId(null);
+    setAmountFilterValues(values);
+  }, []);
+
+  const handleSelectView = useCallback((id: string) => {
+    const view = dataViews.find((v) => v.id === id);
+    if (!view) return;
+    setFilterValues(view.filters ?? {});
+    if (view.datePreset !== undefined) setDatePreset(view.datePreset);
+    if (view.dateRange !== undefined) setDateRange(view.dateRange);
+    if (view.keywordSearch !== undefined) setKeywordSearch(view.keywordSearch);
+    if (view.selectedKeywords !== undefined) setSelectedKeywords(view.selectedKeywords);
+    if (view.amountFilterValues !== undefined) setAmountFilterValues(view.amountFilterValues);
+    setActiveViewId(id);
+  }, [dataViews]);
+
+  const handleRequestOpenFilters = useCallback(() => {
+    setFilterMenuOpen(true);
+  }, []);
+
+  const handleCreateView = useCallback(() => {
+    setSaveViewDialogOpen(true);
+  }, []);
+
+  const handleSaveView = useCallback((name: string) => {
+    const view: DataView = {
+      id: crypto.randomUUID(),
+      name,
+      filters: filterValues,
+      datePreset: datePreset,
+      dateRange: dateRange,
+      keywordSearch: keywordSearch,
+      selectedKeywords: selectedKeywords,
+      amountFilterValues: amountFilterValues,
+    };
+    setDataViews((prev) => [...prev, view]);
+    setActiveViewId(view.id);
+    setSaveViewDialogOpen(false);
+  }, [filterValues, datePreset, dateRange, keywordSearch, selectedKeywords, amountFilterValues]);
+
+  const handleRenameRequest = useCallback((id: string) => {
+    const view = dataViews.find((v) => v.id === id);
+    if (view) {
+      setRenameViewId(id);
+      setRenameViewName(view.name);
+    }
+  }, [dataViews]);
+
+  const handleRenameView = useCallback((id: string, newName: string) => {
+    setDataViews((prev) =>
+      prev.map((v) => (v.id === id ? { ...v, name: newName.trim() } : v))
+    );
+    setRenameViewId(null);
+    setRenameViewName('');
+  }, []);
+
+  const handleDeleteView = useCallback((id: string) => {
+    setDataViews((prev) => prev.filter((v) => v.id !== id));
+    if (activeViewId === id) setActiveViewId(null);
+  }, [activeViewId]);
+
+  const appliedFilterLabels = useMemo(
+    () =>
+      getAppliedFilterLabels(
+        filterValues,
+        datePreset,
+        dateRange,
+        keywordSearch,
+        selectedKeywords,
+        amountFilterValues ?? {}
+      ),
+    [filterValues, datePreset, dateRange, keywordSearch, selectedKeywords, amountFilterValues]
+  );
 
   // Define columns for the transactions table matching Figma
   const transactionColumns: DSTableColumn<Transaction>[] = [
@@ -545,6 +731,53 @@ export function Transactions() {
 
   return (
     <div className="relative h-full overflow-x-hidden">
+      <SaveViewDialog
+        open={saveViewDialogOpen}
+        onOpenChange={setSaveViewDialogOpen}
+        appliedFilters={appliedFilterLabels}
+        onSave={handleSaveView}
+      />
+      <Dialog open={!!renameViewId} onOpenChange={(open) => { if (!open) { setRenameViewId(null); setRenameViewName(''); } }}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Rename view</DialogTitle>
+          </DialogHeader>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="rename-view-name" className="text-label" style={{ color: 'var(--ds-text-secondary)' }}>
+              Name
+            </label>
+            <input
+              id="rename-view-name"
+              type="text"
+              value={renameViewName}
+              onChange={(e) => setRenameViewName(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && renameViewId) handleRenameView(renameViewId, renameViewName);
+              }}
+              className="ds-input"
+              aria-label="View name"
+            />
+          </div>
+          <DialogFooter>
+            <DSButton variant="secondary" size="small" onClick={() => { setRenameViewId(null); setRenameViewName(''); }}>
+              Cancel
+            </DSButton>
+            <DSButton
+              variant="primary"
+              size="small"
+              disabled={!renameViewName.trim()}
+              onClick={() => {
+                if (renameViewId) {
+                  handleRenameView(renameViewId, renameViewName);
+                  setRenameViewId(null);
+                }
+              }}
+            >
+              Save
+            </DSButton>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
       {/* Main Content */}
       <div className="h-full flex flex-col">
         <div className="px-4 mb-3">
@@ -556,20 +789,29 @@ export function Transactions() {
           <DSTableToolbar
             className="h-auto py-3"
             viewMenuLabel="Data Views"
+            dataViews={dataViews}
+            activeViewId={activeViewId}
+            onSelectView={handleSelectView}
+            onRequestOpenFilters={handleRequestOpenFilters}
+            onCreateView={handleCreateView}
+            onRenameRequest={handleRenameRequest}
+            onDeleteView={handleDeleteView}
+            filterMenuOpen={filterMenuOpen}
+            onFilterMenuOpenChange={setFilterMenuOpen}
             quickFilters={quickFilters}
             filterValues={filterValues}
-            onFilterValuesChange={setFilterValues}
+            onFilterValuesChange={handleFilterValuesChange}
             filterViewName="All Transactions"
             dateFilterPreset={datePreset}
             dateFilterRange={dateRange}
-            onDatePresetChange={setDatePreset}
-            onDateRangeChange={setDateRange}
+            onDatePresetChange={handleDatePresetChange}
+            onDateRangeChange={handleDateRangeChange}
             keywordSearchQuery={keywordSearch}
             keywordSelectedKeywords={selectedKeywords}
-            onKeywordSearchChange={setKeywordSearch}
-            onKeywordSelectionChange={setSelectedKeywords}
+            onKeywordSearchChange={handleKeywordSearchChange}
+            onKeywordSelectionChange={handleKeywordSelectionChange}
             amountFilterValues={amountFilterValues}
-            onAmountFilterChange={setAmountFilterValues}
+            onAmountFilterChange={handleAmountFilterChange}
             showGroupButton={true}
             groupByValue={displaySettings.groupBy}
             onGroupByChange={(value: GroupByOption) => setDisplaySettings({ ...displaySettings, groupBy: value })}
@@ -700,9 +942,6 @@ export function Transactions() {
           </div>
         )}
       </div>
-      
-      {/* Action Toolbar with bulk actions passed as direct props */}
-      <ActionToolbar bulkActions={bulkActionsProps} />
     </div>
   );
 }

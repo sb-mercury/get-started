@@ -13,6 +13,8 @@ import {
   DSButtonSmallDemo,
 } from './demos/button-demos';
 
+import { DSSplitButtonDemo } from './demos/split-button-demos';
+
 import {
   DSTableToolbarTransactionsDemo,
   GroupByButtonDefaultDemo,
@@ -336,6 +338,16 @@ export const componentRegistry: ComponentInfo[] = [
       { name: 'Large Variants', description: 'Large size buttons (height 40px) - Primary, Secondary, Tertiary, Destructive, and Floating variants with icon configurations and states', props: { variant: 'large' } },
     ],
     component: DSButtonSmallDemo,
+  },
+  {
+    name: 'DSSplitButton',
+    category: 'ui',
+    description: 'Split button combining a primary action with a dropdown trigger for secondary actions. Supports an optional leading icon.',
+    usedIn: [],
+    variants: [
+      { name: 'Default', description: 'Split button with text-only and icon variants', props: {} },
+    ],
+    component: DSSplitButtonDemo,
   },
   {
     name: 'MonthlySummary',

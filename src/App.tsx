@@ -1,8 +1,10 @@
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import { Layout, PageContainer } from '@/components/core';
-import { Dashboard, ComponentGallery, ComponentDetail, DesignSystemOverview, TypographyGallery, ColorsGallery, BorderRadiusGallery, Tasks, Transactions, Cards, Recipients, VisualTestPage, BillPay, Command, AccountDetail, Insights } from '@/pages';
+import { Dashboard, ComponentGallery, ComponentDetail, DesignSystemOverview, TypographyGallery, ColorsGallery, BorderRadiusGallery, IconsGallery, Tasks, Transactions, Cards, Recipients, VisualTestPage, BillPay, Command, AccountDetail, Insights, PlaceholderPage, Payments, TaxesFiling, Invoicing } from '@/pages';
 import { ToastProvider } from '@/components/ui/toast';
 import { DataProvider } from '@/context/DataContext';
+import { UIProvider } from '@/context/UIContext';
+import { Agentation } from 'agentation';
 
 // Layout wrapper for main app routes
 function AppLayout() {
@@ -14,10 +16,14 @@ function AppLayout() {
 }
 
 function App() {
+  const showAgentation =
+    import.meta.env.DEV && !window.location.pathname.startsWith('/test-components');
+
   return (
     <DataProvider>
-      <ToastProvider>
-        <BrowserRouter>
+      <UIProvider>
+        <ToastProvider>
+          <BrowserRouter>
         <Routes>
         {/* Visual test routes - rendered without Layout for isolated Playwright testing */}
         <Route path="/test-components" element={<VisualTestPage />} />
@@ -84,6 +90,14 @@ function App() {
               </PageContainer>
             } 
           />
+          <Route 
+            path="/icons" 
+            element={
+              <PageContainer fullWidth={false} className="py-8">
+                <IconsGallery />
+              </PageContainer>
+            } 
+          />
           <Route
             path="/tasks"
             element={
@@ -103,7 +117,7 @@ function App() {
           <Route
             path="/transactions/insights"
             element={
-              <div className="py-6">
+              <div className="pb-6">
                 <Insights />
               </div>
             }
@@ -117,6 +131,14 @@ function App() {
             }
           />
           <Route
+            path="/capital"
+            element={
+              <PageContainer fullWidth={false} className="py-8">
+                <PlaceholderPage title="Capital" />
+              </PageContainer>
+            }
+          />
+          <Route
             path="/accounts/:accountId"
             element={
               <PageContainer fullWidth={false} className="py-8">
@@ -125,10 +147,42 @@ function App() {
             }
           />
           <Route
-            path="/payments/recipients"
+            path="/payments"
             element={
               <PageContainer fullWidth={false} className="py-8">
+                <Payments />
+              </PageContainer>
+            }
+          />
+          <Route
+            path="/payments/recipients"
+            element={
+              <div className="py-6">
                 <Recipients />
+              </div>
+            }
+          />
+          <Route
+            path="/payments/taxes"
+            element={
+              <PageContainer fullWidth={true} className="py-8">
+                <TaxesFiling />
+              </PageContainer>
+            }
+          />
+          <Route
+            path="/payments/wire-drawdowns"
+            element={
+              <PageContainer fullWidth={false} className="py-8">
+                <PlaceholderPage title="Wire Drawdowns" />
+              </PageContainer>
+            }
+          />
+          <Route
+            path="/payments/ach-authorizations"
+            element={
+              <PageContainer fullWidth={false} className="py-8">
+                <PlaceholderPage title="ACH Authorizations" />
               </PageContainer>
             }
           />
@@ -141,14 +195,72 @@ function App() {
             }
           />
           <Route
+            path="/workflows/invoicing"
+            element={
+              <div className="py-6">
+                <Invoicing />
+              </div>
+            }
+          />
+          <Route
+            path="/workflows/invoicing/recurring"
+            element={
+              <PageContainer fullWidth={false} className="py-8">
+                <PlaceholderPage title="Recurring" />
+              </PageContainer>
+            }
+          />
+          <Route
+            path="/workflows/invoicing/catalog"
+            element={
+              <PageContainer fullWidth={false} className="py-8">
+                <PlaceholderPage title="Catalog" />
+              </PageContainer>
+            }
+          />
+          <Route
+            path="/workflows/invoicing/customers"
+            element={
+              <PageContainer fullWidth={false} className="py-8">
+                <PlaceholderPage title="Customers" />
+              </PageContainer>
+            }
+          />
+          <Route
+            path="/workflows/reimbursements"
+            element={
+              <PageContainer fullWidth={false} className="py-8">
+                <PlaceholderPage title="Reimbursements" />
+              </PageContainer>
+            }
+          />
+          <Route
+            path="/workflows/books"
+            element={
+              <PageContainer fullWidth={false} className="py-8">
+                <PlaceholderPage title="Books" />
+              </PageContainer>
+            }
+          />
+          <Route
+            path="/workflows/accounting"
+            element={
+              <PageContainer fullWidth={false} className="py-8">
+                <PlaceholderPage title="Accounting" />
+              </PageContainer>
+            }
+          />
+          <Route
             path="/command"
             element={<Command />}
           />
             <Route path="*" element={<Navigate to="/home" replace />} />
           </Route>
         </Routes>
-        </BrowserRouter>
-      </ToastProvider>
+          </BrowserRouter>
+          {showAgentation && <Agentation />}
+        </ToastProvider>
+      </UIProvider>
     </DataProvider>
   );
 }

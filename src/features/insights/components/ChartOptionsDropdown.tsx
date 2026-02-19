@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useAppStore } from '../store';
 import { Icon } from '@/components/ui/icon';
-import { faChartColumn, faChevronDown, faChartLine } from '@fortawesome/free-solid-svg-icons';
+import { faChartColumn, faChevronDown, faChartLine } from '@/icons';
 
 interface ToggleSwitchProps {
   checked: boolean;

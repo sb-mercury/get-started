@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 import { DSButton } from "@/components/ui/ds-button"
 import { DSCombobox, type ComboboxOption } from "@/components/ui/ds-combobox"
 import { Icon } from "@/components/ui/icon"
-import { faEllipsisVertical, faXmark } from "@fortawesome/free-solid-svg-icons"
+import { faEllipsisVertical, faXmark } from "@/icons"
 import {
   DropdownMenu,
   DropdownMenuContent,

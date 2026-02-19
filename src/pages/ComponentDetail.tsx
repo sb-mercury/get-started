@@ -25,7 +25,7 @@ export function ComponentDetail() {
   
   if (!componentId) {
     return (
-      <div className="space-y-8">
+      <div className="ds-page-stack">
         <div>
           <h1 className="text-title-main">Component Not Found</h1>
           <p className="text-body text-muted-foreground mt-2">No component ID provided.</p>
@@ -41,7 +41,7 @@ export function ComponentDetail() {
 
   if (!component) {
     return (
-      <div className="space-y-8">
+      <div className="ds-page-stack">
         <div>
           <h1 className="text-title-main">Component Not Found</h1>
           <p className="text-body text-muted-foreground mt-2">
@@ -82,7 +82,7 @@ export function ComponentDetail() {
           </div>
         </CardHeader>
 
-        <CardContent className="p-6 space-y-8">
+        <CardContent className="p-6 ds-page-stack">
           {info.variants.map((variant, idx) => {
             // For components with stateful demos, use the variant-specific demo component
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -145,7 +145,7 @@ export function ComponentDetail() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="ds-page-stack">
       {/* Page Header */}
       <div className="border-b border-border pb-6">
         <div className="flex items-center justify-between mb-4">

@@ -1,10 +1,11 @@
 import { useParams, Link } from 'react-router-dom';
 import { useMemo, useState } from 'react';
-import { DSButton } from '@/components/ui/ds-button';
 import { DSTable, type DSTableColumn } from '@/components/ui/ds-table';
 import { DSAvatar } from '@/components/ui/ds-avatar';
+import { DSSplitButton } from '@/components/ui/ds-split-button';
+import { DropdownMenuItem } from '@/components/ui/dropdown-menu';
 import { Icon } from '@/components/ui/icon';
-import { faCircleInfo, faChevronDown, faPlus, faCopy, faEye, faEyeSlash, faChevronRight, faArrowLeft, faArrowRight, faCreditCard } from '@/icons';
+import { faCircleQuestion, faPlus, faCopy, faEye, faEyeSlash, faChevronRight, faChevronDownRegular, faArrowLeft, faArrowRight, faCreditCard } from '@/icons';
 import { useDataSettings, formatBalanceParts } from '@/context/DataContext';
 import { useTransactions } from '@/hooks';
 import type { Transaction } from '@/types';
@@ -41,8 +42,8 @@ const ACCOUNT_METADATA: Record<string, {
     bankAddress: ['4501 23rd Avenue S', 'Fargo, ND 58104'],
   },
   'savings-7658': {
-    routingNumber: '132456789',
-    accountNumber: '7658',
+    routingNumber: '091311229',
+    accountNumber: '0555',
     bankName: 'Choice Financial Group',
     bankAddress: ['4501 23rd Avenue S', 'Fargo, ND 58104'],
   },
@@ -87,7 +88,7 @@ function CopyButton({ value }: { value: string }) {
       <Icon 
         icon={faCopy} 
         size="small" 
-        style={{ color: copied ? 'var(--color-success)' : 'var(--ds-icon-secondary)' }}
+        style={{ color: copied ? 'var(--color-success)' : 'var(--ds-icon-primary)' }}
       />
     </button>
   );
@@ -117,6 +118,10 @@ export function AccountDetail() {
 
   // Format balance
   const balanceParts = account ? formatBalanceParts(account.balance) : { dollars: '0', cents: '00' };
+  const pendingOutAmount = account?.type === 'savings' ? 15 : 0;
+  const currentAmount = account ? account.balance + pendingOutAmount : 0;
+  const currentBalanceParts = formatBalanceParts(currentAmount);
+  const apyLabel = account?.type === 'savings' ? '0.001%' : '—';
 
   // Transform transactions for table
   const tableData: TransactionRow[] = useMemo(() => {
@@ -269,27 +274,27 @@ export function AccountDetail() {
       <div className="flex gap-4" style={{ marginBottom: 32 }}>
         {/* Balance Card */}
         <div
-          className="flex flex-col rounded-lg flex-1"
+          className="account-detail-balance-card flex flex-col rounded-lg flex-1 self-start"
           style={{
             border: '1px solid var(--color-border-default)',
             backgroundColor: 'var(--ds-bg-default)',
           }}
         >
           {/* Top Section */}
-          <div className="flex items-start justify-between" style={{ padding: 24, paddingBottom: 16 }}>
+          <div className="flex items-start justify-between" style={{ padding: '24px' }}>
             <div className="flex flex-col gap-2">
               {/* Available Label */}
               <div className="flex items-center gap-1">
-                <span className="text-body" style={{ color: 'var(--ds-text-secondary)' }}>
+                <span className="text-label" style={{ color: 'var(--ds-text-secondary)' }}>
                   Available
                 </span>
-                <Icon icon={faCircleInfo} size="small" style={{ color: 'var(--ds-icon-tertiary)' }} />
+                <Icon icon={faCircleQuestion} size="small" style={{ color: 'var(--ds-icon-tertiary)' }} />
               </div>
 
               {/* Balance Amount */}
-              <div className="flex items-baseline">
+              <div className="account-detail-amount flex items-baseline">
                 <span
-                  className="font-display"
+                  className="font-display account-detail-amount-dollars"
                   style={{
                     fontSize: 38,
                     fontWeight: 380,
@@ -300,11 +305,11 @@ export function AccountDetail() {
                   ${balanceParts.dollars}
                 </span>
                 <span
-                  className="font-display"
+                  className="font-display account-detail-amount-cents"
                   style={{
                     fontSize: 24,
                     fontWeight: 380,
-                    color: 'var(--ds-text-tertiary)',
+                    color: 'var(--ds-text-title)',
                   }}
                 >
                   .{balanceParts.cents}
@@ -312,19 +317,36 @@ export function AccountDetail() {
               </div>
             </div>
 
-            {/* Action Buttons */}
-            <div className="flex items-center gap-2">
-              <DSButton variant="secondary" size="small" leadingIcon={<Icon icon={faPlus} size="small" />}>
-                Deposit
-              </DSButton>
-              <DSButton variant="secondary" size="small" trailingIcon={<Icon icon={faChevronDown} size="small" />}>
+            {/* Action Controls */}
+            <div className="account-detail-actions flex items-center gap-2">
+              <button className="account-detail-pill-button" type="button">
+                <Icon icon={faPlus} size="small" />
+                <span className="text-body-sm">Deposit</span>
+              </button>
+              <DSSplitButton
+                onPrimaryClick={() => {}}
+                dropdownContent={
+                  <>
+                    <DropdownMenuItem onSelect={() => {}}>Transfer to another account</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => {}}>Set up recurring transfer</DropdownMenuItem>
+                  </>
+                }
+              >
                 Transfer
-              </DSButton>
+              </DSSplitButton>
             </div>
           </div>
 
           {/* Account Type Info */}
-          <div className="flex items-center gap-8" style={{ padding: '0 24px' }}>
+          <div className="account-detail-metrics" style={{ padding: '0 24px 0' }}>
+            <div className="flex flex-col gap-1">
+              <span className="text-label" style={{ color: 'var(--ds-text-tertiary)' }}>
+                APY
+              </span>
+              <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>
+                {apyLabel}
+              </span>
+            </div>
             <div className="flex flex-col gap-1">
               <span className="text-label" style={{ color: 'var(--ds-text-tertiary)' }}>
                 Type
@@ -338,36 +360,48 @@ export function AccountDetail() {
                 Current
               </span>
               <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>
-                ${balanceParts.dollars}.{balanceParts.cents}
+                ${currentBalanceParts.dollars}.{currentBalanceParts.cents}
+              </span>
+            </div>
+            <div className="flex flex-col gap-1">
+              <span className="text-label" style={{ color: 'var(--ds-text-tertiary)' }}>
+                Pending out
+              </span>
+              <span className="text-body" style={{ color: 'var(--ds-text-secondary)' }}>
+                {pendingOutAmount > 0 ? `-$${pendingOutAmount.toFixed(2)}` : '$0.00'}
               </span>
             </div>
           </div>
 
           {/* Auto Transfer Link */}
-          <div style={{ padding: 24, paddingTop: 16 }}>
+          <div
+            style={{
+              borderTop: '1px solid var(--color-border-subtle)',
+              padding: '14px 24px 0',
+            }}
+          >
             <Link
               to="#"
               className="flex items-center gap-1 text-body"
               style={{ color: 'var(--ds-text-primary)' }}
             >
               <span>Set up an auto transfer rule</span>
-              <Icon icon={faChevronRight} size="small" />
+              <Icon icon={faChevronRight} size="small" style={{ color: 'inherit' }} />
             </Link>
           </div>
         </div>
 
         {/* Account Info Card */}
         <div
-          className="flex flex-col rounded-lg"
+          className="account-detail-info-card flex flex-col rounded-lg"
           style={{
             width: 340,
             border: '1px solid var(--color-border-default)',
             backgroundColor: 'var(--ds-bg-default)',
-            padding: 24,
           }}
         >
           {/* Routing Number */}
-          <div className="flex items-center justify-between" style={{ marginBottom: 12 }}>
+          <div className="account-detail-info-row flex items-center justify-between">
             <span className="text-body" style={{ color: 'var(--ds-text-secondary)' }}>
               Routing number
             </span>
@@ -380,7 +414,7 @@ export function AccountDetail() {
           </div>
 
           {/* Account Number */}
-          <div className="flex items-center justify-between" style={{ marginBottom: 12 }}>
+          <div className="account-detail-info-row flex items-center justify-between">
             <div className="flex items-center gap-1">
               <span className="text-body" style={{ color: 'var(--ds-text-secondary)' }}>
                 Account number
@@ -401,21 +435,21 @@ export function AccountDetail() {
             </div>
             <div className="flex items-center gap-2">
               <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>
-                {showAccountNumber ? `${metadata.routingNumber}${metadata.accountNumber}` : `••••••${metadata.accountNumber}`}
+                {showAccountNumber ? `${metadata.routingNumber}${metadata.accountNumber}` : `•••••••${metadata.accountNumber}`}
               </span>
               <CopyButton value={`${metadata.routingNumber}${metadata.accountNumber}`} />
             </div>
           </div>
 
           {/* Bank Name */}
-          <div className="flex items-start justify-between" style={{ marginBottom: 12 }}>
+          <div className="account-detail-info-row account-detail-bank-row flex items-start justify-between">
             <div className="flex items-center gap-1">
               <span className="text-body" style={{ color: 'var(--ds-text-secondary)' }}>
                 Bank
               </span>
-              <Icon icon={faCircleInfo} size="small" style={{ color: 'var(--ds-icon-tertiary)' }} />
+              <Icon icon={faCircleQuestion} size="small" style={{ color: 'var(--ds-icon-tertiary)' }} />
             </div>
-            <div className="flex flex-col items-end gap-1">
+            <div className="flex flex-col items-end gap-1 account-detail-bank-lines">
               <div className="flex items-center gap-2">
                 <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>
                   {metadata.bankName}
@@ -436,9 +470,9 @@ export function AccountDetail() {
           </div>
 
           {/* Documents Dropdown */}
-          <div style={{ marginTop: 'auto', paddingTop: 16 }}>
+          <div className="account-detail-documents-row" style={{ marginTop: 'auto' }}>
             <button
-              className="flex items-center justify-between w-full text-body"
+              className="flex items-center justify-end w-full text-body account-detail-documents-button"
               style={{ 
                 color: 'var(--ds-text-default)',
                 background: 'transparent',
@@ -448,7 +482,7 @@ export function AccountDetail() {
               }}
             >
               <span>Documents</span>
-              <Icon icon={faChevronDown} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
+              <Icon icon={faChevronDownRegular} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
             </button>
           </div>
         </div>
@@ -461,11 +495,13 @@ export function AccountDetail() {
           <h2 className="text-title-secondary">Recent transactions</h2>
           <Link
             to="/transactions"
-            className="flex items-center gap-1 text-body"
+            className="ds-link ds-link-base flex items-center gap-1"
+            data-variant="primary"
+            data-size="default"
             style={{ color: 'var(--ds-text-primary)' }}
           >
-            <span>View all</span>
-            <Icon icon={faChevronRight} size="small" />
+            <span className="ds-link-label text-body">View all</span>
+            <Icon icon={faChevronRight} size="small" className="ds-link-icon" style={{ color: 'inherit' }} />
           </Link>
         </div>
 

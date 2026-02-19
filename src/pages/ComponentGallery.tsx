@@ -14,7 +14,7 @@ export function ComponentGallery() {
   );
 
   return (
-    <div className="space-y-8">
+    <div className="ds-page-stack">
       {/* Page Header */}
       <div className="border-b border-border pb-6">
         <div className="flex items-center justify-between mb-4">
@@ -51,7 +51,7 @@ export function ComponentGallery() {
           <p className="text-body text-muted-foreground">No components found matching "{searchTerm}"</p>
         </Card>
       ) : (
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-3 gap-6">
           {filteredComponents.map((component) => {
             const componentId = getComponentId(component.name);
             return (

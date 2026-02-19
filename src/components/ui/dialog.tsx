@@ -1,6 +1,6 @@
 import * as React from "react"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import { Icon } from "@/components/ui/icon"
 import { faXmark } from "@/icons"
 
 import { cn } from "@/lib/utils"
@@ -64,7 +64,7 @@ function DialogContent({
             data-slot="dialog-close"
             className="ds-dialog-close"
           >
-            <FontAwesomeIcon icon={faXmark} style={{ width: 16, height: 16 }} />
+            <Icon icon={faXmark} size="small" />
             <span className="sr-only">Close</span>
           </DialogPrimitive.Close>
         )}

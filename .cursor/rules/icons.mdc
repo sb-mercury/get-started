@@ -9,9 +9,34 @@ alwaysApply: true
 ## CRITICAL RULES
 
 1. **ALWAYS use the `Icon` component** from `@/components/ui/icon`
-2. **NEVER generate random SVGs** - only use Font Awesome icons
-3. **ONLY use Font Awesome Classic Regular style** (`far` prefix) unless specifically told to use Solid (`fas`)
-4. **Use the default size** unless the design specifically calls for small
+2. **ALWAYS import icons from `@/icons`** — never from `@fortawesome/free-regular-svg-icons` or `@fortawesome/free-solid-svg-icons`
+3. **NEVER generate random SVGs** — only use icons from the registry below
+4. **ONLY use Font Awesome Classic Regular style** (`far` prefix) unless specifically told to use Solid (`fas`)
+5. **Use the default size** unless the design specifically calls for small
+
+---
+
+## Icon Imports (REQUIRED)
+
+All icons come from the project's Font Awesome Pro registry. Import only from `@/icons`:
+
+```tsx
+import { Icon } from "@/components/ui/icon"
+import { faCircle, faCheck, faChevronDown } from "@/icons"
+
+<Icon icon={faCheck} />
+<Icon icon={faChevronDown} size="small" />
+```
+
+**If an icon you need is not in the list below:** add it to the `iconMapping` in `src/icons/generate-icons.cjs`, then run `node src/icons/generate-icons.cjs` to regenerate `src/icons/index.ts`.
+
+---
+
+## Available Icons (use only these)
+
+**Regular (far):** faHome, faChartBar, faCreditCard, faBuilding, faEnvelope, faFileText, faBookmark, faBell, faUser, faFile, faCalendar, faSquare, faCircle, faCircleQuestion, faClock, faPaperPlane, faGear, faMessage, faArrowUpFromBracket, faCircleUp, faTag
+
+**Solid (fas):** faInbox, faList, faArrowRightArrowLeft, faChartLine, faRotateRight, faBookOpen, faChevronDown, faChevronUp, faChevronLeft, faChevronRight, faLayerGroup, faPalette, faFont, faMagnifyingGlass, faXmark, faGlobe, faBuildingColumns, faUserCircle, faArrowTrendUp, faArrowTrendDown, faRightLeft, faPlus, faEllipsis, faEllipsisVertical, faSnowflake, faPencil, faCopy, faLink, faCircleCheck, faGreaterThanEqual, faDollarSign, faSpinner, faGavel, faPaperclip, faEquals, faLessThanEqual, faArrowUp, faArrowUpRight, faArrowDownRight, faSort, faSliders, faFilter, faBars, faBarsFilter, faDownload, faCaretDown, faCheck, faTerminal, faWindowMaximize, faArrowUpFromLine, faUpRightAndDownLeftFromCenter, faDownLeftAndUpRightToCenter, faMicrophone, faArrowTurnDownLeft, faCircleInfo, faEye, faEyeSlash, faArrowLeft, faArrowRight, faChartColumn, faArrowLeftToLine, faArrowsLeftRight, faTrashCan, faPenToSquare, faArrowDown, faShareNodes, faLock, faUnlock, faShield, faStar, faHeart, faCircleExclamation, faTriangleExclamation, faCircleXmark, faPrint, faReceipt, faMoneyBill, faWallet, faHandHoldingDollar, faLandmark, faPiggyBank, faMoneyBillTransfer, faClockRotateLeft, faFileInvoiceDollar, faUsers, faUserPlus, faUserMinus, faUserGear, faAddressBook, faGrip, faTableCells, faChartPie, faArrowDownArrowUp, faBolt, faWandMagicSparkles, faCode, faDatabase, faServer, faCloud, faPlug, faKey, faThumbtack, faFlag, faLocationDot, faPhone, faImage, faCamera, faVideo, faMusic, faVolumeHigh, faWifi, faBatteryFull, faThumbsUp, faThumbsDown, faUniversity
 
 ---
 
@@ -23,69 +48,29 @@ alwaysApply: true
 | `small` | 20×20px | 11px | Only when explicitly specified for compact UI |
 
 ```tsx
-// Default (use this)
-<Icon icon={faCircle} />
-
-// Small (only when specified)
-<Icon icon={faCircle} size="small" />
-```
-
----
-
-## Font Awesome Style
-
-### Default: Classic Regular (`far`)
-
-Import icons from `@fortawesome/free-regular-svg-icons`:
-
-```tsx
-import { faCircle } from "@fortawesome/free-regular-svg-icons"
-import { faEnvelope } from "@fortawesome/free-regular-svg-icons"
-import { faUser } from "@fortawesome/free-regular-svg-icons"
-```
-
-### Only Use Solid When Specified (`fas`)
-
-Import from `@fortawesome/free-solid-svg-icons` ONLY if the design explicitly requires solid:
-
-```tsx
-// Only when design specifies solid
-import { faCircle } from "@fortawesome/free-solid-svg-icons"
+<Icon icon={faCircle} />           // Default
+<Icon icon={faCircle} size="small" />  // Small (only when specified)
 ```
 
 ---
 
 ## NEVER Do This
 
-### Never generate inline SVGs
-
 ```tsx
-// ❌ WRONG - Never do this
-<svg viewBox="0 0 24 24">
-  <path d="M12 2C6.48 2..." />
-</svg>
+// ❌ WRONG - Never import from Font Awesome free packages
+import { faCheck } from "@fortawesome/free-solid-svg-icons"
+import { faCircle } from "@fortawesome/free-regular-svg-icons"
 
-// ✅ CORRECT - Use Font Awesome via Icon component
-<Icon icon={faCheck} />
-```
-
-### Never use arbitrary icon libraries
-
-```tsx
-// ❌ WRONG
+// ❌ WRONG - Never generate inline SVGs or use other icon libraries
+<svg viewBox="0 0 24 24"><path d="..." /></svg>
 import { SomeIcon } from "some-random-icon-library"
 
-// ✅ CORRECT
-import { faCheck } from "@fortawesome/free-regular-svg-icons"
-```
+// ❌ WRONG - Never use FontAwesomeIcon directly; use Icon component
+<FontAwesomeIcon icon={faCheck} />
 
-### Never hardcode SVG paths
-
-```tsx
-// ❌ WRONG
-const CustomIcon = () => <svg>...</svg>
-
-// ✅ CORRECT
+// ✅ CORRECT - Always import from @/icons and use Icon component
+import { Icon } from "@/components/ui/icon"
+import { faCheck } from "@/icons"
 <Icon icon={faCheck} />
 ```
 
@@ -93,68 +78,31 @@ const CustomIcon = () => <svg>...</svg>
 
 ## Applying Icon Colors
 
-Use the `--ds-icon-*` CSS variables via inline style:
+Use `--ds-icon-*` CSS variables via inline style:
 
 ```tsx
-// Default color (neutral-base-700)
-<Icon icon={faUser} />
-
-// Semantic colors
+<Icon icon={faUser} />  // Default color
 <Icon icon={faCheck} style={{ color: 'var(--ds-icon-success)' }} />
 <Icon icon={faXmark} style={{ color: 'var(--ds-icon-error)' }} />
-<Icon icon={faExclamation} style={{ color: 'var(--ds-icon-warning)' }} />
-
-// Primary/interactive
 <Icon icon={faPlus} style={{ color: 'var(--ds-icon-primary)' }} />
-
-// On dark backgrounds
 <Icon icon={faCheck} style={{ color: 'var(--ds-icon-on-inverted)' }} />
 ```
 
 ---
 
-## Common Icon Patterns
-
-### In Buttons
+## Common Patterns
 
 ```tsx
-<DSButton
-  variant="primary"
-  leadingIcon={<Icon icon={faPlus} style={{ color: 'var(--ds-icon-on-primary)' }} />}
->
+// In buttons
+<DSButton leadingIcon={<Icon icon={faPlus} style={{ color: 'var(--ds-icon-on-primary)' }} />}>
   Add Item
 </DSButton>
-```
 
-### In Chips
+// In chips
+<Chip label="Filter" leadingIcon={<Icon icon={faFilter} size="small" />} />
 
-```tsx
-<Chip
-  label="Filter"
-  leadingIcon={<Icon icon={faFilter} size="small" />}
-  trailingAction="dropdown"
-/>
-```
-
-### Standalone
-
-```tsx
+// Standalone
 <Icon icon={faEllipsis} style={{ color: 'var(--ds-icon-secondary)' }} />
 ```
 
----
-
-## Available Icon Color Variables
-
-| Variable | Use Case |
-|---|---|
-| `--ds-icon-default` | Standard icons |
-| `--ds-icon-secondary` | De-emphasized icons |
-| `--ds-icon-tertiary` | Subtle/muted icons |
-| `--ds-icon-emphasized` | High contrast icons |
-| `--ds-icon-primary` | Interactive/brand icons |
-| `--ds-icon-success` | Success states |
-| `--ds-icon-warning` | Warning states |
-| `--ds-icon-error` | Error states |
-| `--ds-icon-on-primary` | Icons on primary buttons |
-| `--ds-icon-on-inverted` | Icons on dark backgrounds |
+**For full icon color reference, see `@figma-colors.mdc`**

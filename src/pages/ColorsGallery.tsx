@@ -153,7 +153,7 @@ function ColorFamilySection({ family, series }: { family: ColorFamily; series: C
         </p>
       </CardHeader>
       <CardContent>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
           {colorEntries.map(([shade, color]) => (
             <ColorSwatch
               key={`${family}-${series}-${shade}`}
@@ -262,7 +262,7 @@ function SemanticColorsSection() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="ds-page-stack-tight">
       {semanticColors.map((section) => (
         <Card key={section.category}>
           <CardHeader>
@@ -272,7 +272,7 @@ function SemanticColorsSection() {
             </p>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
               {section.colors.map((color) => (
                 <SemanticColorSwatch
                   key={color.name}
@@ -293,7 +293,7 @@ export function ColorsGallery() {
   const colorFamilies: ColorFamily[] = ['neutral', 'purple', 'beige', 'blue', 'red', 'orange', 'green'];
 
   return (
-    <div className="space-y-12">
+    <div className="ds-page-stack-loose">
       <div>
         <h1 className="text-title-hero mb-2">Color System</h1>
         <p className="text-body-lg text-[var(--neutral-base-600)]">
@@ -302,17 +302,17 @@ export function ColorsGallery() {
       </div>
 
       {/* Semantic Colors */}
-      <section>
-        <h2 className="text-title-secondary mb-6">Semantic Colors</h2>
+      <section className="ds-page-stack">
+        <h2 className="text-title-secondary mb-2">Semantic Colors</h2>
         <SemanticColorsSection />
       </section>
 
       {/* Foundational Colors */}
-      <section>
-        <h2 className="text-title-secondary mb-6">Foundational Colors</h2>
-        <div className="space-y-8">
+      <section className="ds-page-stack">
+        <h2 className="text-title-secondary mb-2">Foundational Colors</h2>
+        <div className="ds-page-stack">
           {colorFamilies.map((family) => (
-            <div key={family} className="space-y-6">
+            <div key={family} className="ds-page-stack-tight">
               <ColorFamilySection family={family} series="base" />
               <ColorFamilySection family={family} series="magic" />
             </div>

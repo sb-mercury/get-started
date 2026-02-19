@@ -106,14 +106,6 @@ function DSButton({
               {leadingIcon}
             </span>
           )}
-          {trailingIcon && (
-            <span className={cn(
-              "flex items-center justify-center shrink-0",
-              variant === "destructive" && "ds-button-icon"
-            )}>
-              {trailingIcon}
-            </span>
-          )}
           {!iconOnly && children}
           {iconOnly && !leadingIcon && !trailingIcon && children && (
             <span className={cn(
@@ -121,6 +113,14 @@ function DSButton({
               variant === "destructive" && "ds-button-icon"
             )}>
               {children}
+            </span>
+          )}
+          {trailingIcon && (
+            <span className={cn(
+              "flex items-center justify-center shrink-0",
+              variant === "destructive" && "ds-button-icon"
+            )}>
+              {trailingIcon}
             </span>
           )}
         </>

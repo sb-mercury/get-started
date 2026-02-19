@@ -5,6 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 import { DSCheckbox } from "./ds-checkbox"
 import { DSMoneyAmount } from "./ds-money-amount"
+import { DSTableDetailPanel, type DetailPanelField } from "./ds-table-detail-panel"
 
 // ============================================================================
 // DSTable Variants
@@ -348,6 +349,37 @@ function coerceMoneyValue(value: unknown): number | null {
   return null
 }
 
+function formatDetailValue(value: unknown): React.ReactNode {
+  if (value === null || value === undefined) return "-"
+
+  if (typeof value === "string") {
+    return value.trim() ? value : "-"
+  }
+
+  if (typeof value === "number" || typeof value === "boolean" || typeof value === "bigint") {
+    return String(value)
+  }
+
+  if (value instanceof Date) {
+    return value.toLocaleString()
+  }
+
+  if (React.isValidElement(value)) {
+    return "[Rendered value]"
+  }
+
+  if (typeof value === "object") {
+    try {
+      const asJson = JSON.stringify(value)
+      return asJson && asJson !== "{}" ? asJson : "-"
+    } catch {
+      return "[Complex value]"
+    }
+  }
+
+  return String(value)
+}
+
 export interface DSTableDetailPanelRenderContext<T> {
   /** The currently selected row (or null if none is selected) */
   row: T | null
@@ -442,9 +474,51 @@ function DSTableComponent<T>(
     onDetailPanelOpenChange?.(false, null)
   }, [onDetailPanelOpenChange])
 
+  const getCellValue = React.useCallback((row: T, column: DSTableColumn<T>) => {
+    if (typeof column.accessor === "function") {
+      return column.accessor(row)
+    }
+    return row[column.accessor]
+  }, [])
+
+  const defaultDetailPanelFields = React.useMemo<DetailPanelField<T>[]>(() => {
+    return columns.map((column) => ({
+      id: column.id,
+      label: column.header,
+      type: "text",
+      getValue: (rowData: T) => formatDetailValue(getCellValue(rowData, column)),
+    }))
+  }, [columns, getCellValue])
+
+  const getDefaultPanelTitle = React.useCallback(
+    (row: T) => {
+      const firstColumn = columns[0]
+      if (!firstColumn) return `Row ${getRowKey(row)}`
+      const primaryValue = formatDetailValue(getCellValue(row, firstColumn))
+      if (typeof primaryValue === "string" && primaryValue !== "-") return primaryValue
+      return `Row ${getRowKey(row)}`
+    },
+    [columns, getCellValue, getRowKey]
+  )
+
+  const defaultDetailPanelRenderer = React.useCallback(
+    ({ row, isOpen, close }: DSTableDetailPanelRenderContext<T>) => (
+      <DSTableDetailPanel
+        row={row}
+        isOpen={isOpen}
+        onClose={close}
+        title={getDefaultPanelTitle}
+        fields={defaultDetailPanelFields}
+      />
+    ),
+    [defaultDetailPanelFields, getDefaultPanelTitle]
+  )
+
+  const detailPanelRenderer = renderDetailPanel ?? defaultDetailPanelRenderer
+
   // Close the detail panel if the selected row no longer exists (e.g., after filtering)
   React.useEffect(() => {
-    if (!renderDetailPanel || !detailPanelRenderRow) return
+    if (!detailPanelRenderRow) return
 
     const selectedKey = getRowKey(detailPanelRenderRow)
     const stillExists = data.some((row) => getRowKey(row) === selectedKey)
@@ -454,14 +528,14 @@ function DSTableComponent<T>(
       setDetailPanelRenderRow(null)
       onDetailPanelOpenChange?.(false, null)
     }
-  }, [data, detailPanelRenderRow, getRowKey, renderDetailPanel, onDetailPanelOpenChange])
+  }, [data, detailPanelRenderRow, getRowKey, onDetailPanelOpenChange])
 
   // Track if we've processed the initial detail row key
   const initialDetailRowProcessed = React.useRef(false)
 
   // Open detail panel for initial row when data is available
   React.useEffect(() => {
-    if (!renderDetailPanel || !initialDetailRowKey || initialDetailRowProcessed.current) return
+    if (!initialDetailRowKey || initialDetailRowProcessed.current) return
     if (data.length === 0) return
 
     const initialRow = data.find((row) => getRowKey(row) === initialDetailRowKey)
@@ -471,7 +545,7 @@ function DSTableComponent<T>(
       setDetailPanelRenderRow(initialRow)
       onDetailPanelOpenChange?.(true, initialRow)
     }
-  }, [data, initialDetailRowKey, getRowKey, renderDetailPanel, onDetailPanelOpenChange])
+  }, [data, initialDetailRowKey, getRowKey, onDetailPanelOpenChange])
 
   const handleHeaderClick = (column: DSTableColumn<T>) => {
     if (!column.sortable || !onSort) return
@@ -486,13 +560,6 @@ function DSTableComponent<T>(
     }
 
     onSort(column.id, newDirection)
-  }
-
-  const getCellValue = (row: T, column: DSTableColumn<T>) => {
-    if (typeof column.accessor === "function") {
-      return column.accessor(row)
-    }
-    return row[column.accessor]
   }
 
   const moneyColumnIds = React.useMemo(() => {
@@ -556,20 +623,18 @@ function DSTableComponent<T>(
   const handleRowClick = (row: T) => {
     onRowClick?.(row)
 
-    if (renderDetailPanel) {
-      const clickedRowKey = getRowKey(row)
+    const clickedRowKey = getRowKey(row)
 
-      setDetailPanelOpenRow((previous) => {
-        const previousKey = previous ? getRowKey(previous) : null
-        const nextRow = previousKey === clickedRowKey ? null : row
+    setDetailPanelOpenRow((previous) => {
+      const previousKey = previous ? getRowKey(previous) : null
+      const nextRow = previousKey === clickedRowKey ? null : row
 
-        // Keep last row mounted for animation even when closing.
-        setDetailPanelRenderRow(nextRow ?? row)
+      // Keep last row mounted for animation even when closing.
+      setDetailPanelRenderRow(nextRow ?? row)
 
-        onDetailPanelOpenChange?.(!!nextRow, nextRow)
-        return nextRow
-      })
-    }
+      onDetailPanelOpenChange?.(!!nextRow, nextRow)
+      return nextRow
+    })
   }
 
   // Selection helpers
@@ -949,7 +1014,7 @@ function DSTableComponent<T>(
               selectedRowKeys.has(rowKey) ||
               (detailPanelOpenRow ? getRowKey(detailPanelOpenRow) === rowKey : false)
 
-            const isInteractive = !!onRowClick || selectable || !!renderDetailPanel
+            const isInteractive = !!onRowClick || selectable || !!detailPanelRenderer
             const finalClassName = cn(
               dsTableRowVariants({
                 interactive: isInteractive,
@@ -1044,9 +1109,9 @@ function DSTableComponent<T>(
         </tbody>
       </table>
       {/* Detail Panel Container */}
-      {renderDetailPanel && (
+      {detailPanelRenderer && (
         <div className="ds-table-detail-panel-container">
-          {renderDetailPanel({
+          {detailPanelRenderer({
             row: detailPanelRenderRow,
             isOpen: !!detailPanelOpenRow,
             close: closeDetailPanel,

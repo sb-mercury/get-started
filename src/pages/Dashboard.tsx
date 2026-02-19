@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import { Chip } from '@/components/ui/chip';
 import { DSButton } from '@/components/ui/ds-button';
 import { DSAvatar } from '@/components/ui/ds-avatar';
+import { Badge } from '@/components/ui/badge';
 import { useDataSettings } from '@/context/DataContext';
 import { OverlayPanel } from '@/components/core';
 
@@ -1202,6 +1203,9 @@ export function Dashboard() {
 
       {/* Dashboard Cards Section */}
       <DashboardCards />
+
+      {/* Time Sensitive Section */}
+      <TimeSensitiveSection />
     </div>
   );
 }
@@ -2124,3 +2128,189 @@ function DashboardCards() {
     </div>
   );
 }
+
+// Receipt icon for Time Sensitive section
+function ReceiptIcon({ size = 13 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 384 512"
+      fill="currentColor"
+    >
+      <path d="M64 0C28.7 0 0 28.7 0 64v384c0 35.3 28.7 64 64 64h256c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64H64zm32 144c0-8.8 7.2-16 16-16h160c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16zm0 96c0-8.8 7.2-16 16-16h160c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16zm0 96c0-8.8 7.2-16 16-16h96c8.8 0 16 7.2 16 16s-7.2 16-16 16h-96c-8.8 0-16-7.2-16-16z" />
+    </svg>
+  );
+}
+
+// Sparkles icon for upload action
+function SparklesIcon({ size = 11 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 512 512"
+      fill="currentColor"
+    >
+      <path d="M327.5 85.2c-4.5 1.7-7.5 6-7.5 10.8s3 9.1 7.5 10.8L384 128l21.2 56.5c1.7 4.5 6 7.5 10.8 7.5s9.1-3 10.8-7.5L448 128l56.5-21.2c4.5-1.7 7.5-6 7.5-10.8s-3-9.1-7.5-10.8L448 64 426.8 7.5C425.1 3 420.8 0 416 0s-9.1 3-10.8 7.5L384 64 327.5 85.2zM205.1 73.3c-2.6-5.7-8.3-9.3-14.5-9.3s-11.9 3.6-14.5 9.3L145.6 140 78.9 170.6c-5.7 2.6-9.3 8.3-9.3 14.5s3.6 11.9 9.3 14.5L145.6 230.1l30.6 66.7c2.6 5.7 8.3 9.3 14.5 9.3s11.9-3.6 14.5-9.3l30.6-66.7 66.7-30.6c5.7-2.6 9.3-8.3 9.3-14.5s-3.6-11.9-9.3-14.5L235.7 140l-30.6-66.7zM384 384l-56.5 21.2c-4.5 1.7-7.5 6-7.5 10.8s3 9.1 7.5 10.8L384 448l21.2 56.5c1.7 4.5 6 7.5 10.8 7.5s9.1-3 10.8-7.5L448 448l56.5-21.2c4.5-1.7 7.5-6 7.5-10.8s-3-9.1-7.5-10.8L448 384l-21.2-56.5c-1.7-4.5-6-7.5-10.8-7.5s-9.1 3-10.8 7.5L384 384z" />
+    </svg>
+  );
+}
+
+// Time Sensitive Section Data
+interface ReceiptItem {
+  id: string;
+  merchant: string;
+  amount: number;
+  logoUrl?: string;
+}
+
+const RECEIPT_ITEMS: ReceiptItem[] = [
+  { id: '1', merchant: '7-Eleven', amount: -12.58 },
+  { id: '2', merchant: 'American Airlines', amount: -628.71 },
+  { id: '3', merchant: "Dunkin' Donuts", amount: -8.29 },
+  { id: '4', merchant: 'UPS', amount: -17.36 },
+];
+
+function TimeSensitiveSection() {
+  const formatAmount = (amount: number) => {
+    const absAmount = Math.abs(amount);
+    const formatted = absAmount.toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+    return amount < 0 ? `–$${formatted}` : `$${formatted}`;
+  };
+
+  return (
+    <div
+      className="flex items-center justify-center w-full"
+      style={{ paddingTop: 24, paddingBottom: 48 }}
+    >
+      <div className="flex flex-col gap-4" style={{ width: 1024 }}>
+        {/* Section Title */}
+        <div className="flex items-center justify-center w-full">
+          <h2
+            className="text-title-secondary flex-1"
+            style={{ color: 'var(--ds-text-title)' }}
+          >
+            Time sensitive
+          </h2>
+        </div>
+
+        {/* Receipts Required Card */}
+        <div
+          className="flex flex-col rounded-lg overflow-clip"
+          style={{
+            backgroundColor: 'var(--ds-bg-default)',
+            boxShadow: '0px 0px 2px 0px rgba(175, 178, 206, 0.56), 0px 1px 4px 0px rgba(4, 4, 52, 0.1)',
+          }}
+        >
+          <div className="flex gap-3" style={{ padding: 20 }}>
+            {/* Receipt Icon Avatar */}
+            <div
+              className="flex items-center justify-center rounded-full"
+              style={{
+                width: 40,
+                height: 40,
+                backgroundColor: 'var(--ds-bg-secondary)',
+                flexShrink: 0,
+              }}
+            >
+              <span style={{ color: 'var(--ds-icon-secondary)' }}>
+                <ReceiptIcon size={13} />
+              </span>
+            </div>
+
+            {/* Content */}
+            <div className="flex flex-col gap-4 flex-1" style={{ paddingTop: 6, paddingBottom: 6 }}>
+              {/* Header Row */}
+              <div className="flex items-center gap-2">
+                <span
+                  className="text-body-lg"
+                  style={{ color: 'var(--ds-text-default)' }}
+                >
+                  Receipts required
+                </span>
+                <Badge type="warning" label="Due in 2 days" />
+              </div>
+
+              {/* Transaction Grid - 2 columns */}
+              <div
+                className="grid gap-3"
+                style={{
+                  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                }}
+              >
+                {RECEIPT_ITEMS.map((item) => (
+                  <div
+                    key={item.id}
+                    className="flex items-center gap-3 rounded-md"
+                    style={{
+                      padding: '8px 12px',
+                      border: '1px solid var(--color-border-default)',
+                    }}
+                  >
+                    {/* Merchant Info */}
+                    <div className="flex items-center gap-2 flex-1 min-w-0">
+                      <DSAvatar type="trx" name={item.merchant} size="small" />
+                      <span
+                        className="text-body flex-1 overflow-hidden text-ellipsis whitespace-nowrap"
+                        style={{ color: 'var(--ds-text-default)' }}
+                      >
+                        {item.merchant}
+                      </span>
+                    </div>
+                    {/* Amount */}
+                    <span
+                      className="text-body"
+                      style={{
+                        color: 'var(--ds-text-default)',
+                        fontVariantNumeric: 'tabular-nums',
+                        flexShrink: 0,
+                      }}
+                    >
+                      {formatAmount(item.amount)}
+                    </span>
+                  </div>
+                ))}
+
+                {/* Upload Action Row */}
+                <div
+                  className="flex items-center gap-2 rounded-md"
+                  style={{
+                    padding: '8px 12px',
+                    backgroundColor: 'var(--ds-bg-emphasized)',
+                    border: '1px solid var(--color-border-default)',
+                  }}
+                >
+                  {/* Sparkles Icon Avatar */}
+                  <div
+                    className="flex items-center justify-center rounded-full"
+                    style={{
+                      width: 28,
+                      height: 28,
+                      backgroundColor: 'var(--ds-bg-secondary)',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <span style={{ color: 'var(--ds-icon-secondary)' }}>
+                      <SparklesIcon size={11} />
+                    </span>
+                  </div>
+                  <span
+                    className="text-body flex-1 overflow-hidden text-ellipsis whitespace-nowrap"
+                    style={{ color: 'var(--ds-text-default)' }}
+                  >
+                    Upload receipts to match
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+

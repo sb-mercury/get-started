@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import { Icon } from "@/components/ui/icon"
 import { faCaretDown } from "@/icons"
 import {
   DropdownMenu,
@@ -98,7 +98,7 @@ export function InlineCombobox({
           <span className={cn("truncate", !hasValue && "ds-combobox-placeholder")}>
             {displayValue}
           </span>
-          <FontAwesomeIcon icon={faCaretDown} className="ds-inline-combobox-chevron" />
+          <Icon icon={faCaretDown} size="small" className="ds-inline-combobox-chevron" />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent

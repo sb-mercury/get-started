@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as SheetPrimitive from "@radix-ui/react-dialog"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import { Icon } from "@/components/ui/icon"
 import { faXmark } from "@/icons"
 
 import { cn } from "@/lib/utils"
@@ -70,7 +70,7 @@ function SheetContent({
             data-slot="sheet-close"
             className="ds-sheet-close"
           >
-            <FontAwesomeIcon icon={faXmark} style={{ width: 16, height: 16 }} />
+            <Icon icon={faXmark} size="small" />
             <span className="sr-only">Close</span>
           </SheetPrimitive.Close>
         )}

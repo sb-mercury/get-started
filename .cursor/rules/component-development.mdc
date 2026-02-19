@@ -6,409 +6,60 @@ alwaysApply: false
 
 # Component Development Guidelines
 
-## Adding New Components
-
-When creating a new component in this design system, you **MUST** complete these steps to ensure the component is properly documented and accessible in the Design System sidebar.
-
-### Steps for Adding a New Component
-
-1. **Create the component** in the appropriate directory:
-   - `src/components/ui/` - For base UI primitives (buttons, inputs, badges, etc.)
-   - `src/components/core/` - For business-specific components (AccountCard, TransactionRow, etc.)
-
-2. **Export the component** from the appropriate index file:
-   - For UI components: Add export to `src/components/ui/` (if index exists)
-   - For core components: Add export to `src/components/core/index.ts`
-
-3. **Add the component to the Component Registry** (`src/lib/component-registry.tsx`):
-   - Import the component at the top of the file
-   - Add an entry to the `componentRegistry` array with:
-     - `name`: Component name (string) - **This name will appear in the sidebar navigation**
-     - `category`: Either `'core'` or `'ui'`
-     - `description`: Brief description of the component's purpose
-     - `usedIn`: Array of file names where this component is used
-     - `variants`: Array of variant objects, each containing:
-       - `name`: Variant name
-       - `description`: What this variant demonstrates
-       - `props`: The props to pass for this variant
-     - `component`: Reference to the actual component (or a demo wrapper component)
-   - If the component needs interactive demos for different variants, create demo wrapper components (e.g., `MyComponentDefaultDemo`, `MyComponentErrorDemo`) and add them to the appropriate variant components map (e.g., `myComponentVariantComponents`)
-
-### Example Component Registry Entry
-
-```typescript
-// 1. Import the component and create demo wrappers if needed
-import { MyNewComponent } from '@/components/ui/my-new-component';
-
-function MyNewComponentDefaultDemo() {
-  const [value, setValue] = useState('');
-  return <MyNewComponent value={value} onChange={setValue} />;
-}
-
-function MyNewComponentErrorDemo() {
-  return <MyNewComponent value="" error errorMessage="This field is required" />;
-}
-
-// 2. Add to componentRegistry array
-{
-  name: 'MyNewComponent',
-  category: 'ui',
-  description: 'Description of what this component does',
-  usedIn: ['SomePage.tsx', 'AnotherPage.tsx'],
-  variants: [
-    {
-      name: 'Default',
-      description: 'Default state of the component',
-      props: {},
-    },
-    {
-      name: 'Error State',
-      description: 'Component showing validation error',
-      props: { variant: 'error' },
-    },
-  ],
-  component: MyNewComponentDefaultDemo,
-}
-
-// 3. Add variant components map (for ComponentDetail page)
-export const myNewComponentVariantComponents: Record<string, React.ComponentType> = {
-  'Default': MyNewComponentDefaultDemo,
-  'Error State': MyNewComponentErrorDemo,
-};
-```
-
-### Automatic Sidebar Navigation
-
-Once you add a component to the `componentRegistry`, it will **automatically appear** in the Design System sidebar navigation. The sidebar dynamically reads from the registry, so no additional steps are needed for navigation.
-
-The component will be accessible at `/components/{componentname}` (lowercase, no spaces).
-
-### Why This Matters
-
-The Component Gallery and Registry serve as:
-- **Living documentation** for the design system
-- **Visual reference** for designers and developers  
-- **Testing ground** to verify component variants work correctly
-- **Consistency checker** to ensure all components follow design standards
-- **Navigation source** for the Design System sidebar
-
-**Never skip adding a component to the registry** - it's essential for maintaining a well-documented design system and ensuring the component is discoverable in the sidebar.
-
----
-
-# Component Patterns Reference
-
-When building new components, follow these patterns from existing design system components to ensure consistency.
-
----
-
-## Component Structure Pattern
-
-Reference: `src/components/ui/ds-button.tsx`
-
-### Props Interface
-
-```tsx
-export interface MyComponentProps extends React.ComponentProps<"div"> {
-  variant?: "default" | "secondary" | "error"
-  size?: "small" | "large"
-  // Custom props specific to component
-}
-```
-
-### Component Function
-
-```tsx
-function MyComponent({
-  className,
-  variant = "default",
-  size = "small",
-  children,
-  ...props
-}: MyComponentProps) {
-  // Build class names using variant/size
-  const variantClass = `ds-my-component-${variant}`
-  const sizeClass = `ds-my-component-${size}`
-
-  return (
-    <div
-      data-slot="ds-my-component"
-      data-variant={variant}
-      data-size={size}
-      className={cn(
-        "ds-my-component",
-        variantClass,
-        sizeClass,
-        className
-      )}
-      {...props}
-    >
-      {children}
-    </div>
-  )
-}
-```
-
-### Key Patterns
-
-1. **Use `data-slot` attribute** for styling hooks
-2. **Use `data-variant` and `data-size`** for debugging/testing
-3. **Use `cn()` utility** for className composition
-4. **Spread `...props`** to allow standard HTML attributes
-5. **Export named** - `export { MyComponent }`
-
----
-
-## Styling Pattern
-
-All component styles go in `src/components.css`, NOT inline.
-
-### Base Styles
-
-```css
-.ds-my-component {
-  display: flex;
-  align-items: center;
-  /* Use CSS variables for all colors */
-  background-color: var(--ds-bg-default);
-  color: var(--ds-text-default);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-md);
-  /* Transitions for smooth state changes */
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
-}
-```
-
-### Size Variants
-
-```css
-.ds-my-component-small {
-  height: 32px;
-  padding: 0 12px;
-  font-size: 14px;
-}
-
-.ds-my-component-large {
-  height: 40px;
-  padding: 0 16px;
-  font-size: 15px;
-}
-```
-
-### Visual Variants
-
-```css
-.ds-my-component-default {
-  background-color: var(--ds-bg-default);
-  color: var(--ds-text-default);
-}
-
-.ds-my-component-secondary {
-  background-color: var(--ds-bg-secondary);
-  color: var(--ds-text-secondary);
-}
-
-.ds-my-component-error {
-  background-color: var(--ds-bg-error);
-  color: var(--color-error);
-}
-```
-
-### State Styles
-
-```css
-/* Hover */
-.ds-my-component:hover {
-  background-color: var(--ds-bg-default-hovered);
-  border-color: var(--color-border-emphasized);
-}
-
-/* Focus */
-.ds-my-component:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--color-border-focus-ring);
-}
-
-/* Disabled */
-.ds-my-component:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-/* Selected (data attribute) */
-.ds-my-component[data-state="selected"] {
-  background-color: var(--ds-bg-emphasized);
-  border-color: var(--color-primary);
-}
-```
-
----
-
-## Input Component Pattern
-
-Reference: `src/components/ui/ds-text-input.tsx`
-
-### Structure
-
-```tsx
-<div className="ds-text-input-container">
-  {label && (
-    <label className={cn("ds-text-input-label", focused && "focused", error && "error")}>
-      {label}
-    </label>
-  )}
-  <div className={cn("ds-text-input-wrapper", focused && "focused", error && "error")}>
-    {prefix && <span className="ds-text-input-affix">{prefix}</span>}
-    <input
-      className="ds-text-input-field"
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
-      {...props}
-    />
-    {suffix && <span className="ds-text-input-affix">{suffix}</span>}
-  </div>
-  {helpText && (
-    <span className={cn("ds-text-input-help", error && "error")}>
-      {helpText}
-    </span>
-  )}
-</div>
-```
-
-### Key Patterns
-
-1. **Container wraps everything** for consistent spacing
-2. **Wrapper for input row** (handles border, background, focus state)
-3. **State classes** applied via `cn()` based on state (`focused`, `error`, `disabled`)
-4. **Affix support** for prefix/suffix content
-
----
-
-## Button Component Pattern
-
-Reference: `src/components/ui/ds-button.tsx`
-
-### Variants
-
-- `primary` - Main CTA, purple fill
-- `secondary` - Secondary action, gray fill
-- `tertiary` - Low emphasis, transparent
-- `destructive` - Dangerous action, red tint
-- `floating` - Elevated, white with shadow
-
-### Sizes
-
-- `small` - 32px height
-- `large` - 40px height
-
-### Icon Support
-
-```tsx
-<DSButton
-  variant="primary"
-  size="small"
-  leadingIcon={<Icon icon={faPlus} />}
-  trailingIcon={<Icon icon={faChevronDown} />}
->
-  Button Text
-</DSButton>
-
-// Icon-only button
-<DSButton variant="tertiary" size="small" iconOnly>
-  <Icon icon={faEllipsis} />
-</DSButton>
-```
-
----
-
-## Chip Component Pattern
-
-Reference: `src/components/ui/chip.tsx`
-
-### States
-
-- Default (unselected)
-- Selected (light purple background)
-- Open (dropdown active)
-
-### Trailing Actions
-
-- `dropdown` - Chevron icon, rotates when open
-- `clear` - X icon for clearing selection
-- `none` - No trailing action
-
-```tsx
-<Chip
-  label="Category"
-  selected={hasValue}
-  trailingAction="dropdown"
-  isOpen={isOpen}
-  onClick={toggleDropdown}
-/>
-
-<Chip
-  label="Filter: Active"
-  selected
-  trailingAction="clear"
-  onClear={clearFilter}
-/>
-```
-
----
-
-## Table Component Pattern
-
-Reference: `src/components/ui/ds-table.tsx`
-
-### Key Elements
-
-- `DSTable` - Main table wrapper
-- `DSTableHeader` - Header row container
-- `DSTableBody` - Body rows container
-- `DSTableRow` - Individual row
-- `DSTableHead` - Header cell
-- `DSTableCell` - Body cell
-
-### Features
-
-- Sortable columns via `onSort` callback
-- Row selection via checkbox column
-- Loading state with skeleton
-- Empty state message
-- Detail panel support
-
----
-
-## Component Registry
-
-After creating a component, add it to `src/lib/component-registry/registry.ts`:
-
-```tsx
-{
-  name: 'MyComponent',
-  category: 'ui',
-  description: 'Description of what this component does',
-  usedIn: ['PageName.tsx'],
-  variants: [
-    {
-      name: 'Default',
-      description: 'Default state',
-      props: {},
-    },
-    {
-      name: 'Error State',
-      description: 'Error variant',
-      props: { variant: 'error' },
-    },
-  ],
-  component: MyComponentDefaultDemo,
-}
-```
-
----
-
-## Checklist for New Components
+## Directory Structure
+
+- `src/components/ui/` - Base UI primitives (buttons, inputs, badges)
+- `src/components/core/` - Business components (AccountCard, TransactionRow)
+
+## Required Steps for New Components
+
+1. Create component in appropriate directory
+2. Export from index file (`src/components/core/index.ts` for core)
+3. **MUST** add to component registry: `src/lib/component-registry.tsx`
+
+## Component Registry Entry
+
+Add to `componentRegistry` array with:
+- `name`: Component name (appears in sidebar)
+- `category`: `'core'` or `'ui'`
+- `description`: Brief description
+- `usedIn`: Array of files using this component
+- `variants`: Array of `{ name, description, props }`
+- `component`: Demo wrapper component
+
+Create demo wrappers for interactive variants (e.g., `MyComponentDefaultDemo`).
+
+## Component Structure Requirements
+
+**Reference:** `src/components/ui/ds-button.tsx` for canonical example
+
+- Props interface extends `React.ComponentProps<"element">`
+- Use `data-slot="ds-component-name"` attribute
+- Use `data-variant` and `data-size` for debugging
+- Use `cn()` for className composition
+- Spread `...props` to allow standard HTML attributes
+- Named exports only
+
+## Styling Requirements
+
+**All styles in `src/components.css`, NOT inline.**
+
+Reference existing `.ds-*` classes for patterns.
+
+- Use CSS variables for colors (`--ds-bg-*`, `--ds-text-*`, `--color-*`)
+- Use `var(--radius-md)` for border radius
+- Handle states in CSS: `:hover`, `:focus-visible`, `:disabled`, `[data-state]`
+- Include transitions: `transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease`
+
+## Reference Components
+
+Study these for patterns:
+- **Button:** `src/components/ui/ds-button.tsx`
+- **Input:** `src/components/ui/ds-text-input.tsx`
+- **Chip:** `src/components/ui/chip.tsx`
+- **Table:** `src/components/ui/ds-table.tsx`
+
+## Checklist
 
 - [ ] Props interface extends appropriate HTML element props
 - [ ] Uses `data-slot` attribute

@@ -227,6 +227,163 @@ svg[data-icon] {
 }
 
 /* ========================================
+   DS-SPLIT-BUTTON
+   ======================================== */
+
+.ds-split-btn {
+  display: inline-flex;
+  align-items: stretch;
+  position: relative;
+}
+
+.ds-split-btn-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 16px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  background-color: var(--ds-bg-secondary);
+  color: var(--ds-text-default);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 400;
+  white-space: nowrap;
+  border-radius: 16px 0 0 16px;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.ds-split-btn-action:hover {
+  background-color: var(--ds-bg-secondary-hovered);
+  color: var(--ds-text-emphasized);
+}
+
+.ds-split-btn-action:focus-visible {
+  background-color: var(--ds-bg-secondary-hovered);
+  color: var(--ds-text-emphasized);
+  box-shadow: 0 0 0 1px var(--ds-bg-default), 0 0 0 3px var(--color-border-focus-ring);
+  z-index: 3;
+  overflow: clip;
+  position: relative;
+}
+
+.ds-split-btn-action--has-icon {
+  padding-left: 12px;
+}
+
+.ds-split-btn-action-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--ds-icon-default);
+  transition: color 150ms ease;
+}
+
+.ds-split-btn-action:hover .ds-split-btn-action-icon,
+.ds-split-btn-action:focus-visible .ds-split-btn-action-icon {
+  color: var(--ds-icon-emphasized);
+}
+
+.ds-split-btn-action:disabled {
+  pointer-events: none;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.ds-split-btn-divider {
+  position: relative;
+  width: 1px;
+  align-self: stretch;
+  background-color: var(--ds-bg-secondary);
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.ds-split-btn-divider::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 100%;
+  background-color: var(--color-border-emphasized);
+}
+
+.ds-split-btn-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 6px 14px 6px 12px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  background-color: var(--ds-bg-secondary);
+  color: var(--ds-icon-default);
+  border-radius: 0 16px 16px 0;
+  transition: background-color 150ms ease, color 150ms ease;
+  flex-shrink: 0;
+}
+
+.ds-split-btn-trigger:hover {
+  background-color: var(--ds-bg-secondary-hovered);
+  color: var(--ds-icon-primary);
+}
+
+.ds-split-btn-trigger:focus-visible {
+  background-color: var(--ds-bg-secondary-hovered);
+  color: var(--ds-icon-primary);
+  box-shadow: 0 0 0 1px var(--ds-bg-default), 0 0 0 3px var(--color-border-focus-ring);
+  z-index: 3;
+  overflow: clip;
+  position: relative;
+}
+
+.ds-split-btn-trigger[data-state="open"] {
+  color: var(--ds-icon-primary);
+}
+
+.ds-split-btn-trigger:disabled {
+  pointer-events: none;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.ds-split-btn-icon {
+  color: inherit !important;
+  transition: transform 150ms ease;
+}
+
+.ds-split-btn-trigger[data-state="open"] .ds-split-btn-icon {
+  transform: scaleY(-1);
+}
+
+.ds-split-btn-menu {
+  padding: 4px;
+  background-color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow:
+    0px 1px 4px 0px rgba(183, 187, 219, 0.14),
+    0px 0px 1px 0px rgba(175, 178, 206, 0.9),
+    0px 8px 12px 0px rgba(14, 14, 45, 0.08),
+    0px 14px 20px 0px rgba(4, 4, 52, 0.02);
+}
+
+.ds-split-btn-menu .ds-dropdown-item {
+  padding: 8px 12px;
+  min-width: 64px;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--ds-text-default);
+}
+
+/* ========================================
    LEGACY BUTTON (shadcn/ui compatibility)
    ======================================== */
 
@@ -720,6 +877,63 @@ svg[data-icon] {
   color: var(--neutral-base-700);
 }
 
+.ds-badge-pro {
+  background-color: var(--ds-bg-default);
+  color: var(--ds-text-default);
+  border: 1px solid var(--color-border-default);
+  cursor: pointer;
+}
+
+.ds-badge-pro:hover {
+  background-color: var(--ds-bg-default-hovered);
+}
+
+/* Mercury Pro Badge Popover */
+.mercury-pro-badge-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.mercury-pro-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 50;
+  width: 340px;
+  padding: 24px;
+  background-color: var(--ds-bg-default);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+  animation: mercury-pro-popover-in 150ms ease;
+}
+
+@keyframes mercury-pro-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mercury-pro-features {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mercury-pro-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 /* Badge icon */
 .ds-badge-icon {
   width: 20px;
@@ -803,9 +1017,9 @@ svg[data-icon] {
 .ds-dropdown-item svg {
   pointer-events: none;
   flex-shrink: 0;
-  width: 16px;
-  height: 16px;
-  color: var(--muted-foreground);
+  width: 13px;
+  height: 13px;
+  color: var(--ds-icon-secondary);
 }
 
 .ds-dropdown-item[data-variant="destructive"] {
@@ -819,6 +1033,37 @@ svg[data-icon] {
 
 .ds-dropdown-item[data-variant="destructive"] svg {
   color: var(--destructive);
+}
+
+/* Data Views dropdown: item with inline actions */
+.data-views-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.data-views-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ds-icon-secondary);
+  cursor: pointer;
+}
+
+.data-views-action-btn:hover {
+  background-color: var(--neutral-magic-600-alpha3);
+  color: var(--ds-text-default);
+}
+
+.data-views-action-btn--delete:hover {
+  background-color: var(--red-magic-600-alpha3);
+  color: var(--red-magic-600);
 }
 
 .ds-dropdown-checkbox-item,
@@ -977,6 +1222,11 @@ svg[data-icon] {
 
 .ds-dialog-content[data-state="closed"] {
   animation: fadeOut 100ms ease-in, zoomOut95 100ms ease-in;
+}
+
+/* Save View / Rename View dialogs */
+.save-view-dialog {
+  min-width: 360px;
 }
 
 .ds-dialog-header {
@@ -2314,12 +2564,12 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
 }
 
 .ds-combobox-item:hover {
-  background-color: var(--neutral-magic-600-alpha2);
+  background-color: var(--ds-bg-default-hovered);
 }
 
 .ds-combobox-item.selected {
-  background-color: var(--purple-magic-600-alpha2);
-  color: var(--purple-magic-600);
+  background-color: var(--ds-bg-default-hovered);
+  color: var(--ds-text-default);
 }
 
 .ds-combobox-item.disabled {
@@ -2544,14 +2794,14 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
   color: var(--ds-text-default);
 }
 
-/* Chip Leading Icon */
+/* Chip Leading Icon - 20x20 to match Icon size="small" (icons.mdc) */
 .ds-chip-leading-icon {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   margin-right: 4px;
   color: var(--ds-text-secondary);
 }
@@ -2986,6 +3236,36 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
 }
 
 /* ========================================
+   DESIGN SYSTEM PAGES - Consistent spacing
+   ======================================== */
+
+.ds-page-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-200); /* 32px between sections/containers */
+}
+
+.ds-page-stack-tight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-150); /* 24px */
+}
+
+.ds-page-stack-loose {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300); /* 48px */
+}
+
+.ds-section-spacing {
+  margin-bottom: var(--space-200); /* 32px below section */
+}
+
+.ds-section-spacing:last-child {
+  margin-bottom: 0;
+}
+
+/* ========================================
    SIDEBAR NAVIGATION
    ======================================== */
 
@@ -3001,12 +3281,14 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
 }
 
 .ds-sidebar-header {
+  flex-shrink: 0;
   padding: 12px;
   border-bottom: 1px solid var(--sidebar-border);
 }
 
 .ds-sidebar-nav {
   flex: 1;
+  min-height: 0;
   padding: 12px 8px 8px 8px;
   display: flex;
   flex-direction: column;
@@ -3030,7 +3312,10 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
 }
 
 .ds-sidebar-footer {
+  flex-shrink: 0;
   padding: 16px;
+  border-top: 1px solid var(--sidebar-border);
+  background-color: var(--sidebar);
 }
 
 .ds-sidebar-btn {
@@ -3040,8 +3325,8 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
   align-items: center;
   font-size: 15px;
   line-height: 24px;
-  height: auto;
-  padding: 4px 8px;
+  height: 36px;
+  padding: 6px 8px;
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: background-color 150ms ease, color 150ms ease;
@@ -3051,6 +3336,21 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
   color: var(--ds-text-default);
   text-decoration: none;
   position: relative;
+}
+
+.ds-sidebar-btn.active {
+  background-color: var(--ds-bg-default-hovered);
+  color: var(--ds-text-default);
+  font-weight: 480;
+}
+
+.ds-sidebar-btn:hover:not(.active) {
+  background-color: var(--ds-bg-default-hovered);
+  color: var(--ds-text-default);
+}
+
+.ds-sidebar-btn.active:hover {
+  background-color: var(--ds-bg-secondary);
 }
 
 /* L1 Simple (Non-expandable) Items */
@@ -3198,7 +3498,11 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
 
 .ds-sidebar-btn-simple.active .ds-sidebar-icon,
 .ds-sidebar-btn-accordion.active .ds-sidebar-icon {
-  color: var(--ds-icon-default);
+  color: var(--ds-icon-primary);
+}
+
+.ds-sidebar-btn.active .ds-sidebar-btn-content .ds-icon {
+  color: var(--ds-icon-primary) !important;
 }
 
 /* For active states, icons should appear filled - this is handled by using solid icons in the component */
@@ -3245,6 +3549,47 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
 
 .ds-sidebar-chevron.expanded svg {
   transform: rotate(180deg);
+}
+
+/* Split button: navigable label + chevron toggle */
+.ds-sidebar-btn.ds-sidebar-btn-split {
+  padding: 0;
+  gap: 0;
+}
+
+.ds-sidebar-btn-split .ds-sidebar-btn-link-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: 4px 0 4px 8px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.ds-sidebar-chevron-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--ds-icon-secondary);
+  border-radius: var(--radius-sm);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.ds-sidebar-chevron-toggle:hover {
+  background-color: var(--ds-bg-secondary);
+  color: var(--ds-icon-default);
+}
+
+.ds-sidebar-chevron-toggle svg {
+  width: 10px;
+  height: 10px;
+  transition: transform 200ms ease;
 }
 
 .ds-sidebar-divider {
@@ -3839,6 +4184,182 @@ tr[data-state="selected"] .ds-table-cell-hover-layer::before {
   border-top: 1px solid var(--color-border-input-focused-underline);
 }
 
+/* DSTabBar - Design system tab bar with underline indicator */
+.ds-tab-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 1px solid var(--color-border-default);
+  margin-bottom: 16px;
+}
+
+.ds-tab-bar__tab {
+  padding: 0 0 8px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--ds-text-secondary);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.ds-tab-bar__tab:hover {
+  color: var(--ds-text-default);
+}
+
+.ds-tab-bar__tab:hover .ds-tab-bar__tab-icon {
+  color: var(--ds-icon-default);
+}
+
+.ds-tab-bar__tab--active {
+  color: var(--ds-text-default);
+  border-bottom-color: var(--color-border-input-focused-underline);
+}
+
+.ds-tab-bar__tab--active .ds-tab-bar__tab-icon {
+  color: var(--ds-icon-default);
+}
+
+.ds-tab-bar__tab-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ds-tab-bar__tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ds-icon-secondary);
+  transition: color 0.15s;
+}
+
+.ds-tab-bar__tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 480;
+  line-height: 20px;
+  color: var(--ds-text-default);
+  background-color: var(--ds-bg-secondary);
+  border-radius: var(--radius-sm);
+}
+
+/* Underline tab (text-style tabs with active underline) */
+.ds-tab-underline {
+  padding-bottom: 8px;
+  border-bottom: 2px solid transparent;
+  color: var(--ds-text-secondary);
+  cursor: pointer;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.ds-tab-underline:hover {
+  color: var(--ds-text-default);
+}
+
+.ds-tab-underline--active {
+  border-bottom-color: var(--ds-text-default);
+  color: var(--ds-text-default);
+}
+
+/* Filing updates list (taxes / 1099 page) */
+.ds-filing-updates-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ds-filing-updates-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ds-filing-updates-item .ds-filing-updates-message {
+  flex: 1;
+}
+
+/* Tax Documents sidebar nav */
+.ds-tax-docs-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 200px;
+  flex-shrink: 0;
+  padding: 4px 0;
+  border-right: 1px solid var(--color-border-default);
+  padding-right: 24px;
+}
+
+.ds-tax-docs-sidebar-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--ds-text-secondary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.ds-tax-docs-sidebar-item:hover {
+  color: var(--ds-text-default);
+  background-color: var(--ds-bg-default-hovered);
+}
+
+.ds-tax-docs-sidebar-item--active {
+  color: var(--ds-text-default);
+  font-weight: 480;
+}
+
+/* Tax document file list */
+.ds-tax-doc-list {
+  width: 100%;
+}
+
+.ds-tax-doc-list-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.ds-tax-doc-list-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.ds-tax-doc-list-row:last-child {
+  border-bottom: 1px solid var(--color-border-default);
+}
+
 /* 24px Icon Button Size Override (for DSButton iconOnly) */
 .ds-icon-btn-24 {
   width: 24px !important;
@@ -3925,12 +4446,11 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
   overflow: visible;
   transform-origin: bottom center;
   transition:
-    width 500ms cubic-bezier(0.34, 1.2, 0.64, 1),
-    border-radius 500ms cubic-bezier(0.34, 1.2, 0.64, 1),
-    padding 500ms cubic-bezier(0.34, 1.2, 0.64, 1),
-    gap 500ms cubic-bezier(0.34, 1.2, 0.64, 1),
-    transform 150ms ease,
-    box-shadow 150ms ease;
+    width 300ms cubic-bezier(0.34, 1.2, 0.64, 1),
+    border-radius 300ms cubic-bezier(0.34, 1.2, 0.64, 1),
+    gap 300ms cubic-bezier(0.34, 1.2, 0.64, 1),
+    transform 90ms ease,
+    box-shadow 90ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -3955,6 +4475,16 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
   gap: 10px;
   padding: 8px;
   border-radius: 16px 16px 28px 28px;
+  animation: toolbarFocusBounce 350ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes toolbarFocusBounce {
+  0% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 /* Bulk action mode - toolbar transforms to show bulk actions */
@@ -3986,6 +4516,10 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ds-action-toolbar.focused {
+    animation: none;
+  }
+
   .ds-action-toolbar.exiting {
     animation: toolbarExitReduced 125ms ease forwards;
   }
@@ -4008,7 +4542,7 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
   max-height: 348px;
   overflow-y: auto;
   transform-origin: bottom center;
-  animation: resultsScaleIn 350ms cubic-bezier(0.34, 1.2, 0.64, 1);
+  animation: resultsScaleIn 210ms cubic-bezier(0.34, 1.2, 0.64, 1);
 }
 
 @keyframes resultsScaleIn {
@@ -4038,18 +4572,18 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: background-color 150ms ease;
-  animation: resultItemFadeIn 140ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  animation: resultItemFadeIn 84ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
 }
 
 /* Subtle staggered fade - items appear in sequence with smooth timing */
-.ds-action-result-item:nth-child(1) { animation-delay: 100ms; }
-.ds-action-result-item:nth-child(2) { animation-delay: 108ms; }
-.ds-action-result-item:nth-child(3) { animation-delay: 116ms; }
-.ds-action-result-item:nth-child(4) { animation-delay: 124ms; }
-.ds-action-result-item:nth-child(5) { animation-delay: 132ms; }
-.ds-action-result-item:nth-child(6) { animation-delay: 140ms; }
-.ds-action-result-item:nth-child(7) { animation-delay: 148ms; }
-.ds-action-result-item:nth-child(8) { animation-delay: 156ms; }
+.ds-action-result-item:nth-child(1) { animation-delay: 60ms; }
+.ds-action-result-item:nth-child(2) { animation-delay: 65ms; }
+.ds-action-result-item:nth-child(3) { animation-delay: 70ms; }
+.ds-action-result-item:nth-child(4) { animation-delay: 74ms; }
+.ds-action-result-item:nth-child(5) { animation-delay: 80ms; }
+.ds-action-result-item:nth-child(6) { animation-delay: 84ms; }
+.ds-action-result-item:nth-child(7) { animation-delay: 89ms; }
+.ds-action-result-item:nth-child(8) { animation-delay: 94ms; }
 
 @keyframes resultItemFadeIn {
   from {
@@ -4100,10 +4634,10 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
     0px 0px 0px 1px transparent,
     0px 0px 0px 3px transparent;
   transition:
-    border-color 400ms cubic-bezier(0.34, 1.2, 0.64, 1),
-    background-color 400ms cubic-bezier(0.34, 1.2, 0.64, 1),
-    box-shadow 400ms cubic-bezier(0.34, 1.2, 0.64, 1),
-    padding 400ms cubic-bezier(0.34, 1.2, 0.64, 1);
+    border-color 240ms cubic-bezier(0.34, 1.2, 0.64, 1),
+    background-color 240ms cubic-bezier(0.34, 1.2, 0.64, 1),
+    box-shadow 240ms cubic-bezier(0.34, 1.2, 0.64, 1),
+    padding 240ms cubic-bezier(0.34, 1.2, 0.64, 1);
 }
 
 .ds-action-composer:hover:not(.focused) {
@@ -4137,8 +4671,8 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
   opacity: 0;
   pointer-events: none;
   transition:
-    opacity 250ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 250ms cubic-bezier(0.23, 1, 0.32, 1);
+    opacity 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .ds-action-composer.focused .ds-action-search-icon {
@@ -4171,7 +4705,7 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
-  animation: buttonsFadeIn 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  animation: buttonsFadeIn 120ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @keyframes buttonsFadeIn {
@@ -4197,8 +4731,8 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
   opacity: 0;
   pointer-events: none;
   transition:
-    opacity 250ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 250ms cubic-bezier(0.23, 1, 0.32, 1);
+    opacity 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .ds-action-composer.focused .ds-action-focused-buttons {
@@ -4241,8 +4775,8 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
   padding-left: 0;
   padding-right: 0;
   transition:
-    padding-left 400ms cubic-bezier(0.34, 1.2, 0.64, 1),
-    padding-right 400ms cubic-bezier(0.34, 1.2, 0.64, 1);
+    padding-left 240ms cubic-bezier(0.34, 1.2, 0.64, 1),
+    padding-right 240ms cubic-bezier(0.34, 1.2, 0.64, 1);
 }
 
 .ds-action-composer.focused .ds-action-composer-input {
@@ -5974,6 +6508,110 @@ body.ds-panel-open-side.ds-panel-resizing .flex.min-h-screen.bg-background > .fl
 }
 
 /* ========================================
+   SCORECARD
+   Insights scorecard with loading state and staggered animations
+   ======================================== */
+
+/* Loading state container - positioned close to the border above */
+.scorecard-loading-state {
+  padding: 0;
+  margin-top: -12px; /* Pull up closer to the border */
+  transition: opacity 200ms cubic-bezier(0.215, 0.61, 0.355, 1),
+              transform 200ms cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+/* Exit animation - fade out and move up */
+.scorecard-loading-state.exiting {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+/* Spinner animation */
+.scorecard-loading-spinner {
+  animation: scorecardSpinnerRotate 1s linear infinite;
+}
+
+/* Stop spinner during exit animation */
+.scorecard-loading-spinner.exiting {
+  animation: none;
+}
+
+@keyframes scorecardSpinnerRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Insight items - initially hidden, animate in when revealed */
+.scorecard-insight-item {
+  position: relative;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 400ms cubic-bezier(0.215, 0.61, 0.355, 1),
+              transform 400ms cubic-bezier(0.215, 0.61, 0.355, 1),
+              background-color 150ms ease;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.scorecard-insight-item:hover {
+  background-color: var(--ds-background-default-hovered);
+}
+
+.scorecard-insight-item.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hover action toolbar wrapper - for menu positioning */
+.scorecard-insight-toolbar-wrapper {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.scorecard-insight-item:hover .scorecard-insight-toolbar-wrapper,
+.scorecard-insight-toolbar-wrapper.menu-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Hover action toolbar - buttons container */
+.scorecard-insight-toolbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background-color: var(--ds-bg-default);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scorecard-loading-spinner {
+    animation: none;
+  }
+
+  .scorecard-loading-state {
+    transition: none;
+  }
+
+  .scorecard-insight-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ========================================
    COMMAND PAGE
    Home/command page with composer input and shortcuts
    ======================================== */
@@ -6100,4 +6738,677 @@ body.ds-panel-open-side.ds-panel-resizing .flex.min-h-screen.bg-background > .fl
 .command-shortcut-card:focus-visible {
   outline: none;
   box-shadow: 0 0 0 2px var(--color-border-focus-ring);
+}
+
+/* ========================================
+   LAYOUT - RESPONSIVE SIDEBAR
+   ========================================
+   
+   On viewports < 1100px:
+   - Sidebar is hidden by default
+   - Hamburger menu button appears in top-left
+   - Sidebar slides in as overlay when opened
+   ======================================== */
+
+/* Layout container */
+.layout-container {
+  position: relative;
+}
+
+/* Mobile Hamburger Button */
+.mobile-hamburger-btn {
+  display: none;
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 60;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background-color: var(--ds-bg-default);
+  border: 1px solid var(--color-border-default);
+  color: var(--ds-icon-default);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s, box-shadow 0.15s;
+}
+
+.mobile-hamburger-btn:hover {
+  background-color: var(--ds-bg-default-hovered);
+}
+
+.mobile-hamburger-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-border-focus-ring);
+}
+
+/* Mobile Sidebar Overlay (backdrop) */
+.mobile-sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: var(--color-overlay-scrim);
+  z-index: 49;
+  animation: fadeIn 200ms ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Sidebar Wrapper - controls visibility and positioning */
+.sidebar-wrapper {
+  flex-shrink: 0;
+}
+
+.sidebar-wrapper.mobile {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  height: 100vh;
+  transform: translateX(-100%);
+  transition: transform 300ms ease;
+}
+
+.sidebar-wrapper.mobile.open {
+  transform: translateX(0);
+}
+
+/* Show hamburger and overlay on tablet/mobile */
+@media (max-width: 1099.98px) {
+  .mobile-hamburger-btn {
+    display: flex;
+  }
+
+  .mobile-sidebar-overlay {
+    display: block;
+  }
+
+  /* Add padding to main content to account for hamburger button space */
+  .layout-container > .flex-1 {
+    padding-top: 0;
+  }
+}
+
+/* Desktop - sidebar always visible */
+@media (min-width: 1100px) {
+  .sidebar-wrapper {
+    position: relative;
+    transform: none;
+  }
+
+  .mobile-hamburger-btn {
+    display: none;
+  }
+
+  .mobile-sidebar-overlay {
+    display: none;
+  }
+}
+
+/* ========================================
+   INSIGHTS PAGE - RESPONSIVE STYLES
+   ========================================
+   
+   Breakpoints used:
+   --large-desktop-and-wider:      @media (min-width: 1440px)
+   --desktop-only:                 @media (min-width: 1100px)
+   --tablet-and-thinner:           @media (max-width: 1099.98px)
+   --tablet-and-wider:             @media (min-width: 768px)
+   --mobile-landscape-and-thinner: @media (max-width: 767.98px)
+   --mobile-landscape-and-wider:   @media (min-width: 540px)
+   --mobile-only:                  @media (max-width: 539.98px)
+   ======================================== */
+
+/* Base Insights Page Container */
+.insights-page {
+  background-color: white;
+  min-height: 100vh;
+}
+
+/* Insights Header */
+.insights-header {
+  background-color: white;
+  position: relative;
+  z-index: 40;
+}
+
+.insights-header-content {
+  padding: 24px 24px 16px 24px;
+}
+
+.insights-title {
+  margin-bottom: 16px;
+}
+
+/* Controls Row - contains left controls and right dropdowns */
+.insights-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 20;
+  gap: 16px;
+}
+
+.insights-controls-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.insights-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Timeline Section */
+.insights-timeline-section {
+  background-color: white;
+  border-bottom: 1px solid rgba(112, 115, 147, 0.1);
+  position: relative;
+  z-index: 10;
+}
+
+.insights-timeline-container {
+  display: flex;
+  align-items: center;
+}
+
+.insights-timeline-arrow {
+  padding: 0 24px;
+  position: relative;
+  z-index: 10;
+}
+
+.insights-timeline-wrapper {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+/* Content Section */
+.insights-content {
+  padding: 0 24px 32px 24px;
+}
+
+/* Main content area with Scorecard and Chart */
+.insights-main-grid {
+  display: flex;
+  gap: 32px;
+  height: min(640px, 60vh);
+  max-height: 640px;
+  overflow: hidden;
+}
+
+/* Scorecard Column */
+.insights-scorecard-column {
+  width: 30%;
+  flex-shrink: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Chart Column */
+.insights-chart-column {
+  width: 70%;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ========================================
+   MOBILE PORTRAIT (0 - 539px)
+   @media (max-width: 539.98px)
+   ======================================== */
+
+@media (max-width: 539.98px) {
+  .insights-header-content {
+    padding: 16px 16px 12px 16px;
+  }
+
+  .insights-title {
+    margin-bottom: 12px;
+  }
+
+  /* Stack controls vertically on mobile */
+  .insights-controls-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .insights-controls-left {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .insights-controls-right {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  /* Timeline adjustments */
+  .insights-timeline-arrow {
+    padding: 0 12px;
+  }
+
+  /* Content Section */
+  .insights-content {
+    padding: 0 16px 24px 16px;
+  }
+
+  /* Stack Scorecard and Chart vertically */
+  .insights-main-grid {
+    flex-direction: column;
+    height: auto;
+    max-height: none;
+    gap: 24px;
+  }
+
+  .insights-scorecard-column {
+    width: 100%;
+    height: auto;
+    min-height: 200px;
+  }
+
+  .insights-chart-column {
+    width: 100%;
+    height: 300px;
+    min-height: 300px;
+  }
+}
+
+/* ========================================
+   MOBILE LANDSCAPE (540px - 767px)
+   @media (min-width: 540px) and (max-width: 767.98px)
+   ======================================== */
+
+@media (min-width: 540px) and (max-width: 767.98px) {
+  .insights-header-content {
+    padding: 20px 20px 14px 20px;
+  }
+
+  /* Controls can stay horizontal but may wrap */
+  .insights-controls-row {
+    flex-wrap: wrap;
+  }
+
+  /* Timeline adjustments */
+  .insights-timeline-arrow {
+    padding: 0 16px;
+  }
+
+  /* Content Section */
+  .insights-content {
+    padding: 0 20px 28px 20px;
+  }
+
+  /* Stack Scorecard and Chart vertically */
+  .insights-main-grid {
+    flex-direction: column;
+    height: auto;
+    max-height: none;
+    gap: 24px;
+  }
+
+  .insights-scorecard-column {
+    width: 100%;
+    height: auto;
+    min-height: 220px;
+  }
+
+  .insights-chart-column {
+    width: 100%;
+    height: 350px;
+    min-height: 350px;
+  }
+}
+
+/* ========================================
+   TABLET (768px - 1099px)
+   @media (min-width: 768px) and (max-width: 1099.98px)
+   ======================================== */
+
+@media (min-width: 768px) and (max-width: 1099.98px) {
+  .insights-header-content {
+    padding: 24px 24px 16px 24px;
+  }
+
+  /* Content Section */
+  .insights-content {
+    padding: 0 24px 32px 24px;
+  }
+
+  /* Side-by-side layout with adjusted ratios */
+  .insights-main-grid {
+    flex-direction: row;
+    height: min(500px, 50vh);
+    max-height: 500px;
+    gap: 24px;
+  }
+
+  .insights-scorecard-column {
+    width: 35%;
+  }
+
+  .insights-chart-column {
+    width: 65%;
+  }
+}
+
+/* ========================================
+   DESKTOP (1100px - 1439px)
+   @media (min-width: 1100px) and (max-width: 1439.98px)
+   ======================================== */
+
+@media (min-width: 1100px) and (max-width: 1439.98px) {
+  .insights-header-content {
+    padding: 24px 24px 16px 24px;
+  }
+
+  /* Content Section */
+  .insights-content {
+    padding: 0 24px 32px 24px;
+  }
+
+  /* Standard layout */
+  .insights-main-grid {
+    flex-direction: row;
+    height: min(580px, 55vh);
+    max-height: 580px;
+    gap: 28px;
+  }
+
+  .insights-scorecard-column {
+    width: 32%;
+  }
+
+  .insights-chart-column {
+    width: 68%;
+  }
+}
+
+/* ========================================
+   LARGE DESKTOP (1440px+)
+   @media (min-width: 1440px)
+   ======================================== */
+
+@media (min-width: 1440px) {
+  .insights-header-content {
+    padding: 24px 24px 16px 24px;
+  }
+
+  /* Content Section */
+  .insights-content {
+    padding: 0 24px 32px 24px;
+  }
+
+  /* Full layout - original design */
+  .insights-main-grid {
+    flex-direction: row;
+    height: min(640px, 60vh);
+    max-height: 640px;
+    gap: 32px;
+  }
+
+  .insights-scorecard-column {
+    width: 30%;
+  }
+
+  .insights-chart-column {
+    width: 70%;
+  }
+}
+
+/* Move Money dropdown */
+.move-money-trigger[data-state="open"] .ds-icon svg {
+  transform: rotate(180deg);
+  transition: transform 200ms ease;
+}
+
+.move-money-trigger .ds-icon svg {
+  transition: transform 200ms ease;
+}
+
+.move-money-dropdown {
+  width: 178px;
+  padding: 4px;
+  border-radius: 8px;
+  border: none;
+  background-color: var(--ds-bg-default);
+  box-shadow:
+    0px 1px 4px 0px rgba(183, 187, 219, 0.14),
+    0px 0px 1px 0px rgba(175, 178, 206, 0.9),
+    0px 8px 12px 0px rgba(14, 14, 45, 0.08),
+    0px 14px 20px 0px rgba(4, 4, 52, 0.02);
+}
+
+.move-money-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  min-width: 64px;
+  border-radius: 4px;
+  width: 100%;
+}
+
+.move-money-dropdown-item:focus {
+  background-color: var(--ds-bg-default-hovered);
+}
+
+.move-money-dropdown-item svg {
+  width: 13px;
+  height: 13px;
+  color: var(--ds-icon-tertiary);
+}
+
+/* ─── Icons Gallery ─── */
+
+.ds-icon-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 4px;
+}
+
+.ds-icon-gallery-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 8px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.ds-icon-gallery-card:hover {
+  background-color: var(--ds-bg-secondary);
+  border-color: var(--ds-border-default);
+}
+
+.ds-icon-gallery-card:active {
+  background-color: var(--ds-bg-secondary-hovered);
+}
+
+.ds-icon-gallery-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+}
+
+.ds-icon-gallery-label {
+  text-align: center;
+  word-break: break-all;
+  line-height: 1.3;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: none !important;
+}
+
+.ds-icon-gallery-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--ds-border-default);
+  border-radius: 8px;
+  background-color: var(--ds-bg-input-default);
+  flex: 1;
+  max-width: 400px;
+}
+
+.ds-icon-gallery-search:focus-within {
+  border-color: var(--ds-border-focused);
+}
+
+.ds-icon-gallery-search-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  color: var(--ds-text-default);
+  font-family: var(--font-sans);
+}
+
+.ds-icon-gallery-search-input::placeholder {
+  color: var(--ds-text-placeholder);
+}
+
+.ds-icon-gallery-filter-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--ds-border-default);
+  background: transparent;
+  color: var(--ds-text-secondary);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.ds-icon-gallery-filter-btn:hover {
+  background-color: var(--ds-bg-secondary);
+}
+
+.ds-icon-gallery-filter-btn.active {
+  background-color: var(--ds-bg-emphasized);
+  color: var(--ds-text-on-emphasized);
+  border-color: var(--ds-bg-emphasized);
+}
+
+.ds-icon-gallery-code {
+  background-color: var(--ds-bg-default);
+  border: 1px solid var(--ds-border-default);
+  border-radius: 8px;
+  padding: 16px;
+  overflow-x: auto;
+  font-family: 'SF Mono', 'Menlo', monospace;
+  color: var(--ds-text-default);
+  line-height: 1.6;
+}
+
+/* Account detail page top cards */
+.account-detail-balance-card {
+  min-height: 178px;
+}
+
+.account-detail-amount {
+  gap: 0;
+}
+
+.account-detail-amount-dollars {
+  letter-spacing: -0.01em;
+}
+
+.account-detail-amount-cents {
+  margin-left: 1px;
+  align-self: flex-start;
+  transform: translateY(1px);
+}
+
+.account-detail-actions {
+  margin-top: 2px;
+}
+
+.account-detail-pill-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background: var(--ds-bg-secondary);
+  color: var(--ds-text-default);
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.account-detail-pill-button:hover {
+  background: var(--ds-bg-secondary-hovered);
+}
+
+.account-detail-transfer-button {
+  gap: 0;
+  padding-right: 0;
+}
+
+.account-detail-transfer-button .text-body-sm {
+  padding-right: 8px;
+}
+
+.account-detail-transfer-caret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 100%;
+  border-left: 1px solid var(--ds-border-default);
+  color: var(--ds-icon-secondary);
+}
+
+.account-detail-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.account-detail-info-card {
+  padding: 12px 24px 0;
+  min-height: 178px;
+}
+
+.account-detail-info-row {
+  min-height: 44px;
+  margin-bottom: 2px;
+}
+
+.account-detail-bank-row {
+  margin-bottom: 8px;
+}
+
+.account-detail-bank-lines {
+  text-align: right;
+}
+
+.account-detail-documents-row {
+  border-top: 1px solid var(--color-border-default);
+  margin-left: -24px;
+  margin-right: -24px;
+  padding: 12px 24px 12px;
+}
+
+.account-detail-documents-button {
+  gap: 8px;
 }

@@ -2,7 +2,7 @@ import { Text } from '../components/ui/text';
 
 export function TypographyGallery() {
   return (
-    <div className="space-y-12">
+    <div className="ds-page-stack-loose">
         <Text variant="title-hero" as="h1" className="mb-2">
           Typography System
         </Text>
@@ -11,7 +11,7 @@ export function TypographyGallery() {
         </Text>
 
         {/* Title Styles */}
-        <section className="mb-16">
+        <section>
           <Text variant="title-secondary" as="h2" className="mb-6">
             Title Styles
           </Text>
@@ -70,7 +70,7 @@ export function TypographyGallery() {
         </section>
 
         {/* Body Styles */}
-        <section className="mb-16">
+        <section>
           <Text variant="title-secondary" as="h2" className="mb-6">
             Body Text Styles
           </Text>
@@ -145,7 +145,7 @@ export function TypographyGallery() {
         </section>
 
         {/* Label & Small Text */}
-        <section className="mb-16">
+        <section>
           <Text variant="title-secondary" as="h2" className="mb-6">
             Labels & Small Text
           </Text>
@@ -220,7 +220,7 @@ export function TypographyGallery() {
         </section>
 
         {/* Underlined Variants */}
-        <section className="mb-16">
+        <section>
           <Text variant="title-secondary" as="h2" className="mb-6">
             Underlined Variants
           </Text>
@@ -250,7 +250,7 @@ export function TypographyGallery() {
         </section>
 
         {/* Real-World Example */}
-        <section className="mb-16">
+        <section>
           <Text variant="title-secondary" as="h2" className="mb-6">
             Real-World Example
           </Text>
@@ -297,7 +297,7 @@ export function TypographyGallery() {
         </section>
 
         {/* Usage Guide */}
-        <section className="mb-16">
+        <section>
           <Text variant="title-secondary" as="h2" className="mb-6">
             Usage Guide
           </Text>

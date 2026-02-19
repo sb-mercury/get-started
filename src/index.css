@@ -5,6 +5,34 @@
 @import "./animations.css";
 @import "./components.css";
 
+/*
+ * ========================================
+ * RESPONSIVE BREAKPOINTS REFERENCE
+ * ========================================
+ * 
+ * Use these standard @media queries throughout the codebase:
+ * 
+ * --large-desktop-and-wider:      @media (min-width: 1440px)
+ * --desktop-only:                 @media (min-width: 1100px)
+ * --tablet-and-thinner:           @media (max-width: 1099.98px)
+ * --tablet-and-wider:             @media (min-width: 768px)
+ * --mobile-landscape-and-thinner: @media (max-width: 767.98px)
+ * --mobile-landscape-and-wider:   @media (min-width: 540px)
+ * --mobile-only:                  @media (max-width: 539.98px)
+ * 
+ * Device ranges:
+ * - Large desktop: 1440px+
+ * - Desktop: 1100px - 1439px
+ * - Tablet: 768px - 1099px
+ * - Mobile landscape: 540px - 767px
+ * - Mobile portrait: 0 - 539px
+ * 
+ * Visual representation:
+ * 0px ──── 540px ──── 768px ──── 1100px ──── 1440px ────>
+ *   mobile    mobile     tablet     desktop    large-desktop
+ *   portrait  landscape
+ */
+
 /* Design tokens - customize these to match your brand */
 :root {
   /* ============================================

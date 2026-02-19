@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500">
+    <filter id="noise" x="0" y="0">
+      <feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/>
+      
+      <feComponentTransfer>
+        <feFuncR type="linear" slope="2" intercept="-1" />
+        <feFuncG type="linear" slope="3" intercept="-1" />
+        <feFuncB type="linear" slope="3" intercept="-1" />
+      </feComponentTransfer>
+
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    
+    <rect width="500" height="500" filter="url(#noise)" />
+</svg>

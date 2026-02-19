@@ -1,6 +1,6 @@
 Implement this design: {figma url}
 
-Follow @figma.mdc throughout this process.
+Follow @figma-colors.mdc for color mapping throughout this process.
 
 ## Step 1: Fetch & Study the Design
 

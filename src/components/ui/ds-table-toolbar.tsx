@@ -4,14 +4,15 @@ import * as React from "react"
 import { useMemo, useState, useRef, useEffect } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import {
   faBookmark,
+  faBarsFilter,
   faArrowUp,
   faSort,
   faSliders,
   faDownload,
 } from "@/icons"
+import { Icon } from "./icon"
 import { Chip } from "./chip"
 import { DateFilter, type DatePreset, type DateRange } from "./date-filter-dropdown"
 import { KeywordFilter, type KeywordOption } from "./keyword-filter-dropdown"
@@ -21,46 +22,56 @@ import { DisplaySettingsMenu, type DisplaySettings, defaultDisplaySettings } fro
 import { GroupByButton, type GroupByOption } from "./group-by-button"
 import { SortButton, type SortValue } from "./sort-button"
 import { FilterMenuButton, type FilterValues } from "./filter-menu"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "./dropdown-menu"
+import { faCheck, faPlus, faPencil, faChevronDown, faChevronUp, faXmark } from "@/icons"
 
 // ============================================================================
-// Icon Components (FontAwesome)
+// Data View type (saved filter preset)
 // ============================================================================
 
-function BookmarkIcon({ className }: { className?: string }) {
-  return <FontAwesomeIcon icon={faBookmark} style={{ width: '13px', height: '13px', flexShrink: 0 }} className={className} />
+export interface DataView {
+  id: string
+  name: string
+  filters: FilterValues
+  datePreset?: DatePreset
+  dateRange?: DateRange
+  keywordSearch?: string
+  selectedKeywords?: string[]
+  amountFilterValues?: AmountFilterValues
 }
 
-function FilterIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      style={{ width: '11px', height: '11px', flexShrink: 0 }}
-      viewBox="0 0 512 512"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="42"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M32 144h448M96 256h320M192 368h128" />
-    </svg>
-  )
+// ============================================================================
+// Icon Components (using Icon design system component)
+// ============================================================================
+
+function BookmarkIcon() {
+  return <Icon icon={faBookmark} size="small" style={{ color: 'inherit' }} />
 }
 
-function ArrowsUpToLineIcon({ className }: { className?: string }) {
-  return <FontAwesomeIcon icon={faArrowUp} style={{ width: '11px', height: '11px', display: 'block', flexShrink: 0 }} className={className} />
+function FilterIcon() {
+  return <Icon icon={faBarsFilter} size="small" style={{ color: 'inherit' }} />
 }
 
-function SortIcon({ className }: { className?: string }) {
-  return <FontAwesomeIcon icon={faSort} style={{ width: '11px', height: '11px', flexShrink: 0 }} className={className} />
+function ArrowsUpToLineIcon() {
+  return <Icon icon={faArrowUp} size="small" style={{ color: 'inherit' }} />
 }
 
-function SlidersIcon({ className }: { className?: string }) {
-  return <FontAwesomeIcon icon={faSliders} style={{ width: '11px', height: '11px', flexShrink: 0 }} className={className} />
+function SortIcon() {
+  return <Icon icon={faSort} size="small" style={{ color: 'inherit' }} />
 }
 
-function DownloadIcon({ className }: { className?: string }) {
-  return <FontAwesomeIcon icon={faDownload} style={{ width: '11px', height: '11px', flexShrink: 0 }} className={className} />
+function SlidersIcon() {
+  return <Icon icon={faSliders} size="small" style={{ color: 'inherit' }} />
+}
+
+function DownloadIcon() {
+  return <Icon icon={faDownload} size="small" style={{ color: 'inherit' }} />
 }
 
 // ============================================================================
@@ -291,13 +302,31 @@ export interface DSTableToolbarProps extends VariantProps<typeof dsTableToolbarV
   /** Additional className */
   className?: string
   
-  // View Menu
-  /** View menu label */
+  // View Menu / Data Views
+  /** View menu label when no view is selected */
   viewMenuLabel?: string
-  /** Callback when view menu is clicked */
+  /** Callback when view menu is clicked (legacy, when data views not used) */
   onViewMenuClick?: () => void
+  /** Saved data views for the dropdown */
+  dataViews?: DataView[]
+  /** ID of the currently selected view */
+  activeViewId?: string | null
+  /** Callback when user selects a view */
+  onSelectView?: (id: string) => void
+  /** Callback when user clicks "+ Create view" in dropdown (opens filters) */
+  onRequestOpenFilters?: () => void
+  /** Callback when user clicks "+ Create View" next to Reset (opens save dialog) */
+  onCreateView?: () => void
+  /** Callback when user requests rename for a view (parent shows dialog) */
+  onRenameRequest?: (id: string) => void
+  /** Callback when user deletes a view */
+  onDeleteView?: (id: string) => void
   
   // Filter Menu
+  /** Controlled filter menu open state (use with onFilterMenuOpenChange) */
+  filterMenuOpen?: boolean
+  /** Callback when filter menu open state changes */
+  onFilterMenuOpenChange?: (open: boolean) => void
   /** Show filters button */
   showFilters?: boolean
   /** Callback when filters button is clicked */
@@ -391,10 +420,19 @@ export interface DSTableToolbarProps extends VariantProps<typeof dsTableToolbarV
 export function DSTableToolbar({
   className,
   size = "md",
-  // View Menu
+  // View Menu / Data Views
   viewMenuLabel = "Data Views",
   onViewMenuClick,
+  dataViews = [],
+  activeViewId = null,
+  onSelectView,
+  onRequestOpenFilters,
+  onCreateView,
+  onRenameRequest,
+  onDeleteView,
   // Filter Menu
+  filterMenuOpen,
+  onFilterMenuOpenChange,
   showFilters = true,
   onFiltersClick,
   activeFilterCount,
@@ -445,6 +483,9 @@ export function DSTableToolbar({
   const appliedFilters = useMemo(() => {
     return getAppliedFilters(filterValues, onFilterValuesChange)
   }, [filterValues, onFilterValuesChange])
+  
+  // Data Views dropdown open state
+  const [viewMenuOpen, setViewMenuOpen] = useState(false)
   
   // Overflow handling for filter chips
   const filterChipsContainerRef = useRef<HTMLDivElement>(null)
@@ -643,13 +684,97 @@ export function DSTableToolbar({
           leftContent
         ) : (
           <>
-            {/* View Menu */}
-            <Chip
-              leadingIcon={<BookmarkIcon className="text-[color:var(--ds-text-secondary)]" />}
-              label={viewMenuLabel}
-              trailingAction="dropdown"
-              onClick={onViewMenuClick}
-            />
+            {/* View Menu / Data Views */}
+            {dataViews.length > 0 || onRequestOpenFilters || onCreateView ? (
+              <DropdownMenu open={viewMenuOpen} onOpenChange={setViewMenuOpen}>
+                <DropdownMenuTrigger asChild>
+                  <Chip
+                    leadingIcon={<BookmarkIcon />}
+                    label={
+                      activeViewId
+                        ? (dataViews.find((v) => v.id === activeViewId)?.name ?? viewMenuLabel)
+                        : viewMenuLabel
+                    }
+                    trailingAction="dropdown"
+                    isOpen={viewMenuOpen}
+                  />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="min-w-[200px]">
+                  {dataViews.map((view) => (
+                    <DropdownMenuItem
+                      key={view.id}
+                      onSelect={(e) => {
+                        const target = e?.target as HTMLElement | null
+                        if (target?.closest?.("[data-data-view-action]")) return
+                        onSelectView?.(view.id)
+                        setViewMenuOpen(false)
+                      }}
+                      className="data-views-dropdown-item"
+                    >
+                      {activeViewId === view.id && (
+                        <span className="absolute left-2 flex items-center justify-center" style={{ width: 14, height: 14 }}>
+                          <Icon icon={faCheck} size="small" style={{ width: 14, height: 14 }} />
+                        </span>
+                        )}
+                        <span className={cn("flex-1 min-w-0 truncate", activeViewId === view.id && "pl-6")}>{view.name}</span>
+                        {(onRenameRequest || onDeleteView) && (
+                          <span className="flex items-center gap-0.5 shrink-0" data-data-view-action>
+                            {onRenameRequest && (
+                              <button
+                                type="button"
+                                className="data-views-action-btn"
+                                onClick={(e) => {
+                                  e.stopPropagation()
+                                  e.preventDefault()
+                                  onRenameRequest(view.id)
+                                  setViewMenuOpen(false)
+                                }}
+                                aria-label="Rename view"
+                              >
+                                <Icon icon={faPencil} size="small" style={{ width: 12, height: 12 }} />
+                              </button>
+                            )}
+                            {onDeleteView && (
+                              <button
+                                type="button"
+                                className="data-views-action-btn data-views-action-btn--delete"
+                                onClick={(e) => {
+                                  e.stopPropagation()
+                                  e.preventDefault()
+                                  onDeleteView(view.id)
+                                  setViewMenuOpen(false)
+                                }}
+                                aria-label="Delete view"
+                              >
+                                <Icon icon={faXmark} size="small" style={{ width: 12, height: 12 }} />
+                              </button>
+                            )}
+                          </span>
+                        )}
+                      </DropdownMenuItem>
+                  ))}
+                  {dataViews.length > 0 && onRequestOpenFilters && <DropdownMenuSeparator />}
+                  {onRequestOpenFilters && (
+                    <DropdownMenuItem
+                      onSelect={() => {
+                        onRequestOpenFilters()
+                        setViewMenuOpen(false)
+                      }}
+                    >
+                      <Icon icon={faPlus} size="small" className="mr-2" style={{ width: 14, height: 14 }} />
+                      + Create view
+                    </DropdownMenuItem>
+                  )}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Chip
+                leadingIcon={<BookmarkIcon />}
+                label={viewMenuLabel}
+                trailingAction="dropdown"
+                onClick={onViewMenuClick}
+              />
+            )}
 
             <ToolbarDivider />
 
@@ -660,10 +785,12 @@ export function DSTableToolbar({
                   values={filterValues}
                   onValuesChange={onFilterValuesChange}
                   viewName={filterViewName}
+                  open={filterMenuOpen}
+                  onOpenChange={onFilterMenuOpenChange}
                 />
               ) : (
                 <Chip
-                  leadingIcon={<FilterIcon className="text-[color:var(--ds-text-secondary)]" />}
+                  leadingIcon={<FilterIcon />}
                   label={activeFilterCount ? `Filters (${activeFilterCount})` : "Filters"}
                   trailingAction="dropdown"
                   onClick={onFiltersClick}
@@ -792,7 +919,7 @@ export function DSTableToolbar({
           rightContent
         ) : (
           <>
-            {/* Reset link when any filter is active */}
+            {/* Reset and + Create View when any filter is active */}
             {hasActiveFilters && (
               <>
                 <DSButton
@@ -802,6 +929,19 @@ export function DSTableToolbar({
                 >
                   Reset
                 </DSButton>
+                {onCreateView && (
+                  <>
+                    <ToolbarDivider />
+                    <DSButton
+                      variant="primary"
+                      size="small"
+                      leadingIcon={<Icon icon={faPlus} size="small" style={{ width: 14, height: 14 }} />}
+                      onClick={onCreateView}
+                    >
+                      + Create View
+                    </DSButton>
+                  </>
+                )}
                 <ToolbarDivider />
               </>
             )}

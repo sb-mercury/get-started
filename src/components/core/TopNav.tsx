@@ -24,6 +24,10 @@ import {
   faList,
   faUniversity,
   faUserCircle,
+  faPaperPlane,
+  faArrowsLeftRight,
+  faArrowLeftToLine,
+  faPlus,
 } from '@/icons';
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 
@@ -230,15 +234,28 @@ export function TopNav() {
     };
 
     const pages: SearchItem[] = [
-      { id: 'page:ds', group: 'Pages', icon: faList, title: 'Design System', jumpLabel: 'ds', keywords: ['design system', 'components', 'ui'], onSelect: () => closeAndNavigate('/components') },
       { id: 'page:home', group: 'Pages', icon: faList, title: 'Home', jumpLabel: 'home', keywords: ['dashboard'], onSelect: () => closeAndNavigate('/home') },
-      { id: 'page:tasks', group: 'Pages', icon: faList, title: 'Tasks', jumpLabel: 'tasks', keywords: ['todo', 'to do'], onSelect: () => closeAndNavigate('/tasks') },
-      { id: 'page:transactions', group: 'Pages', icon: faList, title: 'Transactions', jumpLabel: 'transactions', keywords: ['payments'], onSelect: () => closeAndNavigate('/transactions') },
-      { id: 'page:cards', group: 'Pages', icon: faList, title: 'Cards', jumpLabel: 'cards', keywords: ['credit', 'debit'], onSelect: () => closeAndNavigate('/cards') },
-      { id: 'page:typography', group: 'Pages', icon: faList, title: 'Typography', jumpLabel: 'typography', keywords: ['fonts', 'type'], onSelect: () => closeAndNavigate('/typography') },
-      { id: 'page:colors', group: 'Pages', icon: faList, title: 'Colors', jumpLabel: 'colors', keywords: ['palette'], onSelect: () => closeAndNavigate('/colors') },
-      { id: 'page:border-radius', group: 'Pages', icon: faList, title: 'Border Radius', jumpLabel: 'radius', keywords: ['rounding', 'border radius'], onSelect: () => closeAndNavigate('/border-radius') },
-      { id: 'page:components-list', group: 'Pages', icon: faList, title: 'Components (List)', jumpLabel: 'componentslist', keywords: ['gallery', 'list'], onSelect: () => closeAndNavigate('/components/list') },
+      { id: 'page:tasks', group: 'Pages', icon: faList, title: 'Tasks', jumpLabel: 'tasks', keywords: ['todo', 'to do', 'inbox'], onSelect: () => closeAndNavigate('/tasks') },
+      { id: 'page:transactions', group: 'Pages', icon: faList, title: 'Transactions', jumpLabel: 'transactions', keywords: ['activity', 'history'], onSelect: () => closeAndNavigate('/transactions') },
+      { id: 'page:insights', group: 'Pages', icon: faList, title: 'Insights', jumpLabel: 'insights', keywords: ['analytics', 'charts', 'cash flow', 'beta'], onSelect: () => closeAndNavigate('/transactions/insights') },
+      { id: 'page:payments', group: 'Pages', icon: faList, title: 'Payments', jumpLabel: 'payments', keywords: ['send', 'money', 'transfer'], onSelect: () => closeAndNavigate('/payments') },
+      { id: 'page:recipients', group: 'Pages', icon: faList, title: 'Recipients', jumpLabel: 'recipients', keywords: ['payee', 'contacts', 'vendors'], onSelect: () => closeAndNavigate('/payments/recipients') },
+      { id: 'page:taxes', group: 'Pages', icon: faList, title: 'Taxes', jumpLabel: 'taxes', keywords: ['tax', 'filing', '1099', 'irs'], onSelect: () => closeAndNavigate('/payments/taxes') },
+      { id: 'page:wire-drawdowns', group: 'Pages', icon: faList, title: 'Wire Drawdowns', jumpLabel: 'wiredrawdowns', keywords: ['wire', 'drawdown'], onSelect: () => closeAndNavigate('/payments/wire-drawdowns') },
+      { id: 'page:ach-authorizations', group: 'Pages', icon: faList, title: 'ACH Authorizations', jumpLabel: 'ach', keywords: ['ach', 'authorization', 'debit'], onSelect: () => closeAndNavigate('/payments/ach-authorizations') },
+      { id: 'page:cards', group: 'Pages', icon: faList, title: 'Cards', jumpLabel: 'cards', keywords: ['credit', 'debit', 'card'], onSelect: () => closeAndNavigate('/cards') },
+      { id: 'page:capital', group: 'Pages', icon: faList, title: 'Capital', jumpLabel: 'capital', keywords: ['funding', 'loan', 'credit line'], onSelect: () => closeAndNavigate('/capital') },
+      { id: 'page:bill-pay', group: 'Pages', icon: faList, title: 'Bill Pay', jumpLabel: 'billpay', keywords: ['bills', 'pay', 'invoices', 'workflow'], onSelect: () => closeAndNavigate('/workflows/bill-pay') },
+      { id: 'page:customers', group: 'Pages', icon: faList, title: 'Customers', jumpLabel: 'customers', keywords: ['invoicing', 'clients'], onSelect: () => closeAndNavigate('/workflows/invoicing/customers') },
+      { id: 'page:catalog', group: 'Pages', icon: faList, title: 'Catalog', jumpLabel: 'catalog', keywords: ['invoicing', 'products', 'items'], onSelect: () => closeAndNavigate('/workflows/invoicing/catalog') },
+      { id: 'page:reimbursements', group: 'Pages', icon: faList, title: 'Reimbursements', jumpLabel: 'reimbursements', keywords: ['reimburse', 'expense', 'refund'], onSelect: () => closeAndNavigate('/workflows/reimbursements') },
+      { id: 'page:books', group: 'Pages', icon: faList, title: 'Books', jumpLabel: 'books', keywords: ['bookkeeping', 'ledger', 'journal'], onSelect: () => closeAndNavigate('/workflows/books') },
+      { id: 'page:accounting', group: 'Pages', icon: faList, title: 'Accounting', jumpLabel: 'accounting', keywords: ['finance', 'gl', 'general ledger'], onSelect: () => closeAndNavigate('/workflows/accounting') },
+      { id: 'page:ds', group: 'Pages', icon: faList, title: 'Design System', jumpLabel: 'ds', keywords: ['design system', 'components', 'ui'], onSelect: () => closeAndNavigate('/components') },
+      { id: 'page:typography', group: 'Pages', icon: faList, title: 'Typography', jumpLabel: 'typography', keywords: ['fonts', 'type', 'text'], onSelect: () => closeAndNavigate('/typography') },
+      { id: 'page:colors', group: 'Pages', icon: faList, title: 'Colors', jumpLabel: 'colors', keywords: ['palette', 'theme'], onSelect: () => closeAndNavigate('/colors') },
+      { id: 'page:border-radius', group: 'Pages', icon: faList, title: 'Border Radius', jumpLabel: 'radius', keywords: ['rounding', 'border radius', 'corners'], onSelect: () => closeAndNavigate('/border-radius') },
+      { id: 'page:components-list', group: 'Pages', icon: faList, title: 'Components (List)', jumpLabel: 'componentslist', keywords: ['gallery', 'list', 'all components'], onSelect: () => closeAndNavigate('/components/list') },
     ];
 
     const actions: SearchItem[] = [
@@ -295,6 +312,25 @@ export function TopNav() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        setIsSearchOpen((open) => {
+          if (open) {
+            setSearchQuery('');
+            setActiveResultIndex(0);
+            return false;
+          }
+          return true;
+        });
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   useEffect(() => {
     if (isSearchOpen && inputRef.current) {
@@ -521,31 +557,36 @@ export function TopNav() {
           {/* Move Money Button */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button 
-                className="flex items-center justify-center gap-2 rounded-full bg-white transition-colors"
-                style={{ 
-                  height: 40, 
-                  border: '1px solid rgba(112,115,147,0.16)', 
-                  padding: '8px 28px 8px 32px' 
-                }}
+              <DSButton
+                variant="primary"
+                size="large"
+                trailingIcon={<Icon icon={faChevronDown} size="default" style={{ color: 'var(--ds-icon-on-primary)' }} />}
+                className="move-money-trigger"
               >
-                <span style={{ fontFamily: 'var(--font-sans)', fontSize: 15, fontWeight: 480, lineHeight: '24px', color: 'var(--purple-magic-600)' }}>
-                  Move Money
-                </span>
-                <Icon 
-                  icon={faChevronDown} 
-                  size="default"
-                  style={{ color: 'var(--neutral-base-700)' }}
-                />
-              </button>
+                Move Money
+              </DSButton>
             </DropdownMenuTrigger>
-            <DropdownMenuContent style={{ width: 224 }} align="end">
-              <DropdownMenuItem>Send Money</DropdownMenuItem>
-              <DropdownMenuItem>Request Money</DropdownMenuItem>
-              <DropdownMenuItem>Transfer Between Accounts</DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem>Pay Bills</DropdownMenuItem>
-              <DropdownMenuItem>Wire Transfer</DropdownMenuItem>
+            <DropdownMenuContent
+              className="move-money-dropdown"
+              align="start"
+              sideOffset={4}
+            >
+              <DropdownMenuItem className="move-money-dropdown-item">
+                <Icon icon={faPaperPlane} size="default" style={{ color: 'var(--ds-icon-tertiary)', width: 16, height: 24, padding: 0 }} />
+                <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>Send</span>
+              </DropdownMenuItem>
+              <DropdownMenuItem className="move-money-dropdown-item">
+                <Icon icon={faArrowLeftToLine} size="default" style={{ color: 'var(--ds-icon-tertiary)', width: 16, height: 24, padding: 0 }} />
+                <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>Request</span>
+              </DropdownMenuItem>
+              <DropdownMenuItem className="move-money-dropdown-item">
+                <Icon icon={faArrowsLeftRight} size="default" style={{ color: 'var(--ds-icon-tertiary)', width: 16, height: 24, padding: 0 }} />
+                <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>Transfer</span>
+              </DropdownMenuItem>
+              <DropdownMenuItem className="move-money-dropdown-item">
+                <Icon icon={faPlus} size="default" style={{ color: 'var(--ds-icon-tertiary)', width: 16, height: 24, padding: 0 }} />
+                <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>Deposit</span>
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
 
