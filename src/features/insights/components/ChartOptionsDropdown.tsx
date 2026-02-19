@@ -162,7 +162,7 @@ const ChartOptionsDropdown: React.FC<ChartOptionsDropdownProps> = ({
                   fontSize: '15px',
                   color: '#363644',
                   lineHeight: '24px',
-                  fontFamily: 'var(--font-sans)',
+                  fontFamily: 'var(--ds-font-family-text)',
                   whiteSpace: 'nowrap',
                 }}
               >
@@ -205,7 +205,7 @@ const ChartOptionsDropdown: React.FC<ChartOptionsDropdownProps> = ({
                   fontSize: '15px',
                   color: '#363644',
                   lineHeight: '24px',
-                  fontFamily: 'var(--font-sans)',
+                  fontFamily: 'var(--ds-font-family-text)',
                   whiteSpace: 'nowrap',
                 }}
               >

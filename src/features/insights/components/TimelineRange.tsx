@@ -779,7 +779,7 @@ const TimelineRange: React.FC<TimelineRangeProps> = ({
                 fontSize: '10px',
                 color: isSelected ? '#374151' : '#9ca3af',
                 fontWeight: isSelected ? 500 : 400,
-                fontFamily: 'var(--font-sans)',
+                fontFamily: 'var(--ds-font-family-text)',
               }}
               title={t.label}
             >
@@ -847,7 +847,7 @@ const TimelineRange: React.FC<TimelineRangeProps> = ({
               padding: '2px 8px',
               whiteSpace: 'nowrap',
               zIndex: 2,
-              fontFamily: 'var(--font-sans)',
+              fontFamily: 'var(--ds-font-family-text)',
             }}
           >
             {pxToDate(hoverX, startDate, endDate, railWidth).toLocaleDateString(
@@ -889,7 +889,7 @@ const TimelineRange: React.FC<TimelineRangeProps> = ({
               padding: '2px 8px',
               fontWeight: 500,
               pointerEvents: 'none',
-              fontFamily: 'var(--font-sans)',
+              fontFamily: 'var(--ds-font-family-text)',
             }}
           >
             {new Date(comparisonRange.start).toLocaleDateString('en-US', {
@@ -960,7 +960,7 @@ const TimelineRange: React.FC<TimelineRangeProps> = ({
                     fontSize: '12px',
                     padding: '2px 8px',
                     fontWeight: 500,
-                    fontFamily: 'var(--font-sans)',
+                    fontFamily: 'var(--ds-font-family-text)',
                     whiteSpace: 'nowrap',
                   }}
                 >
@@ -1056,7 +1056,7 @@ const TimelineRange: React.FC<TimelineRangeProps> = ({
                     fontSize: '12px',
                     padding: '2px 8px',
                     fontWeight: 500,
-                    fontFamily: 'var(--font-sans)',
+                    fontFamily: 'var(--ds-font-family-text)',
                     whiteSpace: 'nowrap',
                   }}
                 >
@@ -1087,7 +1087,7 @@ const TimelineRange: React.FC<TimelineRangeProps> = ({
               fontSize: '11px',
               color: '#4b5563',
               fontWeight: 500,
-              fontFamily: 'var(--font-sans)',
+              fontFamily: 'var(--ds-font-family-text)',
             }}
           >
             {t.label}

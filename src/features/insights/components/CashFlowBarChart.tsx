@@ -198,7 +198,7 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
       .attr('class', 'y-axis')
       .call(yAxisLabels)
       .selectAll('text')
-      .style('font-family', 'var(--font-sans)')
+      .style('font-family', 'var(--ds-font-family-text)')
       .style('font-size', '12px')
       .style('fill', '#6b7280')
       .style('text-anchor', 'start')
@@ -215,7 +215,7 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
       .attr('transform', `translate(0, ${chartHeight + 24})`)
       .call(xAxis)
       .selectAll('text')
-      .style('font-family', 'var(--font-sans)')
+      .style('font-family', 'var(--ds-font-family-text)')
       .style('font-size', '12px')
       .style('fill', '#6b7280')
 
@@ -742,7 +742,7 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
                         left: '0',
                         top: '-6px',
                         transform: 'translateY(-100%)',
-                        backgroundColor: 'var(--purple-magic-600)',
+                        backgroundColor: 'var(--ds-purple-magic-600)',
                         color: 'white',
                         padding: '4px 10px',
                         fontWeight: 500,
@@ -757,17 +757,17 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
                     className="text-tiny"
                     style={{
                       padding: '6px 10px',
-                      color: month.isSelected ? 'white' : 'var(--neutral-base-400)',
+                      color: month.isSelected ? 'white' : 'var(--ds-neutral-base-400)',
                       backgroundColor: month.isSelected
-                        ? 'var(--purple-magic-600)'
+                        ? 'var(--ds-purple-magic-600)'
                         : 'transparent',
                       borderRadius:
                         isFirstSelected && isLastSelected
-                          ? 'var(--radius-full)'
+                          ? 'var(--ds-border-radius-round)'
                           : isFirstSelected
-                            ? 'var(--radius-full) 0 0 var(--radius-full)'
+                            ? 'var(--ds-border-radius-round) 0 0 var(--ds-border-radius-round)'
                             : isLastSelected
-                              ? '0 var(--radius-full) var(--radius-full) 0'
+                              ? '0 var(--ds-border-radius-round) var(--ds-border-radius-round) 0'
                               : '0',
                       fontWeight: month.isSelected ? 500 : 400,
                       transition: 'all 0.15s ease',
@@ -801,7 +801,7 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
             />
             <span
               className="text-body-sm"
-              style={{fontWeight: 500, color: 'var(--neutral-base-700)'}}
+              style={{fontWeight: 500, color: 'var(--ds-neutral-base-700)'}}
             >
               Money In
             </span>
@@ -817,7 +817,7 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
             />
             <span
               className="text-body-sm"
-              style={{fontWeight: 500, color: 'var(--neutral-base-700)'}}
+              style={{fontWeight: 500, color: 'var(--ds-neutral-base-700)'}}
             >
               Money Out
             </span>
@@ -834,7 +834,7 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
               />
               <span
                 className="text-body-sm"
-                style={{fontWeight: 500, color: 'var(--neutral-base-700)'}}
+                style={{fontWeight: 500, color: 'var(--ds-neutral-base-700)'}}
               >
                 Delta
               </span>
@@ -917,7 +917,7 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
             <div
               className="rounded-md"
               style={{
-                backgroundColor: 'var(--neutral-base-800)',
+                backgroundColor: 'var(--ds-neutral-base-800)',
                 color: 'white',
                 boxShadow: '0 10px 25px rgba(0,0,0,0.2)',
                 padding: '8px 12px',
@@ -928,7 +928,7 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
                 className="text-tiny"
                 style={{
                   fontWeight: 500,
-                  color: 'var(--neutral-base-300)',
+                  color: 'var(--ds-neutral-base-300)',
                   marginBottom: '6px',
                   textTransform: 'uppercase',
                   letterSpacing: '0.05em',
@@ -947,8 +947,8 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
                         gradientSettingsMoneyIn?.topGradientColor || '#b6a8ff',
                     }}
                   />
-                  <span style={{color: 'var(--neutral-base-400)'}}>Money In:</span>
-                  <span style={{fontWeight: 500, color: 'var(--green-magic-400)'}}>
+                  <span style={{color: 'var(--ds-neutral-base-400)'}}>Money In:</span>
+                  <span style={{fontWeight: 500, color: 'var(--ds-green-magic-400)'}}>
                     $
                     {Math.abs(tooltip.moneyIn).toLocaleString('en-US', {
                       minimumFractionDigits: 2,
@@ -966,8 +966,8 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
                         gradientSettingsMoneyOut?.baseColor || '#1e1b4b',
                     }}
                   />
-                  <span style={{color: 'var(--neutral-base-400)'}}>Money Out:</span>
-                  <span style={{fontWeight: 500, color: 'var(--red-magic-400)'}}>
+                  <span style={{color: 'var(--ds-neutral-base-400)'}}>Money Out:</span>
+                  <span style={{fontWeight: 500, color: 'var(--ds-red-magic-400)'}}>
                     –$
                     {Math.abs(tooltip.moneyOut).toLocaleString('en-US', {
                       minimumFractionDigits: 2,
@@ -987,7 +987,7 @@ const CashFlowBarChart: React.FC<CashFlowBarChartProps> = ({
                   height: 0,
                   borderLeft: '6px solid transparent',
                   borderRight: '6px solid transparent',
-                  borderTop: '6px solid var(--neutral-base-800)',
+                  borderTop: '6px solid var(--ds-neutral-base-800)',
                 }}
               />
             </div>

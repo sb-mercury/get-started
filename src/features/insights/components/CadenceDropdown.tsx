@@ -116,7 +116,7 @@ const CadenceDropdown: React.FC<CadenceDropdownProps> = ({
           color: '#363644',
           minWidth: '110px',
           transition: 'background-color 0.15s',
-          fontFamily: 'var(--font-sans)',
+          fontFamily: 'var(--ds-font-family-text)',
           cursor: 'pointer',
         }}
         onMouseEnter={e => {
@@ -187,7 +187,7 @@ const CadenceDropdown: React.FC<CadenceDropdownProps> = ({
                 lineHeight: '24px',
                 borderRadius: '4px',
                 transition: 'background-color 0.15s',
-                fontFamily: 'var(--font-sans)',
+                fontFamily: 'var(--ds-font-family-text)',
                 backgroundColor:
                   option.value === value
                     ? 'rgba(112, 115, 147, 0.06)'

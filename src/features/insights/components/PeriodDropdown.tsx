@@ -189,9 +189,9 @@ const PeriodDropdown: React.FC<PeriodDropdownProps> = ({
           backgroundColor: isOpen
             ? 'rgba(156, 180, 232, 0.28)'
             : 'rgba(156, 180, 232, 0.12)',
-          border: '1px solid var(--purple-magic-600)',
+          border: '1px solid var(--ds-purple-magic-600)',
           boxShadow: isOpen
-            ? '0px 0px 0px 1px white, 0px 0px 0px 3px var(--purple-magic-400)'
+            ? '0px 0px 0px 1px white, 0px 0px 0px 3px var(--ds-purple-magic-400)'
             : 'none',
         }}
         onMouseEnter={e => {
@@ -208,15 +208,15 @@ const PeriodDropdown: React.FC<PeriodDropdownProps> = ({
         aria-expanded={isOpen}
       >
         <div className="flex items-center">
-          <Icon icon={faCalendar} style={{color: 'var(--neutral-base-700)'}} />
-          <span style={{color: 'var(--neutral-base-700)', whiteSpace: 'nowrap'}}>
+          <Icon icon={faCalendar} style={{color: 'var(--ds-neutral-base-700)'}} />
+          <span style={{color: 'var(--ds-neutral-base-700)', whiteSpace: 'nowrap'}}>
             {getButtonDisplayText()}
           </span>
         </div>
         <Icon
           icon={faChevronDown}
           style={{
-            color: 'var(--neutral-base-700)',
+            color: 'var(--ds-neutral-base-700)',
             transition: 'transform 0.15s',
             transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
           }}
@@ -280,7 +280,7 @@ const PeriodDropdown: React.FC<PeriodDropdownProps> = ({
                   {isSelected && (
                     <Icon
                       icon={faCheck}
-                      style={{color: 'var(--purple-magic-600)'}}
+                      style={{color: 'var(--ds-purple-magic-600)'}}
                     />
                   )}
                 </div>
@@ -297,8 +297,8 @@ const PeriodDropdown: React.FC<PeriodDropdownProps> = ({
                     className="text-body"
                     style={{
                       color: isSelected
-                        ? 'var(--neutral-base-900)'
-                        : 'var(--neutral-base-700)',
+                        ? 'var(--ds-neutral-base-900)'
+                        : 'var(--ds-neutral-base-700)',
                     }}
                   >
                     {option.label}
@@ -307,7 +307,7 @@ const PeriodDropdown: React.FC<PeriodDropdownProps> = ({
                     <span
                       className="text-label"
                       style={{
-                        color: 'var(--neutral-base-600)',
+                        color: 'var(--ds-neutral-base-600)',
                         letterSpacing: '0.1px',
                         marginLeft: '8px',
                         overflow: 'hidden',
