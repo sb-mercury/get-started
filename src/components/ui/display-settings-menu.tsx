@@ -231,7 +231,7 @@ function MenuDivider() {
     <div className="flex items-center justify-center w-full px-3 py-2">
       <div
         className="w-full"
-        style={{height: 1, backgroundColor: 'var(--color-border-default)'}}
+        style={{height: 1, backgroundColor: 'var(--ds-border-default)'}}
       />
     </div>
   )

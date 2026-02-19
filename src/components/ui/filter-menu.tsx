@@ -351,10 +351,10 @@ function FilterSidebar({
         const isActive = activeCategory === category.id
         const hasValue = getCategoryHasValue(category.id)
         const iconColor = hasValue
-          ? 'var(--purple-magic-600)'
+          ? 'var(--ds-purple-magic-600)'
           : isActive
-            ? 'var(--neutral-base-900)'
-            : 'var(--neutral-base-700)'
+            ? 'var(--ds-neutral-base-900)'
+            : 'var(--ds-neutral-base-700)'
 
         return (
           <button
@@ -460,7 +460,7 @@ function DateContent({
       {/* Preset dropdown */}
       <div
         className="p-6"
-        style={{boxShadow: 'inset 0px -1px 0px 0px var(--purple-base-100)'}}
+        style={{boxShadow: 'inset 0px -1px 0px 0px var(--ds-purple-base-100)'}}
       >
         <div className="mb-1">
           <label className="ds-radio-group-label" style={{paddingBottom: '4px'}}>
@@ -516,8 +516,8 @@ function DateContent({
               )}
               style={{
                 color: dateRange?.from
-                  ? 'var(--neutral-base-700)'
-                  : 'var(--neutral-base-400)',
+                  ? 'var(--ds-neutral-base-700)'
+                  : 'var(--ds-neutral-base-400)',
               }}
             >
               {dateRange?.from
@@ -528,8 +528,8 @@ function DateContent({
 
           <span
             style={{
-              color: 'var(--neutral-base-500)',
-              fontFamily: 'var(--font-sans)',
+              color: 'var(--ds-neutral-base-500)',
+              fontFamily: 'var(--ds-font-family-text)',
               fontSize: '13px',
               marginTop: '20px',
             }}
@@ -550,8 +550,8 @@ function DateContent({
               )}
               style={{
                 color: dateRange?.to
-                  ? 'var(--neutral-base-700)'
-                  : 'var(--neutral-base-400)',
+                  ? 'var(--ds-neutral-base-700)'
+                  : 'var(--ds-neutral-base-400)',
               }}
             >
               {dateRange?.to
@@ -577,9 +577,9 @@ function DateContent({
           <div className="flex-1 flex justify-center" style={{gap: '68px'}}>
             <span
               style={{
-                fontFamily: 'var(--font-sans)',
+                fontFamily: 'var(--ds-font-family-text)',
                 fontSize: '12px',
-                color: 'var(--neutral-base-600)',
+                color: 'var(--ds-neutral-base-600)',
                 fontWeight: 480,
                 letterSpacing: '1px',
                 textTransform: 'uppercase',
@@ -590,9 +590,9 @@ function DateContent({
             </span>
             <span
               style={{
-                fontFamily: 'var(--font-sans)',
+                fontFamily: 'var(--ds-font-family-text)',
                 fontSize: '12px',
-                color: 'var(--neutral-base-600)',
+                color: 'var(--ds-neutral-base-600)',
                 fontWeight: 480,
                 letterSpacing: '1px',
                 textTransform: 'uppercase',
@@ -722,7 +722,7 @@ function KeywordsContent({
           onChange={e => onSearchChange(e.target.value)}
           placeholder="Search recipients, and more"
           className="ds-filter-input ds-filter-input-focused"
-          style={{backgroundColor: 'var(--neutral-base-0)'}}
+          style={{backgroundColor: 'var(--ds-neutral-base-000)'}}
         />
       </div>
 
@@ -730,9 +730,9 @@ function KeywordsContent({
       <div>
         <div
           style={{
-            fontFamily: 'var(--font-sans)',
+            fontFamily: 'var(--ds-font-family-text)',
             fontSize: '12px',
-            color: 'var(--neutral-base-500)',
+            color: 'var(--ds-neutral-base-500)',
             fontWeight: 400,
             letterSpacing: '0.05em',
             marginBottom: '8px',
@@ -753,9 +753,9 @@ function KeywordsContent({
           {filteredKeywords.length === 0 && (
             <div
               style={{
-                fontFamily: 'var(--font-sans)',
+                fontFamily: 'var(--ds-font-family-text)',
                 fontSize: '14px',
-                color: 'var(--neutral-base-400)',
+                color: 'var(--ds-neutral-base-400)',
                 padding: '8px 0',
               }}
             >
@@ -1036,7 +1036,7 @@ function CategoriesContent({
             style={{
               left: 12,
               transform: 'translateY(-50%)',
-              color: 'var(--neutral-base-400)',
+              color: 'var(--ds-neutral-base-400)',
             }}
           >
             <SearchIcon />
@@ -1065,9 +1065,9 @@ function CategoriesContent({
       <div className="px-6 py-2 flex items-center justify-between">
         <span
           style={{
-            fontFamily: 'var(--font-sans)',
+            fontFamily: 'var(--ds-font-family-text)',
             fontSize: '12px',
-            color: 'var(--neutral-base-500)',
+            color: 'var(--ds-neutral-base-500)',
             fontWeight: 400,
             letterSpacing: '0.05em',
             textTransform: 'uppercase',
@@ -1100,9 +1100,9 @@ function CategoriesContent({
           {filteredCategories.length === 0 && (
             <div
               style={{
-                fontFamily: 'var(--font-sans)',
+                fontFamily: 'var(--ds-font-family-text)',
                 fontSize: '14px',
-                color: 'var(--neutral-base-400)',
+                color: 'var(--ds-neutral-base-400)',
                 padding: '8px 0',
               }}
             >
@@ -1127,24 +1127,24 @@ function ComingSoonContent({category}: {category: FilterCategory}) {
       <div className="text-center">
         <div
           className="w-12 h-12 mx-auto mb-3 rounded-full flex items-center justify-center"
-          style={{backgroundColor: 'var(--neutral-magic-600-alpha3)'}}
+          style={{backgroundColor: 'var(--ds-neutral-magic-600-alpha-3)'}}
         >
-          <span style={{color: 'var(--neutral-base-600)'}}>{config?.icon}</span>
+          <span style={{color: 'var(--ds-neutral-base-600)'}}>{config?.icon}</span>
         </div>
         <p
           style={{
-            fontFamily: 'var(--font-sans)',
+            fontFamily: 'var(--ds-font-family-text)',
             fontSize: '15px',
-            color: 'var(--neutral-base-600)',
+            color: 'var(--ds-neutral-base-600)',
           }}
         >
           {config?.label} filter
         </p>
         <p
           style={{
-            fontFamily: 'var(--font-sans)',
+            fontFamily: 'var(--ds-font-family-text)',
             fontSize: '13px',
-            color: 'var(--neutral-base-400)',
+            color: 'var(--ds-neutral-base-400)',
             marginTop: '4px',
           }}
         >

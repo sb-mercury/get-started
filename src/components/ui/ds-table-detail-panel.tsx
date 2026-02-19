@@ -143,7 +143,7 @@ function TimelineStep({type, title, datetime, attribution}: TimelineStepProps) {
               style={{
                 width: 2,
                 height: 16,
-                backgroundColor: 'var(--color-border-default)',
+                backgroundColor: 'var(--ds-border-default)',
               }}
             />
             <div
@@ -159,7 +159,7 @@ function TimelineStep({type, title, datetime, attribution}: TimelineStepProps) {
                 >
                   <path
                     d="M4 0C1.79086 0 0 1.79086 0 4C0 6.5 4 11 4 11C4 11 8 6.5 8 4C8 1.79086 6.20914 0 4 0Z"
-                    fill="var(--color-border-default)"
+                    fill="var(--ds-border-default)"
                   />
                 </svg>
               </div>
@@ -219,7 +219,7 @@ function FileAttachment({filename, uploaded = true}: FileAttachmentProps) {
     <div
       className="flex items-center gap-3 p-4 rounded-lg border"
       style={{
-        borderColor: 'var(--color-border-default)',
+        borderColor: 'var(--ds-border-default)',
         backgroundColor: 'var(--ds-bg-default)',
       }}
     >
@@ -229,8 +229,8 @@ function FileAttachment({filename, uploaded = true}: FileAttachmentProps) {
         style={{
           width: 56,
           height: 72,
-          backgroundColor: 'var(--neutral-base-100)',
-          borderColor: 'var(--color-border-default)',
+          backgroundColor: 'var(--ds-neutral-base-100)',
+          borderColor: 'var(--ds-border-default)',
         }}
       >
         <div
@@ -260,7 +260,7 @@ function FileAttachment({filename, uploaded = true}: FileAttachmentProps) {
           <Icon
             icon={faCircleCheck}
             size="small"
-            style={{color: 'var(--green-magic-600)'}}
+            style={{color: 'var(--ds-green-magic-600)'}}
           />
         )}
       </div>
@@ -407,7 +407,7 @@ export function DSTableDetailPanel<T = unknown>({
           {/* Divider */}
           <div
             className="h-5 w-px"
-            style={{backgroundColor: 'var(--color-border-default)'}}
+            style={{backgroundColor: 'var(--ds-border-default)'}}
           />
         </>
       )}
@@ -467,7 +467,7 @@ export function DSTableDetailPanel<T = unknown>({
             style={{
               padding: '24px',
               borderTop:
-                hero || timeline ? '1px solid var(--color-border-default)' : 'none',
+                hero || timeline ? '1px solid var(--ds-border-default)' : 'none',
               backgroundColor: 'var(--ds-bg-default)',
             }}
           >
