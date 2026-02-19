@@ -421,7 +421,7 @@ export function Transactions() {
       <span
         className={cn('text-title-main font-display tabular-nums whitespace-nowrap')}
         style={{
-          color: isPositive ? 'var(--color-success)' : 'var(--ds-text-title)',
+          color: isPositive ? 'var(--ds-green-magic-600)' : 'var(--ds-text-title)',
         }}
       >
         <span>{prefix}$</span>
@@ -725,7 +725,7 @@ export function Transactions() {
         {!isLoading && transactions.length > 0 && (
           <div
             className="flex items-center justify-between px-4 py-3 border-t"
-            style={{borderColor: 'var(--color-border-default)'}}
+            style={{borderColor: 'var(--ds-border-default)'}}
           >
             <span className="text-label" style={{color: 'var(--ds-text-tertiary)'}}>
               {displaySettings.groupBy !== 'none' ? (

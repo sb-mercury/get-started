@@ -212,8 +212,8 @@ export function Dashboard() {
     pointCount: 12,
     smoothing: 70,
     gradientOpacity: 15,
-    gradientTopColor: 'var(--purple-magic-400)',
-    gradientBottomColor: 'var(--purple-magic-400)',
+    gradientTopColor: 'var(--ds-purple-magic-400)',
+    gradientBottomColor: 'var(--ds-purple-magic-400)',
   })
 
   // Generate chart paths based on settings and selected tab
@@ -784,7 +784,7 @@ export function Dashboard() {
             <div
               className="absolute inset-0"
               style={{
-                backgroundImage: `radial-gradient(circle, var(--neutral-base-300) 1px, transparent 1px)`,
+                backgroundImage: `radial-gradient(circle, var(--ds-neutral-base-300) 1px, transparent 1px)`,
                 backgroundSize: '20px 20px',
                 opacity: 0.5,
               }}
@@ -795,7 +795,7 @@ export function Dashboard() {
               style={{
                 height: 80,
                 background:
-                  'linear-gradient(to top, var(--neutral-base-0) 0%, transparent 100%)',
+                  'linear-gradient(to top, var(--ds-neutral-base-000) 0%, transparent 100%)',
               }}
             />
           </div>
@@ -804,7 +804,7 @@ export function Dashboard() {
           <div
             className="flex flex-col items-center w-full z-[30]"
             style={{
-              borderTop: '1px solid var(--color-border-default)',
+              borderTop: '1px solid var(--ds-border-default)',
               position: 'relative',
               backgroundColor: 'var(--ds-bg-default)',
             }}
@@ -1004,7 +1004,7 @@ export function Dashboard() {
                           left: 19,
                           width: 1,
                           height: 238,
-                          background: `linear-gradient(to top, var(--color-border-default) 0%, transparent 100%)`,
+                          background: `linear-gradient(to top, var(--ds-border-default) 0%, transparent 100%)`,
                         }}
                       />
                     )}
@@ -1048,7 +1048,7 @@ export function Dashboard() {
                   bottom: 0,
                   width: 1,
                   background:
-                    'linear-gradient(to bottom, transparent 0%, var(--purple-magic-600) 25%)',
+                    'linear-gradient(to bottom, transparent 0%, var(--ds-purple-magic-600) 25%)',
                   pointerEvents: 'none',
                   zIndex: 10,
                 }}
@@ -1066,7 +1066,7 @@ export function Dashboard() {
                   width: 10,
                   height: 10,
                   borderRadius: '50%',
-                  backgroundColor: 'var(--purple-magic-600)',
+                  backgroundColor: 'var(--ds-purple-magic-600)',
                   border: '2px solid white',
                   boxShadow: '0 2px 4px rgba(0,0,0,0.2)',
                   pointerEvents: 'none',
@@ -1107,7 +1107,7 @@ export function Dashboard() {
                     top: 0,
                     bottom: 0,
                     width: 2,
-                    backgroundColor: 'var(--purple-magic-600)',
+                    backgroundColor: 'var(--ds-purple-magic-600)',
                     pointerEvents: 'none',
                     zIndex: 12,
                   }}
@@ -1120,7 +1120,7 @@ export function Dashboard() {
                     top: 0,
                     bottom: 0,
                     width: 2,
-                    backgroundColor: 'var(--purple-magic-600)',
+                    backgroundColor: 'var(--ds-purple-magic-600)',
                     pointerEvents: 'none',
                     zIndex: 12,
                     transform: 'translateX(-2px)',
@@ -1249,7 +1249,7 @@ export function Dashboard() {
               <path
                 ref={pathRef}
                 d={linePath}
-                stroke="var(--purple-magic-600)"
+                stroke="var(--ds-purple-magic-600)"
                 strokeWidth="2"
                 fill="none"
                 strokeLinecap="round"
@@ -1289,7 +1289,7 @@ export function Dashboard() {
                     borderRadius: '50%',
                     backgroundColor:
                       hoveredDotIndex === index
-                        ? 'var(--purple-magic-700)'
+                        ? 'var(--ds-purple-magic-700)'
                         : 'var(--ds-bg-primary)',
                     border: '2px solid white',
                     transition: 'transform 150ms ease, background-color 150ms ease',
@@ -1317,7 +1317,7 @@ export function Dashboard() {
                   WebkitBackdropFilter: 'blur(20px)',
                   color: 'var(--ds-text-default)',
                   padding: '6px 12px',
-                  borderRadius: 'var(--radius-md)',
+                   borderRadius: 'var(--ds-border-radius-medium)',
                   border: '1px solid rgba(255, 255, 255, 0.4)',
                   boxShadow:
                     '0 4px 16px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04)',
@@ -1423,11 +1423,11 @@ function DemoSettingsFAB({settings, onSettingsChange}: DemoSettingsFABProps) {
   const balanceSliderValue = balanceToSlider(dataSettings.totalBalance)
 
   const colorOptions = [
-    {label: 'Purple', value: 'var(--purple-magic-400)'},
-    {label: 'Blue', value: 'var(--blue-magic-400)'},
-    {label: 'Green', value: 'var(--green-magic-400)'},
-    {label: 'Orange', value: 'var(--orange-magic-400)'},
-    {label: 'Red', value: 'var(--red-magic-400)'},
+    {label: 'Purple', value: 'var(--ds-purple-magic-400)'},
+    {label: 'Blue', value: 'var(--ds-blue-magic-400)'},
+    {label: 'Green', value: 'var(--ds-green-magic-400)'},
+    {label: 'Orange', value: 'var(--ds-orange-magic-400)'},
+    {label: 'Red', value: 'var(--ds-red-magic-400)'},
   ]
 
   return (
@@ -1440,7 +1440,7 @@ function DemoSettingsFAB({settings, onSettingsChange}: DemoSettingsFABProps) {
       >
         <Icon
           icon={isOpen ? faXmark : faSliders}
-          style={{color: 'var(--orange-magic-600)'}}
+          style={{color: 'var(--ds-orange-magic-600)'}}
         />
       </button>
 
@@ -1475,7 +1475,7 @@ function DemoSettingsFAB({settings, onSettingsChange}: DemoSettingsFABProps) {
           <div
             className="ds-chart-settings-section"
             style={{
-              borderBottom: '1px solid var(--color-border-default)',
+              borderBottom: '1px solid var(--ds-border-default)',
               paddingBottom: dataSettingsOpen ? 12 : 0,
               marginBottom: 12,
             }}
@@ -1543,9 +1543,9 @@ function DemoSettingsFAB({settings, onSettingsChange}: DemoSettingsFABProps) {
                       style={{
                         color:
                           dataSettings.cashFlowDirection < -33
-                            ? 'var(--color-error)'
+                            ? 'var(--ds-red-magic-600)'
                             : dataSettings.cashFlowDirection > 33
-                              ? 'var(--color-success)'
+                              ? 'var(--ds-green-magic-600)'
                               : 'var(--ds-text-secondary)',
                       }}
                     >
@@ -1568,7 +1568,7 @@ function DemoSettingsFAB({settings, onSettingsChange}: DemoSettingsFABProps) {
                   <div className="flex justify-between" style={{marginTop: 4}}>
                     <span
                       className="text-micro"
-                      style={{color: 'var(--color-error)'}}
+                      style={{color: 'var(--ds-red-magic-600)'}}
                     >
                       Negative
                     </span>
@@ -1580,7 +1580,7 @@ function DemoSettingsFAB({settings, onSettingsChange}: DemoSettingsFABProps) {
                     </span>
                     <span
                       className="text-micro"
-                      style={{color: 'var(--color-success)'}}
+                      style={{color: 'var(--ds-green-magic-600)'}}
                     >
                       Positive
                     </span>
@@ -1642,7 +1642,7 @@ function DemoSettingsFAB({settings, onSettingsChange}: DemoSettingsFABProps) {
           <div
             className="ds-chart-settings-section"
             style={{
-              borderBottom: '1px solid var(--color-border-default)',
+              borderBottom: '1px solid var(--ds-border-default)',
               paddingBottom: chartSettingsOpen ? 12 : 0,
               marginBottom: 12,
             }}
@@ -1919,9 +1919,9 @@ function InsightPanel({
           style={{
             backgroundColor:
               insight.type === 'spend'
-                ? 'var(--red-base-50)'
-                : 'var(--green-base-50)',
-            border: `1px solid ${insight.type === 'spend' ? 'var(--red-base-200)' : 'var(--green-base-200)'}`,
+                ? 'var(--ds-red-base-050)'
+                : 'var(--ds-green-base-050)',
+            border: `1px solid ${insight.type === 'spend' ? 'var(--ds-red-base-200)' : 'var(--ds-green-base-200)'}`,
           }}
         >
           <div
@@ -1939,8 +1939,8 @@ function InsightPanel({
               style={{
                 color:
                   insight.type === 'spend'
-                    ? 'var(--color-error)'
-                    : 'var(--color-success)',
+                    ? 'var(--ds-red-magic-600)'
+                    : 'var(--ds-green-magic-600)',
               }}
             >
               {insight.type === 'spend' ? '−' : '+'}
@@ -1980,8 +1980,8 @@ function InsightPanel({
             style={{
               color:
                 insight.type === 'spend'
-                  ? 'var(--color-error)'
-                  : 'var(--color-success)',
+                  ? 'var(--ds-red-magic-600)'
+                  : 'var(--ds-green-magic-600)',
               marginTop: 2,
             }}
           />
@@ -2114,7 +2114,7 @@ function DashboardCards() {
           className="flex flex-col rounded-lg overflow-clip"
           style={{
             width: 500,
-            border: '1px solid var(--color-border-default)',
+            border: '1px solid var(--ds-border-default)',
           }}
         >
           {/* Depository Accounts Section */}
@@ -2224,7 +2224,7 @@ function DashboardCards() {
             className="flex flex-col gap-6"
             style={{
               backgroundColor: 'var(--ds-bg-default)',
-              borderTop: '1px solid var(--color-border-default)',
+              borderTop: '1px solid var(--ds-border-default)',
               paddingTop: 16,
               paddingBottom: 24,
               paddingLeft: 24,
@@ -2300,7 +2300,7 @@ function DashboardCards() {
           style={{
             width: 500,
             backgroundColor: 'var(--ds-bg-default)',
-            border: '1px solid var(--color-border-default)',
+            border: '1px solid var(--ds-border-default)',
             paddingTop: 24,
             paddingBottom: 16,
             paddingLeft: 16,
@@ -2343,7 +2343,7 @@ function DashboardCards() {
                   className="flex items-center w-full ds-transaction-row"
                   style={{
                     height: 49,
-                    borderBottom: '1px solid var(--color-border-default)',
+                    borderBottom: '1px solid var(--ds-border-default)',
                     paddingLeft: 8,
                     paddingRight: 8,
                   }}

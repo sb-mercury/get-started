@@ -13,8 +13,8 @@ alwaysApply: true
 ## The Typography System
 
 This design system uses only the Arcadia font family:
-- `var(--font-sans)` - Arcadia (for body text)
-- `var(--font-display)` - Arcadia Display (for titles/headings)
+- `var(--ds-font-family-text)` - Arcadia Text (for body text)
+- `var(--ds-font-family-display)` - Arcadia Display (for titles/headings)
 
 ## Rules
 
@@ -34,19 +34,19 @@ This design system uses only the Arcadia font family:
    - `.text-micro` / `.text-micro-demi` - Micro text (10px)
 
 2. **When using inline styles with `fontSize`, ALWAYS include `fontFamily`**:
-   ```tsx
-   // CORRECT
-   style={{ fontFamily: 'var(--font-sans)', fontSize: 15 }}
-   
-   // WRONG - Will fall back to Arial/system font
-   style={{ fontSize: 15 }}
-   ```
+    ```tsx
+    // CORRECT
+    style={{ fontFamily: 'var(--ds-font-family-text)', fontSize: 15 }}
+    
+    // WRONG - Will fall back to Arial/system font
+    style={{ fontSize: 15 }}
+    ```
 
 3. **Use CSS variables for font-family**:
-   ```css
-   font-family: var(--font-sans);
-   font-family: var(--font-display);
-   ```
+    ```css
+    font-family: var(--ds-font-family-text);
+    font-family: var(--ds-font-family-display);
+    ```
 
 ### DON'T
 
@@ -71,7 +71,7 @@ This design system uses only the Arcadia font family:
 ```css
 /* CORRECT */
 .my-class {
-  font-family: var(--font-sans);
+  font-family: var(--ds-font-family-text);
   font-size: 15px;
   line-height: 24px;
 }
@@ -111,8 +111,8 @@ When you must use inline styles (e.g., dynamic values), always include the font:
 
 ```tsx
 // For body text sizes (15px, 14px, 13px, 12px)
-style={{ fontFamily: 'var(--font-sans)', fontSize: 15 }}
+style={{ fontFamily: 'var(--ds-font-family-text)', fontSize: 15 }}
 
 // For display/title sizes (34px, 28px, 19px+)
-style={{ fontFamily: 'var(--font-display)', fontSize: 28 }}
+style={{ fontFamily: 'var(--ds-font-family-display)', fontSize: 28 }}
 ```

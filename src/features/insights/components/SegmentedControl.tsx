@@ -37,7 +37,7 @@ function SegmentedControl<T extends string = string>({
       className={`inline-flex rounded-md ${className}`}
       style={{
         border: '1px solid rgba(112, 115, 147, 0.16)',
-        backgroundColor: 'var(--neutral-base-50)',
+        backgroundColor: 'var(--ds-neutral-base-050)',
       }}
       role="radiogroup"
       aria-label={ariaLabel}
@@ -70,14 +70,14 @@ function SegmentedControl<T extends string = string>({
               className={size === 'sm' ? 'text-label' : 'text-body'}
               style={{
                 padding: size === 'sm' ? '4px 10px' : '4px 12px',
-                borderRadius: 'var(--radius-md)',
+                borderRadius: 'var(--ds-border-radius-medium)',
                 transition: 'all 0.15s',
                 ...(isActive
                   ? {
                       backgroundColor: 'white',
                       boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)',
                       fontWeight: 480,
-                      color: 'var(--neutral-base-900)',
+                      color: 'var(--ds-neutral-base-900)',
                       border: '1px solid rgba(112, 115, 147, 0.22)',
                       margin: '-1px',
                       zIndex: 10,
@@ -86,17 +86,17 @@ function SegmentedControl<T extends string = string>({
                   : {
                       backgroundColor: 'transparent',
                       border: 'none',
-                      color: 'var(--neutral-base-500)',
+                      color: 'var(--ds-neutral-base-500)',
                     }),
               }}
               onMouseEnter={e => {
                 if (!isActive) {
-                  e.currentTarget.style.color = 'var(--neutral-base-700)'
+                  e.currentTarget.style.color = 'var(--ds-neutral-base-700)'
                 }
               }}
               onMouseLeave={e => {
                 if (!isActive) {
-                  e.currentTarget.style.color = 'var(--neutral-base-500)'
+                  e.currentTarget.style.color = 'var(--ds-neutral-base-500)'
                 }
               }}
             >

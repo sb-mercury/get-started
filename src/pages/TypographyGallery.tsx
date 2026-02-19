@@ -18,7 +18,7 @@ export function TypographyGallery() {
         </Text>
 
         <div className="space-y-8">
-          <div className="border-l-4 border-[var(--color-primary)] pl-6 py-4 bg-[var(--color-bg-secondary)] rounded">
+          <div className="border-l-4 border-[var(--ds-purple-magic-600)] pl-6 py-4 bg-[var(--ds-neutral-base-100)] rounded">
             <div className="flex items-baseline justify-between mb-2">
               <span className="text-tiny-demi opacity-60">title-hero</span>
               <span className="text-tiny opacity-40">34px / 44px · Display 380</span>
@@ -28,7 +28,7 @@ export function TypographyGallery() {
             </Text>
           </div>
 
-          <div className="border-l-4 border-[var(--color-primary)] pl-6 py-4 bg-[var(--color-bg-secondary)] rounded">
+          <div className="border-l-4 border-[var(--ds-purple-magic-600)] pl-6 py-4 bg-[var(--ds-neutral-base-100)] rounded">
             <div className="flex items-baseline justify-between mb-2">
               <span className="text-tiny-demi opacity-60">title-main</span>
               <span className="text-tiny opacity-40">28px / 36px · Display 380</span>
@@ -38,7 +38,7 @@ export function TypographyGallery() {
             </Text>
           </div>
 
-          <div className="border-l-4 border-[var(--color-primary)] pl-6 py-4 bg-[var(--color-bg-secondary)] rounded">
+          <div className="border-l-4 border-[var(--ds-purple-magic-600)] pl-6 py-4 bg-[var(--ds-neutral-base-100)] rounded">
             <div className="flex items-baseline justify-between mb-2">
               <span className="text-tiny-demi opacity-60">title-secondary</span>
               <span className="text-tiny opacity-40">19px / 28px · Text 400</span>
@@ -48,7 +48,7 @@ export function TypographyGallery() {
             </Text>
           </div>
 
-          <div className="border-l-4 border-[var(--color-primary)] pl-6 py-4 bg-[var(--color-bg-secondary)] rounded">
+          <div className="border-l-4 border-[var(--ds-purple-magic-600)] pl-6 py-4 bg-[var(--ds-neutral-base-100)] rounded">
             <div className="flex items-baseline justify-between mb-2">
               <span className="text-tiny-demi opacity-60">title-minor</span>
               <span className="text-tiny opacity-40">17px / 28px · Text 400</span>
@@ -58,7 +58,7 @@ export function TypographyGallery() {
             </Text>
           </div>
 
-          <div className="border-l-4 border-[var(--color-primary)] pl-6 py-4 bg-[var(--color-bg-secondary)] rounded">
+          <div className="border-l-4 border-[var(--ds-purple-magic-600)] pl-6 py-4 bg-[var(--ds-neutral-base-100)] rounded">
             <div className="flex items-baseline justify-between mb-2">
               <span className="text-tiny-demi opacity-60">title-eyebrow</span>
               <span className="text-tiny opacity-40">
@@ -80,7 +80,7 @@ export function TypographyGallery() {
 
         <div className="space-y-6">
           <div className="grid grid-cols-2 gap-4">
-            <div className="border border-[var(--color-border)] p-4 rounded">
+            <div className="border border-[var(--ds-border-default)] p-4 rounded">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">body-lg</span>
                 <span className="text-tiny opacity-40">17px / 28px · 400</span>
@@ -90,7 +90,7 @@ export function TypographyGallery() {
               </Text>
             </div>
 
-            <div className="border border-[var(--color-border)] p-4 rounded">
+            <div className="border border-[var(--ds-border-default)] p-4 rounded">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">body-lg-demi</span>
                 <span className="text-tiny opacity-40">17px / 28px · 480</span>
@@ -102,7 +102,7 @@ export function TypographyGallery() {
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <div className="border border-[var(--color-border)] p-4 rounded bg-blue-50 dark:bg-blue-950/20">
+            <div className="border border-[var(--ds-border-default)] p-4 rounded bg-blue-50 dark:bg-blue-950/20">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">body (DEFAULT)</span>
                 <span className="text-tiny opacity-40">15px / 24px · 400</span>
@@ -112,7 +112,7 @@ export function TypographyGallery() {
               </Text>
             </div>
 
-            <div className="border border-[var(--color-border)] p-4 rounded bg-blue-50 dark:bg-blue-950/20">
+            <div className="border border-[var(--ds-border-default)] p-4 rounded bg-blue-50 dark:bg-blue-950/20">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">body-demi</span>
                 <span className="text-tiny opacity-40">15px / 24px · 480</span>
@@ -124,7 +124,7 @@ export function TypographyGallery() {
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <div className="border border-[var(--color-border)] p-4 rounded">
+            <div className="border border-[var(--ds-border-default)] p-4 rounded">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">body-sm</span>
                 <span className="text-tiny opacity-40">14px / 20px · 400</span>
@@ -134,7 +134,7 @@ export function TypographyGallery() {
               </Text>
             </div>
 
-            <div className="border border-[var(--color-border)] p-4 rounded">
+            <div className="border border-[var(--ds-border-default)] p-4 rounded">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">body-sm-demi</span>
                 <span className="text-tiny opacity-40">14px / 20px · 480</span>
@@ -155,7 +155,7 @@ export function TypographyGallery() {
 
         <div className="space-y-6">
           <div className="grid grid-cols-2 gap-4">
-            <div className="border border-[var(--color-border)] p-4 rounded">
+            <div className="border border-[var(--ds-border-default)] p-4 rounded">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">label</span>
                 <span className="text-tiny opacity-40">13px / 20px · 400</span>
@@ -165,7 +165,7 @@ export function TypographyGallery() {
               </Text>
             </div>
 
-            <div className="border border-[var(--color-border)] p-4 rounded">
+            <div className="border border-[var(--ds-border-default)] p-4 rounded">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">label-demi</span>
                 <span className="text-tiny opacity-40">13px / 20px · 480</span>
@@ -177,7 +177,7 @@ export function TypographyGallery() {
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <div className="border border-[var(--color-border)] p-4 rounded">
+            <div className="border border-[var(--ds-border-default)] p-4 rounded">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">tiny</span>
                 <span className="text-tiny opacity-40">12px / 20px · 400</span>
@@ -187,7 +187,7 @@ export function TypographyGallery() {
               </Text>
             </div>
 
-            <div className="border border-[var(--color-border)] p-4 rounded">
+            <div className="border border-[var(--ds-border-default)] p-4 rounded">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">tiny-demi</span>
                 <span className="text-tiny opacity-40">12px / 20px · 480</span>
@@ -199,7 +199,7 @@ export function TypographyGallery() {
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <div className="border border-[var(--color-border)] p-4 rounded">
+            <div className="border border-[var(--ds-border-default)] p-4 rounded">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">micro</span>
                 <span className="text-tiny opacity-40">
@@ -211,7 +211,7 @@ export function TypographyGallery() {
               </Text>
             </div>
 
-            <div className="border border-[var(--color-border)] p-4 rounded">
+            <div className="border border-[var(--ds-border-default)] p-4 rounded">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">micro-demi</span>
                 <span className="text-tiny opacity-40">
@@ -233,22 +233,22 @@ export function TypographyGallery() {
         </Text>
 
         <div className="space-y-4">
-          <div className="border border-[var(--color-border)] p-4 rounded">
+          <div className="border border-[var(--ds-border-default)] p-4 rounded">
             <Text variant="body-lg-underline" as="div">
               Body Large Underline - Great for emphasized links
             </Text>
           </div>
-          <div className="border border-[var(--color-border)] p-4 rounded">
+          <div className="border border-[var(--ds-border-default)] p-4 rounded">
             <Text variant="body-underline" as="div">
               Body Underline - Standard link styling
             </Text>
           </div>
-          <div className="border border-[var(--color-border)] p-4 rounded">
+          <div className="border border-[var(--ds-border-default)] p-4 rounded">
             <Text variant="body-sm-underline" as="div">
               Body Small Underline - Compact links
             </Text>
           </div>
-          <div className="border border-[var(--color-border)] p-4 rounded">
+          <div className="border border-[var(--ds-border-default)] p-4 rounded">
             <Text variant="label-demi-underline" as="div">
               Label Demi Underline - Strong small links
             </Text>
@@ -262,7 +262,7 @@ export function TypographyGallery() {
           Real-World Example
         </Text>
 
-        <div className="border border-[var(--color-border)] rounded-lg p-8 bg-[var(--color-bg-secondary)]">
+        <div className="border border-[var(--ds-border-default)] rounded-lg p-8 bg-[var(--ds-neutral-base-100)]">
           <Text variant="title-eyebrow" className="mb-2">
             Premium Account
           </Text>
@@ -294,7 +294,7 @@ export function TypographyGallery() {
               variant="body-underline"
               as="a"
               href="#"
-              className="text-[var(--color-primary)]"
+              className="text-[var(--ds-purple-magic-600)]"
             >
               View transactions
             </Text>
@@ -309,7 +309,7 @@ export function TypographyGallery() {
           Usage Guide
         </Text>
 
-        <div className="bg-[var(--color-bg-secondary)] p-6 rounded-lg">
+        <div className="bg-[var(--ds-neutral-base-100)] p-6 rounded-lg">
           <Text variant="body-demi" className="mb-4">
             Two ways to use typography:
           </Text>
@@ -319,7 +319,7 @@ export function TypographyGallery() {
               <Text variant="label-demi" className="mb-2">
                 1. Using CSS Classes
               </Text>
-              <pre className="bg-[var(--color-bg-tertiary)] p-4 rounded text-tiny overflow-x-auto">
+              <pre className="bg-[var(--ds-neutral-base-150)] p-4 rounded text-tiny overflow-x-auto">
                 {`<h1 className="text-title-hero">Welcome</h1>
 <p className="text-body">Standard text</p>
 <span className="text-label">Label</span>`}
@@ -330,7 +330,7 @@ export function TypographyGallery() {
               <Text variant="label-demi" className="mb-2">
                 2. Using Text Component
               </Text>
-              <pre className="bg-[var(--color-bg-tertiary)] p-4 rounded text-tiny overflow-x-auto">
+              <pre className="bg-[var(--ds-neutral-base-150)] p-4 rounded text-tiny overflow-x-auto">
                 {`<Text variant="title-hero" as="h1">Welcome</Text>
 <Text variant="body">Standard text</Text>
 <Text variant="label" as="label">Label</Text>`}
@@ -341,10 +341,10 @@ export function TypographyGallery() {
       </section>
 
       {/* Footer */}
-      <div className="border-t border-[var(--color-border)] pt-8 mt-16">
+      <div className="border-t border-[var(--ds-border-default)] pt-8 mt-16">
         <Text variant="body-sm" className="opacity-60">
           For complete documentation, see{' '}
-          <code className="text-tiny-demi bg-[var(--color-bg-tertiary)] px-2 py-1 rounded">
+          <code className="text-tiny-demi bg-[var(--ds-neutral-base-150)] px-2 py-1 rounded">
             docs/TYPOGRAPHY.md
           </code>
         </Text>

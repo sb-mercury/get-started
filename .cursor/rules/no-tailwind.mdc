@@ -41,7 +41,7 @@ className="flex items-center gap-4 p-4"
 ### For Colors
 Use CSS custom properties via inline styles:
 ```tsx
-style={{ color: 'var(--ds-text-default)', backgroundColor: 'var(--purple-magic-600)' }}
+style={{ color: 'var(--ds-text-default)', backgroundColor: 'var(--ds-purple-magic-600)' }}
 ```
 
 Or semantic classes:
@@ -53,11 +53,11 @@ className="text-muted-foreground bg-background"
 Define in component CSS (`src/components.css`):
 ```css
 .my-button:hover {
-  background-color: var(--purple-magic-700);
+  background-color: var(--ds-purple-magic-700);
 }
 
 .my-button:focus-visible {
-  outline: 2px solid var(--purple-magic-600);
+  outline: 2px solid var(--ds-purple-magic-600);
 }
 
 @media (min-width: 768px) {

@@ -31,7 +31,7 @@ export function AccountCard({account, onClick}: AccountCardProps) {
           {account.accountNumber}
         </p>
         {account.apy && (
-          <p className="text-tiny mt-2" style={{color: 'var(--color-success)'}}>
+          <p className="text-tiny mt-2" style={{color: 'var(--ds-green-magic-600)'}}>
             {account.apy}% APY
           </p>
         )}

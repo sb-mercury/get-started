@@ -138,7 +138,7 @@ function PresetSelect({value, onChange}: PresetSelectProps) {
           backgroundColor: '#fbfcfd',
           border: '1px solid rgba(112, 115, 147, 0.16)',
           borderRadius: '8px',
-          fontFamily: 'var(--font-sans)',
+          fontFamily: 'var(--ds-font-family-text)',
           fontSize: '15px',
           color: '#363644',
           cursor: 'pointer',
@@ -164,7 +164,7 @@ function PresetSelect({value, onChange}: PresetSelectProps) {
               '0px 1px 4px 0px rgba(183,187,219,0.14), 0px 0px 1px 0px rgba(175,178,206,0.9), 0px 8px 12px 0px rgba(14,14,45,0.08)',
             padding: '4px 0',
             overflow: 'hidden',
-            fontFamily: 'var(--font-sans)',
+            fontFamily: 'var(--ds-font-family-text)',
           }}
         >
           {PRESETS.map(preset => (
@@ -179,7 +179,7 @@ function PresetSelect({value, onChange}: PresetSelectProps) {
                 width: '100%',
                 padding: '8px 12px',
                 textAlign: 'left',
-                fontFamily: 'var(--font-sans)',
+                fontFamily: 'var(--ds-font-family-text)',
                 fontSize: '14px',
                 backgroundColor: 'transparent',
                 border: 'none',
@@ -323,7 +323,7 @@ export function DateFilterDropdown({
     boxShadow:
       '0px 1px 4px 0px rgba(183,187,219,0.14), 0px 0px 1px 0px rgba(175,178,206,0.9), 0px 8px 12px 0px rgba(14,14,45,0.08), 0px 14px 20px 0px rgba(4,4,52,0.02)',
     width: '360px',
-    fontFamily: 'var(--font-sans)',
+    fontFamily: 'var(--ds-font-family-text)',
   }
 
   const inputStyles = (
@@ -338,7 +338,7 @@ export function DateFilterDropdown({
     backgroundColor: 'white',
     border: isActive ? '1px solid #5266eb' : '1px solid rgba(112, 115, 147, 0.16)',
     borderRadius: '8px',
-    fontFamily: 'var(--font-sans)',
+    fontFamily: 'var(--ds-font-family-text)',
     fontSize: '15px',
     color: hasValue ? '#1e1e2a' : '#9d9da8',
     cursor: 'pointer',
@@ -351,7 +351,7 @@ export function DateFilterDropdown({
   ): React.CSSProperties => ({
     height: '36px',
     padding: '0 12px',
-    fontFamily: 'var(--font-sans)',
+    fontFamily: 'var(--ds-font-family-text)',
     fontSize: '14px',
     borderRadius: '8px',
     border: 'none',
@@ -372,7 +372,7 @@ export function DateFilterDropdown({
         <label
           style={{
             display: 'block',
-            fontFamily: 'var(--font-sans)',
+            fontFamily: 'var(--ds-font-family-text)',
             fontSize: '14px',
             lineHeight: '20px',
             color: '#535461',
@@ -406,7 +406,7 @@ export function DateFilterDropdown({
           <label
             style={{
               display: 'block',
-              fontFamily: 'var(--font-sans)',
+              fontFamily: 'var(--ds-font-family-text)',
               fontSize: '13px',
               lineHeight: '20px',
               color: '#535461',
@@ -432,7 +432,7 @@ export function DateFilterDropdown({
           <label
             style={{
               display: 'block',
-              fontFamily: 'var(--font-sans)',
+              fontFamily: 'var(--ds-font-family-text)',
               fontSize: '13px',
               lineHeight: '20px',
               color: '#535461',
@@ -478,7 +478,7 @@ export function DateFilterDropdown({
           style={{
             flex: 1,
             textAlign: 'center',
-            fontFamily: 'var(--font-sans)',
+            fontFamily: 'var(--ds-font-family-text)',
             fontSize: '14px',
             fontWeight: 500,
             color: '#1e1e2a',
@@ -493,7 +493,7 @@ export function DateFilterDropdown({
           style={{
             flex: 1,
             textAlign: 'center',
-            fontFamily: 'var(--font-sans)',
+            fontFamily: 'var(--ds-font-family-text)',
             fontSize: '14px',
             fontWeight: 500,
             color: '#1e1e2a',

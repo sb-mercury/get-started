@@ -32,7 +32,7 @@ export function DSTableToolbarTransactionsDemo() {
   return (
     <div
       className="border rounded-md p-4 bg-white"
-      style={{borderColor: 'var(--color-border-default)', minHeight: 400}}
+      style={{borderColor: 'var(--ds-border-default)', minHeight: 400}}
     >
       <DSTableToolbar
         viewMenuLabel="Data Views"
@@ -72,7 +72,7 @@ export function DSTableToolbarMinimalDemo() {
   return (
     <div
       className="border rounded-md p-4 bg-white"
-      style={{borderColor: 'var(--color-border-default)', minHeight: 400}}
+      style={{borderColor: 'var(--ds-border-default)', minHeight: 400}}
     >
       <DSTableToolbar
         viewMenuLabel="All Items"
@@ -114,7 +114,7 @@ export function DSTableToolbarWithActiveFiltersDemo() {
   return (
     <div
       className="border rounded-md p-4 bg-white"
-      style={{borderColor: 'var(--color-border-default)', minHeight: 400}}
+      style={{borderColor: 'var(--ds-border-default)', minHeight: 400}}
     >
       <DSTableToolbar
         viewMenuLabel="Filtered View"
@@ -151,7 +151,7 @@ export function GroupByButtonDefaultDemo() {
   return (
     <div
       className="flex items-center gap-4 p-4 bg-white rounded-md border"
-      style={{borderColor: 'var(--color-border-default)', minHeight: 200}}
+      style={{borderColor: 'var(--ds-border-default)', minHeight: 200}}
     >
       <GroupByButton value={value} onChange={setValue} />
       <span className="text-body-sm">
@@ -166,7 +166,7 @@ export function GroupByButtonWithGroupingDemo() {
   return (
     <div
       className="flex items-center gap-4 p-4 bg-white rounded-md border"
-      style={{borderColor: 'var(--color-border-default)', minHeight: 200}}
+      style={{borderColor: 'var(--ds-border-default)', minHeight: 200}}
     >
       <GroupByButton value={value} onChange={setValue} />
       <span className="text-body-sm">
@@ -187,7 +187,7 @@ export function SortButtonDefaultDemo() {
   return (
     <div
       className="flex items-center gap-4 p-4 bg-white rounded-md border"
-      style={{borderColor: 'var(--color-border-default)', minHeight: 280}}
+      style={{borderColor: 'var(--ds-border-default)', minHeight: 280}}
     >
       <SortButton value={value} onChange={setValue} />
       <span className="text-body-sm">
@@ -203,7 +203,7 @@ export function SortButtonAmountDemo() {
   return (
     <div
       className="flex items-center gap-4 p-4 bg-white rounded-md border"
-      style={{borderColor: 'var(--color-border-default)', minHeight: 280}}
+      style={{borderColor: 'var(--ds-border-default)', minHeight: 280}}
     >
       <SortButton value={value} onChange={setValue} />
       <span className="text-body-sm">
@@ -225,7 +225,7 @@ export function MonthlySummaryDefaultDemo() {
   return (
     <div
       className="border rounded-md overflow-hidden"
-      style={{borderColor: 'var(--color-border-default)'}}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <MonthlySummary
         netChange={3332640.71}
@@ -243,7 +243,7 @@ export function MonthlySummaryNegativeDemo() {
   return (
     <div
       className="border rounded-md overflow-hidden"
-      style={{borderColor: 'var(--color-border-default)'}}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <MonthlySummary
         netChange={-250000.5}
@@ -260,7 +260,7 @@ export function MonthlySummaryCustomPeriodDemo() {
   return (
     <div
       className="border rounded-md overflow-hidden"
-      style={{borderColor: 'var(--color-border-default)'}}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <MonthlySummary
         netChange={125000.0}

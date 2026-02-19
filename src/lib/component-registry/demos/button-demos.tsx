@@ -5,7 +5,7 @@ export function DSButtonSmallDemo() {
   return (
     <div
       className="flex flex-col gap-6 p-6 rounded-md border"
-      style={{borderColor: 'var(--color-border-emphasized)'}}
+      style={{borderColor: 'var(--ds-border-emphasized)'}}
     >
       {/* Primary - Small */}
       <div className="flex flex-col gap-3">
@@ -152,7 +152,7 @@ export function DSButtonLargeDemo() {
   return (
     <div
       className="flex flex-col gap-6 p-6 rounded-md border"
-      style={{borderColor: 'var(--color-border-emphasized)'}}
+      style={{borderColor: 'var(--ds-border-emphasized)'}}
     >
       {/* Primary - Large */}
       <div className="flex flex-col gap-3">

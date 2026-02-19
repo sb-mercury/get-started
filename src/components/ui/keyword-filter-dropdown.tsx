@@ -338,7 +338,7 @@ export function KeywordFilterDropdown({
           {filteredKeywords.length === 0 && (
             <div
               style={{
-                fontFamily: 'var(--font-sans)',
+                fontFamily: 'var(--ds-font-family-text)',
                 fontSize: '15px',
                 lineHeight: '24px',
                 color: '#9d9da8',

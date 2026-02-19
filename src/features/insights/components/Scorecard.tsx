@@ -47,7 +47,7 @@ const Scorecard: React.FC<ScorecardProps> = ({
         style={{
           marginBottom: '20px',
           paddingBottom: '20px',
-          borderBottom: '1px solid var(--color-border-default)',
+          borderBottom: '1px solid var(--ds-border-default)',
           gap: '40px',
         }}
       >

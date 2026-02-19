@@ -73,7 +73,7 @@ export function Tasks() {
               borderColor:
                 tab === 'incomplete'
                   ? 'transparent'
-                  : 'var(--color-border-emphasized)',
+                  : 'var(--ds-border-emphasized)',
               color:
                 tab === 'incomplete'
                   ? 'var(--ds-text-default)'
@@ -95,7 +95,7 @@ export function Tasks() {
               borderColor:
                 tab === 'completed'
                   ? 'transparent'
-                  : 'var(--color-border-emphasized)',
+                  : 'var(--ds-border-emphasized)',
               color:
                 tab === 'completed'
                   ? 'var(--ds-text-default)'
@@ -154,7 +154,7 @@ export function Tasks() {
 
         <div
           className="border-t"
-          style={{borderColor: 'var(--color-border-emphasized)'}}
+          style={{borderColor: 'var(--ds-border-emphasized)'}}
         >
           {isLoading ? (
             <div className="py-10 text-body text-muted-foreground">Loading...</div>

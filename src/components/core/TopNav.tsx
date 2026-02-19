@@ -39,10 +39,10 @@ function KeyboardKey({children}: KeyboardKeyProps) {
         height: 20,
         minWidth: 20,
         backgroundColor: 'rgba(112,115,147,0.06)',
-        fontFamily: 'var(--font-sans)',
+        fontFamily: 'var(--ds-font-family-text)',
         fontSize: 11,
         fontWeight: 500,
-        color: 'var(--neutral-base-500)',
+        color: 'var(--ds-neutral-base-500)',
       }}
     >
       {children}
@@ -74,7 +74,7 @@ function UpdatesButton({hasUpdates = true}: UpdatesButtonProps) {
       <Icon
         icon={faBell}
         size="default"
-        style={{color: 'var(--neutral-base-500)'}}
+        style={{color: 'var(--ds-neutral-base-500)'}}
       />
       {hasUpdates && (
         <span
@@ -84,7 +84,7 @@ function UpdatesButton({hasUpdates = true}: UpdatesButtonProps) {
             right: 6,
             height: 8,
             width: 8,
-            backgroundColor: 'var(--red-magic-600)',
+            backgroundColor: 'var(--ds-red-magic-600)',
           }}
         />
       )}
@@ -113,14 +113,14 @@ function FilterChip({icon, label}: FilterChipProps) {
         (e.currentTarget.style.backgroundColor = 'rgba(112,115,147,0.1)')
       }
     >
-      <Icon icon={icon} size="small" style={{color: 'var(--neutral-base-500)'}} />
+      <Icon icon={icon} size="small" style={{color: 'var(--ds-neutral-base-500)'}} />
       <span
         style={{
-          fontFamily: 'var(--font-sans)',
+          fontFamily: 'var(--ds-font-family-text)',
           fontSize: 12,
           lineHeight: '20px',
           letterSpacing: '0.2px',
-          color: 'var(--neutral-base-700)',
+          color: 'var(--ds-neutral-base-700)',
         }}
       >
         {label}
@@ -164,14 +164,14 @@ function ResultItem({
           <Icon
             icon={icon}
             size="default"
-            style={{color: 'var(--neutral-base-500)'}}
+            style={{color: 'var(--ds-neutral-base-500)'}}
           />
           <span
             style={{
-              fontFamily: 'var(--font-sans)',
+              fontFamily: 'var(--ds-font-family-text)',
               fontSize: 15,
               lineHeight: '24px',
-              color: 'var(--neutral-base-700)',
+              color: 'var(--ds-neutral-base-700)',
             }}
           >
             {text}
@@ -180,11 +180,11 @@ function ResultItem({
         {rightText ? (
           <span
             style={{
-              fontFamily: 'var(--font-sans)',
+              fontFamily: 'var(--ds-font-family-text)',
               fontSize: 12,
               lineHeight: '20px',
               letterSpacing: '0.2px',
-              color: 'var(--neutral-base-500)',
+              color: 'var(--ds-neutral-base-500)',
             }}
           >
             {rightText}
@@ -447,7 +447,7 @@ export function TopNav() {
                 height: 40,
                 width: 450,
                 border: '1px solid rgba(112,115,147,0.16)',
-                backgroundColor: 'var(--neutral-base-50)',
+                backgroundColor: 'var(--ds-neutral-base-050)',
                 padding: '0 16px',
               }}
               aria-label="Search or jump to"
@@ -460,14 +460,14 @@ export function TopNav() {
                 <Icon
                   icon={faMagnifyingGlass}
                   size="default"
-                  style={{color: 'var(--neutral-base-400)'}}
+                  style={{color: 'var(--ds-neutral-base-400)'}}
                 />
                 <span
                   style={{
-                    fontFamily: 'var(--font-sans)',
+                    fontFamily: 'var(--ds-font-family-text)',
                     fontSize: 15,
                     lineHeight: '24px',
-                    color: 'var(--neutral-base-400)',
+                    color: 'var(--ds-neutral-base-400)',
                   }}
                 >
                   Search or jump to
@@ -502,7 +502,7 @@ export function TopNav() {
                   <Icon
                     icon={faMagnifyingGlass}
                     size="default"
-                    style={{color: 'var(--neutral-base-500)'}}
+                    style={{color: 'var(--ds-neutral-base-500)'}}
                   />
                   <input
                     ref={inputRef}
@@ -515,10 +515,10 @@ export function TopNav() {
                     placeholder="Search or jump to"
                     className="flex-1 bg-transparent outline-none"
                     style={{
-                      fontFamily: 'var(--font-sans)',
+                      fontFamily: 'var(--ds-font-family-text)',
                       fontSize: 15,
                       lineHeight: '24px',
-                      color: 'var(--neutral-base-700)',
+                      color: 'var(--ds-neutral-base-700)',
                       border: 'none',
                     }}
                     onKeyDown={e => {
@@ -575,7 +575,7 @@ export function TopNav() {
                   <Icon
                     icon={faXmark}
                     size="default"
-                    style={{color: 'var(--neutral-base-500)'}}
+                    style={{color: 'var(--ds-neutral-base-500)'}}
                   />
                 </DSButton>
                 {/* Focus indicator line */}
@@ -597,11 +597,11 @@ export function TopNav() {
                 <div className="px-4" style={{paddingBottom: 8, paddingTop: 12}}>
                   <span
                     style={{
-                      fontFamily: 'var(--font-sans)',
+                      fontFamily: 'var(--ds-font-family-text)',
                       fontSize: 13,
                       lineHeight: '20px',
                       letterSpacing: '0.1px',
-                      color: 'var(--neutral-base-500)',
+                      color: 'var(--ds-neutral-base-500)',
                     }}
                   >
                     Searching for
@@ -629,11 +629,11 @@ export function TopNav() {
                 <div className="px-4" style={{paddingBottom: 8, paddingTop: 12}}>
                   <span
                     style={{
-                      fontFamily: 'var(--font-sans)',
+                      fontFamily: 'var(--ds-font-family-text)',
                       fontSize: 13,
                       lineHeight: '20px',
                       letterSpacing: '0.1px',
-                      color: 'var(--neutral-base-500)',
+                      color: 'var(--ds-neutral-base-500)',
                     }}
                   >
                     {visibleResults.needle ? 'Results' : 'Suggested'}
@@ -661,11 +661,11 @@ export function TopNav() {
                     className="px-4"
                     style={{
                       paddingBottom: 12,
-                      fontFamily: 'var(--font-sans)',
+                      fontFamily: 'var(--ds-font-family-text)',
                       fontSize: 13,
                       lineHeight: '20px',
                       letterSpacing: '0.1px',
-                      color: 'var(--neutral-base-500)',
+                      color: 'var(--ds-neutral-base-500)',
                     }}
                   >
                     No results found.
@@ -686,11 +686,11 @@ export function TopNav() {
                     <KeyboardKey>/</KeyboardKey>
                     <span
                       style={{
-                        fontFamily: 'var(--font-sans)',
+                        fontFamily: 'var(--ds-font-family-text)',
                         fontSize: 12,
                         lineHeight: '20px',
                         letterSpacing: '0.2px',
-                        color: 'var(--neutral-base-500)',
+                        color: 'var(--ds-neutral-base-500)',
                       }}
                     >
                       Filter
@@ -701,11 +701,11 @@ export function TopNav() {
                     <KeyboardKey>↓</KeyboardKey>
                     <span
                       style={{
-                        fontFamily: 'var(--font-sans)',
+                        fontFamily: 'var(--ds-font-family-text)',
                         fontSize: 12,
                         lineHeight: '20px',
                         letterSpacing: '0.2px',
-                        color: 'var(--neutral-base-500)',
+                        color: 'var(--ds-neutral-base-500)',
                       }}
                     >
                       Navigate
@@ -715,11 +715,11 @@ export function TopNav() {
                     <KeyboardKey>↵</KeyboardKey>
                     <span
                       style={{
-                        fontFamily: 'var(--font-sans)',
+                        fontFamily: 'var(--ds-font-family-text)',
                         fontSize: 12,
                         lineHeight: '20px',
                         letterSpacing: '0.2px',
-                        color: 'var(--neutral-base-500)',
+                        color: 'var(--ds-neutral-base-500)',
                       }}
                     >
                       Select
@@ -729,16 +729,16 @@ export function TopNav() {
                 <div
                   className="flex items-center gap-1"
                   style={{
-                    fontFamily: 'var(--font-sans)',
+                    fontFamily: 'var(--ds-font-family-text)',
                     fontSize: 12,
                     lineHeight: '20px',
                     letterSpacing: '0.2px',
                   }}
                 >
-                  <span style={{color: 'var(--neutral-base-500)'}}>
+                  <span style={{color: 'var(--ds-neutral-base-500)'}}>
                     Not what you're looking for?
                   </span>
-                  <span style={{color: 'var(--neutral-base-500)'}}>Try the</span>
+                  <span style={{color: 'var(--ds-neutral-base-500)'}}>Try the</span>
                   <a
                     href="#"
                     style={{
@@ -770,11 +770,11 @@ export function TopNav() {
               >
                 <span
                   style={{
-                    fontFamily: 'var(--font-sans)',
+                    fontFamily: 'var(--ds-font-family-text)',
                     fontSize: 15,
                     fontWeight: 480,
                     lineHeight: '24px',
-                    color: 'var(--purple-magic-600)',
+                    color: 'var(--ds-purple-magic-600)',
                   }}
                 >
                   Move Money
@@ -782,7 +782,7 @@ export function TopNav() {
                 <Icon
                   icon={faChevronDown}
                   size="default"
-                  style={{color: 'var(--neutral-base-700)'}}
+                  style={{color: 'var(--ds-neutral-base-700)'}}
                 />
               </button>
             </DropdownMenuTrigger>
@@ -811,9 +811,9 @@ export function TopNav() {
                   <Avatar style={{height: 40, width: 40}}>
                     <AvatarFallback
                       style={{
-                        backgroundColor: 'var(--purple-magic-600)',
+                        backgroundColor: 'var(--ds-purple-magic-600)',
                         color: 'white',
-                        fontFamily: 'var(--font-sans)',
+                        fontFamily: 'var(--ds-font-family-text)',
                         fontSize: 15,
                         fontWeight: 500,
                       }}

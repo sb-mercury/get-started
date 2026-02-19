@@ -172,7 +172,7 @@ function AmountInput({
             backgroundColor: 'transparent',
             border: 'none',
             outline: 'none',
-            fontFamily: 'var(--font-sans)',
+            fontFamily: 'var(--ds-font-family-text)',
             fontSize: 15,
             lineHeight: '24px',
             color: '#363644',

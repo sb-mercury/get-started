@@ -392,7 +392,7 @@ export function Cards() {
                 {/* Progress bar */}
                 <div
                   className="w-full rounded-full mb-2"
-                  style={{height: 6, backgroundColor: 'var(--neutral-base-200)'}}
+                  style={{height: 6, backgroundColor: 'var(--ds-neutral-base-200)'}}
                 >
                   <div
                     className="rounded-full"
@@ -427,7 +427,7 @@ export function Cards() {
                 <div
                   className="rounded-lg border p-6"
                   style={{
-                    borderColor: 'var(--color-border-default)',
+                    borderColor: 'var(--ds-border-default)',
                     backgroundColor: 'var(--ds-bg-default)',
                     aspectRatio: '1.586',
                   }}
@@ -441,8 +441,8 @@ export function Cards() {
                         style={{
                           width: 48,
                           height: 36,
-                          borderColor: 'var(--color-border-default)',
-                          backgroundColor: 'var(--neutral-base-100)',
+                          borderColor: 'var(--ds-border-default)',
+                          backgroundColor: 'var(--ds-neutral-base-100)',
                         }}
                       />
                       {/* Mastercard logo placeholder */}
@@ -455,7 +455,7 @@ export function Cards() {
                           style={{
                             width: 32,
                             height: 32,
-                            backgroundColor: 'var(--neutral-base-400)',
+                            backgroundColor: 'var(--ds-neutral-base-400)',
                           }}
                         />
                         <div
@@ -463,7 +463,7 @@ export function Cards() {
                           style={{
                             width: 32,
                             height: 32,
-                            backgroundColor: 'var(--neutral-base-300)',
+                            backgroundColor: 'var(--ds-neutral-base-300)',
                             marginLeft: -12,
                           }}
                         />
@@ -503,7 +503,7 @@ export function Cards() {
                         style={{
                           width: 48,
                           height: 48,
-                          border: '2px solid var(--color-border-default)',
+                          border: '2px solid var(--ds-border-default)',
                         }}
                       />
                     </div>
@@ -544,7 +544,7 @@ export function Cards() {
               {/* Separator */}
               <div
                 className="mx-6"
-                style={{height: 1, backgroundColor: 'var(--color-border-default)'}}
+                style={{height: 1, backgroundColor: 'var(--ds-border-default)'}}
               />
 
               {/* Details section */}
@@ -613,7 +613,7 @@ export function Cards() {
               {/* Separator */}
               <div
                 className="mx-6"
-                style={{height: 1, backgroundColor: 'var(--color-border-default)'}}
+                style={{height: 1, backgroundColor: 'var(--ds-border-default)'}}
               />
 
               {/* Billing address section */}

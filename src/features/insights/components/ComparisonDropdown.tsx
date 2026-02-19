@@ -70,7 +70,7 @@ const ComparisonDropdown: React.FC<ComparisonDropdownProps> = ({
           paddingRight: '12px',
           backgroundColor: 'white',
           border: '1px solid rgba(112, 115, 147, 0.16)',
-          color: 'var(--neutral-base-700)',
+          color: 'var(--ds-neutral-base-700)',
           minWidth: '160px',
           transition: 'background-color 0.15s',
           cursor: 'pointer',
@@ -97,7 +97,7 @@ const ComparisonDropdown: React.FC<ComparisonDropdownProps> = ({
           style={{
             marginLeft: '8px',
             transition: 'transform 0.15s',
-            color: 'var(--neutral-base-500)',
+            color: 'var(--ds-neutral-base-500)',
             transform: displayIsOpen ? 'rotate(180deg)' : 'rotate(0deg)',
           }}
         />
@@ -134,7 +134,7 @@ const ComparisonDropdown: React.FC<ComparisonDropdownProps> = ({
                   option.value === value
                     ? 'rgba(112, 115, 147, 0.06)'
                     : 'transparent',
-                color: 'var(--neutral-base-700)',
+                color: 'var(--ds-neutral-base-700)',
                 border: 'none',
                 cursor: 'pointer',
               }}

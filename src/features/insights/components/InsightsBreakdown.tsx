@@ -59,7 +59,7 @@ const BreakdownModule: React.FC<BreakdownModuleProps> = ({
               width: '32px',
               height: '32px',
               backgroundColor: 'rgba(112, 115, 147, 0.1)',
-              color: 'var(--neutral-base-700)',
+              color: 'var(--ds-neutral-base-700)',
               border: 'none',
               cursor: 'pointer',
               transition: 'background-color 0.15s',
@@ -113,7 +113,7 @@ const BreakdownModule: React.FC<BreakdownModuleProps> = ({
               <div key={index} style={{padding: '4px 0'}}>
                 <span
                   className="text-body"
-                  style={{color: 'var(--neutral-base-700)'}}
+                  style={{color: 'var(--ds-neutral-base-700)'}}
                 >
                   {item.label}
                 </span>
@@ -145,7 +145,7 @@ const BreakdownModule: React.FC<BreakdownModuleProps> = ({
                 <span
                   className="text-body"
                   style={{
-                    color: 'var(--neutral-base-700)',
+                    color: 'var(--ds-neutral-base-700)',
                     width: '40px',
                     textAlign: 'right',
                   }}
@@ -156,7 +156,7 @@ const BreakdownModule: React.FC<BreakdownModuleProps> = ({
                   className="flex-1 overflow-hidden flex gap-px rounded-full"
                   style={{
                     height: '5px',
-                    backgroundColor: 'var(--neutral-base-100)',
+                    backgroundColor: 'var(--ds-neutral-base-100)',
                   }}
                 >
                   {items.map((_, i) => {
@@ -171,9 +171,9 @@ const BreakdownModule: React.FC<BreakdownModuleProps> = ({
                           transition: 'background-color 0.15s',
                           backgroundColor: isHighlighted
                             ? isLast
-                              ? 'var(--neutral-base-500)'
-                              : 'var(--purple-magic-600)'
-                            : 'var(--neutral-base-200)',
+                              ? 'var(--ds-neutral-base-500)'
+                              : 'var(--ds-purple-magic-600)'
+                            : 'var(--ds-neutral-base-200)',
                           width: `${Math.max(width * 1.2, 6)}px`,
                           minWidth: '6px',
                         }}
@@ -201,7 +201,7 @@ const BreakdownModule: React.FC<BreakdownModuleProps> = ({
                   className="text-body"
                   style={{
                     fontVariantNumeric: 'tabular-nums',
-                    color: 'var(--neutral-base-700)',
+                    color: 'var(--ds-neutral-base-700)',
                   }}
                 >
                   {formatAmount(item.amount)}

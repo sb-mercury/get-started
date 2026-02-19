@@ -146,13 +146,13 @@ export function DSAvatar({
   const baseStyles: React.CSSProperties = {
     width: sizeValue,
     height: sizeValue,
-    borderRadius: 'var(--radius-full)',
+    borderRadius: 'var(--ds-border-radius-round)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
     overflow: 'hidden',
-    border: '1px solid var(--color-border-avatar)',
+    border: '1px solid var(--ds-border-avatar)',
     ...style,
   }
 
@@ -264,7 +264,7 @@ export function DSAvatar({
         className={cn('ds-avatar', className)}
         style={{
           ...baseStyles,
-          backgroundColor: 'var(--blue-magic-600)',
+          backgroundColor: 'var(--ds-blue-magic-600)',
         }}
       >
         <svg
@@ -334,7 +334,7 @@ export function DSAvatar({
       <span
         className="ds-avatar-initials"
         style={{
-          fontFamily: 'var(--font-sans)',
+          fontFamily: 'var(--ds-font-family-text)',
           fontSize,
           fontWeight: 480,
           lineHeight: 1,

@@ -175,7 +175,7 @@ function ToolbarDivider() {
     <div className="w-2 h-8 flex items-center justify-center shrink-0">
       <div
         className="h-4"
-        style={{width: 1, backgroundColor: 'var(--color-border-emphasized)'}}
+        style={{width: 1, backgroundColor: 'var(--ds-border-emphasized)'}}
       />
     </div>
   )

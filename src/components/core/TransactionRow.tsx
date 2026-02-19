@@ -42,8 +42,8 @@ export function TransactionRow({transaction}: TransactionRowProps) {
             style={{
               color:
                 transaction.amount >= 0
-                  ? 'var(--color-success)'
-                  : 'var(--color-text-primary)',
+                  ? 'var(--ds-green-magic-600)'
+                  : 'var(--ds-neutral-base-900)',
             }}
           >
             {formatCurrency(transaction.amount)}

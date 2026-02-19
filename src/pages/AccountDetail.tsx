@@ -103,7 +103,7 @@ function CopyButton({value}: {value: string}) {
       <Icon
         icon={faCopy}
         size="small"
-        style={{color: copied ? 'var(--color-success)' : 'var(--ds-icon-secondary)'}}
+        style={{color: copied ? 'var(--ds-green-magic-600)' : 'var(--ds-icon-secondary)'}}
       />
     </button>
   )
@@ -235,7 +235,7 @@ export function AccountDetail() {
           <span
             className="text-body"
             style={{
-              color: isNegative ? 'var(--ds-text-default)' : 'var(--color-success)',
+              color: isNegative ? 'var(--ds-text-default)' : 'var(--ds-green-magic-600)',
               fontVariantNumeric: 'tabular-nums',
             }}
           >
@@ -310,7 +310,7 @@ export function AccountDetail() {
         <div
           className="flex flex-col rounded-lg flex-1"
           style={{
-            border: '1px solid var(--color-border-default)',
+            border: '1px solid var(--ds-border-default)',
             backgroundColor: 'var(--ds-bg-default)',
           }}
         >
@@ -428,7 +428,7 @@ export function AccountDetail() {
           className="flex flex-col rounded-lg"
           style={{
             width: 340,
-            border: '1px solid var(--color-border-default)',
+            border: '1px solid var(--ds-border-default)',
             backgroundColor: 'var(--ds-bg-default)',
             padding: 24,
           }}

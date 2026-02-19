@@ -16,10 +16,10 @@ This design system uses only 4 border radius values:
 
 | Name | Value | CSS Class | CSS Variable | When to Use |
 |------|-------|-----------|--------------|-------------|
-| Small | 4px | `rounded-sm` | `var(--radius-sm)` | ONLY when specifically requested for compact elements (checkboxes, small badges) |
-| **Medium** | **8px** | **`rounded-md`** | **`var(--radius-md)`** | **DEFAULT - Use this for everything** |
-| Large | 12px | `rounded-lg` | `var(--radius-lg)` | ONLY when specifically requested for large containers |
-| Round | 9999px | `rounded-full` | `var(--radius-full)` | ONLY for circular elements (avatars, round buttons, pills) |
+| Small | 4px | `rounded-sm` | `var(--ds-border-radius-small)` | ONLY when specifically requested for compact elements (checkboxes, small badges) |
+| **Medium** | **8px** | **`rounded-md`** | **`var(--ds-border-radius-medium)`** | **DEFAULT - Use this for everything** |
+| Large | 12px | `rounded-lg` | `var(--ds-border-radius-large)` | ONLY when specifically requested for large containers |
+| Round | 100% | `rounded-full` | `var(--ds-border-radius-round)` | ONLY for circular elements (avatars, round buttons, pills) |
 
 ## Rules
 
@@ -48,11 +48,10 @@ This design system uses only 4 border radius values:
 ## CSS Variables
 
 \`\`\`css
---radius-sm: 4px;     /* Small - only when requested */
---radius-md: 8px;     /* Medium - DEFAULT */
---radius-lg: 12px;    /* Large - only when requested */
---radius-full: 9999px; /* Round - for circles only */
---radius: 8px;        /* Alias - defaults to medium */
+--ds-border-radius-small: 4px;     /* Small - only when requested */
+--ds-border-radius-medium: 8px;    /* Medium - DEFAULT */
+--ds-border-radius-large: 12px;    /* Large - only when requested */
+--ds-border-radius-round: 100%;    /* Round - for circles only */
 \`\`\`
 
 ## Examples
@@ -65,7 +64,7 @@ This design system uses only 4 border radius values:
 <input className="rounded-md border px-3 py-2" />
 
 // Using inline styles with CSS variables
-<button style={{ borderRadius: 'var(--radius-md)' }}>Click me</button>
+<button style={{ borderRadius: 'var(--ds-border-radius-medium)' }}>Click me</button>
 \`\`\`
 
 ### When user asks for "small" or "compact"
@@ -87,10 +86,10 @@ This design system uses only 4 border radius values:
 The design system provides these border radius utility classes in \`utilities.css\`:
 
 - \`.rounded-none\` - 0px
-- \`.rounded-sm\` - 4px (var(--radius-sm))
-- \`.rounded-md\` - 8px (var(--radius-md)) - DEFAULT
-- \`.rounded-lg\` - 12px (var(--radius-lg))
-- \`.rounded-full\` - 9999px (var(--radius-full))
+- \`.rounded-sm\` - 4px (var(--ds-border-radius-small))
+- \`.rounded-md\` - 8px (var(--ds-border-radius-medium)) - DEFAULT
+- \`.rounded-lg\` - 12px (var(--ds-border-radius-large))
+- \`.rounded-full\` - 100% (var(--ds-border-radius-round))
 
 Individual corner utilities are also available:
 - \`.rounded-t-*\` - Top corners

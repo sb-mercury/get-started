@@ -58,7 +58,7 @@ export function GroupedTableDefaultDemo() {
   return (
     <div
       className="border rounded-md overflow-hidden"
-      style={{borderColor: 'var(--color-border-default)'}}
+      style={{borderColor: 'var(--ds-border-default)'}}
     >
       <GroupedTable
         groups={sampleGroups}
@@ -85,7 +85,7 @@ export function GroupedTableDefaultDemo() {
                     height: 49,
                     borderBottom: isLast
                       ? 'none'
-                      : '1px solid var(--color-border-default)',
+                      : '1px solid var(--ds-border-default)',
                   }}
                 >
                   <span
@@ -99,7 +99,7 @@ export function GroupedTableDefaultDemo() {
                     style={{
                       fontVariantNumeric: 'tabular-nums',
                       color: isPositive
-                        ? 'var(--color-success)'
+                        ? 'var(--ds-green-magic-600)'
                         : 'var(--ds-text-default)',
                     }}
                   >

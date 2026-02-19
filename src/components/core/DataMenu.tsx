@@ -114,9 +114,9 @@ export function DataMenu() {
                 style={{
                   color:
                     settings.cashFlowDirection < -33
-                      ? 'var(--color-error)'
+                      ? 'var(--ds-red-magic-600)'
                       : settings.cashFlowDirection > 33
-                        ? 'var(--color-success)'
+                        ? 'var(--ds-green-magic-600)'
                         : 'var(--ds-text-secondary)',
                 }}
               >
@@ -137,7 +137,7 @@ export function DataMenu() {
               />
             </div>
             <div className="flex justify-between" style={{marginTop: 4}}>
-              <span className="text-micro" style={{color: 'var(--color-error)'}}>
+              <span className="text-micro" style={{color: 'var(--ds-red-magic-600)'}}>
                 Negative
               </span>
               <span
@@ -146,7 +146,7 @@ export function DataMenu() {
               >
                 Neutral
               </span>
-              <span className="text-micro" style={{color: 'var(--color-success)'}}>
+              <span className="text-micro" style={{color: 'var(--ds-green-magic-600)'}}>
                 Positive
               </span>
             </div>
