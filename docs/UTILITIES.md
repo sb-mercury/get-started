@@ -20,12 +20,12 @@ This document is the single source of truth for styling conventions in this code
 
 ### What to Use
 
-| Approach                  | When to Use                                   | Example                                       |
-| ------------------------- | --------------------------------------------- | --------------------------------------------- |
-| **Utility classes**       | Layout, spacing, positioning                  | `className="flex items-center gap-4"`         |
-| **CSS custom properties** | Colors, semantic tokens                       | `style={{ color: 'var(--ds-text-default)' }}` |
-| **Component CSS**         | Component-specific styles, states, responsive | `.ds-button:hover { ... }`                    |
-| **Design system classes** | Typography, semantic colors                   | `className="text-body text-muted-foreground"` |
+| Approach | When to Use | Example |
+|----------|-------------|---------|
+| **Utility classes** | Layout, spacing, positioning | `className="flex items-center gap-4"` |
+| **CSS custom properties** | Colors, semantic tokens | `style={{ color: 'var(--ds-text-default)' }}` |
+| **Component CSS** | Component-specific styles, states, responsive | `.ds-button:hover { ... }` |
+| **Design system classes** | Typography, semantic colors | `className="text-body text-muted-foreground"` |
 
 ### What NOT to Use (Forbidden Patterns)
 
@@ -73,27 +73,27 @@ All utilities are defined in `src/utilities.css` and use design system tokens.
 
 ### Gap (Token-Backed)
 
-| Class    | Value | Token          |
-| -------- | ----- | -------------- |
-| `.gap-1` | 4px   | `--spacing-xs` |
-| `.gap-2` | 8px   | `--spacing-sm` |
-| `.gap-3` | 12px  | `--spacing-3`  |
-| `.gap-4` | 16px  | `--spacing-md` |
-| `.gap-6` | 24px  | `--spacing-lg` |
-| `.gap-8` | 32px  | `--spacing-xl` |
+| Class | Value | Token |
+|-------|-------|-------|
+| `.gap-1` | 4px | `--spacing-xs` |
+| `.gap-2` | 8px | `--spacing-sm` |
+| `.gap-3` | 12px | `--spacing-3` |
+| `.gap-4` | 16px | `--spacing-md` |
+| `.gap-6` | 24px | `--spacing-lg` |
+| `.gap-8` | 32px | `--spacing-xl` |
 
 Also available: `.gap-x-*`, `.gap-y-*` for row/column gaps.
 
 ### Padding (Token-Backed)
 
-| Class  | Value | Token          |
-| ------ | ----- | -------------- |
-| `.p-1` | 4px   | `--spacing-xs` |
-| `.p-2` | 8px   | `--spacing-sm` |
-| `.p-3` | 12px  | `--spacing-3`  |
-| `.p-4` | 16px  | `--spacing-md` |
-| `.p-6` | 24px  | `--spacing-lg` |
-| `.p-8` | 32px  | `--spacing-xl` |
+| Class | Value | Token |
+|-------|-------|-------|
+| `.p-1` | 4px | `--spacing-xs` |
+| `.p-2` | 8px | `--spacing-sm` |
+| `.p-3` | 12px | `--spacing-3` |
+| `.p-4` | 16px | `--spacing-md` |
+| `.p-6` | 24px | `--spacing-lg` |
+| `.p-8` | 32px | `--spacing-xl` |
 
 Also available: `.px-*`, `.py-*`, `.pt-*`, `.pr-*`, `.pb-*`, `.pl-*`
 
@@ -225,19 +225,16 @@ Use CSS media queries in component CSS or `src/components.css`:
 ### Example
 
 **Forbidden:**
-
 ```tsx
 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
 ```
 
 **Correct (Design System):**
-
 ```tsx
 <div className="responsive-grid-4">
 ```
 
 With CSS:
-
 ```css
 .responsive-grid-4 {
   display: grid;
@@ -260,13 +257,13 @@ With CSS:
 
 ### Breakpoint Reference
 
-| Name  | Min Width | Use Case      |
-| ----- | --------- | ------------- |
-| `sm`  | 640px     | Small tablets |
-| `md`  | 768px     | Tablets       |
-| `lg`  | 1024px    | Laptops       |
-| `xl`  | 1280px    | Desktops      |
-| `2xl` | 1536px    | Large screens |
+| Name | Min Width | Use Case |
+|------|-----------|----------|
+| `sm` | 640px | Small tablets |
+| `md` | 768px | Tablets |
+| `lg` | 1024px | Laptops |
+| `xl` | 1280px | Desktops |
+| `2xl` | 1536px | Large screens |
 
 ---
 
@@ -305,12 +302,12 @@ Use CSS pseudo-selectors and attribute selectors in component CSS:
   background-color: rgba(112, 115, 147, 0.06);
 }
 
-.ds-checkbox[data-state='checked'] {
+.ds-checkbox[data-state="checked"] {
   background-color: var(--purple-magic-600);
 }
 
 /* ARIA states */
-.ds-tab[aria-selected='true'] {
+.ds-tab[aria-selected="true"] {
   border-bottom-color: var(--purple-magic-600);
 }
 ```
@@ -318,19 +315,16 @@ Use CSS pseudo-selectors and attribute selectors in component CSS:
 ### Example
 
 **Forbidden:**
-
 ```tsx
 <button className="bg-primary hover:bg-primary-hover focus-visible:ring-2 disabled:opacity-50">
 ```
 
 **Correct (Design System):**
-
 ```tsx
 <button className="ds-button-primary">
 ```
 
 With CSS:
-
 ```css
 .ds-button-primary {
   background-color: var(--purple-magic-600);
@@ -354,17 +348,17 @@ With CSS:
 
 ### State Selector Reference
 
-| State         | CSS Selector                                          | Example                                |
-| ------------- | ----------------------------------------------------- | -------------------------------------- |
-| Hover         | `:hover`                                              | `.btn:hover { ... }`                   |
-| Focus         | `:focus`                                              | `.input:focus { ... }`                 |
-| Focus Visible | `:focus-visible`                                      | `.btn:focus-visible { ... }`           |
-| Active        | `:active`                                             | `.btn:active { ... }`                  |
-| Disabled      | `:disabled`                                           | `.btn:disabled { ... }`                |
-| Checked       | `:checked` or `[data-state="checked"]`                | `.checkbox:checked { ... }`            |
-| Open          | `[data-state="open"]`                                 | `.dropdown[data-state="open"] { ... }` |
-| Selected      | `[data-state="selected"]` or `[aria-selected="true"]` | `.tab[aria-selected="true"] { ... }`   |
-| Highlighted   | `[data-highlighted]`                                  | `.item[data-highlighted] { ... }`      |
+| State | CSS Selector | Example |
+|-------|--------------|---------|
+| Hover | `:hover` | `.btn:hover { ... }` |
+| Focus | `:focus` | `.input:focus { ... }` |
+| Focus Visible | `:focus-visible` | `.btn:focus-visible { ... }` |
+| Active | `:active` | `.btn:active { ... }` |
+| Disabled | `:disabled` | `.btn:disabled { ... }` |
+| Checked | `:checked` or `[data-state="checked"]` | `.checkbox:checked { ... }` |
+| Open | `[data-state="open"]` | `.dropdown[data-state="open"] { ... }` |
+| Selected | `[data-state="selected"]` or `[aria-selected="true"]` | `.tab[aria-selected="true"] { ... }` |
+| Highlighted | `[data-highlighted]` | `.item[data-highlighted] { ... }` |
 
 ---
 
@@ -374,12 +368,12 @@ With CSS:
 
 This design system uses **only 4 border radius values**:
 
-| Name       | Value   | Class             | Token             | When to Use                                 |
-| ---------- | ------- | ----------------- | ----------------- | ------------------------------------------- |
-| Small      | 4px     | `.rounded-sm`     | `--radius-sm`     | Compact elements (checkboxes, small badges) |
-| **Medium** | **8px** | **`.rounded-md`** | **`--radius-md`** | **DEFAULT for most elements**               |
-| Large      | 12px    | `.rounded-lg`     | `--radius-lg`     | Large containers (when specifically needed) |
-| Round      | 9999px  | `.rounded-full`   | `--radius-full`   | Circular elements (avatars, pills)          |
+| Name | Value | Class | Token | When to Use |
+|------|-------|-------|-------|-------------|
+| Small | 4px | `.rounded-sm` | `--radius-sm` | Compact elements (checkboxes, small badges) |
+| **Medium** | **8px** | **`.rounded-md`** | **`--radius-md`** | **DEFAULT for most elements** |
+| Large | 12px | `.rounded-lg` | `--radius-lg` | Large containers (when specifically needed) |
+| Round | 9999px | `.rounded-full` | `--radius-full` | Circular elements (avatars, pills) |
 
 ### Default: Use `rounded-md`
 
@@ -585,26 +579,26 @@ style={{ color: 'var(--ds-text-default)' }}
 
 ```tsx
 // Responsive prefixes (forbidden)
-className = 'md:flex lg:grid-cols-4' // ❌
+className="md:flex lg:grid-cols-4"  // ❌
 
 // State prefixes (forbidden)
-className = 'hover:bg-primary focus:ring-2' // ❌
+className="hover:bg-primary focus:ring-2"  // ❌
 
 // Arbitrary bracket values (forbidden)
-className = 'bg-[#5266eb] w-[256px] text-[15px]' // ❌
+className="bg-[#5266eb] w-[256px] text-[15px]"  // ❌
 
 // data-[state] in className (forbidden)
-className = 'data-[state=open]:bg-accent' // ❌
+className="data-[state=open]:bg-accent"  // ❌
 ```
 
 ---
 
 ## Files Reference
 
-| File                 | Purpose                                                    |
-| -------------------- | ---------------------------------------------------------- |
-| `src/utilities.css`  | Layout, spacing, sizing utility classes                    |
-| `src/animations.css` | Animation keyframes and utility classes                    |
-| `src/typography.css` | Typography classes                                         |
+| File | Purpose |
+|------|---------|
+| `src/utilities.css` | Layout, spacing, sizing utility classes |
+| `src/animations.css` | Animation keyframes and utility classes |
+| `src/typography.css` | Typography classes |
 | `src/components.css` | Component-specific styles, state styles, responsive styles |
-| `src/index.css`      | Design tokens (CSS custom properties)                      |
+| `src/index.css` | Design tokens (CSS custom properties) |

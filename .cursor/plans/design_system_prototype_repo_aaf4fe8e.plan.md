@@ -48,18 +48,18 @@ flowchart TB
         pages[Page Templates]
         docs[Designer Guide]
     end
-
+    
     subgraph local [Local Development]
         designer[Designer clones repo]
         npm[npm install + npm run dev]
         browser[localhost:5173]
     end
-
+    
     subgraph deploy [Deployment]
         vercel[Vercel Preview]
         branch[Branch Previews]
     end
-
+    
     repo --> designer
     designer --> npm
     npm --> browser
@@ -107,7 +107,7 @@ Example `transactions.json`:
     {
       "id": "txn_001",
       "description": "Stripe",
-      "amount": -1250.0,
+      "amount": -1250.00,
       "date": "2024-12-18",
       "category": "Software"
     }
@@ -154,7 +154,7 @@ sequenceDiagram
     participant D as Designer
     participant G as GitHub
     participant V as Vercel
-
+    
     D->>G: Clone repository
     D->>D: npm install
     D->>D: npm run dev (local preview)
