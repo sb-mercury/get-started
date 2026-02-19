@@ -120,10 +120,12 @@ function DSButton({
             </span>
           )}
           {trailingIcon && (
-            <span className={cn(
-              "flex items-center justify-center shrink-0",
-              variant === "destructive" && "ds-button-icon"
-            )}>
+            <span
+              className={cn(
+                'flex items-center justify-center shrink-0',
+                variant === 'destructive' && 'ds-button-icon',
+              )}
+            >
               {trailingIcon}
             </span>
           )}

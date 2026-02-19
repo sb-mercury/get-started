@@ -1,13 +1,13 @@
-import { Icon } from '@/components/ui/icon';
-import { DSButton } from '@/components/ui/ds-button';
-import { faPaperPlane, faArrowUpFromLine, faCircleInfo } from '@/icons';
+import {DSButton} from '@/components/ui/ds-button'
+import {Icon} from '@/components/ui/icon'
+import {faArrowUpFromLine, faCircleInfo, faPaperPlane} from '@/icons'
 
 interface StatCard {
-  value: string;
-  valueColor?: string;
-  label: string;
-  sublabel: string;
-  showInfoIcon?: boolean;
+  value: string
+  valueColor?: string
+  label: string
+  sublabel: string
+  showInfoIcon?: boolean
 }
 
 const stats: StatCard[] = [
@@ -28,7 +28,7 @@ const stats: StatCard[] = [
     label: 'Due in next 7 days',
     sublabel: '$0.00',
   },
-];
+]
 
 export function Payments() {
   return (
@@ -53,8 +53,8 @@ export function Payments() {
         </div>
       </div>
 
-      <div className="flex gap-4" style={{ marginTop: 24 }}>
-        {stats.map((stat) => (
+      <div className="flex gap-4" style={{marginTop: 24}}>
+        {stats.map(stat => (
           <div
             key={stat.label}
             className="flex flex-col gap-2 flex-1 rounded-lg"
@@ -79,7 +79,7 @@ export function Payments() {
               <div className="flex items-center gap-1">
                 <span
                   className="text-body"
-                  style={{ color: 'var(--ds-text-default)' }}
+                  style={{color: 'var(--ds-text-default)'}}
                 >
                   {stat.label}
                 </span>
@@ -87,13 +87,13 @@ export function Payments() {
                   <Icon
                     icon={faCircleInfo}
                     size="small"
-                    style={{ color: 'var(--ds-icon-tertiary)' }}
+                    style={{color: 'var(--ds-icon-tertiary)'}}
                   />
                 )}
               </div>
               <span
                 className="text-body"
-                style={{ color: 'var(--ds-text-secondary)' }}
+                style={{color: 'var(--ds-text-secondary)'}}
               >
                 {stat.sublabel}
               </span>
@@ -102,5 +102,5 @@ export function Payments() {
         ))}
       </div>
     </div>
-  );
+  )
 }

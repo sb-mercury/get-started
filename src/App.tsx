@@ -1,10 +1,32 @@
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
-import { Layout, PageContainer } from '@/components/core';
-import { Dashboard, ComponentGallery, ComponentDetail, DesignSystemOverview, TypographyGallery, ColorsGallery, BorderRadiusGallery, IconsGallery, Tasks, Transactions, Cards, Recipients, VisualTestPage, BillPay, Command, AccountDetail, Insights, PlaceholderPage, Payments, TaxesFiling, Invoicing } from '@/pages';
-import { ToastProvider } from '@/components/ui/toast';
-import { DataProvider } from '@/context/DataContext';
-import { UIProvider } from '@/context/UIContext';
-import { Agentation } from 'agentation';
+import {Layout, PageContainer} from '@/components/core'
+import {ToastProvider} from '@/components/ui/toast'
+import {DataProvider} from '@/context/DataContext'
+import {UIProvider} from '@/context/UIContext'
+import {
+  AccountDetail,
+  BillPay,
+  BorderRadiusGallery,
+  Cards,
+  ColorsGallery,
+  Command,
+  ComponentDetail,
+  ComponentGallery,
+  Dashboard,
+  DesignSystemOverview,
+  IconsGallery,
+  Insights,
+  Invoicing,
+  Payments,
+  PlaceholderPage,
+  Recipients,
+  Tasks,
+  TaxesFiling,
+  Transactions,
+  TypographyGallery,
+  VisualTestPage,
+} from '@/pages'
+import {Agentation} from 'agentation'
+import {BrowserRouter, Navigate, Outlet, Route, Routes} from 'react-router-dom'
 
 // Layout wrapper for main app routes
 function AppLayout() {
@@ -17,246 +39,249 @@ function AppLayout() {
 
 function App() {
   const showAgentation =
-    import.meta.env.DEV && !window.location.pathname.startsWith('/test-components');
+    import.meta.env.DEV && !window.location.pathname.startsWith('/test-components')
 
   return (
     <DataProvider>
       <UIProvider>
         <ToastProvider>
           <BrowserRouter>
-        <Routes>
-        {/* Visual test routes - rendered without Layout for isolated Playwright testing */}
-        <Route path="/test-components" element={<VisualTestPage />} />
-        <Route path="/test-components/:componentId" element={<VisualTestPage />} />
-        <Route path="/test-components/:componentId/:variant" element={<VisualTestPage />} />
+            <Routes>
+              {/* Visual test routes - rendered without Layout for isolated Playwright testing */}
+              <Route path="/test-components" element={<VisualTestPage />} />
+              <Route
+                path="/test-components/:componentId"
+                element={<VisualTestPage />}
+              />
+              <Route
+                path="/test-components/:componentId/:variant"
+                element={<VisualTestPage />}
+              />
 
-        {/* Main app routes - wrapped in Layout */}
-        <Route element={<AppLayout />}>
-          <Route path="/" element={<Navigate to="/home" replace />} />
-          <Route path="/dashboard" element={<Navigate to="/home" replace />} />
-          <Route 
-            path="/home" 
-            element={
-              <PageContainer fullWidth={true} className="py-8">
-                <Dashboard />
-              </PageContainer>
-            } 
-          />
-          <Route 
-            path="/components" 
-            element={
-              <PageContainer fullWidth={false} className="py-8">
-                <DesignSystemOverview />
-              </PageContainer>
-            } 
-          />
-          <Route 
-            path="/components/list" 
-            element={
-              <PageContainer fullWidth={false} className="py-8">
-                <ComponentGallery />
-              </PageContainer>
-            } 
-          />
-          <Route 
-            path="/components/:componentId" 
-            element={
-              <PageContainer fullWidth={false} className="py-8">
-                <ComponentDetail />
-              </PageContainer>
-            } 
-          />
-          <Route 
-            path="/typography" 
-            element={
-              <PageContainer fullWidth={false} className="py-8">
-                <TypographyGallery />
-              </PageContainer>
-            } 
-          />
-          <Route 
-            path="/colors" 
-            element={
-              <PageContainer fullWidth={false} className="py-8">
-                <ColorsGallery />
-              </PageContainer>
-            } 
-          />
-          <Route 
-            path="/border-radius" 
-            element={
-              <PageContainer fullWidth={false} className="py-8">
-                <BorderRadiusGallery />
-              </PageContainer>
-            } 
-          />
-          <Route 
-            path="/icons" 
-            element={
-              <PageContainer fullWidth={false} className="py-8">
-                <IconsGallery />
-              </PageContainer>
-            } 
-          />
-          <Route
-            path="/tasks"
-            element={
-              <PageContainer fullWidth={false} className="py-8">
-                <Tasks />
-              </PageContainer>
-            }
-          />
-          <Route
-            path="/transactions"
-            element={
-              <div className="py-6">
-                <Transactions />
-              </div>
-            }
-          />
-          <Route
-            path="/transactions/insights"
-            element={
-              <div className="pb-6">
-                <Insights />
-              </div>
-            }
-          />
-          <Route
-            path="/cards"
-            element={
-              <PageContainer fullWidth={false} className="py-8">
-                <Cards />
-              </PageContainer>
-            }
-          />
-          <Route
-            path="/capital"
-            element={
-              <PageContainer fullWidth={false} className="py-8">
-                <PlaceholderPage title="Capital" />
-              </PageContainer>
-            }
-          />
-          <Route
-            path="/accounts/:accountId"
-            element={
-              <PageContainer fullWidth={false} className="py-8">
-                <AccountDetail />
-              </PageContainer>
-            }
-          />
-          <Route
-            path="/payments"
-            element={
-              <PageContainer fullWidth={false} className="py-8">
-                <Payments />
-              </PageContainer>
-            }
-          />
-          <Route
-            path="/payments/recipients"
-            element={
-              <div className="py-6">
-                <Recipients />
-              </div>
-            }
-          />
-          <Route
-            path="/payments/taxes"
-            element={
-              <PageContainer fullWidth={true} className="py-8">
-                <TaxesFiling />
-              </PageContainer>
-            }
-          />
-          <Route
-            path="/payments/wire-drawdowns"
-            element={
-              <PageContainer fullWidth={false} className="py-8">
-                <PlaceholderPage title="Wire Drawdowns" />
-              </PageContainer>
-            }
-          />
-          <Route
-            path="/payments/ach-authorizations"
-            element={
-              <PageContainer fullWidth={false} className="py-8">
-                <PlaceholderPage title="ACH Authorizations" />
-              </PageContainer>
-            }
-          />
-          <Route
-            path="/workflows/bill-pay"
-            element={
-              <div className="py-6">
-                <BillPay />
-              </div>
-            }
-          />
-          <Route
-            path="/workflows/invoicing"
-            element={
-              <div className="py-6">
-                <Invoicing />
-              </div>
-            }
-          />
-          <Route
-            path="/workflows/invoicing/recurring"
-            element={
-              <PageContainer fullWidth={false} className="py-8">
-                <PlaceholderPage title="Recurring" />
-              </PageContainer>
-            }
-          />
-          <Route
-            path="/workflows/invoicing/catalog"
-            element={
-              <PageContainer fullWidth={false} className="py-8">
-                <PlaceholderPage title="Catalog" />
-              </PageContainer>
-            }
-          />
-          <Route
-            path="/workflows/invoicing/customers"
-            element={
-              <PageContainer fullWidth={false} className="py-8">
-                <PlaceholderPage title="Customers" />
-              </PageContainer>
-            }
-          />
-          <Route
-            path="/workflows/reimbursements"
-            element={
-              <PageContainer fullWidth={false} className="py-8">
-                <PlaceholderPage title="Reimbursements" />
-              </PageContainer>
-            }
-          />
-          <Route
-            path="/workflows/books"
-            element={
-              <PageContainer fullWidth={false} className="py-8">
-                <PlaceholderPage title="Books" />
-              </PageContainer>
-            }
-          />
-          <Route
-            path="/workflows/accounting"
-            element={
-              <PageContainer fullWidth={false} className="py-8">
-                <PlaceholderPage title="Accounting" />
-              </PageContainer>
-            }
-          />
-          <Route
-            path="/command"
-            element={<Command />}
-          />
-            <Route path="*" element={<Navigate to="/home" replace />} />
-          </Route>
-        </Routes>
+              {/* Main app routes - wrapped in Layout */}
+              <Route element={<AppLayout />}>
+                <Route path="/" element={<Navigate to="/home" replace />} />
+                <Route path="/dashboard" element={<Navigate to="/home" replace />} />
+                <Route
+                  path="/home"
+                  element={
+                    <PageContainer fullWidth={true} className="py-8">
+                      <Dashboard />
+                    </PageContainer>
+                  }
+                />
+                <Route
+                  path="/components"
+                  element={
+                    <PageContainer fullWidth={false} className="py-8">
+                      <DesignSystemOverview />
+                    </PageContainer>
+                  }
+                />
+                <Route
+                  path="/components/list"
+                  element={
+                    <PageContainer fullWidth={false} className="py-8">
+                      <ComponentGallery />
+                    </PageContainer>
+                  }
+                />
+                <Route
+                  path="/components/:componentId"
+                  element={
+                    <PageContainer fullWidth={false} className="py-8">
+                      <ComponentDetail />
+                    </PageContainer>
+                  }
+                />
+                <Route
+                  path="/typography"
+                  element={
+                    <PageContainer fullWidth={false} className="py-8">
+                      <TypographyGallery />
+                    </PageContainer>
+                  }
+                />
+                <Route
+                  path="/colors"
+                  element={
+                    <PageContainer fullWidth={false} className="py-8">
+                      <ColorsGallery />
+                    </PageContainer>
+                  }
+                />
+                <Route
+                  path="/border-radius"
+                  element={
+                    <PageContainer fullWidth={false} className="py-8">
+                      <BorderRadiusGallery />
+                    </PageContainer>
+                  }
+                />
+                <Route
+                  path="/icons"
+                  element={
+                    <PageContainer fullWidth={false} className="py-8">
+                      <IconsGallery />
+                    </PageContainer>
+                  }
+                />
+                <Route
+                  path="/tasks"
+                  element={
+                    <PageContainer fullWidth={false} className="py-8">
+                      <Tasks />
+                    </PageContainer>
+                  }
+                />
+                <Route
+                  path="/transactions"
+                  element={
+                    <div className="py-6">
+                      <Transactions />
+                    </div>
+                  }
+                />
+                <Route
+                  path="/transactions/insights"
+                  element={
+                    <div className="pb-6">
+                      <Insights />
+                    </div>
+                  }
+                />
+                <Route
+                  path="/cards"
+                  element={
+                    <PageContainer fullWidth={false} className="py-8">
+                      <Cards />
+                    </PageContainer>
+                  }
+                />
+                <Route
+                  path="/capital"
+                  element={
+                    <PageContainer fullWidth={false} className="py-8">
+                      <PlaceholderPage title="Capital" />
+                    </PageContainer>
+                  }
+                />
+                <Route
+                  path="/accounts/:accountId"
+                  element={
+                    <PageContainer fullWidth={false} className="py-8">
+                      <AccountDetail />
+                    </PageContainer>
+                  }
+                />
+                <Route
+                  path="/payments"
+                  element={
+                    <PageContainer fullWidth={false} className="py-8">
+                      <Payments />
+                    </PageContainer>
+                  }
+                />
+                <Route
+                  path="/payments/recipients"
+                  element={
+                    <div className="py-6">
+                      <Recipients />
+                    </div>
+                  }
+                />
+                <Route
+                  path="/payments/taxes"
+                  element={
+                    <PageContainer fullWidth={true} className="py-8">
+                      <TaxesFiling />
+                    </PageContainer>
+                  }
+                />
+                <Route
+                  path="/payments/wire-drawdowns"
+                  element={
+                    <PageContainer fullWidth={false} className="py-8">
+                      <PlaceholderPage title="Wire Drawdowns" />
+                    </PageContainer>
+                  }
+                />
+                <Route
+                  path="/payments/ach-authorizations"
+                  element={
+                    <PageContainer fullWidth={false} className="py-8">
+                      <PlaceholderPage title="ACH Authorizations" />
+                    </PageContainer>
+                  }
+                />
+                <Route
+                  path="/workflows/bill-pay"
+                  element={
+                    <div className="py-6">
+                      <BillPay />
+                    </div>
+                  }
+                />
+                <Route
+                  path="/workflows/invoicing"
+                  element={
+                    <div className="py-6">
+                      <Invoicing />
+                    </div>
+                  }
+                />
+                <Route
+                  path="/workflows/invoicing/recurring"
+                  element={
+                    <PageContainer fullWidth={false} className="py-8">
+                      <PlaceholderPage title="Recurring" />
+                    </PageContainer>
+                  }
+                />
+                <Route
+                  path="/workflows/invoicing/catalog"
+                  element={
+                    <PageContainer fullWidth={false} className="py-8">
+                      <PlaceholderPage title="Catalog" />
+                    </PageContainer>
+                  }
+                />
+                <Route
+                  path="/workflows/invoicing/customers"
+                  element={
+                    <PageContainer fullWidth={false} className="py-8">
+                      <PlaceholderPage title="Customers" />
+                    </PageContainer>
+                  }
+                />
+                <Route
+                  path="/workflows/reimbursements"
+                  element={
+                    <PageContainer fullWidth={false} className="py-8">
+                      <PlaceholderPage title="Reimbursements" />
+                    </PageContainer>
+                  }
+                />
+                <Route
+                  path="/workflows/books"
+                  element={
+                    <PageContainer fullWidth={false} className="py-8">
+                      <PlaceholderPage title="Books" />
+                    </PageContainer>
+                  }
+                />
+                <Route
+                  path="/workflows/accounting"
+                  element={
+                    <PageContainer fullWidth={false} className="py-8">
+                      <PlaceholderPage title="Accounting" />
+                    </PageContainer>
+                  }
+                />
+                <Route path="/command" element={<Command />} />
+                <Route path="*" element={<Navigate to="/home" replace />} />
+              </Route>
+            </Routes>
           </BrowserRouter>
           {showAgentation && <Agentation />}
         </ToastProvider>

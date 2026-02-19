@@ -8,15 +8,9 @@
  * that exposes every tunable shader parameter as a slider.
  */
 
-import {
-  useRef,
-  useEffect,
-  useState,
-  useCallback,
-  type ReactNode,
-} from "react";
-import { createPortal } from "react-dom";
-import "./ShimmerIconButton.css";
+import {useCallback, useEffect, useRef, useState, type ReactNode} from 'react'
+import {createPortal} from 'react-dom'
+import './ShimmerIconButton.css'
 
 /* ============================================================
    Types
@@ -25,42 +19,42 @@ import "./ShimmerIconButton.css";
 /** All tunable shader / behaviour parameters with their defaults. */
 interface ShimmerParams {
   /** Canvas display size in px (default 24) */
-  size: number;
+  size: number
   /** Base drift speed (default 0.12) */
-  speedIdle: number;
+  speedIdle: number
   /** Speed when cursor is nearby (default 0.28) */
-  speedNear: number;
+  speedNear: number
   /** Speed when directly hovered (default 0.50) */
-  speedHover: number;
+  speedHover: number
   /** Mouse push strength at proximity range (default 0.25) */
-  pushNear: number;
+  pushNear: number
   /** Mouse push strength when hovered (default 0.60) */
-  pushHover: number;
+  pushHover: number
   /** Noise frequency / scale (default 2.5) */
-  noiseScale: number;
+  noiseScale: number
   /** Domain warp intensity multiplier (default 4.0) */
-  warpIntensity: number;
+  warpIntensity: number
   /** Saturation at idle (default 0.55) */
-  satIdle: number;
+  satIdle: number
   /** Saturation at proximity (default 0.78) */
-  satNear: number;
+  satNear: number
   /** Saturation at hover (default 1.0) */
-  satHover: number;
+  satHover: number
   /** Brightness boost on hover (default 0.04) */
-  brightness: number;
+  brightness: number
   /** Proximity detection radius in px (default 200) */
-  proximityRadius: number;
+  proximityRadius: number
   /** Lerp smoothing rate (default 12) */
-  lerpRate: number;
+  lerpRate: number
 }
 
 const DEFAULT_PARAMS: ShimmerParams = {
   size: 24,
   speedIdle: 0.12,
   speedNear: 0.28,
-  speedHover: 0.50,
+  speedHover: 0.5,
   pushNear: 0.25,
-  pushHover: 0.60,
+  pushHover: 0.6,
   noiseScale: 2.5,
   warpIntensity: 4.0,
   satIdle: 0.55,
@@ -69,7 +63,7 @@ const DEFAULT_PARAMS: ShimmerParams = {
   brightness: 0.04,
   proximityRadius: 200,
   lerpRate: 12,
-};
+}
 
 /* ============================================================
    Small helper hooks
@@ -77,16 +71,16 @@ const DEFAULT_PARAMS: ShimmerParams = {
 
 function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  });
+    if (typeof window === 'undefined') return false
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  })
   useEffect(() => {
-    const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const handler = (e: MediaQueryListEvent) => setReduced(e.matches);
-    mql.addEventListener("change", handler);
-    return () => mql.removeEventListener("change", handler);
-  }, []);
-  return reduced;
+    const mql = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const handler = (e: MediaQueryListEvent) => setReduced(e.matches)
+    mql.addEventListener('change', handler)
+    return () => mql.removeEventListener('change', handler)
+  }, [])
+  return reduced
 }
 
 /* ============================================================
@@ -94,71 +88,70 @@ function usePrefersReducedMotion(): boolean {
    ============================================================ */
 
 function hexToGLRgb(hex: string): [number, number, number] | null {
-  hex = hex.trim().replace("#", "");
-  if (hex.length === 3)
-    hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
-  if (!/^[0-9a-fA-F]{6}$/.test(hex)) return null;
-  const n = parseInt(hex, 16);
-  return [(n >> 16) / 255, ((n >> 8) & 0xff) / 255, (n & 0xff) / 255];
+  hex = hex.trim().replace('#', '')
+  if (hex.length === 3) hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2]
+  if (!/^[0-9a-fA-F]{6}$/.test(hex)) return null
+  const n = parseInt(hex, 16)
+  return [(n >> 16) / 255, ((n >> 8) & 0xff) / 255, (n & 0xff) / 255]
 }
 
 function readCssColorAsGLRgb(
   el: HTMLElement,
-  prop: string
+  prop: string,
 ): [number, number, number] {
-  const raw = getComputedStyle(el).getPropertyValue(prop).trim();
-  const direct = hexToGLRgb(raw);
-  if (direct) return direct;
-  const varMatch = raw.match(/var\(\s*(--[^),\s]+)/);
+  const raw = getComputedStyle(el).getPropertyValue(prop).trim()
+  const direct = hexToGLRgb(raw)
+  if (direct) return direct
+  const varMatch = raw.match(/var\(\s*(--[^),\s]+)/)
   if (varMatch) {
     const rootVal = getComputedStyle(document.documentElement)
       .getPropertyValue(varMatch[1])
-      .trim();
-    const resolved = hexToGLRgb(rootVal);
-    if (resolved) return resolved;
+      .trim()
+    const resolved = hexToGLRgb(rootVal)
+    if (resolved) return resolved
   }
-  return [0.32, 0.4, 0.92];
+  return [0.32, 0.4, 0.92]
 }
 
 function compileShader(
   gl: WebGL2RenderingContext,
   type: number,
-  src: string
+  src: string,
 ): WebGLShader | null {
-  const s = gl.createShader(type);
-  if (!s) return null;
-  gl.shaderSource(s, src);
-  gl.compileShader(s);
+  const s = gl.createShader(type)
+  if (!s) return null
+  gl.shaderSource(s, src)
+  gl.compileShader(s)
   if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-    console.error("Shader compile error:", gl.getShaderInfoLog(s));
-    gl.deleteShader(s);
-    return null;
+    console.error('Shader compile error:', gl.getShaderInfoLog(s))
+    gl.deleteShader(s)
+    return null
   }
-  return s;
+  return s
 }
 
 function createGLProgram(
   gl: WebGL2RenderingContext,
   vert: string,
-  frag: string
+  frag: string,
 ): WebGLProgram | null {
-  const vs = compileShader(gl, gl.VERTEX_SHADER, vert);
-  const fs = compileShader(gl, gl.FRAGMENT_SHADER, frag);
-  if (!vs || !fs) return null;
-  const prog = gl.createProgram()!;
-  gl.attachShader(prog, vs);
-  gl.attachShader(prog, fs);
-  gl.linkProgram(prog);
+  const vs = compileShader(gl, gl.VERTEX_SHADER, vert)
+  const fs = compileShader(gl, gl.FRAGMENT_SHADER, frag)
+  if (!vs || !fs) return null
+  const prog = gl.createProgram()!
+  gl.attachShader(prog, vs)
+  gl.attachShader(prog, fs)
+  gl.linkProgram(prog)
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-    console.error("Program link error:", gl.getProgramInfoLog(prog));
-    gl.deleteProgram(prog);
-    return null;
+    console.error('Program link error:', gl.getProgramInfoLog(prog))
+    gl.deleteProgram(prog)
+    return null
   }
-  gl.detachShader(prog, vs);
-  gl.detachShader(prog, fs);
-  gl.deleteShader(vs);
-  gl.deleteShader(fs);
-  return prog;
+  gl.detachShader(prog, vs)
+  gl.detachShader(prog, fs)
+  gl.deleteShader(vs)
+  gl.deleteShader(fs)
+  return prog
 }
 
 /* ============================================================
@@ -171,7 +164,7 @@ void main() {
   float y = -1.0 + float((gl_VertexID & 2) << 1);
   gl_Position = vec4(x, y, 0.0, 1.0);
 }
-`;
+`
 
 const FRAG_SRC = `#version 300 es
 precision highp float;
@@ -279,45 +272,56 @@ void main() {
 
   fragColor = vec4(col, 1.0);
 }
-`;
+`
 
 /* ============================================================
    Control Panel
    ============================================================ */
 
 interface SliderDef {
-  key: keyof ShimmerParams;
-  label: string;
-  min: number;
-  max: number;
-  step: number;
+  key: keyof ShimmerParams
+  label: string
+  min: number
+  max: number
+  step: number
 }
 
 const SLIDER_DEFS: SliderDef[] = [
-  { key: "size",            label: "Preview Size (px)",   min: 24,   max: 300,  step: 1 },
-  { key: "speedIdle",       label: "Speed (idle)",        min: 0,    max: 1,    step: 0.01 },
-  { key: "speedNear",       label: "Speed (near)",        min: 0,    max: 1,    step: 0.01 },
-  { key: "speedHover",      label: "Speed (hover)",       min: 0,    max: 2,    step: 0.01 },
-  { key: "pushNear",        label: "Mouse Push (near)",   min: 0,    max: 2,    step: 0.01 },
-  { key: "pushHover",       label: "Mouse Push (hover)",  min: 0,    max: 3,    step: 0.01 },
-  { key: "noiseScale",      label: "Noise Scale",         min: 0.5,  max: 8,    step: 0.1 },
-  { key: "warpIntensity",   label: "Warp Intensity",      min: 0,    max: 10,   step: 0.1 },
-  { key: "satIdle",         label: "Saturation (idle)",   min: 0,    max: 1,    step: 0.01 },
-  { key: "satNear",         label: "Saturation (near)",   min: 0,    max: 1,    step: 0.01 },
-  { key: "satHover",        label: "Saturation (hover)",  min: 0,    max: 1,    step: 0.01 },
-  { key: "brightness",      label: "Brightness Boost",    min: 0,    max: 0.3,  step: 0.005 },
-  { key: "proximityRadius", label: "Proximity Radius (px)", min: 50, max: 600, step: 10 },
-  { key: "lerpRate",        label: "Lerp Smoothing",      min: 2,    max: 30,   step: 1 },
-];
+  {key: 'size', label: 'Preview Size (px)', min: 24, max: 300, step: 1},
+  {key: 'speedIdle', label: 'Speed (idle)', min: 0, max: 1, step: 0.01},
+  {key: 'speedNear', label: 'Speed (near)', min: 0, max: 1, step: 0.01},
+  {key: 'speedHover', label: 'Speed (hover)', min: 0, max: 2, step: 0.01},
+  {key: 'pushNear', label: 'Mouse Push (near)', min: 0, max: 2, step: 0.01},
+  {key: 'pushHover', label: 'Mouse Push (hover)', min: 0, max: 3, step: 0.01},
+  {key: 'noiseScale', label: 'Noise Scale', min: 0.5, max: 8, step: 0.1},
+  {key: 'warpIntensity', label: 'Warp Intensity', min: 0, max: 10, step: 0.1},
+  {key: 'satIdle', label: 'Saturation (idle)', min: 0, max: 1, step: 0.01},
+  {key: 'satNear', label: 'Saturation (near)', min: 0, max: 1, step: 0.01},
+  {key: 'satHover', label: 'Saturation (hover)', min: 0, max: 1, step: 0.01},
+  {key: 'brightness', label: 'Brightness Boost', min: 0, max: 0.3, step: 0.005},
+  {
+    key: 'proximityRadius',
+    label: 'Proximity Radius (px)',
+    min: 50,
+    max: 600,
+    step: 10,
+  },
+  {key: 'lerpRate', label: 'Lerp Smoothing', min: 2, max: 30, step: 1},
+]
 
 interface ControlPanelProps {
-  params: ShimmerParams;
-  onChange: (key: keyof ShimmerParams, value: number) => void;
-  onReset: () => void;
-  onClose: () => void;
+  params: ShimmerParams
+  onChange: (key: keyof ShimmerParams, value: number) => void
+  onReset: () => void
+  onClose: () => void
 }
 
-function ShimmerControlPanel({ params, onChange, onReset, onClose }: ControlPanelProps) {
+function ShimmerControlPanel({
+  params,
+  onChange,
+  onReset,
+  onClose,
+}: ControlPanelProps) {
   return createPortal(
     <div className="shimmer-cp" role="region" aria-label="Shader controls">
       <div className="shimmer-cp__header">
@@ -341,11 +345,9 @@ function ShimmerControlPanel({ params, onChange, onReset, onClose }: ControlPane
         </div>
       </div>
       <div className="shimmer-cp__body">
-        {SLIDER_DEFS.map((s) => (
+        {SLIDER_DEFS.map(s => (
           <label key={s.key} className="shimmer-cp__row">
-            <span className="shimmer-cp__label text-tiny">
-              {s.label}
-            </span>
+            <span className="shimmer-cp__label text-tiny">{s.label}</span>
             <div className="shimmer-cp__slider-row">
               <input
                 type="range"
@@ -354,10 +356,10 @@ function ShimmerControlPanel({ params, onChange, onReset, onClose }: ControlPane
                 max={s.max}
                 step={s.step}
                 value={params[s.key]}
-                onChange={(e) => onChange(s.key, parseFloat(e.target.value))}
+                onChange={e => onChange(s.key, parseFloat(e.target.value))}
               />
               <span className="shimmer-cp__value text-micro">
-                {typeof params[s.key] === "number"
+                {typeof params[s.key] === 'number'
                   ? params[s.key] % 1 === 0
                     ? params[s.key]
                     : params[s.key].toFixed(2)
@@ -368,8 +370,8 @@ function ShimmerControlPanel({ params, onChange, onReset, onClose }: ControlPane
         ))}
       </div>
     </div>,
-    document.body
-  );
+    document.body,
+  )
 }
 
 /* ============================================================
@@ -377,40 +379,45 @@ function ShimmerControlPanel({ params, onChange, onReset, onClose }: ControlPane
    ============================================================ */
 
 interface ShimmerModalProps {
-  open: boolean;
-  onClose: () => void;
-  children?: ReactNode;
+  open: boolean
+  onClose: () => void
+  children?: ReactNode
 }
 
-function ShimmerModal({ open, onClose, children }: ShimmerModalProps) {
-  const panelRef = useRef<HTMLDivElement>(null);
-  const previousFocusRef = useRef<HTMLElement | null>(null);
+function ShimmerModal({open, onClose, children}: ShimmerModalProps) {
+  const panelRef = useRef<HTMLDivElement>(null)
+  const previousFocusRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
     if (open) {
-      previousFocusRef.current = document.activeElement as HTMLElement | null;
-      requestAnimationFrame(() => panelRef.current?.focus());
+      previousFocusRef.current = document.activeElement as HTMLElement | null
+      requestAnimationFrame(() => panelRef.current?.focus())
     } else if (previousFocusRef.current) {
-      previousFocusRef.current.focus();
-      previousFocusRef.current = null;
+      previousFocusRef.current.focus()
+      previousFocusRef.current = null
     }
-  }, [open]);
+  }, [open])
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) return
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { e.stopPropagation(); onClose(); }
-    };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [open, onClose]);
+      if (e.key === 'Escape') {
+        e.stopPropagation()
+        onClose()
+      }
+    }
+    window.addEventListener('keydown', handleKey)
+    return () => window.removeEventListener('keydown', handleKey)
+  }, [open, onClose])
 
-  if (!open) return null;
+  if (!open) return null
 
   return createPortal(
     <div
       className="shimmer-modal-backdrop"
-      onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}
+      onMouseDown={e => {
+        if (e.target === e.currentTarget) onClose()
+      }}
       role="presentation"
     >
       <div
@@ -421,22 +428,29 @@ function ShimmerModal({ open, onClose, children }: ShimmerModalProps) {
         aria-label="Shimmer details"
         tabIndex={-1}
       >
-        <button className="shimmer-modal-close" onClick={onClose} aria-label="Close" type="button">
+        <button
+          className="shimmer-modal-close"
+          onClick={onClose}
+          aria-label="Close"
+          type="button"
+        >
           x
         </button>
         {children ?? (
           <>
-            <h2 className="shimmer-modal-title text-title-secondary">Magic Gradient</h2>
+            <h2 className="shimmer-modal-title text-title-secondary">
+              Magic Gradient
+            </h2>
             <p className="shimmer-modal-body text-body">
-              This organic liquid-mesh gradient is rendered in real time with a
-              WebGL fragment shader using domain-warped simplex noise.
+              This organic liquid-mesh gradient is rendered in real time with a WebGL
+              fragment shader using domain-warped simplex noise.
             </p>
           </>
         )}
       </div>
     </div>,
-    document.body
-  );
+    document.body,
+  )
 }
 
 /* ============================================================
@@ -444,238 +458,253 @@ function ShimmerModal({ open, onClose, children }: ShimmerModalProps) {
    ============================================================ */
 
 export function ShimmerIconButton() {
-  const containerRef = useRef<HTMLButtonElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const reducedMotion = usePrefersReducedMotion();
+  const containerRef = useRef<HTMLButtonElement>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const reducedMotion = usePrefersReducedMotion()
 
-  const [modalOpen, setModalOpen] = useState(false);
-  const [panelOpen, setPanelOpen] = useState(false);
-  const [webglFailed, setWebglFailed] = useState(false);
-  const [params, setParams] = useState<ShimmerParams>({ ...DEFAULT_PARAMS });
+  const [modalOpen, setModalOpen] = useState(false)
+  const [panelOpen, setPanelOpen] = useState(false)
+  const [webglFailed, setWebglFailed] = useState(false)
+  const [params, setParams] = useState<ShimmerParams>({...DEFAULT_PARAMS})
 
   // Mutable ref so the RAF loop always reads the latest slider values
   // without re-running the useEffect.
-  const paramsRef = useRef<ShimmerParams>(params);
-  paramsRef.current = params;
+  const paramsRef = useRef<ShimmerParams>(params)
+  paramsRef.current = params
 
-  const closeModal = useCallback(() => setModalOpen(false), []);
+  const closeModal = useCallback(() => setModalOpen(false), [])
 
-  const handleParamChange = useCallback((key: keyof ShimmerParams, value: number) => {
-    setParams((prev) => ({ ...prev, [key]: value }));
-  }, []);
+  const handleParamChange = useCallback(
+    (key: keyof ShimmerParams, value: number) => {
+      setParams(prev => ({...prev, [key]: value}))
+    },
+    [],
+  )
 
   const handleReset = useCallback(() => {
-    setParams({ ...DEFAULT_PARAMS });
-  }, []);
+    setParams({...DEFAULT_PARAMS})
+  }, [])
 
   // Keyboard shortcut: Shift+D toggles control panel
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      if (e.shiftKey && e.key === "D") {
-        e.preventDefault();
-        setPanelOpen((prev) => !prev);
+      if (e.shiftKey && e.key === 'D') {
+        e.preventDefault()
+        setPanelOpen(prev => !prev)
       }
-    };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, []);
+    }
+    window.addEventListener('keydown', handler)
+    return () => window.removeEventListener('keydown', handler)
+  }, [])
 
   /* ---------- WebGL lifecycle ---------- */
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const container = containerRef.current;
-    if (!canvas || !container) return;
+    const canvas = canvasRef.current
+    const container = containerRef.current
+    if (!canvas || !container) return
 
-    const gl = canvas.getContext("webgl2", {
+    const gl = canvas.getContext('webgl2', {
       alpha: false,
       antialias: false,
-      powerPreference: "low-power",
-    });
-    if (!gl) { setWebglFailed(true); return; }
+      powerPreference: 'low-power',
+    })
+    if (!gl) {
+      setWebglFailed(true)
+      return
+    }
 
-    const program = createGLProgram(gl, VERT_SRC, FRAG_SRC);
-    if (!program) { setWebglFailed(true); return; }
-    gl.useProgram(program);
+    const program = createGLProgram(gl, VERT_SRC, FRAG_SRC)
+    if (!program) {
+      setWebglFailed(true)
+      return
+    }
+    gl.useProgram(program)
 
     // --- Uniform locations ---
     const loc = {
-      time:           gl.getUniformLocation(program, "u_time"),
-      resolution:     gl.getUniformLocation(program, "u_resolution"),
-      mouse:          gl.getUniformLocation(program, "u_mouse"),
-      proximity:      gl.getUniformLocation(program, "u_proximity"),
-      hover:          gl.getUniformLocation(program, "u_hover"),
-      color1:         gl.getUniformLocation(program, "u_color1"),
-      color2:         gl.getUniformLocation(program, "u_color2"),
-      color3:         gl.getUniformLocation(program, "u_color3"),
-      color4:         gl.getUniformLocation(program, "u_color4"),
-      speedIdle:      gl.getUniformLocation(program, "u_speed_idle"),
-      speedNear:      gl.getUniformLocation(program, "u_speed_near"),
-      speedHover:     gl.getUniformLocation(program, "u_speed_hover"),
-      pushNear:       gl.getUniformLocation(program, "u_push_near"),
-      pushHover:      gl.getUniformLocation(program, "u_push_hover"),
-      noiseScale:     gl.getUniformLocation(program, "u_noise_scale"),
-      warpIntensity:  gl.getUniformLocation(program, "u_warp_intensity"),
-      satIdle:        gl.getUniformLocation(program, "u_sat_idle"),
-      satNear:        gl.getUniformLocation(program, "u_sat_near"),
-      satHover:       gl.getUniformLocation(program, "u_sat_hover"),
-      brightness:     gl.getUniformLocation(program, "u_brightness"),
-    };
+      time: gl.getUniformLocation(program, 'u_time'),
+      resolution: gl.getUniformLocation(program, 'u_resolution'),
+      mouse: gl.getUniformLocation(program, 'u_mouse'),
+      proximity: gl.getUniformLocation(program, 'u_proximity'),
+      hover: gl.getUniformLocation(program, 'u_hover'),
+      color1: gl.getUniformLocation(program, 'u_color1'),
+      color2: gl.getUniformLocation(program, 'u_color2'),
+      color3: gl.getUniformLocation(program, 'u_color3'),
+      color4: gl.getUniformLocation(program, 'u_color4'),
+      speedIdle: gl.getUniformLocation(program, 'u_speed_idle'),
+      speedNear: gl.getUniformLocation(program, 'u_speed_near'),
+      speedHover: gl.getUniformLocation(program, 'u_speed_hover'),
+      pushNear: gl.getUniformLocation(program, 'u_push_near'),
+      pushHover: gl.getUniformLocation(program, 'u_push_hover'),
+      noiseScale: gl.getUniformLocation(program, 'u_noise_scale'),
+      warpIntensity: gl.getUniformLocation(program, 'u_warp_intensity'),
+      satIdle: gl.getUniformLocation(program, 'u_sat_idle'),
+      satNear: gl.getUniformLocation(program, 'u_sat_near'),
+      satHover: gl.getUniformLocation(program, 'u_sat_hover'),
+      brightness: gl.getUniformLocation(program, 'u_brightness'),
+    }
 
     // --- Read design-token colours ---
-    const c1 = readCssColorAsGLRgb(container, "--shimmer-color-1");
-    const c2 = readCssColorAsGLRgb(container, "--shimmer-color-2");
-    const c3 = readCssColorAsGLRgb(container, "--shimmer-color-3");
-    const c4 = readCssColorAsGLRgb(container, "--shimmer-color-4");
-    gl.uniform3f(loc.color1, c1[0], c1[1], c1[2]);
-    gl.uniform3f(loc.color2, c2[0], c2[1], c2[2]);
-    gl.uniform3f(loc.color3, c3[0], c3[1], c3[2]);
-    gl.uniform3f(loc.color4, c4[0], c4[1], c4[2]);
+    const c1 = readCssColorAsGLRgb(container, '--shimmer-color-1')
+    const c2 = readCssColorAsGLRgb(container, '--shimmer-color-2')
+    const c3 = readCssColorAsGLRgb(container, '--shimmer-color-3')
+    const c4 = readCssColorAsGLRgb(container, '--shimmer-color-4')
+    gl.uniform3f(loc.color1, c1[0], c1[1], c1[2])
+    gl.uniform3f(loc.color2, c2[0], c2[1], c2[2])
+    gl.uniform3f(loc.color3, c3[0], c3[1], c3[2])
+    gl.uniform3f(loc.color4, c4[0], c4[1], c4[2])
 
     // --- Sizing ---
     function resize() {
-      const dpr = window.devicePixelRatio || 1;
-      const rect = container!.getBoundingClientRect();
-      const w = Math.round(rect.width * dpr);
-      const h = Math.round(rect.height * dpr);
+      const dpr = window.devicePixelRatio || 1
+      const rect = container!.getBoundingClientRect()
+      const w = Math.round(rect.width * dpr)
+      const h = Math.round(rect.height * dpr)
       if (canvas!.width !== w || canvas!.height !== h) {
-        canvas!.width = w;
-        canvas!.height = h;
-        gl!.viewport(0, 0, w, h);
-        gl!.uniform2f(loc.resolution, w, h);
+        canvas!.width = w
+        canvas!.height = h
+        gl!.viewport(0, 0, w, h)
+        gl!.uniform2f(loc.resolution, w, h)
       }
     }
-    resize();
+    resize()
 
-    const ro = new ResizeObserver(resize);
-    ro.observe(container);
+    const ro = new ResizeObserver(resize)
+    ro.observe(container)
 
     // --- Animation state ---
-    let targetHover = 0;
-    let currentHover = 0;
-    let targetMouseDirX = 0;
-    let targetMouseDirY = 0;
-    let currentMouseDirX = 0;
-    let currentMouseDirY = 0;
-    let targetProximity = 0;
-    let currentProximity = 0;
-    let isVisible = true;
-    let rafId = 0;
-    let lastTime = performance.now() / 1000;
-    const startTime = lastTime;
+    let targetHover = 0
+    let currentHover = 0
+    let targetMouseDirX = 0
+    let targetMouseDirY = 0
+    let currentMouseDirX = 0
+    let currentMouseDirY = 0
+    let targetProximity = 0
+    let currentProximity = 0
+    let isVisible = true
+    let rafId = 0
+    let lastTime = performance.now() / 1000
+    const startTime = lastTime
 
-    const onPointerEnter = () => { targetHover = 1; };
-    const onPointerLeave = () => { targetHover = 0; };
-    container.addEventListener("pointerenter", onPointerEnter);
-    container.addEventListener("pointerleave", onPointerLeave);
+    const onPointerEnter = () => {
+      targetHover = 1
+    }
+    const onPointerLeave = () => {
+      targetHover = 0
+    }
+    container.addEventListener('pointerenter', onPointerEnter)
+    container.addEventListener('pointerleave', onPointerLeave)
 
     const onDocumentPointerMove = (e: PointerEvent) => {
-      const p = paramsRef.current;
-      const rect = container!.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-      const dx = e.clientX - centerX;
-      const dy = e.clientY - centerY;
-      const dist = Math.sqrt(dx * dx + dy * dy);
+      const p = paramsRef.current
+      const rect = container!.getBoundingClientRect()
+      const centerX = rect.left + rect.width / 2
+      const centerY = rect.top + rect.height / 2
+      const dx = e.clientX - centerX
+      const dy = e.clientY - centerY
+      const dist = Math.sqrt(dx * dx + dy * dy)
 
-      let prox = Math.max(0, 1 - dist / p.proximityRadius);
-      prox = prox * prox * (3 - 2 * prox);
-      targetProximity = prox;
+      let prox = Math.max(0, 1 - dist / p.proximityRadius)
+      prox = prox * prox * (3 - 2 * prox)
+      targetProximity = prox
 
-      const maxDist = Math.max(dist, 1);
-      const clampDist = Math.min(maxDist, p.proximityRadius);
-      targetMouseDirX = Math.max(-1, Math.min(1, dx / clampDist));
-      targetMouseDirY = Math.max(-1, Math.min(1, -dy / clampDist));
-    };
-    document.addEventListener("pointermove", onDocumentPointerMove);
+      const maxDist = Math.max(dist, 1)
+      const clampDist = Math.min(maxDist, p.proximityRadius)
+      targetMouseDirX = Math.max(-1, Math.min(1, dx / clampDist))
+      targetMouseDirY = Math.max(-1, Math.min(1, -dy / clampDist))
+    }
+    document.addEventListener('pointermove', onDocumentPointerMove)
 
     const io = new IntersectionObserver(
-      ([entry]) => { isVisible = entry.isIntersecting; },
-      { threshold: 0 }
-    );
-    io.observe(container);
+      ([entry]) => {
+        isVisible = entry.isIntersecting
+      },
+      {threshold: 0},
+    )
+    io.observe(container)
 
-    const vao = gl.createVertexArray();
-    gl.bindVertexArray(vao);
+    const vao = gl.createVertexArray()
+    gl.bindVertexArray(vao)
 
     // --- Upload tunable params each frame from the ref ---
     function uploadParams() {
-      const p = paramsRef.current;
-      gl!.uniform1f(loc.speedIdle, p.speedIdle);
-      gl!.uniform1f(loc.speedNear, p.speedNear);
-      gl!.uniform1f(loc.speedHover, p.speedHover);
-      gl!.uniform1f(loc.pushNear, p.pushNear);
-      gl!.uniform1f(loc.pushHover, p.pushHover);
-      gl!.uniform1f(loc.noiseScale, p.noiseScale);
-      gl!.uniform1f(loc.warpIntensity, p.warpIntensity);
-      gl!.uniform1f(loc.satIdle, p.satIdle);
-      gl!.uniform1f(loc.satNear, p.satNear);
-      gl!.uniform1f(loc.satHover, p.satHover);
-      gl!.uniform1f(loc.brightness, p.brightness);
+      const p = paramsRef.current
+      gl!.uniform1f(loc.speedIdle, p.speedIdle)
+      gl!.uniform1f(loc.speedNear, p.speedNear)
+      gl!.uniform1f(loc.speedHover, p.speedHover)
+      gl!.uniform1f(loc.pushNear, p.pushNear)
+      gl!.uniform1f(loc.pushHover, p.pushHover)
+      gl!.uniform1f(loc.noiseScale, p.noiseScale)
+      gl!.uniform1f(loc.warpIntensity, p.warpIntensity)
+      gl!.uniform1f(loc.satIdle, p.satIdle)
+      gl!.uniform1f(loc.satNear, p.satNear)
+      gl!.uniform1f(loc.satHover, p.satHover)
+      gl!.uniform1f(loc.brightness, p.brightness)
     }
 
     function frame() {
-      const now = performance.now() / 1000;
-      const dt = Math.min(now - lastTime, 0.1);
-      lastTime = now;
+      const now = performance.now() / 1000
+      const dt = Math.min(now - lastTime, 0.1)
+      lastTime = now
 
-      const lerpRate = paramsRef.current.lerpRate;
-      const f = 1 - Math.exp(-lerpRate * dt);
-      currentHover += (targetHover - currentHover) * f;
-      currentProximity += (targetProximity - currentProximity) * f;
-      currentMouseDirX += (targetMouseDirX - currentMouseDirX) * f;
-      currentMouseDirY += (targetMouseDirY - currentMouseDirY) * f;
+      const lerpRate = paramsRef.current.lerpRate
+      const f = 1 - Math.exp(-lerpRate * dt)
+      currentHover += (targetHover - currentHover) * f
+      currentProximity += (targetProximity - currentProximity) * f
+      currentMouseDirX += (targetMouseDirX - currentMouseDirX) * f
+      currentMouseDirY += (targetMouseDirY - currentMouseDirY) * f
 
       if (isVisible) {
-        resize();
-        uploadParams();
+        resize()
+        uploadParams()
 
-        gl!.uniform1f(loc.time, now - startTime);
-        gl!.uniform1f(loc.hover, currentHover);
-        gl!.uniform1f(loc.proximity, currentProximity);
-        gl!.uniform2f(loc.mouse, currentMouseDirX, currentMouseDirY);
-        gl!.drawArrays(gl!.TRIANGLES, 0, 3);
+        gl!.uniform1f(loc.time, now - startTime)
+        gl!.uniform1f(loc.hover, currentHover)
+        gl!.uniform1f(loc.proximity, currentProximity)
+        gl!.uniform2f(loc.mouse, currentMouseDirX, currentMouseDirY)
+        gl!.drawArrays(gl!.TRIANGLES, 0, 3)
       }
 
-      rafId = requestAnimationFrame(frame);
+      rafId = requestAnimationFrame(frame)
     }
 
     if (reducedMotion) {
-      uploadParams();
-      gl.uniform1f(loc.time, 0);
-      gl.uniform1f(loc.hover, 0);
-      gl.uniform1f(loc.proximity, 0);
-      gl.uniform2f(loc.mouse, 0, 0);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      uploadParams()
+      gl.uniform1f(loc.time, 0)
+      gl.uniform1f(loc.hover, 0)
+      gl.uniform1f(loc.proximity, 0)
+      gl.uniform2f(loc.mouse, 0, 0)
+      gl.drawArrays(gl.TRIANGLES, 0, 3)
     } else {
-      rafId = requestAnimationFrame(frame);
+      rafId = requestAnimationFrame(frame)
     }
 
     return () => {
-      cancelAnimationFrame(rafId);
-      container.removeEventListener("pointerenter", onPointerEnter);
-      container.removeEventListener("pointerleave", onPointerLeave);
-      document.removeEventListener("pointermove", onDocumentPointerMove);
-      ro.disconnect();
-      io.disconnect();
-      gl.deleteVertexArray(vao);
-      gl.deleteProgram(program);
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
-    };
-  }, [reducedMotion]);
+      cancelAnimationFrame(rafId)
+      container.removeEventListener('pointerenter', onPointerEnter)
+      container.removeEventListener('pointerleave', onPointerLeave)
+      document.removeEventListener('pointermove', onDocumentPointerMove)
+      ro.disconnect()
+      io.disconnect()
+      gl.deleteVertexArray(vao)
+      gl.deleteProgram(program)
+      gl.getExtension('WEBGL_lose_context')?.loseContext()
+    }
+  }, [reducedMotion])
 
   // Dynamic size from slider
-  const displaySize = params.size;
+  const displaySize = params.size
 
   return (
     <>
       <button
         ref={containerRef}
         type="button"
-        className={`shimmer-icon-button${webglFailed ? " shimmer-icon-button--fallback" : ""}`}
+        className={`shimmer-icon-button${webglFailed ? ' shimmer-icon-button--fallback' : ''}`}
         style={{
           width: `${displaySize}px`,
           height: `${displaySize}px`,
-          borderRadius: displaySize > 48 ? "var(--radius-lg)" : "var(--radius-md)",
+          borderRadius: displaySize > 48 ? 'var(--radius-lg)' : 'var(--radius-md)',
         }}
         onClick={() => setModalOpen(true)}
         aria-label="Open shimmer details"
@@ -693,11 +722,17 @@ export function ShimmerIconButton() {
       <button
         type="button"
         className="shimmer-cp-toggle"
-        onClick={() => setPanelOpen((v) => !v)}
+        onClick={() => setPanelOpen(v => !v)}
         aria-label="Toggle shader controls"
         title="Toggle shader controls (Shift+D)"
       >
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 14 14"
+          fill="none"
+          aria-hidden="true"
+        >
           <path
             d="M7 4.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM5.5 7a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0z"
             fill="currentColor"
@@ -722,7 +757,7 @@ export function ShimmerIconButton() {
 
       <ShimmerModal open={modalOpen} onClose={closeModal} />
     </>
-  );
+  )
 }
 
-export default ShimmerIconButton;
+export default ShimmerIconButton

@@ -92,7 +92,9 @@ function ColorSwatch({color, name, cssVar}: ColorSwatchProps) {
         </span>
       </div>
       <div>
-        <div className="text-label-demi text-[var(--ds-neutral-base-700)]">{name}</div>
+        <div className="text-label-demi text-[var(--ds-neutral-base-700)]">
+          {name}
+        </div>
         {cssVar && (
           <div className="text-tiny text-[var(--ds-neutral-base-500)] font-mono mt-1">
             {cssVar}
@@ -124,7 +126,9 @@ function SemanticColorSwatch({
         style={{backgroundColor: value}}
       />
       <div>
-        <div className="text-label-demi text-[var(--ds-neutral-base-700)]">{name}</div>
+        <div className="text-label-demi text-[var(--ds-neutral-base-700)]">
+          {name}
+        </div>
         <div className="text-tiny text-[var(--ds-neutral-base-500)] font-mono mt-1">
           {cssVar}
         </div>
@@ -186,7 +190,11 @@ function SemanticColorsSection() {
       category: 'Primary Colors',
       description: 'Purple Magic series for primary actions and brand elements',
       colors: [
-        {name: 'Primary', cssVar: '--ds-purple-magic-600', value: 'var(--ds-purple-magic-600)'},
+        {
+          name: 'Primary',
+          cssVar: '--ds-purple-magic-600',
+          value: 'var(--ds-purple-magic-600)',
+        },
         {
           name: 'Primary Hover',
           cssVar: '--ds-purple-magic-700',
@@ -208,10 +216,26 @@ function SemanticColorsSection() {
       category: 'Status Colors',
       description: 'Semantic colors for status indicators',
       colors: [
-        {name: 'Success', cssVar: '--ds-green-magic-600', value: 'var(--ds-green-magic-600)'},
-        {name: 'Warning', cssVar: '--ds-orange-magic-600', value: 'var(--ds-orange-magic-600)'},
-        {name: 'Error', cssVar: '--ds-red-magic-600', value: 'var(--ds-red-magic-600)'},
-        {name: 'Info', cssVar: '--ds-blue-magic-600', value: 'var(--ds-blue-magic-600)'},
+        {
+          name: 'Success',
+          cssVar: '--ds-green-magic-600',
+          value: 'var(--ds-green-magic-600)',
+        },
+        {
+          name: 'Warning',
+          cssVar: '--ds-orange-magic-600',
+          value: 'var(--ds-orange-magic-600)',
+        },
+        {
+          name: 'Error',
+          cssVar: '--ds-red-magic-600',
+          value: 'var(--ds-red-magic-600)',
+        },
+        {
+          name: 'Info',
+          cssVar: '--ds-blue-magic-600',
+          value: 'var(--ds-blue-magic-600)',
+        },
       ],
     },
     {
@@ -395,7 +419,7 @@ function SemanticColorsSection() {
 
   return (
     <div className="ds-page-stack-tight">
-      {semanticColors.map((section) => (
+      {semanticColors.map(section => (
         <Card key={section.category}>
           <CardHeader>
             <CardTitle className="text-title-secondary">
@@ -407,7 +431,7 @@ function SemanticColorsSection() {
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
-              {section.colors.map((color) => (
+              {section.colors.map(color => (
                 <SemanticColorSwatch
                   key={color.name}
                   name={color.name}
@@ -454,7 +478,7 @@ export function ColorsGallery() {
       <section className="ds-page-stack">
         <h2 className="text-title-secondary mb-2">Foundational Colors</h2>
         <div className="ds-page-stack">
-          {colorFamilies.map((family) => (
+          {colorFamilies.map(family => (
             <div key={family} className="ds-page-stack-tight">
               <ColorFamilySection family={family} series="base" />
               <ColorFamilySection family={family} series="magic" />

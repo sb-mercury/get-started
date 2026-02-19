@@ -137,7 +137,10 @@ export function DataMenu() {
               />
             </div>
             <div className="flex justify-between" style={{marginTop: 4}}>
-              <span className="text-micro" style={{color: 'var(--ds-red-magic-600)'}}>
+              <span
+                className="text-micro"
+                style={{color: 'var(--ds-red-magic-600)'}}
+              >
                 Negative
               </span>
               <span
@@ -146,7 +149,10 @@ export function DataMenu() {
               >
                 Neutral
               </span>
-              <span className="text-micro" style={{color: 'var(--ds-green-magic-600)'}}>
+              <span
+                className="text-micro"
+                style={{color: 'var(--ds-green-magic-600)'}}
+              >
                 Positive
               </span>
             </div>

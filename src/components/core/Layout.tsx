@@ -1,17 +1,17 @@
-import type { ReactNode } from 'react';
-import { Sidebar } from './Sidebar';
-import { TopNav } from './TopNav';
-import { useUI } from '@/context/UIContext';
-import { Icon } from '@/components/ui/icon';
-import { faBars, faXmark } from '@/icons';
+import {Icon} from '@/components/ui/icon'
+import {useUI} from '@/context/UIContext'
+import {faBars, faXmark} from '@/icons'
+import type {ReactNode} from 'react'
+import {Sidebar} from './Sidebar'
+import {TopNav} from './TopNav'
 
 interface LayoutProps {
   children: ReactNode
 }
 
-export function Layout({ children }: LayoutProps) {
-  const { isMobileSidebarOpen, setIsMobileSidebarOpen, isMobileViewport } = useUI();
-  
+export function Layout({children}: LayoutProps) {
+  const {isMobileSidebarOpen, setIsMobileSidebarOpen, isMobileViewport} = useUI()
+
   return (
     <div className="layout-container flex min-h-screen bg-background">
       {/* Mobile Hamburger Button */}
@@ -28,7 +28,7 @@ export function Layout({ children }: LayoutProps) {
 
       {/* Mobile Sidebar Overlay */}
       {isMobileViewport && isMobileSidebarOpen && (
-        <div 
+        <div
           className="mobile-sidebar-overlay"
           onClick={() => setIsMobileSidebarOpen(false)}
           aria-hidden="true"
@@ -36,7 +36,9 @@ export function Layout({ children }: LayoutProps) {
       )}
 
       {/* Sidebar - conditionally rendered based on viewport */}
-      <div className={`sidebar-wrapper ${isMobileViewport ? 'mobile' : ''} ${isMobileSidebarOpen ? 'open' : ''}`}>
+      <div
+        className={`sidebar-wrapper ${isMobileViewport ? 'mobile' : ''} ${isMobileSidebarOpen ? 'open' : ''}`}
+      >
         <Sidebar />
       </div>
 

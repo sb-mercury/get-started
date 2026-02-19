@@ -1290,7 +1290,9 @@ export function ActionToolbar({bulkActions}: ActionToolbarProps = {}) {
                             <div className="ds-chat-chart-legend-item">
                               <div
                                 className="ds-chat-chart-legend-line"
-                                style={{backgroundColor: 'var(--ds-neutral-base-300)'}}
+                                style={{
+                                  backgroundColor: 'var(--ds-neutral-base-300)',
+                                }}
                               />
                               <span
                                 className="text-label"

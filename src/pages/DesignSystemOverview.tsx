@@ -1,9 +1,9 @@
-import { Link } from 'react-router-dom';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { componentRegistry } from '@/lib/component-registry';
-import { Icon } from '@/components/ui/icon';
-import { faSquare, faLayerGroup, faPalette, faFont, faGrip } from '@/icons';
+import {Badge} from '@/components/ui/badge'
+import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card'
+import {Icon} from '@/components/ui/icon'
+import {faFont, faGrip, faLayerGroup, faPalette, faSquare} from '@/icons'
+import {componentRegistry} from '@/lib/component-registry'
+import {Link} from 'react-router-dom'
 
 export function DesignSystemOverview() {
   const uiComponents = componentRegistry.filter(c => c.category === 'ui')
@@ -27,7 +27,10 @@ export function DesignSystemOverview() {
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
-                  <Icon icon={faLayerGroup} style={{ color: 'var(--purple-magic-600)' }} />
+                  <Icon
+                    icon={faLayerGroup}
+                    style={{color: 'var(--purple-magic-600)'}}
+                  />
                 </div>
                 <CardTitle className="text-title-secondary">Components</CardTitle>
               </div>
@@ -50,7 +53,10 @@ export function DesignSystemOverview() {
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
-                  <Icon icon={faPalette} style={{ color: 'var(--purple-magic-600)' }} />
+                  <Icon
+                    icon={faPalette}
+                    style={{color: 'var(--purple-magic-600)'}}
+                  />
                 </div>
                 <CardTitle className="text-title-secondary">Colors</CardTitle>
               </div>
@@ -66,7 +72,7 @@ export function DesignSystemOverview() {
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
-                  <Icon icon={faFont} style={{ color: 'var(--purple-magic-600)' }} />
+                  <Icon icon={faFont} style={{color: 'var(--purple-magic-600)'}} />
                 </div>
                 <CardTitle className="text-title-secondary">Typography</CardTitle>
               </div>
@@ -82,7 +88,7 @@ export function DesignSystemOverview() {
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
-                  <Icon icon={faSquare} style={{ color: 'var(--purple-magic-600)' }} />
+                  <Icon icon={faSquare} style={{color: 'var(--purple-magic-600)'}} />
                 </div>
                 <CardTitle className="text-title-secondary">Border Radius</CardTitle>
               </div>
@@ -98,7 +104,7 @@ export function DesignSystemOverview() {
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
-                  <Icon icon={faGrip} style={{ color: 'var(--purple-magic-600)' }} />
+                  <Icon icon={faGrip} style={{color: 'var(--purple-magic-600)'}} />
                 </div>
                 <CardTitle className="text-title-secondary">Icons</CardTitle>
               </div>

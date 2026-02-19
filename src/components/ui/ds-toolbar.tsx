@@ -1,63 +1,67 @@
 'use client'
 
-import * as React from "react"
-import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "@/lib/utils"
-import { Icon } from "@/components/ui/icon"
+import {Icon} from '@/components/ui/icon'
 import {
   faArrowUp,
   faBookmark,
   faChevronDown,
   faChevronUp,
   faDownload,
+  faFilter,
   faSliders,
   faSort,
   faXmark,
-  faFilter,
-} from "@/icons"
-import { Chip } from "./chip"
-import { DateFilter, type DatePreset, type DateRange } from "./date-filter-dropdown"
-import { KeywordFilter, type KeywordOption } from "./keyword-filter-dropdown"
-import { AmountFilter, type AmountFilterValues } from "./amount-filter-dropdown"
-import { DSButton } from "./ds-button"
-import { DisplaySettingsMenu, type DisplaySettings, defaultDisplaySettings } from "./display-settings-menu"
-import { GroupByButton, type GroupByOption } from "./group-by-button"
-import { SortButton, type SortValue } from "./sort-button"
-import { FilterMenuButton, type FilterValues } from "./filter-menu"
+} from '@/icons'
+import {cn} from '@/lib/utils'
+import {cva, type VariantProps} from 'class-variance-authority'
+import * as React from 'react'
+import {AmountFilter, type AmountFilterValues} from './amount-filter-dropdown'
+import {Chip} from './chip'
+import {DateFilter, type DatePreset, type DateRange} from './date-filter-dropdown'
+import {
+  defaultDisplaySettings,
+  DisplaySettingsMenu,
+  type DisplaySettings,
+} from './display-settings-menu'
+import {DSButton} from './ds-button'
+import {FilterMenuButton, type FilterValues} from './filter-menu'
+import {GroupByButton, type GroupByOption} from './group-by-button'
+import {KeywordFilter, type KeywordOption} from './keyword-filter-dropdown'
+import {SortButton, type SortValue} from './sort-button'
 
 // ============================================================================
 // Icon Components (FontAwesome)
 // ============================================================================
 
-function BookmarkIcon({ className }: { className?: string }) {
+function BookmarkIcon({className}: {className?: string}) {
   return <Icon icon={faBookmark} size="small" className={className} />
 }
 
-function FilterIcon({ className }: { className?: string }) {
+function FilterIcon({className}: {className?: string}) {
   return <Icon icon={faFilter} size="small" className={className} />
 }
 
-function ArrowsUpToLineIcon({ className }: { className?: string }) {
+function ArrowsUpToLineIcon({className}: {className?: string}) {
   return <Icon icon={faArrowUp} size="small" className={className} />
 }
 
-function SortIcon({ className }: { className?: string }) {
+function SortIcon({className}: {className?: string}) {
   return <Icon icon={faSort} size="small" className={className} />
 }
 
-function SlidersIcon({ className }: { className?: string }) {
+function SlidersIcon({className}: {className?: string}) {
   return <Icon icon={faSliders} size="small" className={className} />
 }
 
-function DownloadIcon({ className }: { className?: string }) {
+function DownloadIcon({className}: {className?: string}) {
   return <Icon icon={faDownload} size="small" className={className} />
 }
 
-function ChevronDownIcon({ className }: { className?: string }) {
+function ChevronDownIcon({className}: {className?: string}) {
   return <Icon icon={faChevronDown} className={className} />
 }
 
-function ChevronUpIcon({ className }: { className?: string }) {
+function ChevronUpIcon({className}: {className?: string}) {
   return <Icon icon={faChevronUp} className={className} />
 }
 
@@ -123,7 +127,7 @@ function ToolbarDivider() {
   )
 }
 
-function TimesIcon({ className }: { className?: string }) {
+function TimesIcon({className}: {className?: string}) {
   return <Icon icon={faXmark} className={className} />
 }
 

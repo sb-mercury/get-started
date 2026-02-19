@@ -1,24 +1,28 @@
-import { useState } from 'react';
-import { Chip } from '@/components/ui/chip';
-import { DateFilter, type DatePreset, type DateRange } from '@/components/ui/date-filter-dropdown';
-import { Icon } from '@/components/ui/icon';
-import { faBookmark, faBarsFilter, faTag, faCircle } from '@/icons';
+import {Chip} from '@/components/ui/chip'
+import {
+  DateFilter,
+  type DatePreset,
+  type DateRange,
+} from '@/components/ui/date-filter-dropdown'
+import {Icon} from '@/components/ui/icon'
+import {faBarsFilter, faBookmark, faCircle, faTag} from '@/icons'
+import {useState} from 'react'
 
 // Icon helpers (use Icon component per icons.mdc)
 function FilterIcon() {
-  return <Icon icon={faBarsFilter} size="small" style={{ color: 'inherit' }} />;
+  return <Icon icon={faBarsFilter} size="small" style={{color: 'inherit'}} />
 }
 
 function BookmarkIcon() {
-  return <Icon icon={faBookmark} size="small" style={{ color: 'inherit' }} />;
+  return <Icon icon={faBookmark} size="small" style={{color: 'inherit'}} />
 }
 
 function TagIcon() {
-  return <Icon icon={faTag} size="small" style={{ color: 'inherit' }} />;
+  return <Icon icon={faTag} size="small" style={{color: 'inherit'}} />
 }
 
 function CircleIcon() {
-  return <Icon icon={faCircle} size="small" style={{ color: 'inherit' }} />;
+  return <Icon icon={faCircle} size="small" style={{color: 'inherit'}} />
 }
 
 // Default variant demo
@@ -51,15 +55,15 @@ export function ChipDefaultDemo() {
           With Leading Icon
         </div>
         <div className="flex flex-wrap gap-2">
-          <Chip 
-            label="Filters" 
+          <Chip
+            label="Filters"
             leadingIcon={<FilterIcon />}
-            trailingAction="dropdown" 
+            trailingAction="dropdown"
           />
-          <Chip 
-            label="Data Views" 
+          <Chip
+            label="Data Views"
             leadingIcon={<BookmarkIcon />}
-            trailingAction="dropdown" 
+            trailingAction="dropdown"
           />
         </div>
       </div>
@@ -81,11 +85,7 @@ export function ChipDefaultDemo() {
         </div>
         <div className="flex flex-wrap gap-2">
           <Chip label="Label" trailingAction="none" />
-          <Chip 
-            label="With Icon" 
-            leadingIcon={<TagIcon />}
-            trailingAction="none" 
-          />
+          <Chip label="With Icon" leadingIcon={<TagIcon />} trailingAction="none" />
         </div>
       </div>
     </div>
@@ -112,11 +112,11 @@ export function ChipSelectedDemo() {
           Selected (with circular icon)
         </div>
         <div className="flex flex-wrap gap-2">
-          <Chip 
-            variant="selected" 
-            label="label" 
+          <Chip
+            variant="selected"
+            label="label"
             leadingIcon={<CircleIcon />}
-            trailingAction="none" 
+            trailingAction="none"
           />
         </div>
       </div>
@@ -299,11 +299,11 @@ export function ChipAllStatesDemo() {
               Selected:
             </span>
             <Chip variant="selected" label="label" trailingAction="none" />
-            <Chip 
-              variant="selected" 
-              label="label" 
+            <Chip
+              variant="selected"
+              label="label"
               leadingIcon={<CircleIcon />}
-              trailingAction="none" 
+              trailingAction="none"
             />
           </div>
         </div>

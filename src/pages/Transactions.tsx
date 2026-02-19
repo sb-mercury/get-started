@@ -1,25 +1,42 @@
-import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { useTransactions } from '@/hooks';
-import { DSTable, type DSTableColumn, type DSTableDetailPanelRenderContext, type SortDirection } from '@/components/ui/ds-table';
-import { DSTableToolbar, type DatePreset, type DateRange, type DisplaySettings, defaultDisplaySettings, type GroupByOption, type SortValue, type FilterValues, type AmountFilterValues, type DataView } from '@/components/ui/ds-table-toolbar';
-import { SaveViewDialog } from '@/components/ui/save-view-dialog';
 import {
   Dialog,
   DialogContent,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogFooter,
-} from '@/components/ui/dialog';
-import { DSButton } from '@/components/ui/ds-button';
-import { DSCombobox } from '@/components/ui/ds-combobox';
-import { MonthlySummary } from '@/components/ui/monthly-summary';
-import { GroupedTable, groupTransactions, type GroupedData } from '@/components/ui/grouped-table';
-import { DSTableDetailPanel, type DetailPanelField } from '@/components/ui/ds-table-detail-panel';
-import { useToast } from '@/components/ui/toast';
-import { cn } from '@/lib/utils';
-import type { Transaction } from '@/types';
-
+} from '@/components/ui/dialog'
+import {DSButton} from '@/components/ui/ds-button'
+import {DSCombobox} from '@/components/ui/ds-combobox'
+import {
+  DSTable,
+  type DSTableColumn,
+  type DSTableDetailPanelRenderContext,
+  type SortDirection,
+} from '@/components/ui/ds-table'
+import {
+  DSTableDetailPanel,
+  type DetailPanelField,
+} from '@/components/ui/ds-table-detail-panel'
+import {
+  defaultDisplaySettings,
+  DSTableToolbar,
+  type AmountFilterValues,
+  type DataView,
+  type DatePreset,
+  type DateRange,
+  type DisplaySettings,
+  type FilterValues,
+  type GroupByOption,
+  type SortValue,
+} from '@/components/ui/ds-table-toolbar'
+import {
+  GroupedTable,
+  groupTransactions,
+  type GroupedData,
+} from '@/components/ui/grouped-table'
+import {MonthlySummary} from '@/components/ui/monthly-summary'
+import {SaveViewDialog} from '@/components/ui/save-view-dialog'
+import {useToast} from '@/components/ui/toast'
 // Import from features module
 import {
   AttachmentButton,
@@ -35,10 +52,10 @@ import {
 import {useTransactions} from '@/hooks'
 import {cn} from '@/lib/utils'
 import type {Transaction} from '@/types'
-import {useCallback, useMemo, useRef, useState} from 'react'
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {useSearchParams} from 'react-router-dom'
 
-const DATA_VIEWS_STORAGE_KEY = 'mercury-transaction-data-views';
+const DATA_VIEWS_STORAGE_KEY = 'mercury-transaction-data-views'
 
 const DATE_PRESET_LABELS: Record<string, string> = {
   last_30_days: 'Last 30 days',
@@ -50,54 +67,58 @@ const DATE_PRESET_LABELS: Record<string, string> = {
   last_year: 'Last year',
   all_time: 'All time',
   custom: 'Custom',
-};
+}
 
 function getAppliedFilterLabels(
   filterValues: FilterValues,
   datePreset: DatePreset,
-  dateRange: DateRange,
+  _dateRange: DateRange,
   keywordSearch: string,
   selectedKeywords: string[],
-  amountFilterValues: AmountFilterValues
+  amountFilterValues: AmountFilterValues,
 ): string[] {
-  const labels: string[] = [];
+  const labels: string[] = []
   if (datePreset && datePreset !== 'all_time') {
-    labels.push(DATE_PRESET_LABELS[datePreset] ?? datePreset);
+    labels.push(DATE_PRESET_LABELS[datePreset] ?? datePreset)
   }
   if (amountFilterValues?.direction && amountFilterValues.direction !== 'any') {
-    labels.push(amountFilterValues.direction === 'in' ? 'Money In' : 'Money Out');
+    labels.push(amountFilterValues.direction === 'in' ? 'Money In' : 'Money Out')
   }
   if (filterValues.keywords?.length) {
-    filterValues.keywords.forEach((k) => labels.push(k));
+    filterValues.keywords.forEach(k => labels.push(k))
   }
-  if (keywordSearch) labels.push(keywordSearch);
-  selectedKeywords.forEach((k) => labels.push(k));
+  if (keywordSearch) labels.push(keywordSearch)
+  selectedKeywords.forEach(k => labels.push(k))
   if (filterValues.amountDirection && filterValues.amountDirection !== 'any') {
-    labels.push(filterValues.amountDirection === 'in' ? 'Money In' : 'Money Out');
+    labels.push(filterValues.amountDirection === 'in' ? 'Money In' : 'Money Out')
   }
   if (filterValues.statuses?.length) {
-    filterValues.statuses.forEach((s) => labels.push(s));
+    filterValues.statuses.forEach(s => labels.push(s))
   }
   if (filterValues.methods?.length) {
-    filterValues.methods.forEach((m) => labels.push(m));
+    filterValues.methods.forEach(m => labels.push(m))
   }
   if (filterValues.categoryFilterMode && filterValues.categoryFilterMode !== 'all') {
-    labels.push(filterValues.categoryFilterMode === 'categorized' ? 'Categorized' : 'Uncategorized');
+    labels.push(
+      filterValues.categoryFilterMode === 'categorized'
+        ? 'Categorized'
+        : 'Uncategorized',
+    )
   }
   if (filterValues.categories?.length) {
-    filterValues.categories.forEach((c) => labels.push(c));
+    filterValues.categories.forEach(c => labels.push(c))
   }
-  return labels;
+  return labels
 }
 
 function loadDataViewsFromStorage(): DataView[] {
   try {
-    const raw = localStorage.getItem(DATA_VIEWS_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    const raw = localStorage.getItem(DATA_VIEWS_STORAGE_KEY)
+    if (!raw) return []
+    const parsed = JSON.parse(raw)
+    return Array.isArray(parsed) ? parsed : []
   } catch {
-    return [];
+    return []
   }
 }
 
@@ -146,27 +167,27 @@ export function Transactions() {
   )
 
   // Filter menu values state
-  const [filterValues, setFilterValues] = useState<FilterValues>({});
-  
+  const [filterValues, setFilterValues] = useState<FilterValues>({})
+
   // Filter menu open state (controlled so "+ Create view" in Data Views can open it)
-  const [filterMenuOpen, setFilterMenuOpen] = useState(false);
-  
+  const [filterMenuOpen, setFilterMenuOpen] = useState(false)
+
   // Data views (saved filter presets)
-  const [dataViews, setDataViews] = useState<DataView[]>(loadDataViewsFromStorage);
-  const [activeViewId, setActiveViewId] = useState<string | null>(null);
-  const [saveViewDialogOpen, setSaveViewDialogOpen] = useState(false);
-  const [renameViewId, setRenameViewId] = useState<string | null>(null);
-  const [renameViewName, setRenameViewName] = useState('');
-  
+  const [dataViews, setDataViews] = useState<DataView[]>(loadDataViewsFromStorage)
+  const [activeViewId, setActiveViewId] = useState<string | null>(null)
+  const [saveViewDialogOpen, setSaveViewDialogOpen] = useState(false)
+  const [renameViewId, setRenameViewId] = useState<string | null>(null)
+  const [renameViewName, setRenameViewName] = useState('')
+
   // Persist data views to localStorage when they change
   useEffect(() => {
     try {
-      localStorage.setItem(DATA_VIEWS_STORAGE_KEY, JSON.stringify(dataViews));
+      localStorage.setItem(DATA_VIEWS_STORAGE_KEY, JSON.stringify(dataViews))
     } catch {
       // ignore
     }
-  }, [dataViews]);
-  
+  }, [dataViews])
+
   // Monthly summary expanded state
   const [summaryExpanded, setSummaryExpanded] = useState(false)
 
@@ -216,86 +237,107 @@ export function Transactions() {
 
   // Wrapped filter setters that clear active data view when user changes filters
   const handleFilterValuesChange = useCallback((values: FilterValues) => {
-    setActiveViewId(null);
-    setFilterValues(values);
-  }, []);
+    setActiveViewId(null)
+    setFilterValues(values)
+  }, [])
   const handleDatePresetChange = useCallback((preset: DatePreset) => {
-    setActiveViewId(null);
-    setDatePreset(preset);
-  }, []);
+    setActiveViewId(null)
+    setDatePreset(preset)
+  }, [])
   const handleDateRangeChange = useCallback((range: DateRange) => {
-    setActiveViewId(null);
-    setDateRange(range);
-  }, []);
+    setActiveViewId(null)
+    setDateRange(range)
+  }, [])
   const handleKeywordSearchChange = useCallback((query: string) => {
-    setActiveViewId(null);
-    setKeywordSearch(query);
-  }, []);
+    setActiveViewId(null)
+    setKeywordSearch(query)
+  }, [])
   const handleKeywordSelectionChange = useCallback((keywords: string[]) => {
-    setActiveViewId(null);
-    setSelectedKeywords(keywords);
-  }, []);
+    setActiveViewId(null)
+    setSelectedKeywords(keywords)
+  }, [])
   const handleAmountFilterChange = useCallback((values: AmountFilterValues) => {
-    setActiveViewId(null);
-    setAmountFilterValues(values);
-  }, []);
+    setActiveViewId(null)
+    setAmountFilterValues(values)
+  }, [])
 
-  const handleSelectView = useCallback((id: string) => {
-    const view = dataViews.find((v) => v.id === id);
-    if (!view) return;
-    setFilterValues(view.filters ?? {});
-    if (view.datePreset !== undefined) setDatePreset(view.datePreset);
-    if (view.dateRange !== undefined) setDateRange(view.dateRange);
-    if (view.keywordSearch !== undefined) setKeywordSearch(view.keywordSearch);
-    if (view.selectedKeywords !== undefined) setSelectedKeywords(view.selectedKeywords);
-    if (view.amountFilterValues !== undefined) setAmountFilterValues(view.amountFilterValues);
-    setActiveViewId(id);
-  }, [dataViews]);
+  const handleSelectView = useCallback(
+    (id: string) => {
+      const view = dataViews.find(v => v.id === id)
+      if (!view) return
+      setFilterValues(view.filters ?? {})
+      if (view.datePreset !== undefined) setDatePreset(view.datePreset)
+      if (view.dateRange !== undefined) setDateRange(view.dateRange)
+      if (view.keywordSearch !== undefined) setKeywordSearch(view.keywordSearch)
+      if (view.selectedKeywords !== undefined)
+        setSelectedKeywords(view.selectedKeywords)
+      if (view.amountFilterValues !== undefined)
+        setAmountFilterValues(view.amountFilterValues)
+      setActiveViewId(id)
+    },
+    [dataViews],
+  )
 
   const handleRequestOpenFilters = useCallback(() => {
-    setFilterMenuOpen(true);
-  }, []);
+    setFilterMenuOpen(true)
+  }, [])
 
   const handleCreateView = useCallback(() => {
-    setSaveViewDialogOpen(true);
-  }, []);
+    setSaveViewDialogOpen(true)
+  }, [])
 
-  const handleSaveView = useCallback((name: string) => {
-    const view: DataView = {
-      id: crypto.randomUUID(),
-      name,
-      filters: filterValues,
-      datePreset: datePreset,
-      dateRange: dateRange,
-      keywordSearch: keywordSearch,
-      selectedKeywords: selectedKeywords,
-      amountFilterValues: amountFilterValues,
-    };
-    setDataViews((prev) => [...prev, view]);
-    setActiveViewId(view.id);
-    setSaveViewDialogOpen(false);
-  }, [filterValues, datePreset, dateRange, keywordSearch, selectedKeywords, amountFilterValues]);
+  const handleSaveView = useCallback(
+    (name: string) => {
+      const view: DataView = {
+        id: crypto.randomUUID(),
+        name,
+        filters: filterValues,
+        datePreset: datePreset,
+        dateRange: dateRange,
+        keywordSearch: keywordSearch,
+        selectedKeywords: selectedKeywords,
+        amountFilterValues: amountFilterValues,
+      }
+      setDataViews(prev => [...prev, view])
+      setActiveViewId(view.id)
+      setSaveViewDialogOpen(false)
+    },
+    [
+      filterValues,
+      datePreset,
+      dateRange,
+      keywordSearch,
+      selectedKeywords,
+      amountFilterValues,
+    ],
+  )
 
-  const handleRenameRequest = useCallback((id: string) => {
-    const view = dataViews.find((v) => v.id === id);
-    if (view) {
-      setRenameViewId(id);
-      setRenameViewName(view.name);
-    }
-  }, [dataViews]);
+  const handleRenameRequest = useCallback(
+    (id: string) => {
+      const view = dataViews.find(v => v.id === id)
+      if (view) {
+        setRenameViewId(id)
+        setRenameViewName(view.name)
+      }
+    },
+    [dataViews],
+  )
 
   const handleRenameView = useCallback((id: string, newName: string) => {
-    setDataViews((prev) =>
-      prev.map((v) => (v.id === id ? { ...v, name: newName.trim() } : v))
-    );
-    setRenameViewId(null);
-    setRenameViewName('');
-  }, []);
+    setDataViews(prev =>
+      prev.map(v => (v.id === id ? {...v, name: newName.trim()} : v)),
+    )
+    setRenameViewId(null)
+    setRenameViewName('')
+  }, [])
 
-  const handleDeleteView = useCallback((id: string) => {
-    setDataViews((prev) => prev.filter((v) => v.id !== id));
-    if (activeViewId === id) setActiveViewId(null);
-  }, [activeViewId]);
+  const handleDeleteView = useCallback(
+    (id: string) => {
+      setDataViews(prev => prev.filter(v => v.id !== id))
+      if (activeViewId === id) setActiveViewId(null)
+    },
+    [activeViewId],
+  )
 
   const appliedFilterLabels = useMemo(
     () =>
@@ -305,10 +347,17 @@ export function Transactions() {
         dateRange,
         keywordSearch,
         selectedKeywords,
-        amountFilterValues ?? {}
+        amountFilterValues ?? {},
       ),
-    [filterValues, datePreset, dateRange, keywordSearch, selectedKeywords, amountFilterValues]
-  );
+    [
+      filterValues,
+      datePreset,
+      dateRange,
+      keywordSearch,
+      selectedKeywords,
+      amountFilterValues,
+    ],
+  )
 
   // Define columns for the transactions table matching Figma
   const transactionColumns: DSTableColumn<Transaction>[] = [
@@ -510,7 +559,8 @@ export function Transactions() {
           return categoryValues[transaction.id] || transaction.category
         case 'method':
           return getMethod(transaction)
-        case 'date': { // Group by month
+        case 'date': {
+          // Group by month
           const date = new Date(transaction.date)
           return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
         }
@@ -675,7 +725,7 @@ export function Transactions() {
   )
 
   // Create bulk actions object - only recalculates when selection COUNT changes
-  const bulkActionsProps = useMemo(() => {
+  const _bulkActionsProps = useMemo(() => {
     if (selectedRowKeys.size === 0) return undefined
 
     return {
@@ -692,6 +742,7 @@ export function Transactions() {
     handleBulkCategoryChange,
     bulkOverflowActions,
   ])
+  void _bulkActionsProps
 
   const renderTransactionDetailPanel = ({
     row,
@@ -782,29 +833,49 @@ export function Transactions() {
         appliedFilters={appliedFilterLabels}
         onSave={handleSaveView}
       />
-      <Dialog open={!!renameViewId} onOpenChange={(open) => { if (!open) { setRenameViewId(null); setRenameViewName(''); } }}>
+      <Dialog
+        open={!!renameViewId}
+        onOpenChange={open => {
+          if (!open) {
+            setRenameViewId(null)
+            setRenameViewName('')
+          }
+        }}
+      >
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Rename view</DialogTitle>
           </DialogHeader>
           <div className="flex flex-col gap-2">
-            <label htmlFor="rename-view-name" className="text-label" style={{ color: 'var(--ds-text-secondary)' }}>
+            <label
+              htmlFor="rename-view-name"
+              className="text-label"
+              style={{color: 'var(--ds-text-secondary)'}}
+            >
               Name
             </label>
             <input
               id="rename-view-name"
               type="text"
               value={renameViewName}
-              onChange={(e) => setRenameViewName(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && renameViewId) handleRenameView(renameViewId, renameViewName);
+              onChange={e => setRenameViewName(e.target.value)}
+              onKeyDown={e => {
+                if (e.key === 'Enter' && renameViewId)
+                  handleRenameView(renameViewId, renameViewName)
               }}
               className="ds-input"
               aria-label="View name"
             />
           </div>
           <DialogFooter>
-            <DSButton variant="secondary" size="small" onClick={() => { setRenameViewId(null); setRenameViewName(''); }}>
+            <DSButton
+              variant="secondary"
+              size="small"
+              onClick={() => {
+                setRenameViewId(null)
+                setRenameViewName('')
+              }}
+            >
               Cancel
             </DSButton>
             <DSButton
@@ -813,8 +884,8 @@ export function Transactions() {
               disabled={!renameViewName.trim()}
               onClick={() => {
                 if (renameViewId) {
-                  handleRenameView(renameViewId, renameViewName);
-                  setRenameViewId(null);
+                  handleRenameView(renameViewId, renameViewName)
+                  setRenameViewId(null)
                 }
               }}
             >

@@ -1,9 +1,10 @@
 'use client'
 
-import * as React from "react"
-import * as SheetPrimitive from "@radix-ui/react-dialog"
-import { Icon } from "@/components/ui/icon"
-import { faXmark } from "@/icons"
+import {Icon} from '@/components/ui/icon'
+import {faXmark} from '@/icons'
+import {cn} from '@/lib/utils'
+import * as SheetPrimitive from '@radix-ui/react-dialog'
+import * as React from 'react'
 
 function Sheet({...props}: React.ComponentProps<typeof SheetPrimitive.Root>) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
@@ -62,10 +63,7 @@ function SheetContent({
         {...props}
       >
         {showCloseButton && (
-          <SheetPrimitive.Close
-            data-slot="sheet-close"
-            className="ds-sheet-close"
-          >
+          <SheetPrimitive.Close data-slot="sheet-close" className="ds-sheet-close">
             <Icon icon={faXmark} size="small" />
             <span className="sr-only">Close</span>
           </SheetPrimitive.Close>

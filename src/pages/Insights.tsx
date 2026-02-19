@@ -1,24 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useState, useRef } from 'react';
-import { Icon } from '@/components/ui/icon';
-import { faEllipsisVertical, faChevronLeft, faChevronRight, faXmark } from '@/icons';
+import {Icon} from '@/components/ui/icon'
 import {
-  Dialog,
-  DialogContent,
-} from '@/components/ui/dialog';
-import { ToggleSwitch } from '@/components/ui/toggle-switch';
-import { DSTextInput } from '@/components/ui/ds-text-input';
-import { useUI } from '@/context/UIContext';
-import {
-  useAppStore,
-  CashFlowBarChart,
-  TimelineRange,
-  Scorecard,
-  InsightsBreakdown,
-  PeriodDropdown,
-  ComparisonDropdown,
-  FinancialSegmentedControl,
-  SegmentedControl,
-  transactionsToCashFlow,
   aggregateByCadence,
   calculateTransactionsSummary,
   CashFlowBarChart,
@@ -27,17 +8,18 @@ import {
   FinancialSegmentedControl,
   formatCurrency,
   generateInitialTransactions,
-} from '@/features/insights';
-import { ShimmerIconButton } from '@/components/ui/ShimmerIconButton';
-
-// Simulated loading duration for insights analysis
-const INSIGHTS_LOADING_DURATION = 1500;
+  InsightsBreakdown,
+  PeriodDropdown,
+  Scorecard,
+  TimelineRange,
+  transactionsToCashFlow,
+  useAppStore,
+} from '@/features/insights'
 import type {
   Cadence,
   ComparisonMode,
   GradientSettings,
   GradientSettingsMoneyIn,
-  CashFlowRecord,
   Insight,
   Scale,
   TimePeriod,
@@ -124,105 +106,14 @@ function getDateRangeForPeriod(
   }
 }
 
-function formatISODate(date: Date): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
-
-function createEmptyCashFlowRecords(range: { start: Date; end: Date }, cadence: Cadence): CashFlowRecord[] {
-  const records: CashFlowRecord[] = [];
-  const start = new Date(range.start);
-  const end = new Date(range.end);
-
-  start.setHours(0, 0, 0, 0);
-  end.setHours(0, 0, 0, 0);
-
-  if (start > end) {
-    return records;
-  }
-
-  let current: Date;
-
-  switch (cadence) {
-    case 'days':
-      current = new Date(start);
-      while (current <= end) {
-        records.push({ date: formatISODate(current), moneyIn: 0, moneyOut: 0 });
-        current.setDate(current.getDate() + 1);
-      }
-      break;
-    case 'monthly':
-      current = new Date(start.getFullYear(), start.getMonth(), 1);
-      while (current <= end) {
-        records.push({ date: formatISODate(current), moneyIn: 0, moneyOut: 0 });
-        current.setMonth(current.getMonth() + 1);
-      }
-      break;
-    case 'quarterly': {
-      const startQuarterMonth = Math.floor(start.getMonth() / 3) * 3;
-      current = new Date(start.getFullYear(), startQuarterMonth, 1);
-      while (current <= end) {
-        records.push({ date: formatISODate(current), moneyIn: 0, moneyOut: 0 });
-        current.setMonth(current.getMonth() + 3);
-      }
-      break;
-    }
-    case 'yearly':
-      current = new Date(start.getFullYear(), 0, 1);
-      while (current <= end) {
-        records.push({ date: formatISODate(current), moneyIn: 0, moneyOut: 0 });
-        current.setFullYear(current.getFullYear() + 1);
-      }
-      break;
-    default:
-      break;
-  }
-
-  return records;
-}
-
 const Insights: React.FC = () => {
-  const [timePeriod, setTimePeriod] = useState<TimePeriod>('last12m');
-  const [cadence, setCadence] = useState<Cadence>('monthly');
-  const [comparisonMode, setComparisonMode] = useState<ComparisonMode>('Off');
-  const [customDateRange, setCustomDateRange] = useState<string>('');
-  const [viewportWidth, setViewportWidth] = useState<number>(window.innerWidth);
-  const [forceOpenComparison, setForceOpenComparison] = useState<boolean>(false);
-  const [isInsightsLoading, setIsInsightsLoading] = useState<boolean>(true);
-  const loadingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  
-  // UI context for hiding ActionToolbar when modal is open
-  const { setIsModalOpen } = useUI();
-  
-  // Settings modal state
-  const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
-  const [monthlyReportEnabled, setMonthlyReportEnabled] = useState<boolean>(true);
-  const [runwayEnabled, setRunwayEnabled] = useState<boolean>(true);
-  const [runwayTimeframe, setRunwayTimeframe] = useState<'3M' | '6M' | '12M'>('3M');
-  const [transactionSearch, setTransactionSearch] = useState<string>('');
-  
-  // Handle settings modal open/close
-  const handleSettingsOpenChange = useCallback((open: boolean) => {
-    setIsSettingsOpen(open);
-    setIsModalOpen(open);
-  }, [setIsModalOpen]);
+  const [timePeriod, setTimePeriod] = useState<TimePeriod>('last12m')
+  const [cadence, setCadence] = useState<Cadence>('monthly')
+  const [comparisonMode, setComparisonMode] = useState<ComparisonMode>('Off')
+  const [customDateRange, setCustomDateRange] = useState<string>('')
+  const [viewportWidth, setViewportWidth] = useState<number>(window.innerWidth)
+  const [forceOpenComparison, setForceOpenComparison] = useState<boolean>(false)
 
-  // Function to trigger loading state
-  const triggerInsightsLoading = useCallback(() => {
-    // Clear any existing timeout
-    if (loadingTimeoutRef.current) {
-      clearTimeout(loadingTimeoutRef.current);
-    }
-    
-    setIsInsightsLoading(true);
-    
-    loadingTimeoutRef.current = setTimeout(() => {
-      setIsInsightsLoading(false);
-    }, INSIGHTS_LOADING_DURATION);
-  }, []);
-  
   // Gradient settings for Money Out bars
   const [gradientSettingsMoneyOut] = useState<GradientSettings>({
     width: 87,
@@ -272,19 +163,8 @@ const Insights: React.FC = () => {
       const initialTransactions = generateInitialTransactions()
       setTransactions(initialTransactions)
     }
-  }, [transactions.length, setTransactions]);
+  }, [transactions.length, setTransactions])
 
-  // Trigger initial loading on mount
-  useEffect(() => {
-    triggerInsightsLoading();
-    
-    return () => {
-      if (loadingTimeoutRef.current) {
-        clearTimeout(loadingTimeoutRef.current);
-      }
-    };
-  }, [triggerInsightsLoading]);
-  
   // Convert transactions to cash flow records for charts
   const cashFlowData = useMemo(() => {
     return transactionsToCashFlow(transactions)
@@ -332,21 +212,6 @@ const Insights: React.FC = () => {
   })
   const [valueEnd, setValueEnd] = useState<Date>(() => new Date())
   const markerDate = useMemo(() => referenceDate, [referenceDate])
-
-  // Empty chart data for empty state visualization
-  const emptyChartData = useMemo(() => {
-    const range = committedTimeRange ?? { start: valueStart, end: valueEnd };
-    if (!range) return [];
-    const placeholders = createEmptyCashFlowRecords(range, cadence);
-    if (placeholders.length === 0) return [];
-
-    const aggregated = aggregateByCadence(placeholders, range, cadence);
-    return aggregated.map(item => ({
-      month: item.label,
-      moneyIn: item.moneyIn,
-      moneyOut: -item.moneyOut
-    }));
-  }, [committedTimeRange, valueStart, valueEnd, cadence]);
 
   // Timeline hover state
   const [isTimelineHovered, setIsTimelineHovered] = useState(false)
@@ -485,9 +350,8 @@ const Insights: React.FC = () => {
     if (period !== 'custom') {
       setCustomDateRange('')
     }
-    setForceOpenComparison(true);
-    triggerInsightsLoading();
-  }, [triggerInsightsLoading]);
+    setForceOpenComparison(true)
+  }, [])
 
   const handleCadenceChange = useCallback(
     (newCadence: Cadence) => {
@@ -560,21 +424,41 @@ const Insights: React.FC = () => {
         'last12m',
       ]
 
-  const handleCommit = useCallback((s: Date, e: Date) => {
-    setCommittedTimeRange({ start: s, end: e });
-    
-    const matchedPeriod = matchDateRangeToPeriod(s, e);
-    
-    if (matchedPeriod) {
-      setTimePeriod(matchedPeriod);
-      setCustomDateRange('');
-    } else {
-      setTimePeriod('custom');
-      setCustomDateRange(formatDateRange(s, e));
-    }
-    
-    triggerInsightsLoading();
-  }, [matchDateRangeToPeriod, formatDateRange, setCommittedTimeRange, triggerInsightsLoading]);
+      for (const period of periods) {
+        const [expectedStart, expectedEnd] = getDateRangeForPeriod(
+          period,
+          referenceDate,
+        )
+        const startDiff = Math.abs(start.getTime() - expectedStart.getTime())
+        const endDiff = Math.abs(end.getTime() - expectedEnd.getTime())
+        const dayMs = 24 * 60 * 60 * 1000
+
+        if (startDiff <= dayMs && endDiff <= dayMs) {
+          return period
+        }
+      }
+
+      return null
+    },
+    [referenceDate],
+  )
+
+  const handleCommit = useCallback(
+    (s: Date, e: Date) => {
+      setCommittedTimeRange({start: s, end: e})
+
+      const matchedPeriod = matchDateRangeToPeriod(s, e)
+
+      if (matchedPeriod) {
+        setTimePeriod(matchedPeriod)
+        setCustomDateRange('')
+      } else {
+        setTimePeriod('custom')
+        setCustomDateRange(formatDateRange(s, e))
+      }
+    },
+    [matchDateRangeToPeriod, formatDateRange, setCommittedTimeRange],
+  )
 
   const handleComparisonOpenChange = useCallback((isOpen: boolean) => {
     if (!isOpen) {
@@ -596,48 +480,64 @@ const Insights: React.FC = () => {
   )
 
   // Sample insights data
-  const sampleInsights: Insight[] = useMemo(() => [
-    {
-      id: '1',
-      type: 'negative',
-      title: 'Spike in spend on software',
-      description: 'Cursor spend in September totaled –$5,987, which is an increase by +15% MoM from –$5,009 in August. This represents a significant jump in software subscription costs that may require budget review and optimization strategies to manage future expenses effectively.'
-    },
-    {
-      id: '2',
-      type: 'negative',
-      title: 'Increased Credit spend',
-      description: 'Credit card spend saw an increase of 8% from $3,490 in August to $3,798 in September. This upward trend suggests higher operational expenses across multiple categories, potentially driven by increased business activity or rising costs in key spending areas.'
-    },
-    {
-      id: '3',
-      type: 'positive',
-      title: '12% revenue growth',
-      description: 'From August to September revenue increased from $12,459 to $12,950, representing strong month-over-month growth. This positive trend indicates healthy business performance and suggests continued momentum heading into the next quarter.'
-    }
-  ], []);
+  const sampleInsights: Insight[] = useMemo(
+    () => [
+      {
+        id: '1',
+        type: 'negative',
+        title: 'Spike in spend on software',
+        description:
+          'Cursor spend in September totaled –$5,987, which is an increase by +15% MoM from –$5,009 in August.',
+      },
+      {
+        id: '2',
+        type: 'negative',
+        title: 'Increased Credit spend',
+        description:
+          'Credit card spend saw an increase of 8% from $3,490 in August to $3,798 in September.',
+      },
+      {
+        id: '3',
+        type: 'positive',
+        title: '12% revenue growth',
+        description:
+          'From August to September revenue increased from $12,459 to $12,950.',
+      },
+    ],
+    [],
+  )
 
   return (
-    <div className="insights-page">
+    <div style={{backgroundColor: 'white', minHeight: '100vh'}}>
       {/* Insights Header */}
       <div
         ref={headerRef}
-        className="insights-header"
+        style={{
+          backgroundColor: 'white',
+          position: 'relative',
+          zIndex: 40,
+        }}
       >
         {/* Header content */}
-        <div className="insights-header-content">
-          {/* Title + shimmer button */}
-          <div className="insights-title-row">
-            <h1 className="text-title-main" style={{ margin: 0 }}>
-              Insights
-            </h1>
-            <ShimmerIconButton />
-          </div>
-          
+        <div
+          style={{
+            padding: '24px 24px 16px 24px',
+          }}
+        >
+          {/* Title */}
+          <h1 className="text-title-main" style={{marginBottom: '16px'}}>
+            Insights
+          </h1>
+
           {/* Controls row */}
-          <div className="insights-controls-row">
+          <div
+            className="flex items-center justify-between"
+            style={{
+              zIndex: 20,
+            }}
+          >
             {/* Left: Segmented Control + Settings */}
-            <div className="insights-controls-left">
+            <div className="flex items-center gap-2">
               <FinancialSegmentedControl />
 
               {/* Settings button */}
@@ -659,7 +559,6 @@ const Insights: React.FC = () => {
                 onMouseLeave={e => {
                   e.currentTarget.style.backgroundColor = 'rgba(112, 115, 147, 0.1)'
                 }}
-                onClick={() => handleSettingsOpenChange(true)}
                 aria-label="More options"
               >
                 <Icon icon={faEllipsisVertical} />
@@ -667,12 +566,12 @@ const Insights: React.FC = () => {
             </div>
 
             {/* Right: Period and Comparison dropdowns */}
-            <div className="insights-controls-right">
-              <PeriodDropdown 
-                value={timePeriod} 
-                onChange={handleTimePeriodChange} 
-                referenceDate={referenceDate} 
-                customDateRange={customDateRange} 
+            <div className="flex items-center gap-2">
+              <PeriodDropdown
+                value={timePeriod}
+                onChange={handleTimePeriodChange}
+                referenceDate={referenceDate}
+                customDateRange={customDateRange}
               />
               <ComparisonDropdown
                 value={comparisonMode}
@@ -685,14 +584,21 @@ const Insights: React.FC = () => {
         </div>
 
         {/* Timeline section */}
-        <div className="insights-timeline-section">
-          <div 
-            className="insights-timeline-container"
+        <div
+          style={{
+            backgroundColor: 'white',
+            borderBottom: '1px solid rgba(112, 115, 147, 0.1)',
+            position: 'relative',
+            zIndex: 10,
+          }}
+        >
+          <div
+            className="flex items-center"
             onMouseEnter={() => setIsTimelineHovered(true)}
             onMouseLeave={() => setIsTimelineHovered(false)}
           >
             {/* Left Arrow */}
-            <div className="insights-timeline-arrow" style={{ paddingRight: 0 }}>
+            <div style={{paddingLeft: '24px', position: 'relative', zIndex: 10}}>
               <button
                 onClick={() => {
                   const shiftAmount = cadence === 'yearly' ? 12 : 6
@@ -724,7 +630,10 @@ const Insights: React.FC = () => {
             </div>
 
             {/* Timeline */}
-            <div className="insights-timeline-wrapper">
+            <div
+              className="flex-1 relative"
+              style={{minWidth: 0, overflowX: 'clip'}}
+            >
               <TimelineRange
                 scale={timelineScale}
                 startDate={railStart}
@@ -762,7 +671,7 @@ const Insights: React.FC = () => {
             </div>
 
             {/* Right Arrow */}
-            <div className="insights-timeline-arrow" style={{ paddingLeft: 0 }}>
+            <div style={{paddingRight: '24px', position: 'relative', zIndex: 10}}>
               {(() => {
                 const shiftAmount = cadence === 'yearly' ? 12 : 6
                 const newRailEnd = new Date(railEnd)
@@ -811,40 +720,59 @@ const Insights: React.FC = () => {
       </div>
 
       {/* Content Section */}
-      <div className="insights-content">
-        <div className="insights-main-grid">
+      <div style={{padding: '32px 24px'}}>
+        <div className="flex gap-8" style={{minHeight: '480px'}}>
           {/* Left Column - Scorecard */}
-          <div className="insights-scorecard-column">
+          <div style={{width: '340px', flexShrink: 0}}>
             <Scorecard
               netCashflow={formatCurrency(transactionsSummary.netChange, true)}
               moneyIn={formatCurrency(transactionsSummary.moneyIn)}
               moneyOut={`–${formatCurrency(transactionsSummary.moneyOut)}`}
-              insights={chartData.length === 0 ? [] : sampleInsights}
-              isLoading={chartData.length === 0 ? false : isInsightsLoading}
+              insights={sampleInsights}
             />
           </div>
 
           {/* Right Column - Chart */}
-          <div className="insights-chart-column">
+          <div style={{flex: 1, minWidth: 0}}>
             {chartData.length === 0 ? (
-              <CashFlowBarChart 
-                data={emptyChartData}
-                cadence={cadence}
-                selectionStart={valueStart}
-                selectionEnd={valueEnd}
-                gradientSettingsMoneyOut={gradientSettingsMoneyOut}
-                gradientSettingsMoneyIn={gradientSettingsMoneyIn}
-                categoryLabel={cadence === 'days' ? 'Day' : cadence === 'monthly' ? 'Month' : cadence === 'quarterly' ? 'Quarter' : 'Year'}
-                showMiniTimeline={false}
-                showLegend={false}
-                showYAxisLabels={false}
-                showBars={false}
-                showCashflowLine={false}
-                enableHover={false}
-              />
+              <div
+                className="flex items-center justify-center rounded-md"
+                style={{
+                  height: '384px',
+                  color: 'var(--ds-text-tertiary)',
+                  border: '1px solid var(--ds-border-default)',
+                  backgroundColor: 'white',
+                }}
+              >
+                <div style={{textAlign: 'center'}}>
+                  <div style={{margin: '0 auto', marginBottom: '12px'}}>
+                    <Icon
+                      icon={faChartBar}
+                      style={{
+                        width: '48px',
+                        height: '48px',
+                        color: 'var(--ds-neutral-base-400)',
+                      }}
+                    />
+                  </div>
+                  <p
+                    className="text-body-lg-demi"
+                    style={{letterSpacing: '-0.01em'}}
+                  >
+                    No data in the selected range
+                  </p>
+                  <p
+                    className="text-body-sm"
+                    style={{color: 'var(--ds-neutral-base-400)', marginTop: '4px'}}
+                  >
+                    Try selecting a different time period on the timeline above
+                  </p>
+                </div>
+              </div>
             ) : (
-              <CashFlowBarChart 
-                data={chartData} 
+              <CashFlowBarChart
+                data={chartData}
+                height={480}
                 cadence={cadence}
                 onCadenceChange={handleCadenceChange}
                 selectionStart={valueStart}
@@ -872,213 +800,6 @@ const Insights: React.FC = () => {
           moneyOutTotal={`–${formatCurrency(transactionsSummary.moneyOut)}`}
         />
       </div>
-
-      {/* Settings Modal */}
-      <Dialog open={isSettingsOpen} onOpenChange={handleSettingsOpenChange}>
-        <DialogContent 
-          showCloseButton={false}
-          style={{ 
-            maxWidth: '807px',
-            width: '807px',
-            padding: 0,
-            borderRadius: '12px',
-            boxShadow: '0px 0px 2px 0px rgba(175, 178, 206, 0.65), 0px 0px 3px 0px rgba(0, 0, 0, 0.09), 0px 12px 16px 0px rgba(0, 0, 0, 0.01), 0px 22px 28px 0px rgba(0, 0, 0, 0.04)',
-          }}
-        >
-          <div className="flex flex-col gap-6" style={{ padding: '24px' }}>
-            {/* Header */}
-            <div className="flex items-center justify-between">
-              <h2 className="text-title-secondary" style={{ color: 'var(--ds-text-emphasized)' }}>
-                Insights Settings
-              </h2>
-              <button
-                type="button"
-                onClick={() => handleSettingsOpenChange(false)}
-                className="flex items-center justify-center rounded-full"
-                style={{
-                  width: '32px',
-                  height: '32px',
-                  color: 'var(--ds-icon-tertiary)',
-                  cursor: 'pointer',
-                  border: 'none',
-                  background: 'transparent',
-                }}
-                aria-label="Close"
-              >
-                <Icon icon={faXmark} />
-              </button>
-            </div>
-
-            {/* Monthly Financial Report Card */}
-            <div
-              className="flex flex-col gap-2 rounded-md"
-              style={{
-                padding: '16px',
-                border: '1px solid rgba(112, 115, 147, 0.1)',
-                backgroundColor: 'var(--ds-bg-default)',
-              }}
-            >
-              <div className="flex items-center gap-3">
-                <div className="flex flex-col flex-1">
-                  <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>
-                    Monthly financial report
-                  </span>
-                  <span className="text-body-sm" style={{ color: 'var(--ds-text-secondary)' }}>
-                    Financial report sent to your inbox at the end of the month
-                  </span>
-                </div>
-                <div className="flex items-center gap-3" style={{ flexShrink: 0 }}>
-                  <ToggleSwitch
-                    checked={monthlyReportEnabled}
-                    onChange={setMonthlyReportEnabled}
-                    aria-label="Toggle monthly financial report"
-                  />
-                  <span className="text-body" style={{ color: 'var(--ds-text-emphasized)' }}>
-                    {monthlyReportEnabled ? 'Enabled' : 'Disabled'}
-                  </span>
-                </div>
-              </div>
-              <p className="text-label" style={{ color: 'var(--ds-text-secondary)', letterSpacing: '0.1px' }}>
-                Emails will be sent to amanda@acme.com. Update email in{' '}
-                <a
-                  href="#"
-                  onClick={(e) => e.preventDefault()}
-                  style={{ color: 'var(--ds-text-secondary)', textDecoration: 'underline' }}
-                >
-                  Notifications
-                </a>
-                .
-              </p>
-            </div>
-
-            {/* Runway Card */}
-            <div className="flex flex-col" style={{ paddingBottom: '24px' }}>
-              <div
-                className="flex flex-col rounded-md overflow-hidden"
-                style={{
-                  border: '1px solid rgba(112, 115, 147, 0.1)',
-                  backgroundColor: 'var(--ds-bg-default)',
-                }}
-              >
-                {/* Runway Header */}
-                <div className="flex items-center justify-between" style={{ padding: '16px' }}>
-                  <div className="flex flex-col flex-1">
-                    <span className="text-body-lg" style={{ color: 'var(--ds-text-emphasized)' }}>
-                      Runway
-                    </span>
-                    <span className="text-label" style={{ color: 'var(--ds-text-secondary)', letterSpacing: '0.1px' }}>
-                      Months of cash flow remaining based on your Mercury balance and net burn rate
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3" style={{ flexShrink: 0 }}>
-                    <ToggleSwitch
-                      checked={runwayEnabled}
-                      onChange={setRunwayEnabled}
-                      aria-label="Toggle runway"
-                    />
-                    <span className="text-body" style={{ color: 'var(--ds-text-emphasized)' }}>
-                      {runwayEnabled ? 'Enabled' : 'Disabled'}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Cashflow Timeframe Section */}
-                <div
-                  className="flex items-center justify-between"
-                  style={{
-                    padding: '16px',
-                    borderTop: '1px solid rgba(112, 115, 147, 0.1)',
-                  }}
-                >
-                  <div className="flex flex-col">
-                    <span 
-                      className="text-body" 
-                      style={{ 
-                        color: runwayEnabled ? 'var(--ds-text-default)' : 'var(--ds-text-disabled)',
-                        transition: 'color 0.15s',
-                      }}
-                    >
-                      Cashflow timeframe
-                    </span>
-                    <span 
-                      className="text-body-sm" 
-                      style={{ 
-                        color: runwayEnabled ? 'var(--ds-text-secondary)' : 'var(--ds-text-disabled)',
-                        transition: 'color 0.15s',
-                      }}
-                    >
-                      Timeframe used to calculate Runway
-                    </span>
-                  </div>
-                  <SegmentedControl
-                    options={['3M', '6M', '12M']}
-                    value={runwayTimeframe}
-                    onChange={(value) => setRunwayTimeframe(value as '3M' | '6M' | '12M')}
-                    disabled={!runwayEnabled}
-                    aria-label="Cashflow timeframe"
-                  />
-                </div>
-              </div>
-
-              {/* Transaction Exclusions Card */}
-              <div
-                className="flex flex-col rounded-md overflow-hidden"
-                style={{
-                  border: '1px solid rgba(112, 115, 147, 0.1)',
-                  backgroundColor: 'var(--ds-bg-default)',
-                  marginTop: '16px',
-                }}
-              >
-                {/* Header Section */}
-                <div
-                  className="flex flex-col"
-                  style={{
-                    padding: '16px',
-                    borderBottom: '1px solid rgba(112, 115, 147, 0.1)',
-                  }}
-                >
-                  <span className="text-body-lg" style={{ color: 'var(--ds-text-emphasized)' }}>
-                    Transaction exclusions
-                  </span>
-                  <span className="text-body-sm" style={{ color: 'var(--ds-text-secondary)' }}>
-                    Select transactions to be excluded from Insights. Internal transfers excluded by default
-                  </span>
-                </div>
-
-                {/* Search Section */}
-                <div
-                  style={{
-                    padding: '16px',
-                    borderBottom: '1px solid rgba(112, 115, 147, 0.1)',
-                  }}
-                >
-                  <div style={{ width: '322px' }}>
-                    <DSTextInput
-                      label="Search transactions to exclude"
-                      placeholder="Acme Investments"
-                      value={transactionSearch}
-                      onChange={(e) => setTransactionSearch(e.target.value)}
-                    />
-                  </div>
-                </div>
-
-                {/* Empty State */}
-                <div
-                  className="flex flex-col items-center justify-center gap-1"
-                  style={{ padding: '40px 48px', textAlign: 'center' }}
-                >
-                  <span className="text-body" style={{ color: 'var(--ds-text-default)' }}>
-                    No excluded transactions yet
-                  </span>
-                  <span className="text-body-sm" style={{ color: 'var(--ds-text-tertiary)' }}>
-                    Search and select transactions to exclude them from calculations
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </DialogContent>
-      </Dialog>
     </div>
   )
 }

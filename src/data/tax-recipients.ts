@@ -3,18 +3,18 @@ export type W9Status =
   | 'missing_address'
   | 'missing'
   | 'requested'
-  | 'received';
+  | 'received'
 
-export type Form1099Status = 'no_payments' | 'unassigned';
+export type Form1099Status = 'no_payments' | 'unassigned'
 
 export interface TaxRecipient {
-  id: string;
-  name: string;
-  w9Status: W9Status;
-  nec1099: number | null;
-  misc1099: number | null;
-  necStatus?: Form1099Status;
-  miscStatus?: Form1099Status;
+  id: string
+  name: string
+  w9Status: W9Status
+  nec1099: number | null
+  misc1099: number | null
+  necStatus?: Form1099Status
+  miscStatus?: Form1099Status
 }
 
 export const taxRecipients: TaxRecipient[] = [
@@ -99,4 +99,4 @@ export const taxRecipients: TaxRecipient[] = [
     nec1099: 15400,
     misc1099: 4200,
   },
-];
+]

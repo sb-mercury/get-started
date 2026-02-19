@@ -1,8 +1,8 @@
 interface PlaceholderPageProps {
-  title: string;
+  title: string
 }
 
-export function PlaceholderPage({ title }: PlaceholderPageProps) {
+export function PlaceholderPage({title}: PlaceholderPageProps) {
   return (
     <div className="ds-page-stack">
       <div className="border-b border-border pb-8">
@@ -12,5 +12,5 @@ export function PlaceholderPage({ title }: PlaceholderPageProps) {
         </p>
       </div>
     </div>
-  );
+  )
 }

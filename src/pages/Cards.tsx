@@ -1,12 +1,26 @@
-import { useRef, useState } from 'react';
-import { DSTable, type DSTableColumn, type DSTableDetailPanelRenderContext } from '@/components/ui/ds-table';
-import { DSTabBar } from '@/components/ui/ds-tab-bar';
-import { DSButton } from '@/components/ui/ds-button';
-import { DSLink } from '@/components/ui/ds-link';
-import { Chip } from '@/components/ui/chip';
-import { Icon } from '@/components/ui/icon';
-import { cn } from '@/lib/utils';
-import { faXmark, faSnowflake, faList, faChevronDown, faChevronRight, faPencil, faCopy, faPlus, faBarsFilter } from '@/icons';
+import {Chip} from '@/components/ui/chip'
+import {DSButton} from '@/components/ui/ds-button'
+import {DSLink} from '@/components/ui/ds-link'
+import {DSTabBar} from '@/components/ui/ds-tab-bar'
+import {
+  DSTable,
+  type DSTableColumn,
+  type DSTableDetailPanelRenderContext,
+} from '@/components/ui/ds-table'
+import {Icon} from '@/components/ui/icon'
+import {
+  faBarsFilter,
+  faChevronDown,
+  faChevronRight,
+  faCopy,
+  faList,
+  faPencil,
+  faPlus,
+  faSnowflake,
+  faXmark,
+} from '@/icons'
+import {cn} from '@/lib/utils'
+import {useRef, useState} from 'react'
 
 // Card data type with additional fields for the detail panel
 interface Card {
@@ -223,8 +237,8 @@ const cardsData: Card[] = [
 
 export function Cards() {
   const lastRowRef = useRef<Card | null>(null)
-  
-  const filteredCards = cardsData;
+
+  const filteredCards = cardsData
 
   // Format currency for display
   const formatCurrency = (amount: number, showCents = true) => {
@@ -597,14 +611,19 @@ export function Cards() {
     )
   }
 
-  const [activeTab, setActiveTab] = useState<'manage' | 'subscriptions'>('manage');
+  const [activeTab, setActiveTab] = useState<'manage' | 'subscriptions'>('manage')
 
   return (
     <div className="h-full flex flex-col items-center">
-      <div className="w-full flex flex-col" style={{ maxWidth: 1080 }}>
+      <div className="w-full flex flex-col" style={{maxWidth: 1080}}>
         {/* Header: Title + Create card button */}
-        <div className="flex items-center justify-between" style={{ paddingTop: 24, paddingBottom: 20 }}>
-          <h1 className="text-title-main" style={{ margin: 0 }}>Cards</h1>
+        <div
+          className="flex items-center justify-between"
+          style={{paddingTop: 24, paddingBottom: 20}}
+        >
+          <h1 className="text-title-main" style={{margin: 0}}>
+            Cards
+          </h1>
           <DSButton
             variant="secondary"
             size="small"
@@ -618,8 +637,8 @@ export function Cards() {
         <div>
           <DSTabBar
             tabs={[
-              { value: 'manage' as const, label: 'Manage' },
-              { value: 'subscriptions' as const, label: 'Subscriptions' },
+              {value: 'manage' as const, label: 'Manage'},
+              {value: 'subscriptions' as const, label: 'Subscriptions'},
             ]}
             value={activeTab}
             onChange={setActiveTab}
@@ -628,13 +647,18 @@ export function Cards() {
         </div>
 
         {/* Filter row */}
-        <div className="flex items-center gap-3" style={{ paddingTop: 16, paddingBottom: 16 }}>
+        <div
+          className="flex items-center gap-3"
+          style={{paddingTop: 16, paddingBottom: 16}}
+        >
           <Chip
-            leadingIcon={<Icon icon={faBarsFilter} size="small" style={{ color: 'inherit' }} />}
+            leadingIcon={
+              <Icon icon={faBarsFilter} size="small" style={{color: 'inherit'}} />
+            }
             label="Add filter"
             trailingAction="dropdown"
           />
-          <span className="text-body" style={{ color: 'var(--ds-text-tertiary)' }}>
+          <span className="text-body" style={{color: 'var(--ds-text-tertiary)'}}>
             No filters applied
           </span>
         </div>
@@ -644,7 +668,7 @@ export function Cards() {
           <DSTable
             columns={columns}
             data={filteredCards}
-            getRowKey={(row) => row.id}
+            getRowKey={row => row.id}
             variant="fullWidth"
             emptyMessage="No cards found"
             renderDetailPanel={renderCardDetailPanel}

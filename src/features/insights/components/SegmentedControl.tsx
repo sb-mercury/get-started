@@ -5,13 +5,13 @@ export type SegmentedControlOption<T extends string = string> =
   | {value: T; label: string}
 
 export interface SegmentedControlProps<T extends string = string> {
-  options: SegmentedControlOption<T>[];
-  value: T;
-  onChange: (value: T) => void;
-  className?: string;
-  size?: 'sm' | 'md';
-  disabled?: boolean;
-  'aria-label'?: string;
+  options: SegmentedControlOption<T>[]
+  value: T
+  onChange: (value: T) => void
+  className?: string
+  size?: 'sm' | 'md'
+  disabled?: boolean
+  'aria-label'?: string
 }
 
 function getOptionDetails<T extends string>(
@@ -84,7 +84,9 @@ function SegmentedControl<T extends string = string>({
                       backgroundColor: 'white',
                       boxShadow: disabled ? 'none' : '0 1px 2px rgba(0, 0, 0, 0.05)',
                       fontWeight: 480,
-                      color: disabled ? 'var(--neutral-base-400)' : 'var(--neutral-base-900)',
+                      color: disabled
+                        ? 'var(--neutral-base-400)'
+                        : 'var(--neutral-base-900)',
                       border: '1px solid rgba(112, 115, 147, 0.22)',
                       margin: '-1px',
                       zIndex: 10,
@@ -93,17 +95,19 @@ function SegmentedControl<T extends string = string>({
                   : {
                       backgroundColor: 'transparent',
                       border: 'none',
-                      color: disabled ? 'var(--neutral-base-300)' : 'var(--neutral-base-500)',
+                      color: disabled
+                        ? 'var(--neutral-base-300)'
+                        : 'var(--neutral-base-500)',
                     }),
               }}
-              onMouseEnter={(e) => {
+              onMouseEnter={e => {
                 if (!isActive && !disabled) {
-                  e.currentTarget.style.color = 'var(--neutral-base-700)';
+                  e.currentTarget.style.color = 'var(--neutral-base-700)'
                 }
               }}
-              onMouseLeave={(e) => {
+              onMouseLeave={e => {
                 if (!isActive && !disabled) {
-                  e.currentTarget.style.color = 'var(--neutral-base-500)';
+                  e.currentTarget.style.color = 'var(--neutral-base-500)'
                 }
               }}
             >

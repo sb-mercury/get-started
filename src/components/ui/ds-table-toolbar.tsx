@@ -1,35 +1,42 @@
 'use client'
 
-import * as React from "react"
-import { useMemo, useState, useRef, useEffect } from "react"
-import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "@/lib/utils"
 import {
-  faBookmark,
-  faBarsFilter,
   faArrowUp,
-  faSort,
-  faSliders,
+  faBarsFilter,
+  faBookmark,
+  faCheck,
   faDownload,
-} from "@/icons"
-import { Icon } from "./icon"
-import { Chip } from "./chip"
-import { DateFilter, type DatePreset, type DateRange } from "./date-filter-dropdown"
-import { KeywordFilter, type KeywordOption } from "./keyword-filter-dropdown"
-import { AmountFilter, type AmountFilterValues } from "./amount-filter-dropdown"
-import { DSButton } from "./ds-button"
-import { DisplaySettingsMenu, type DisplaySettings, defaultDisplaySettings } from "./display-settings-menu"
-import { GroupByButton, type GroupByOption } from "./group-by-button"
-import { SortButton, type SortValue } from "./sort-button"
-import { FilterMenuButton, type FilterValues } from "./filter-menu"
+  faPencil,
+  faPlus,
+  faSliders,
+  faSort,
+  faXmark,
+} from '@/icons'
+import {cn} from '@/lib/utils'
+import {cva, type VariantProps} from 'class-variance-authority'
+import * as React from 'react'
+import {useEffect, useMemo, useRef, useState} from 'react'
+import {AmountFilter, type AmountFilterValues} from './amount-filter-dropdown'
+import {Chip} from './chip'
+import {DateFilter, type DatePreset, type DateRange} from './date-filter-dropdown'
+import {
+  defaultDisplaySettings,
+  DisplaySettingsMenu,
+  type DisplaySettings,
+} from './display-settings-menu'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "./dropdown-menu"
-import { faCheck, faPlus, faPencil, faChevronDown, faChevronUp, faXmark } from "@/icons"
+} from './dropdown-menu'
+import {DSButton} from './ds-button'
+import {FilterMenuButton, type FilterValues} from './filter-menu'
+import {GroupByButton, type GroupByOption} from './group-by-button'
+import {Icon} from './icon'
+import {KeywordFilter, type KeywordOption} from './keyword-filter-dropdown'
+import {SortButton, type SortValue} from './sort-button'
 
 // ============================================================================
 // Data View type (saved filter preset)
@@ -51,27 +58,27 @@ export interface DataView {
 // ============================================================================
 
 function BookmarkIcon() {
-  return <Icon icon={faBookmark} size="small" style={{ color: 'inherit' }} />
+  return <Icon icon={faBookmark} size="small" style={{color: 'inherit'}} />
 }
 
 function FilterIcon() {
-  return <Icon icon={faBarsFilter} size="small" style={{ color: 'inherit' }} />
+  return <Icon icon={faBarsFilter} size="small" style={{color: 'inherit'}} />
 }
 
 function ArrowsUpToLineIcon() {
-  return <Icon icon={faArrowUp} size="small" style={{ color: 'inherit' }} />
+  return <Icon icon={faArrowUp} size="small" style={{color: 'inherit'}} />
 }
 
 function SortIcon() {
-  return <Icon icon={faSort} size="small" style={{ color: 'inherit' }} />
+  return <Icon icon={faSort} size="small" style={{color: 'inherit'}} />
 }
 
 function SlidersIcon() {
-  return <Icon icon={faSliders} size="small" style={{ color: 'inherit' }} />
+  return <Icon icon={faSliders} size="small" style={{color: 'inherit'}} />
 }
 
 function DownloadIcon() {
-  return <Icon icon={faDownload} size="small" style={{ color: 'inherit' }} />
+  return <Icon icon={faDownload} size="small" style={{color: 'inherit'}} />
 }
 
 // ============================================================================
@@ -313,7 +320,7 @@ export interface DSTableToolbarProps extends VariantProps<
 > {
   /** Additional className */
   className?: string
-  
+
   // View Menu / Data Views
   /** View menu label when no view is selected */
   viewMenuLabel?: string
@@ -333,7 +340,7 @@ export interface DSTableToolbarProps extends VariantProps<
   onRenameRequest?: (id: string) => void
   /** Callback when user deletes a view */
   onDeleteView?: (id: string) => void
-  
+
   // Filter Menu
   /** Controlled filter menu open state (use with onFilterMenuOpenChange) */
   filterMenuOpen?: boolean
@@ -431,9 +438,9 @@ export interface DSTableToolbarProps extends VariantProps<
 
 export function DSTableToolbar({
   className,
-  size = "md",
+  size = 'md',
   // View Menu / Data Views
-  viewMenuLabel = "Data Views",
+  viewMenuLabel = 'Data Views',
   onViewMenuClick,
   dataViews = [],
   activeViewId = null,
@@ -495,10 +502,10 @@ export function DSTableToolbar({
   const appliedFilters = useMemo(() => {
     return getAppliedFilters(filterValues, onFilterValuesChange)
   }, [filterValues, onFilterValuesChange])
-  
+
   // Data Views dropdown open state
   const [viewMenuOpen, setViewMenuOpen] = useState(false)
-  
+
   // Overflow handling for filter chips
   const filterChipsContainerRef = useRef<HTMLDivElement>(null)
   const hiddenChipsRef = useRef<HTMLDivElement>(null)
@@ -718,7 +725,8 @@ export function DSTableToolbar({
                     leadingIcon={<BookmarkIcon />}
                     label={
                       activeViewId
-                        ? (dataViews.find((v) => v.id === activeViewId)?.name ?? viewMenuLabel)
+                        ? (dataViews.find(v => v.id === activeViewId)?.name ??
+                          viewMenuLabel)
                         : viewMenuLabel
                     }
                     trailingAction="dropdown"
@@ -726,60 +734,87 @@ export function DSTableToolbar({
                   />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" className="min-w-[200px]">
-                  {dataViews.map((view) => (
+                  {dataViews.map(view => (
                     <DropdownMenuItem
                       key={view.id}
-                      onSelect={(e) => {
+                      onSelect={e => {
                         const target = e?.target as HTMLElement | null
-                        if (target?.closest?.("[data-data-view-action]")) return
+                        if (target?.closest?.('[data-data-view-action]')) return
                         onSelectView?.(view.id)
                         setViewMenuOpen(false)
                       }}
                       className="data-views-dropdown-item"
                     >
                       {activeViewId === view.id && (
-                        <span className="absolute left-2 flex items-center justify-center" style={{ width: 14, height: 14 }}>
-                          <Icon icon={faCheck} size="small" style={{ width: 14, height: 14 }} />
+                        <span
+                          className="absolute left-2 flex items-center justify-center"
+                          style={{width: 14, height: 14}}
+                        >
+                          <Icon
+                            icon={faCheck}
+                            size="small"
+                            style={{width: 14, height: 14}}
+                          />
                         </span>
+                      )}
+                      <span
+                        className={cn(
+                          'flex-1 min-w-0 truncate',
+                          activeViewId === view.id && 'pl-6',
                         )}
-                        <span className={cn("flex-1 min-w-0 truncate", activeViewId === view.id && "pl-6")}>{view.name}</span>
-                        {(onRenameRequest || onDeleteView) && (
-                          <span className="flex items-center gap-0.5 shrink-0" data-data-view-action>
-                            {onRenameRequest && (
-                              <button
-                                type="button"
-                                className="data-views-action-btn"
-                                onClick={(e) => {
-                                  e.stopPropagation()
-                                  e.preventDefault()
-                                  onRenameRequest(view.id)
-                                  setViewMenuOpen(false)
-                                }}
-                                aria-label="Rename view"
-                              >
-                                <Icon icon={faPencil} size="small" style={{ width: 12, height: 12 }} />
-                              </button>
-                            )}
-                            {onDeleteView && (
-                              <button
-                                type="button"
-                                className="data-views-action-btn data-views-action-btn--delete"
-                                onClick={(e) => {
-                                  e.stopPropagation()
-                                  e.preventDefault()
-                                  onDeleteView(view.id)
-                                  setViewMenuOpen(false)
-                                }}
-                                aria-label="Delete view"
-                              >
-                                <Icon icon={faXmark} size="small" style={{ width: 12, height: 12 }} />
-                              </button>
-                            )}
-                          </span>
-                        )}
-                      </DropdownMenuItem>
+                      >
+                        {view.name}
+                      </span>
+                      {(onRenameRequest || onDeleteView) && (
+                        <span
+                          className="flex items-center gap-0.5 shrink-0"
+                          data-data-view-action
+                        >
+                          {onRenameRequest && (
+                            <button
+                              type="button"
+                              className="data-views-action-btn"
+                              onClick={e => {
+                                e.stopPropagation()
+                                e.preventDefault()
+                                onRenameRequest(view.id)
+                                setViewMenuOpen(false)
+                              }}
+                              aria-label="Rename view"
+                            >
+                              <Icon
+                                icon={faPencil}
+                                size="small"
+                                style={{width: 12, height: 12}}
+                              />
+                            </button>
+                          )}
+                          {onDeleteView && (
+                            <button
+                              type="button"
+                              className="data-views-action-btn data-views-action-btn--delete"
+                              onClick={e => {
+                                e.stopPropagation()
+                                e.preventDefault()
+                                onDeleteView(view.id)
+                                setViewMenuOpen(false)
+                              }}
+                              aria-label="Delete view"
+                            >
+                              <Icon
+                                icon={faXmark}
+                                size="small"
+                                style={{width: 12, height: 12}}
+                              />
+                            </button>
+                          )}
+                        </span>
+                      )}
+                    </DropdownMenuItem>
                   ))}
-                  {dataViews.length > 0 && onRequestOpenFilters && <DropdownMenuSeparator />}
+                  {dataViews.length > 0 && onRequestOpenFilters && (
+                    <DropdownMenuSeparator />
+                  )}
                   {onRequestOpenFilters && (
                     <DropdownMenuItem
                       onSelect={() => {
@@ -787,7 +822,12 @@ export function DSTableToolbar({
                         setViewMenuOpen(false)
                       }}
                     >
-                      <Icon icon={faPlus} size="small" className="mr-2" style={{ width: 14, height: 14 }} />
+                      <Icon
+                        icon={faPlus}
+                        size="small"
+                        className="mr-2"
+                        style={{width: 14, height: 14}}
+                      />
                       + Create view
                     </DropdownMenuItem>
                   )}
@@ -817,7 +857,9 @@ export function DSTableToolbar({
               ) : (
                 <Chip
                   leadingIcon={<FilterIcon />}
-                  label={activeFilterCount ? `Filters (${activeFilterCount})` : "Filters"}
+                  label={
+                    activeFilterCount ? `Filters (${activeFilterCount})` : 'Filters'
+                  }
                   trailingAction="dropdown"
                   onClick={onFiltersClick}
                 />
@@ -956,7 +998,13 @@ export function DSTableToolbar({
                     <DSButton
                       variant="primary"
                       size="small"
-                      leadingIcon={<Icon icon={faPlus} size="small" style={{ width: 14, height: 14 }} />}
+                      leadingIcon={
+                        <Icon
+                          icon={faPlus}
+                          size="small"
+                          style={{width: 14, height: 14}}
+                        />
+                      }
                       onClick={onCreateView}
                     >
                       + Create View

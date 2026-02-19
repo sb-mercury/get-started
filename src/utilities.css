@@ -272,11 +272,21 @@
    STACK SPACING (margin-top on siblings)
    ======================================== */
 
-.space-y-2 > * + * { margin-top: var(--space-50); }   /* 8px */
-.space-y-4 > * + * { margin-top: var(--space-100); }  /* 16px */
-.space-y-6 > * + * { margin-top: var(--space-150); }  /* 24px */
-.space-y-8 > * + * { margin-top: var(--space-200); }  /* 32px */
-.space-y-12 > * + * { margin-top: var(--space-300); }  /* 48px */
+.space-y-2 > * + * {
+  margin-top: var(--space-50);
+} /* 8px */
+.space-y-4 > * + * {
+  margin-top: var(--space-100);
+} /* 16px */
+.space-y-6 > * + * {
+  margin-top: var(--space-150);
+} /* 24px */
+.space-y-8 > * + * {
+  margin-top: var(--space-200);
+} /* 32px */
+.space-y-12 > * + * {
+  margin-top: var(--space-300);
+} /* 48px */
 
 /* ========================================
    GRID

@@ -54,8 +54,8 @@ export function ComponentGallery() {
         </Card>
       ) : (
         <div className="grid grid-cols-3 gap-6">
-          {filteredComponents.map((component) => {
-            const componentId = getComponentId(component.name);
+          {filteredComponents.map(component => {
+            const componentId = getComponentId(component.name)
             return (
               <Link key={component.name} to={`/components/${componentId}`}>
                 <Card className="h-full hover:border-primary transition-colors cursor-pointer">

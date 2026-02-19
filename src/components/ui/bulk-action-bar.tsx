@@ -1,11 +1,5 @@
 'use client'
 
-import * as React from "react"
-import { cn } from "@/lib/utils"
-import { DSButton } from "@/components/ui/ds-button"
-import { DSCombobox, type ComboboxOption } from "@/components/ui/ds-combobox"
-import { Icon } from "@/components/ui/icon"
-import { faEllipsisVertical, faXmark } from "@/icons"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,8 +9,8 @@ import {
 import {DSButton} from '@/components/ui/ds-button'
 import {DSCombobox, type ComboboxOption} from '@/components/ui/ds-combobox'
 import {Icon} from '@/components/ui/icon'
+import {faEllipsisVertical, faXmark} from '@/icons'
 import {cn} from '@/lib/utils'
-import {faEllipsisVertical, faXmark} from '@fortawesome/free-solid-svg-icons'
 import * as React from 'react'
 
 // ============================================================================

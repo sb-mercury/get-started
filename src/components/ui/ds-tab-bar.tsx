@@ -1,30 +1,35 @@
-import * as React from 'react';
-import { cn } from '@/lib/utils';
+import {cn} from '@/lib/utils'
+import * as React from 'react'
 
 export type DSTabBarTab<T extends string = string> =
   | T
   | {
-      value: T;
-      label: string;
-      icon?: React.ReactNode;
-      badge?: React.ReactNode | number;
-    };
+      value: T
+      label: string
+      icon?: React.ReactNode
+      badge?: React.ReactNode | number
+    }
 
 export interface DSTabBarProps<T extends string = string> {
-  tabs: DSTabBarTab<T>[];
-  value: T;
-  onChange: (value: T) => void;
-  className?: string;
-  'aria-label'?: string;
+  tabs: DSTabBarTab<T>[]
+  value: T
+  onChange: (value: T) => void
+  className?: string
+  'aria-label'?: string
 }
 
 function getTabDetails<T extends string>(
-  tab: DSTabBarTab<T>
-): { value: T; label: string; icon?: React.ReactNode; badge?: React.ReactNode | number } {
+  tab: DSTabBarTab<T>,
+): {
+  value: T
+  label: string
+  icon?: React.ReactNode
+  badge?: React.ReactNode | number
+} {
   if (typeof tab === 'string') {
-    return { value: tab, label: tab };
+    return {value: tab, label: tab}
   }
-  return tab;
+  return tab
 }
 
 export function DSTabBar<T extends string = string>({
@@ -40,9 +45,9 @@ export function DSTabBar<T extends string = string>({
       aria-label={ariaLabel}
       className={cn('ds-tab-bar', className)}
     >
-      {tabs.map((tab) => {
-        const { value: tabValue, label, icon, badge } = getTabDetails(tab);
-        const isActive = value === tabValue;
+      {tabs.map(tab => {
+        const {value: tabValue, label, icon, badge} = getTabDetails(tab)
+        const isActive = value === tabValue
         return (
           <button
             key={tabValue}
@@ -64,8 +69,8 @@ export function DSTabBar<T extends string = string>({
               )}
             </span>
           </button>
-        );
+        )
       })}
     </div>
-  );
+  )
 }

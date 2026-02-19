@@ -1,11 +1,11 @@
 'use client'
 
-import * as React from "react"
-import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "@/lib/utils"
-import { DSCheckbox } from "./ds-checkbox"
-import { DSMoneyAmount } from "./ds-money-amount"
-import { DSTableDetailPanel, type DetailPanelField } from "./ds-table-detail-panel"
+import {cn} from '@/lib/utils'
+import {cva, type VariantProps} from 'class-variance-authority'
+import * as React from 'react'
+import {DSCheckbox} from './ds-checkbox'
+import {DSMoneyAmount} from './ds-money-amount'
+import {DSTableDetailPanel, type DetailPanelField} from './ds-table-detail-panel'
 
 // ============================================================================
 // DSTable Variants
@@ -342,13 +342,17 @@ function coerceMoneyValue(value: unknown): number | null {
 }
 
 function formatDetailValue(value: unknown): React.ReactNode {
-  if (value === null || value === undefined) return "-"
+  if (value === null || value === undefined) return '-'
 
-  if (typeof value === "string") {
-    return value.trim() ? value : "-"
+  if (typeof value === 'string') {
+    return value.trim() ? value : '-'
   }
 
-  if (typeof value === "number" || typeof value === "boolean" || typeof value === "bigint") {
+  if (
+    typeof value === 'number' ||
+    typeof value === 'boolean' ||
+    typeof value === 'bigint'
+  ) {
     return String(value)
   }
 
@@ -357,15 +361,15 @@ function formatDetailValue(value: unknown): React.ReactNode {
   }
 
   if (React.isValidElement(value)) {
-    return "[Rendered value]"
+    return '[Rendered value]'
   }
 
-  if (typeof value === "object") {
+  if (typeof value === 'object') {
     try {
       const asJson = JSON.stringify(value)
-      return asJson && asJson !== "{}" ? asJson : "-"
+      return asJson && asJson !== '{}' ? asJson : '-'
     } catch {
-      return "[Complex value]"
+      return '[Complex value]'
     }
   }
 
@@ -470,17 +474,17 @@ function DSTableComponent<T>(
   }, [onDetailPanelOpenChange])
 
   const getCellValue = React.useCallback((row: T, column: DSTableColumn<T>) => {
-    if (typeof column.accessor === "function") {
+    if (typeof column.accessor === 'function') {
       return column.accessor(row)
     }
     return row[column.accessor]
   }, [])
 
   const defaultDetailPanelFields = React.useMemo<DetailPanelField<T>[]>(() => {
-    return columns.map((column) => ({
+    return columns.map(column => ({
       id: column.id,
       label: column.header,
-      type: "text",
+      type: 'text',
       getValue: (rowData: T) => formatDetailValue(getCellValue(rowData, column)),
     }))
   }, [columns, getCellValue])
@@ -490,14 +494,15 @@ function DSTableComponent<T>(
       const firstColumn = columns[0]
       if (!firstColumn) return `Row ${getRowKey(row)}`
       const primaryValue = formatDetailValue(getCellValue(row, firstColumn))
-      if (typeof primaryValue === "string" && primaryValue !== "-") return primaryValue
+      if (typeof primaryValue === 'string' && primaryValue !== '-')
+        return primaryValue
       return `Row ${getRowKey(row)}`
     },
-    [columns, getCellValue, getRowKey]
+    [columns, getCellValue, getRowKey],
   )
 
   const defaultDetailPanelRenderer = React.useCallback(
-    ({ row, isOpen, close }: DSTableDetailPanelRenderContext<T>) => (
+    ({row, isOpen, close}: DSTableDetailPanelRenderContext<T>) => (
       <DSTableDetailPanel
         row={row}
         isOpen={isOpen}
@@ -506,7 +511,7 @@ function DSTableComponent<T>(
         fields={defaultDetailPanelFields}
       />
     ),
-    [defaultDetailPanelFields, getDefaultPanelTitle]
+    [defaultDetailPanelFields, getDefaultPanelTitle],
   )
 
   const detailPanelRenderer = renderDetailPanel ?? defaultDetailPanelRenderer
@@ -623,7 +628,7 @@ function DSTableComponent<T>(
 
     const clickedRowKey = getRowKey(row)
 
-    setDetailPanelOpenRow((previous) => {
+    setDetailPanelOpenRow(previous => {
       const previousKey = previous ? getRowKey(previous) : null
       const nextRow = previousKey === clickedRowKey ? null : row
 

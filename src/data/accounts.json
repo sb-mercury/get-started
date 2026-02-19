@@ -14,7 +14,7 @@
       "id": "acc_002",
       "name": "Mercury Treasury",
       "type": "treasury",
-      "balance": 500000.00,
+      "balance": 500000.0,
       "currency": "USD",
       "accountNumber": "****7893",
       "routingNumber": "****8832",
@@ -33,4 +33,3 @@
     }
   ]
 }
-

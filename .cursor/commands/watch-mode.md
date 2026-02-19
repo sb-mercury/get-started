@@ -3,6 +3,7 @@ Enter watch mode for Agentation annotations.
 Use the MCP server `project-0-Mercury Vibe-agentation` and call `agentation_watch_annotations` in a loop.
 
 Behavior:
+
 - Continuously wait for new annotations using `agentation_watch_annotations`.
 - Use these defaults unless I specify otherwise:
   - `timeoutSeconds`: 120

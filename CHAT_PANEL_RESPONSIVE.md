@@ -27,21 +27,17 @@ The chat side panel now behaves differently based on screen size:
   - No shadow
   - Lower z-index (100 vs 300) since it's not an overlay
   - Custom padding (32px horizontal)
-  
 - Added animations for sidebar mode:
   - `panelSidebarSlideIn` - slides from right
   - `panelSidebarSlideOut` - slides to right on close
   - Respects prefers-reduced-motion setting
-  
 - Added content adjustment styles:
   - `body.ds-panel-open-side` applies right margin to main content
   - Margin equals panel width (dynamic via CSS variable)
   - Smooth transition (disabled during resize)
-  
 - Added action toolbar adjustments:
   - `.ds-action-container` adjusts right position when panel open
   - Smooth transition (disabled during resize)
-  
 - Added demo FAB hiding:
   - FAB hidden when panel is open in sidebar mode
   - Prevents overlap with panel content
@@ -67,7 +63,7 @@ The chat side panel now behaves differently based on screen size:
 
 1. **Start dev server**: `npm run dev`
 2. **Navigate to**: http://localhost:5174/home
-3. **Open chat panel**: 
+3. **Open chat panel**:
    - Click "Ask anything..." input
    - Type "How is my cashflow this quarter"
    - Press Enter

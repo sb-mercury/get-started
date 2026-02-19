@@ -26,6 +26,7 @@ This guide will help you set up and use the Mercury Design Prototype. No prior c
 ### Step 2: Install Git (if you don't have it)
 
 **Mac:**
+
 ```bash
 xcode-select --install
 ```
@@ -92,6 +93,7 @@ git checkout -b your-name/description-of-change
 ```
 
 Example:
+
 ```bash
 git checkout -b sarah/update-button-colors
 ```
@@ -114,6 +116,7 @@ git commit -m "Brief description of what you changed"
 ```
 
 Example:
+
 ```bash
 git add .
 git commit -m "Updated primary button color to purple"
@@ -149,21 +152,21 @@ Once approved, click "Merge pull request" and your changes go live!
 
 ### ✅ Safe to Edit
 
-| File/Folder | What's Inside | How to Edit |
-|-------------|--------------|-------------|
-| `src/data/*.json` | Mock data (accounts, transactions, users) | Change values directly |
-| `src/components/core/*` | Custom components | Modify styles, layout |
-| `src/pages/*` | Page layouts | Rearrange, add sections |
-| `src/index.css` | Design tokens (colors, fonts, spacing) | Update CSS variables |
+| File/Folder             | What's Inside                             | How to Edit             |
+| ----------------------- | ----------------------------------------- | ----------------------- |
+| `src/data/*.json`       | Mock data (accounts, transactions, users) | Change values directly  |
+| `src/components/core/*` | Custom components                         | Modify styles, layout   |
+| `src/pages/*`           | Page layouts                              | Rearrange, add sections |
+| `src/index.css`         | Design tokens (colors, fonts, spacing)    | Update CSS variables    |
 
 ### ❌ Avoid Editing
 
-| File/Folder | Why |
-|-------------|-----|
+| File/Folder           | Why                                 |
+| --------------------- | ----------------------------------- |
 | `src/components/ui/*` | Auto-generated shadcn/ui components |
-| `node_modules/` | External dependencies |
-| `package.json` | Project configuration |
-| Config files at root | Build configuration |
+| `node_modules/`       | External dependencies               |
+| `package.json`        | Project configuration               |
+| Config files at root  | Build configuration                 |
 
 ---
 
@@ -178,6 +181,7 @@ The prototype includes interactive galleries where you can view all design syste
 3. Or navigate to [http://localhost:5173/components](http://localhost:5173/components)
 
 **What's in the Component Gallery:**
+
 - **All Core Components**: Header, AccountCard, TransactionRow
 - **All Variants**: See every state and variation of each component
 - **Usage Tracking**: See which files use each component
@@ -191,6 +195,7 @@ The prototype includes interactive galleries where you can view all design syste
 3. Or navigate to [http://localhost:5173/typography](http://localhost:5173/typography)
 
 **What's in the Typography Gallery:**
+
 - **All Text Styles**: Title, body, label, and micro text styles
 - **Live Previews**: See how each typography style renders
 - **Specifications**: Font size, weight, line height for each style
@@ -200,6 +205,7 @@ The prototype includes interactive galleries where you can view all design syste
 ### Using the Galleries for Design Work
 
 The galleries are perfect for:
+
 - **Testing typography and color changes** across all elements at once
 - **Comparing variants** side by side
 - **Finding components** to reuse in your designs
@@ -216,8 +222,8 @@ Open `src/index.css` and update the CSS variables:
 
 ```css
 :root {
-  --color-primary: #5746af;     /* Change this hex code */
-  --color-accent: #00d4aa;       /* Or this one */
+  --color-primary: #5746af; /* Change this hex code */
+  --color-accent: #00d4aa; /* Or this one */
 }
 ```
 
@@ -231,6 +237,7 @@ This app uses **Arcadia** as its exclusive font family. Arcadia is a variable fo
 - **Arcadia Display** (via `--font-display`) - Used for headings and display text
 
 Both fonts support:
+
 - Variable font weights (100-900)
 - Italic styles
 - Smooth weight transitions for animations
@@ -256,6 +263,7 @@ Use design system utility classes with the font variables:
 #### Font Files Location
 
 Font files are stored in `public/fonts/`:
+
 - `ArcadiaText-VariableVF.woff2` - Regular text
 - `ArcadiaTextItalic-VariableVF.woff2` - Italic text
 - `ArcadiaDisplay-VariableVF.woff2` - Display headings
@@ -274,7 +282,7 @@ Edit `src/data/accounts.json`:
   "accounts": [
     {
       "name": "Mercury Checking",
-      "balance": 125750.42    // Change this number
+      "balance": 125750.42 // Change this number
     }
   ]
 }
@@ -292,7 +300,7 @@ Edit `src/data/transactions.json`:
       "id": "txn_new",
       "description": "New Transaction",
       "merchant": "Company Name",
-      "amount": -100.00,
+      "amount": -100.0,
       "type": "debit",
       "date": "2024-12-19",
       "category": "Software",
@@ -346,11 +354,13 @@ Don't panic! You have options:
 Press `Cmd+Z` (Mac) or `Ctrl+Z` (Windows)
 
 **Option 2: Discard all changes**
+
 ```bash
 git checkout .
 ```
 
 **Option 3: Start fresh**
+
 ```bash
 git checkout main
 git pull
@@ -359,11 +369,13 @@ git pull
 ### Git says there are conflicts
 
 Ask a developer for help, or:
+
 ```bash
 git checkout main
 git pull
 git checkout -b your-name/new-branch
 ```
+
 Then start your changes again.
 
 ---
@@ -378,12 +390,11 @@ Then start your changes again.
 
 ## Glossary
 
-| Term | Meaning |
-|------|---------|
-| **Repository (Repo)** | The project folder containing all code |
-| **Branch** | A separate version of the code for your changes |
-| **Commit** | A saved snapshot of your changes |
+| Term                  | Meaning                                               |
+| --------------------- | ----------------------------------------------------- |
+| **Repository (Repo)** | The project folder containing all code                |
+| **Branch**            | A separate version of the code for your changes       |
+| **Commit**            | A saved snapshot of your changes                      |
 | **Pull Request (PR)** | A request to merge your changes into the main project |
-| **Merge** | Combining your changes with the main project |
-| **npm** | Node Package Manager - installs project dependencies |
-
+| **Merge**             | Combining your changes with the main project          |
+| **npm**               | Node Package Manager - installs project dependencies  |

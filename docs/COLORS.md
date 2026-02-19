@@ -7,6 +7,7 @@ This document describes the foundational color system extracted from Figma and h
 The color system is organized into **7 color families**, each with **2 series**:
 
 ### Color Families
+
 1. **Neutral** - Grays and near-blacks
 2. **Purple** - Purple tones
 3. **Beige** - Warm, earthy tones
@@ -20,7 +21,9 @@ The color system is organized into **7 color families**, each with **2 series**:
 Each color family has two series:
 
 #### Base Series
+
 A comprehensive gradient from light to dark:
+
 - `000` - Pure white (for most families)
 - `50`, `100`, `150` - Very light tints
 - `200`, `300`, `400` - Light to medium shades
@@ -28,7 +31,9 @@ A comprehensive gradient from light to dark:
 - `800`, `900`, `950`, `1000` - Very dark shades
 
 #### Magic Series
+
 Curated "Light" and "Dark" variations:
+
 - `200`, `300`, `400` - Light variations
 - `600`, `700`, `800` - Dark variations
 
@@ -39,14 +44,14 @@ Curated "Light" and "Dark" variations:
 Import the color system:
 
 ```typescript
-import { colors, getColor } from '@/colors';
+import {colors, getColor} from '@/colors'
 
 // Access specific colors
-const primaryColor = colors.purple.magic[600]; // '#5266eb'
-const neutralBg = colors.neutral.base[100]; // '#f4f5f9'
+const primaryColor = colors.purple.magic[600] // '#5266eb'
+const neutralBg = colors.neutral.base[100] // '#f4f5f9'
 
 // Use the helper function
-const textColor = getColor('neutral', 'base', 900); // '#1e1e2a'
+const textColor = getColor('neutral', 'base', 900) // '#1e1e2a'
 ```
 
 ### In CSS
@@ -70,6 +75,7 @@ background-color: var(--blue-base-50);
 Semantic colors are mapped from foundational colors and available as CSS variables:
 
 #### Primary Colors (Purple Magic)
+
 - `--color-primary` → `--purple-magic-600`
 - `--color-primary-hover` → `--purple-magic-700`
 - `--color-primary-light` → `--purple-magic-400`
@@ -78,6 +84,7 @@ Semantic colors are mapped from foundational colors and available as CSS variabl
 #### Background Colors (Design System - `--ds-bg-*`)
 
 **General Backgrounds:**
+
 - `--ds-bg-default` → `--neutral-base-0` (light) / `--neutral-base-950` (dark)
 - `--ds-bg-default-hovered` → `--neutral-magic-600-alpha2` (light) / `--neutral-magic-400-alpha1` (dark)
 - `--ds-bg-sidebar` → `--neutral-base-50` (light) / `--neutral-base-1000` (dark)
@@ -89,10 +96,12 @@ Semantic colors are mapped from foundational colors and available as CSS variabl
 - `--ds-bg-inverted` → `--neutral-base-900` (light) / `--neutral-base-700` (dark)
 
 **Action/Button Backgrounds:**
+
 - `--ds-bg-primary` → `--purple-magic-600` (both modes)
 - `--ds-bg-primary-hovered` → `--purple-magic-700` (both modes)
 
 **Status Backgrounds (alpha-based tints):**
+
 - `--ds-bg-highlight` → `--blue-magic-600-alpha3` (light) / `--blue-magic-400-alpha3` (dark)
 - `--ds-bg-success` → `--green-magic-600-alpha3` (light) / `--green-magic-400-alpha3` (dark)
 - `--ds-bg-error` → `--red-magic-600-alpha3` (light) / `--red-magic-400-alpha3` (dark)
@@ -101,6 +110,7 @@ Semantic colors are mapped from foundational colors and available as CSS variabl
 - `--ds-bg-destructive-hovered` → `--red-magic-600-alpha4` (light) / `--red-magic-400-alpha4` (dark)
 
 **Input Backgrounds:**
+
 - `--ds-bg-input-default` → `--neutral-base-50` (light) / `--neutral-magic-400-alpha1` (dark)
 - `--ds-bg-input-hovered` → `--neutral-base-0` (light) / `--neutral-magic-400-alpha2` (dark)
 - `--ds-bg-input-focused` → `--neutral-base-0` (light) / `--neutral-magic-400-alpha2` (dark)
@@ -108,34 +118,41 @@ Semantic colors are mapped from foundational colors and available as CSS variabl
 - `--ds-bg-input-checked` → `--purple-magic-600` (both modes)
 
 **Role Backgrounds:**
+
 - `--ds-bg-role-admin` → `--blue-base-200` (light) / `--blue-base-700` (dark)
 - `--ds-bg-role-custom` → `--purple-base-200` (light) / `--purple-base-700` (dark)
 - `--ds-bg-role-bookkeeper` → `--neutral-base-200` (light) / `--neutral-base-700` (dark)
 - `--ds-bg-role-card-only` → `--green-base-200` (light) / `--green-base-700` (dark)
 
 #### Text Colors (Neutral Base)
+
 - `--color-text-primary` → `--neutral-base-900` (light) / `--neutral-base-0` (dark)
 - `--color-text-secondary` → `--neutral-base-600` (light) / `--neutral-base-400` (dark)
 - `--color-text-muted` → `--neutral-base-500` (light) / `--neutral-base-500` (dark)
 
 #### Status Colors
+
 - `--color-success` → `--green-magic-600`
 - `--color-warning` → `--orange-magic-600`
 - `--color-error` → `--red-magic-600`
 - `--color-info` → `--blue-magic-600`
 
 #### Border Colors (Semantic)
+
 All borders should use these semantic border colors:
 
 **Default Borders:**
+
 - `--color-border-default` → `--neutral-magic-600-alpha3` (light) / `--neutral-magic-400-alpha2` (dark)
 - `--color-border-emphasized` → `--neutral-magic-600-alpha4` (light) / `--neutral-magic-400-alpha3` (dark)
 - `--color-border-on-inverted` → `--neutral-base-700` (light) / `--neutral-magic-400-alpha3` (dark)
 
 **Error Borders:**
+
 - `--color-border-error` → `--red-magic-600-alpha5` (light) / `--red-magic-400-alpha5` (dark)
 
 **Input Borders:**
+
 - `--color-border-input` → `--neutral-magic-600-alpha4` (light) / `--neutral-magic-400-alpha3` (dark)
 - `--color-border-input-emphasized` → `--neutral-magic-600-alpha5` (light) / `--neutral-magic-400-alpha5` (dark)
 - `--color-border-input-focused` → `--neutral-magic-600-alpha3` (light) / `--neutral-magic-400-alpha4` (dark)
@@ -144,12 +161,15 @@ All borders should use these semantic border colors:
 - `--color-border-input-error-underline` → `--red-magic-600` (light) / `--red-magic-400` (dark)
 
 **Focus Ring:**
+
 - `--color-border-focus-ring` → `--purple-magic-400` (both light and dark)
 
 **Avatar Border:**
+
 - `--color-border-avatar` → `--neutral-magic-600-alpha2` (both light and dark)
 
 **Frosted Border:**
+
 - `--color-border-frosted` → `hsla(0, 0%, 100%, 0.64)` (light) / `--neutral-magic-400-alpha2` (dark)
 
 ## Creating Semantic Colors
@@ -168,10 +188,10 @@ When creating new semantic colors, follow these guidelines:
 .my-component {
   /* Use semantic colors for borders */
   border: 1px solid var(--color-border-default);
-  
+
   /* Use semantic colors for text */
   color: var(--color-text-primary);
-  
+
   /* Use foundational color directly when needed */
   background-color: var(--purple-base-100);
 }
@@ -195,11 +215,13 @@ When creating new semantic colors, follow these guidelines:
 ## Color Naming Convention
 
 Colors follow this naming pattern:
+
 ```
 [Family]-[Series]-[Shade]
 ```
 
 Examples:
+
 - `neutral-base-500` - Neutral family, Base series, shade 500
 - `purple-magic-600` - Purple family, Magic series, shade 600
 - `blue-base-100` - Blue family, Base series, shade 100
@@ -207,11 +229,13 @@ Examples:
 ## Alpha Variants
 
 Magic series colors (400 and 600) have alpha variants available:
+
 - `alpha1` through `alpha5` - Increasing opacity levels
 
 These are useful for overlays, hover states, subtle backgrounds, and **borders**.
 
 All alpha variants are available as CSS variables:
+
 - `--[family]-magic-400-alpha[1-5]` (e.g., `--neutral-magic-400-alpha3`)
 - `--[family]-magic-600-alpha[1-5]` (e.g., `--purple-magic-600-alpha4`)
 

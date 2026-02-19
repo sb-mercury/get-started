@@ -1,13 +1,7 @@
 'use client'
 
 import {
-  faCalendar,
-  faCreditCard,
   faBarsFilter,
-  faMagnifyingGlass,
-  faGreaterThanEqual,
-  faDollarSign,
-  faList,
   faBuildingColumns,
   faCalendar,
   faChevronDown,
@@ -64,7 +58,7 @@ function ChevronDownIcon({className}: {className?: string}) {
 // }
 
 function FilterBarsIcon() {
-  return <Icon icon={faBarsFilter} size="small" style={{ color: 'inherit' }} />
+  return <Icon icon={faBarsFilter} size="small" style={{color: 'inherit'}} />
 }
 
 // ============================================================================
@@ -1459,7 +1453,7 @@ export function FilterMenuTrigger({
   return (
     <Chip
       leadingIcon={<FilterBarsIcon />}
-      label={activeFilterCount ? `Filters (${activeFilterCount})` : "Filters"}
+      label={activeFilterCount ? `Filters (${activeFilterCount})` : 'Filters'}
       trailingAction="dropdown"
       isOpen={isOpen}
       onClick={onClick}

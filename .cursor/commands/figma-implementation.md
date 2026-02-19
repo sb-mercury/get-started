@@ -5,6 +5,7 @@ Follow @figma-colors.mdc for color mapping throughout this process.
 ## Step 1: Fetch & Study the Design
 
 Use the Figma MCP to get the design details for the node/frame at that URL. Before writing any code, understand:
+
 - Layout structure and auto-layout settings
 - Spacing values (padding, gap, margins)
 - Colors (background, text, border, icon)

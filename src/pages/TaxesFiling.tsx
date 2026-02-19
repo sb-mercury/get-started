@@ -1,53 +1,60 @@
-import { useState, useMemo } from 'react';
-import { DSTable, type DSTableColumn, type SortDirection } from '@/components/ui/ds-table';
-import { Badge } from '@/components/ui/badge';
-import { DSButton } from '@/components/ui/ds-button';
-import { DSSplitButton } from '@/components/ui/ds-split-button';
-import { DSTabBar } from '@/components/ui/ds-tab-bar';
-import { DSCheckbox } from '@/components/ui/ds-checkbox';
-import { Card, CardContent } from '@/components/ui/card';
-import { DSLink } from '@/components/ui/ds-link';
-import { Icon } from '@/components/ui/icon';
-import { DSMoneyAmount } from '@/components/ui/ds-money-amount';
-import { DropdownMenuItem } from '@/components/ui/dropdown-menu';
-import { MercuryProBadge } from '@/components/ui/mercury-pro-badge';
+import {Badge} from '@/components/ui/badge'
+import {Card, CardContent} from '@/components/ui/card'
+import {DropdownMenuItem} from '@/components/ui/dropdown-menu'
+import {DSButton} from '@/components/ui/ds-button'
+import {DSCheckbox} from '@/components/ui/ds-checkbox'
+import {DSLink} from '@/components/ui/ds-link'
+import {DSMoneyAmount} from '@/components/ui/ds-money-amount'
+import {DSSplitButton} from '@/components/ui/ds-split-button'
+import {DSTabBar} from '@/components/ui/ds-tab-bar'
 import {
-  faPlus,
-  faRotateRight,
+  DSTable,
+  type DSTableColumn,
+  type SortDirection,
+} from '@/components/ui/ds-table'
+import {Icon} from '@/components/ui/icon'
+import {MercuryProBadge} from '@/components/ui/mercury-pro-badge'
+import {taxRecipients, type TaxRecipient, type W9Status} from '@/data/tax-recipients'
+import {
   faBell,
-  faMessage,
   faFile,
   faList,
   faMagnifyingGlass,
-} from '@/icons';
-import { taxRecipients, type TaxRecipient, type W9Status } from '@/data/tax-recipients';
-import { cn } from '@/lib/utils';
+  faMessage,
+  faPlus,
+  faRotateRight,
+} from '@/icons'
+import {cn} from '@/lib/utils'
+import {useMemo, useState} from 'react'
 
-const TAX_YEAR = 2026;
-const IRS_DEADLINE = '2/2/27';
+const TAX_YEAR = 2026
+const IRS_DEADLINE = '2/2/27'
 
-type DocCategory = 'w9' | 'nec' | 'misc' | 'other';
+type DocCategory = 'w9' | 'nec' | 'misc' | 'other'
 
-const DOC_CATEGORIES: { value: DocCategory; label: string }[] = [
-  { value: 'w9', label: 'W-9/W8-BEN' },
-  { value: 'nec', label: '1099-NEC' },
-  { value: 'misc', label: '1099-MISC' },
-  { value: 'other', label: 'Other tax documents' },
-];
+const DOC_CATEGORIES: {value: DocCategory; label: string}[] = [
+  {value: 'w9', label: 'W-9/W8-BEN'},
+  {value: 'nec', label: '1099-NEC'},
+  {value: 'misc', label: '1099-MISC'},
+  {value: 'other', label: 'Other tax documents'},
+]
 
 interface TaxDocument {
-  id: string;
-  name: string;
+  id: string
+  name: string
 }
 
-const TAX_DOCUMENTS: Record<DocCategory, { title: string; description: string; files: TaxDocument[] }> = {
+const TAX_DOCUMENTS: Record<
+  DocCategory,
+  {title: string; description: string; files: TaxDocument[]}
+> = {
   w9: {
     title: 'Recipient tax forms',
     description: "View your recipients' W-9s or W-8BENs.",
     files: [
-      { id: 'w9-1', name: 'Karim Halabi W-9' },
-      { id: 'w9-2', name: 'Jason Green W-9' },
-      { id: 'w9-3', name: 'Stefanie Katz W-9' },
+      {id: 'w9-1', name: 'Karim Halabi W-9'},
+      {id: 'w9-2', name: 'Jason Green W-9'},
+      {id: 'w9-3', name: 'Stefanie Katz W-9'},
     ],
   },
   nec: {
@@ -65,7 +72,7 @@ const TAX_DOCUMENTS: Record<DocCategory, { title: string; description: string; f
     description: 'View other tax-related documents.',
     files: [],
   },
-};
+}
 
 const W9_LABELS: Record<W9Status, string> = {
   invalid_state: 'Invalid State',
@@ -73,15 +80,16 @@ const W9_LABELS: Record<W9Status, string> = {
   missing: 'Missing',
   requested: 'Requested',
   received: 'Received',
-};
+}
 
-const W9_BADGE_TYPE: Record<W9Status, 'error' | 'neutral' | 'warning' | 'success'> = {
-  invalid_state: 'error',
-  missing_address: 'error',
-  missing: 'neutral',
-  requested: 'warning',
-  received: 'success',
-};
+const W9_BADGE_TYPE: Record<W9Status, 'error' | 'neutral' | 'warning' | 'success'> =
+  {
+    invalid_state: 'error',
+    missing_address: 'error',
+    missing: 'neutral',
+    requested: 'warning',
+    received: 'success',
+  }
 
 const filingUpdates = [
   {
@@ -115,50 +123,55 @@ const filingUpdates = [
     iconColor: 'var(--ds-icon-secondary)',
     message: 'Sophia Bennet has no payments to file',
   },
-];
+]
 
 function TaxDocumentsTab() {
-  const [activeCategory, setActiveCategory] = useState<DocCategory>('w9');
-  const [selectedDocs, setSelectedDocs] = useState<Set<string>>(new Set());
+  const [activeCategory, setActiveCategory] = useState<DocCategory>('w9')
+  const [selectedDocs, setSelectedDocs] = useState<Set<string>>(new Set())
 
-  const currentDocs = TAX_DOCUMENTS[activeCategory];
+  const currentDocs = TAX_DOCUMENTS[activeCategory]
 
-  const allSelected = currentDocs.files.length > 0 && currentDocs.files.every((f) => selectedDocs.has(f.id));
-  const someSelected = currentDocs.files.some((f) => selectedDocs.has(f.id));
+  const allSelected =
+    currentDocs.files.length > 0 &&
+    currentDocs.files.every(f => selectedDocs.has(f.id))
+  const someSelected = currentDocs.files.some(f => selectedDocs.has(f.id))
 
   const handleSelectAll = () => {
     if (allSelected) {
-      setSelectedDocs(new Set());
+      setSelectedDocs(new Set())
     } else {
-      setSelectedDocs(new Set(currentDocs.files.map((f) => f.id)));
+      setSelectedDocs(new Set(currentDocs.files.map(f => f.id)))
     }
-  };
+  }
 
   const handleToggle = (id: string) => {
-    const next = new Set(selectedDocs);
+    const next = new Set(selectedDocs)
     if (next.has(id)) {
-      next.delete(id);
+      next.delete(id)
     } else {
-      next.add(id);
+      next.add(id)
     }
-    setSelectedDocs(next);
-  };
+    setSelectedDocs(next)
+  }
 
   return (
-    <div className="flex" style={{ minHeight: 400 }}>
+    <div className="flex" style={{minHeight: 400}}>
       <nav className="ds-tax-docs-sidebar">
-        {DOC_CATEGORIES.map((cat) => (
+        {DOC_CATEGORIES.map(cat => (
           <div
             key={cat.value}
             role="tab"
             tabIndex={0}
             aria-selected={activeCategory === cat.value}
-            onClick={() => { setActiveCategory(cat.value); setSelectedDocs(new Set()); }}
-            onKeyDown={(e) => {
+            onClick={() => {
+              setActiveCategory(cat.value)
+              setSelectedDocs(new Set())
+            }}
+            onKeyDown={e => {
               if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                setActiveCategory(cat.value);
-                setSelectedDocs(new Set());
+                e.preventDefault()
+                setActiveCategory(cat.value)
+                setSelectedDocs(new Set())
               }
             }}
             className={cn(
@@ -171,9 +184,12 @@ function TaxDocumentsTab() {
         ))}
       </nav>
 
-      <div className="flex-1" style={{ minWidth: 0, paddingLeft: 32 }}>
+      <div className="flex-1" style={{minWidth: 0, paddingLeft: 32}}>
         <h2 className="text-title-secondary m-0">{currentDocs.title}</h2>
-        <p className="text-body m-0" style={{ color: 'var(--ds-text-secondary)', marginTop: 4, marginBottom: 20 }}>
+        <p
+          className="text-body m-0"
+          style={{color: 'var(--ds-text-secondary)', marginTop: 4, marginBottom: 20}}
+        >
           {currentDocs.description}
         </p>
 
@@ -186,9 +202,14 @@ function TaxDocumentsTab() {
                   indeterminate={someSelected && !allSelected}
                   onChange={handleSelectAll}
                 />
-                <span className="text-body-sm" style={{ color: 'var(--ds-text-secondary)' }}>File name</span>
+                <span
+                  className="text-body-sm"
+                  style={{color: 'var(--ds-text-secondary)'}}
+                >
+                  File name
+                </span>
               </div>
-              {currentDocs.files.map((file) => (
+              {currentDocs.files.map(file => (
                 <div key={file.id} className="ds-tax-doc-list-row">
                   <DSCheckbox
                     checked={selectedDocs.has(file.id)}
@@ -198,48 +219,61 @@ function TaxDocumentsTab() {
                 </div>
               ))}
             </div>
-            <p className="text-body-sm m-0" style={{ color: 'var(--ds-text-secondary)', marginTop: 24 }}>
-              These may have been uploaded directly by your recipients. Please verify and use these documents at your own discretion.
+            <p
+              className="text-body-sm m-0"
+              style={{color: 'var(--ds-text-secondary)', marginTop: 24}}
+            >
+              These may have been uploaded directly by your recipients. Please verify
+              and use these documents at your own discretion.
             </p>
           </>
         ) : (
-          <p className="text-body" style={{ color: 'var(--ds-text-secondary)' }}>
+          <p className="text-body" style={{color: 'var(--ds-text-secondary)'}}>
             No documents available.
           </p>
         )}
       </div>
     </div>
-  );
+  )
 }
 
 export function TaxesFiling() {
-  const [activeTab, setActiveTab] = useState<'1099' | 'documents'>('1099');
-  const [selectedRowKeys, setSelectedRowKeys] = useState<Set<string>>(new Set());
-  const [sortState, setSortState] = useState<{ columnId: string; direction: SortDirection }>({
+  const [activeTab, setActiveTab] = useState<'1099' | 'documents'>('1099')
+  const [selectedRowKeys, setSelectedRowKeys] = useState<Set<string>>(new Set())
+  const [sortState, setSortState] = useState<{
+    columnId: string
+    direction: SortDirection
+  }>({
     columnId: 'w9',
     direction: 'asc',
-  });
+  })
 
   const sortedRecipients = useMemo(() => {
-    const sorted = [...taxRecipients];
-    const { columnId, direction } = sortState;
-    if (!direction) return sorted;
+    const sorted = [...taxRecipients]
+    const {columnId, direction} = sortState
+    if (!direction) return sorted
     sorted.sort((a, b) => {
       if (columnId === 'name') {
-        const cmp = a.name.localeCompare(b.name);
-        return direction === 'asc' ? cmp : -cmp;
+        const cmp = a.name.localeCompare(b.name)
+        return direction === 'asc' ? cmp : -cmp
       }
       if (columnId === 'w9') {
-        const order: W9Status[] = ['missing', 'invalid_state', 'missing_address', 'requested', 'received'];
-        const ia = order.indexOf(a.w9Status);
-        const ib = order.indexOf(b.w9Status);
-        const cmp = ia - ib;
-        return direction === 'asc' ? cmp : -cmp;
+        const order: W9Status[] = [
+          'missing',
+          'invalid_state',
+          'missing_address',
+          'requested',
+          'received',
+        ]
+        const ia = order.indexOf(a.w9Status)
+        const ib = order.indexOf(b.w9Status)
+        const cmp = ia - ib
+        return direction === 'asc' ? cmp : -cmp
       }
-      return 0;
-    });
-    return sorted;
-  }, [sortState]);
+      return 0
+    })
+    return sorted
+  }, [sortState])
 
   const columns: DSTableColumn<TaxRecipient>[] = [
     {
@@ -247,18 +281,16 @@ export function TaxesFiling() {
       header: 'Name',
       accessor: 'name',
       sortable: true,
-      cell: (value) => <span className="text-body">{value as string}</span>,
+      cell: value => <span className="text-body">{value as string}</span>,
     },
     {
       id: 'w9',
       header: 'W-9',
       accessor: 'w9Status',
       sortable: true,
-      cell: (value) => {
-        const status = value as W9Status;
-        return (
-          <Badge type={W9_BADGE_TYPE[status]}>{W9_LABELS[status]}</Badge>
-        );
+      cell: value => {
+        const status = value as W9Status
+        return <Badge type={W9_BADGE_TYPE[status]}>{W9_LABELS[status]}</Badge>
       },
     },
     {
@@ -267,11 +299,18 @@ export function TaxesFiling() {
       accessor: 'nec1099',
       align: 'right',
       cell: (value, row) => {
-        if (row.necStatus === 'no_payments') return <Badge type="error">No payments</Badge>;
-        if (row.necStatus === 'unassigned') return <Badge type="pearl">Unassigned</Badge>;
-        const amount = value as number | null;
-        if (amount == null) return <span className="text-body" style={{ color: 'var(--ds-text-secondary)' }}>—</span>;
-        return <DSMoneyAmount amount={amount} />;
+        if (row.necStatus === 'no_payments')
+          return <Badge type="error">No payments</Badge>
+        if (row.necStatus === 'unassigned')
+          return <Badge type="pearl">Unassigned</Badge>
+        const amount = value as number | null
+        if (amount == null)
+          return (
+            <span className="text-body" style={{color: 'var(--ds-text-secondary)'}}>
+              —
+            </span>
+          )
+        return <DSMoneyAmount amount={amount} />
       },
     },
     {
@@ -280,18 +319,25 @@ export function TaxesFiling() {
       accessor: 'misc1099',
       align: 'right',
       cell: (value, row) => {
-        if (row.miscStatus === 'no_payments') return <Badge type="error">No payments</Badge>;
-        if (row.miscStatus === 'unassigned') return <Badge type="pearl">Unassigned</Badge>;
-        const amount = value as number | null;
-        if (amount == null) return <span className="text-body" style={{ color: 'var(--ds-text-secondary)' }}>—</span>;
-        return <DSMoneyAmount amount={amount} />;
+        if (row.miscStatus === 'no_payments')
+          return <Badge type="error">No payments</Badge>
+        if (row.miscStatus === 'unassigned')
+          return <Badge type="pearl">Unassigned</Badge>
+        const amount = value as number | null
+        if (amount == null)
+          return (
+            <span className="text-body" style={{color: 'var(--ds-text-secondary)'}}>
+              —
+            </span>
+          )
+        return <DSMoneyAmount amount={amount} />
       },
     },
-  ];
+  ]
 
   return (
     <div className="relative h-full overflow-x-hidden">
-      <div className="h-full flex flex-col mx-auto px-4" style={{ maxWidth: 968 }}>
+      <div className="h-full flex flex-col mx-auto px-4" style={{maxWidth: 968}}>
         <div className="mb-3">
           <div className="flex items-center gap-3">
             <h1 className="text-title-main m-0">Taxes</h1>
@@ -301,23 +347,35 @@ export function TaxesFiling() {
 
         <DSTabBar
           tabs={[
-            { value: '1099', label: '1099 Filing' },
-            { value: 'documents', label: 'Tax Documents' },
+            {value: '1099', label: '1099 Filing'},
+            {value: 'documents', label: 'Tax Documents'},
           ]}
           value={activeTab}
-          onChange={(v) => setActiveTab(v)}
+          onChange={v => setActiveTab(v)}
           aria-label="Tax filing sections"
         />
 
         {activeTab === '1099' ? (
           <>
-            <div className="flex flex-wrap items-center gap-3" style={{ marginBottom: 24 }}>
-              <span className="text-body" style={{ color: 'var(--ds-text-secondary)' }}>
+            <div
+              className="flex flex-wrap items-center gap-3"
+              style={{marginBottom: 24}}
+            >
+              <span
+                className="text-body"
+                style={{color: 'var(--ds-text-secondary)'}}
+              >
                 Tax Year {TAX_YEAR}
               </span>
-              <div className="flex items-center" style={{ marginLeft: 8 }}>
+              <div className="flex items-center" style={{marginLeft: 8}}>
                 <DSSplitButton
-                  leadingIcon={<Icon icon={faPlus} size="small" style={{ color: 'var(--ds-icon-default)' }} />}
+                  leadingIcon={
+                    <Icon
+                      icon={faPlus}
+                      size="small"
+                      style={{color: 'var(--ds-icon-default)'}}
+                    />
+                  }
                   onPrimaryClick={() => {}}
                   dropdownContent={
                     <>
@@ -329,28 +387,52 @@ export function TaxesFiling() {
                   Add recipient
                 </DSSplitButton>
               </div>
-              <DSButton variant="tertiary" size="small" leadingIcon={<Icon icon={faRotateRight} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />}>
+              <DSButton
+                variant="tertiary"
+                size="small"
+                leadingIcon={
+                  <Icon
+                    icon={faRotateRight}
+                    size="small"
+                    style={{color: 'var(--ds-icon-secondary)'}}
+                  />
+                }
+              >
                 Refresh
               </DSButton>
-              <div className="flex items-center gap-2" style={{ marginLeft: 'auto' }}>
-                <Badge type="highlight" hasIcon icon={<Icon icon={faBell} size="small" />}>
+              <div className="flex items-center gap-2" style={{marginLeft: 'auto'}}>
+                <Badge
+                  type="highlight"
+                  hasIcon
+                  icon={<Icon icon={faBell} size="small" />}
+                >
                   IRS Deadline {IRS_DEADLINE}
                 </Badge>
-                <Badge type="highlight" hasIcon icon={<Icon icon={faMessage} size="small" />}>
+                <Badge
+                  type="highlight"
+                  hasIcon
+                  icon={<Icon icon={faMessage} size="small" />}
+                >
                   Feedback
                 </Badge>
               </div>
             </div>
 
-            <div style={{ marginBottom: 24 }}>
+            <div style={{marginBottom: 24}}>
               <Card>
-                <CardContent className="flex flex-col gap-4" style={{ padding: 20 }}>
+                <CardContent className="flex flex-col gap-4" style={{padding: 20}}>
                   <h3 className="text-title-minor m-0">Filing updates and tasks</h3>
                   <div className="ds-filing-updates-list">
-                    {filingUpdates.map((item) => (
+                    {filingUpdates.map(item => (
                       <div key={item.id} className="ds-filing-updates-item">
-                        <Icon icon={item.icon} size="small" style={{ color: item.iconColor, flexShrink: 0 }} />
-                        <span className="text-body ds-filing-updates-message">{item.message}</span>
+                        <Icon
+                          icon={item.icon}
+                          size="small"
+                          style={{color: item.iconColor, flexShrink: 0}}
+                        />
+                        <span className="text-body ds-filing-updates-message">
+                          {item.message}
+                        </span>
                         {item.action && (
                           <DSLink href="#" variant="primary" label={item.action} />
                         )}
@@ -365,12 +447,12 @@ export function TaxesFiling() {
               <DSTable
                 columns={columns}
                 data={sortedRecipients}
-                getRowKey={(row) => row.id}
+                getRowKey={row => row.id}
                 selectable
                 selectedRowKeys={selectedRowKeys}
                 onSelectionChange={setSelectedRowKeys}
                 sortState={sortState}
-                onSort={(columnId, direction) => setSortState({ columnId, direction })}
+                onSort={(columnId, direction) => setSortState({columnId, direction})}
                 variant="fullWidth"
                 emptyMessage="No recipients."
               />
@@ -381,5 +463,5 @@ export function TaxesFiling() {
         )}
       </div>
     </div>
-  );
+  )
 }

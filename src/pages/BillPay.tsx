@@ -1,11 +1,22 @@
-import { useState, useMemo } from 'react';
-import { DSButton } from '@/components/ui/ds-button';
-import { DSTable, type DSTableColumn, type SortDirection } from '@/components/ui/ds-table';
-import { DSTabBar } from '@/components/ui/ds-tab-bar';
-import { Badge } from '@/components/ui/badge';
-import { Chip } from '@/components/ui/chip';
-import { Icon } from '@/components/ui/icon';
-import { faEnvelope, faArrowUpFromBracket, faPaperPlane, faGear, faMessage, faCircleUp } from '@/icons';
+import {Badge} from '@/components/ui/badge'
+import {Chip} from '@/components/ui/chip'
+import {DSButton} from '@/components/ui/ds-button'
+import {DSTabBar} from '@/components/ui/ds-tab-bar'
+import {
+  DSTable,
+  type DSTableColumn,
+  type SortDirection,
+} from '@/components/ui/ds-table'
+import {Icon} from '@/components/ui/icon'
+import {
+  faArrowUpFromBracket,
+  faCircleUp,
+  faEnvelope,
+  faGear,
+  faMessage,
+  faPaperPlane,
+} from '@/icons'
+import {useMemo, useState} from 'react'
 
 // ============================================================================
 // Types
@@ -62,11 +73,11 @@ const mockBills: Bill[] = [
 ]
 
 const tabsConfig = [
-  { value: 'inbox' as const, label: 'Inbox', count: 3 },
-  { value: 'needs_approval' as const, label: 'Needs Approval', count: 1 },
-  { value: 'scheduled' as const, label: 'Scheduled', count: 3 },
-  { value: 'paid' as const, label: 'Paid' },
-];
+  {value: 'inbox' as const, label: 'Inbox', count: 3},
+  {value: 'needs_approval' as const, label: 'Needs Approval', count: 1},
+  {value: 'scheduled' as const, label: 'Scheduled', count: 3},
+  {value: 'paid' as const, label: 'Paid'},
+]
 
 // ============================================================================
 // Helper Functions
@@ -128,7 +139,9 @@ function SummaryCard({count, label, amount, highlight = false}: SummaryCardProps
     >
       <span
         className="text-title-main"
-        style={{color: highlight ? 'var(--ds-orange-magic-600)' : 'var(--ds-text-title)'}}
+        style={{
+          color: highlight ? 'var(--ds-orange-magic-600)' : 'var(--ds-text-title)',
+        }}
       >
         {count}
       </span>
@@ -355,7 +368,7 @@ export function BillPay() {
 
   return (
     <div className="h-full flex flex-col items-center">
-      <div className="w-full flex flex-col" style={{ maxWidth: 968 }}>
+      <div className="w-full flex flex-col" style={{maxWidth: 968}}>
         {/* Header */}
         <div className="px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -363,7 +376,13 @@ export function BillPay() {
             <DSButton
               variant="secondary"
               size="small"
-              leadingIcon={<Icon icon={faMessage} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />}
+              leadingIcon={
+                <Icon
+                  icon={faMessage}
+                  size="small"
+                  style={{color: 'var(--ds-icon-secondary)'}}
+                />
+              }
             >
               Feedback
             </DSButton>
@@ -372,14 +391,26 @@ export function BillPay() {
             <DSButton
               variant="tertiary"
               size="small"
-              leadingIcon={<Icon icon={faPaperPlane} size="small" style={{ color: 'var(--ds-icon-default)' }} />}
+              leadingIcon={
+                <Icon
+                  icon={faPaperPlane}
+                  size="small"
+                  style={{color: 'var(--ds-icon-default)'}}
+                />
+              }
             >
               Send Money
             </DSButton>
             <DSButton
               variant="secondary"
               size="small"
-              leadingIcon={<Icon icon={faArrowUpFromBracket} size="small" style={{ color: 'var(--ds-icon-default)' }} />}
+              leadingIcon={
+                <Icon
+                  icon={faArrowUpFromBracket}
+                  size="small"
+                  style={{color: 'var(--ds-icon-default)'}}
+                />
+              }
             >
               Upload Bill
             </DSButton>
@@ -411,10 +442,10 @@ export function BillPay() {
         {/* Tabs and Email */}
         <div className="px-6 flex items-center justify-between">
           <DSTabBar
-            tabs={tabsConfig.map((t) => ({
+            tabs={tabsConfig.map(t => ({
               value: t.value,
               label: t.label,
-              ...(t.count !== undefined && { badge: t.count }),
+              ...(t.count !== undefined && {badge: t.count}),
             }))}
             value={activeTab}
             onChange={setActiveTab}
@@ -422,8 +453,15 @@ export function BillPay() {
           />
           <div className="flex items-center gap-3 pb-3">
             <div className="flex items-center gap-2">
-              <Icon icon={faEnvelope} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
-              <span className="text-body" style={{ color: 'var(--ds-text-secondary)' }}>
+              <Icon
+                icon={faEnvelope}
+                size="small"
+                style={{color: 'var(--ds-icon-secondary)'}}
+              />
+              <span
+                className="text-body"
+                style={{color: 'var(--ds-text-secondary)'}}
+              >
                 my-company-name@ap.mercury.com
               </span>
             </div>
@@ -436,7 +474,11 @@ export function BillPay() {
                 cursor: 'pointer',
               }}
             >
-              <Icon icon={faGear} size="small" style={{ color: 'var(--ds-icon-secondary)' }} />
+              <Icon
+                icon={faGear}
+                size="small"
+                style={{color: 'var(--ds-icon-secondary)'}}
+              />
             </button>
           </div>
         </div>
@@ -456,7 +498,7 @@ export function BillPay() {
           <DSTable
             columns={columns}
             data={sortedBills}
-            getRowKey={(row) => row.id}
+            getRowKey={row => row.id}
             sortState={sortState}
             onSort={handleSort}
             variant="centered"

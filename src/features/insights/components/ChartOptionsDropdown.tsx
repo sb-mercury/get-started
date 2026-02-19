@@ -1,7 +1,7 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { useAppStore } from '../store';
-import { Icon } from '@/components/ui/icon';
-import { faChartColumn, faChevronDown, faChartLine } from '@/icons';
+import {Icon} from '@/components/ui/icon'
+import {faChartColumn, faChartLine, faChevronDown} from '@/icons'
+import React, {useEffect, useRef, useState} from 'react'
+import {useAppStore} from '../store'
 
 interface ToggleSwitchProps {
   checked: boolean

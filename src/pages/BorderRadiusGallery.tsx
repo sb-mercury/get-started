@@ -1,14 +1,20 @@
 import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card'
 
 interface RadiusSampleProps {
-  name: string;
-  value: string;
-  utilityClass: string;
-  cssVar: string;
-  description: string;
+  name: string
+  value: string
+  utilityClass: string
+  cssVar: string
+  description: string
 }
 
-function RadiusSample({ name, value, utilityClass, cssVar, description }: RadiusSampleProps) {
+function RadiusSample({
+  name,
+  value,
+  utilityClass,
+  cssVar,
+  description,
+}: RadiusSampleProps) {
   return (
     <div className="flex items-start gap-6 p-6 bg-[var(--color-bg-secondary)] rounded-lg">
       {/* Visual sample - white container with border */}
@@ -43,7 +49,9 @@ function RadiusSample({ name, value, utilityClass, cssVar, description }: Radius
           </div>
           <div>
             <span className="text-[var(--ds-neutral-base-500)]">Value:</span>{' '}
-            <code className="font-mono text-[var(--ds-neutral-base-700)]">{value}</code>
+            <code className="font-mono text-[var(--ds-neutral-base-700)]">
+              {value}
+            </code>
           </div>
         </div>
       </div>
@@ -53,18 +61,28 @@ function RadiusSample({ name, value, utilityClass, cssVar, description }: Radius
 
 function UtilityClassReference() {
   const classes = [
-    { class: 'rounded-sm', value: '4px', description: 'Small: compact elements' },
-    { class: 'rounded-md', value: '8px', description: 'Medium: DEFAULT' },
-    { class: 'rounded-lg', value: '12px', description: 'Large: large containers' },
-    { class: 'rounded-full', value: '9999px', description: 'Round: circular elements' },
-  ];
+    {class: 'rounded-sm', value: '4px', description: 'Small: compact elements'},
+    {class: 'rounded-md', value: '8px', description: 'Medium: DEFAULT'},
+    {class: 'rounded-lg', value: '12px', description: 'Large: large containers'},
+    {
+      class: 'rounded-full',
+      value: '9999px',
+      description: 'Round: circular elements',
+    },
+  ]
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-title-secondary">Utility Class Reference</CardTitle>
+        <CardTitle className="text-title-secondary">
+          Utility Class Reference
+        </CardTitle>
         <p className="text-body-sm text-[var(--neutral-base-600)] mt-1">
-          Use these classes from <code className="bg-[var(--color-bg-tertiary)] px-1 rounded">utilities.css</code> for border radius
+          Use these classes from{' '}
+          <code className="bg-[var(--color-bg-tertiary)] px-1 rounded">
+            utilities.css
+          </code>{' '}
+          for border radius
         </p>
       </CardHeader>
       <CardContent>
@@ -72,14 +90,23 @@ function UtilityClassReference() {
           <table className="w-full text-left">
             <thead>
               <tr className="border-b border-[var(--color-border)]">
-                <th className="text-label-demi text-[var(--neutral-base-700)] py-3 pr-4">Class</th>
-                <th className="text-label-demi text-[var(--neutral-base-700)] py-3 pr-4">Value</th>
-                <th className="text-label-demi text-[var(--neutral-base-700)] py-3">Description</th>
+                <th className="text-label-demi text-[var(--neutral-base-700)] py-3 pr-4">
+                  Class
+                </th>
+                <th className="text-label-demi text-[var(--neutral-base-700)] py-3 pr-4">
+                  Value
+                </th>
+                <th className="text-label-demi text-[var(--neutral-base-700)] py-3">
+                  Description
+                </th>
               </tr>
             </thead>
             <tbody>
-              {classes.map((row) => (
-                <tr key={row.class} className="border-b border-[var(--color-border)] last:border-0">
+              {classes.map(row => (
+                <tr
+                  key={row.class}
+                  className="border-b border-[var(--color-border)] last:border-0"
+                >
                   <td className="py-3 pr-4">
                     <code className="text-body-sm font-mono bg-[var(--color-bg-secondary)] px-2 py-1 rounded">
                       {row.class}
@@ -152,7 +179,7 @@ export function BorderRadiusGallery() {
       <section className="ds-page-stack">
         <h2 className="text-title-secondary mb-2">The 4 Border Radius Values</h2>
         <div className="ds-page-stack-tight">
-          {radiusTokens.map((token) => (
+          {radiusTokens.map(token => (
             <RadiusSample key={token.name} {...token} />
           ))}
         </div>

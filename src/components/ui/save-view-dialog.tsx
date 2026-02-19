@@ -1,17 +1,16 @@
-"use client"
+'use client'
 
-import * as React from "react"
-import { useState, useEffect } from "react"
+import {Chip} from '@/components/ui/chip'
 import {
   Dialog,
   DialogContent,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogFooter,
-} from "@/components/ui/dialog"
-import { Chip } from "@/components/ui/chip"
-import { DSButton } from "@/components/ui/ds-button"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/dialog'
+import {DSButton} from '@/components/ui/ds-button'
+import {cn} from '@/lib/utils'
+import {useEffect, useState} from 'react'
 
 export interface SaveViewDialogProps {
   /** Whether the dialog is open */
@@ -37,12 +36,12 @@ export function SaveViewDialog({
   onSave,
   className,
 }: SaveViewDialogProps) {
-  const [name, setName] = useState("")
+  const [name, setName] = useState('')
 
   // Reset name when dialog opens
   useEffect(() => {
     if (open) {
-      setName("")
+      setName('')
     }
   }, [open])
 
@@ -55,15 +54,15 @@ export function SaveViewDialog({
   }
 
   const handleOpenChange = (next: boolean) => {
-    if (!next) setName("")
+    if (!next) setName('')
     onOpenChange(next)
   }
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
-        className={cn("save-view-dialog", className)}
-        onPointerDownOutside={(e) => e.preventDefault()}
+        className={cn('save-view-dialog', className)}
+        onPointerDownOutside={e => e.preventDefault()}
       >
         <DialogHeader>
           <DialogTitle>Save view</DialogTitle>
@@ -72,12 +71,15 @@ export function SaveViewDialog({
         <div className="flex flex-col gap-4">
           {/* Filters applied */}
           <div className="flex flex-col gap-2">
-            <span className="text-label text-body" style={{ color: 'var(--ds-text-secondary)' }}>
+            <span
+              className="text-label text-body"
+              style={{color: 'var(--ds-text-secondary)'}}
+            >
               Filters applied
             </span>
             <div className="flex flex-wrap gap-2">
               {appliedFilters.length > 0 ? (
-                appliedFilters.map((label) => (
+                appliedFilters.map(label => (
                   <Chip
                     key={label}
                     label={label}
@@ -86,7 +88,10 @@ export function SaveViewDialog({
                   />
                 ))
               ) : (
-                <span className="text-body-sm" style={{ color: 'var(--ds-text-tertiary)' }}>
+                <span
+                  className="text-body-sm"
+                  style={{color: 'var(--ds-text-tertiary)'}}
+                >
                   No filters applied
                 </span>
               )}
@@ -98,7 +103,10 @@ export function SaveViewDialog({
             <label
               htmlFor="save-view-name"
               className="text-label"
-              style={{ color: 'var(--ds-text-secondary)', fontFamily: 'var(--font-sans)' }}
+              style={{
+                color: 'var(--ds-text-secondary)',
+                fontFamily: 'var(--font-sans)',
+              }}
             >
               Name view
             </label>
@@ -106,9 +114,9 @@ export function SaveViewDialog({
               id="save-view-name"
               type="text"
               value={name}
-              onChange={(e) => setName(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") handleSave()
+              onChange={e => setName(e.target.value)}
+              onKeyDown={e => {
+                if (e.key === 'Enter') handleSave()
               }}
               placeholder="e.g. Monthly Burn"
               className="ds-input"

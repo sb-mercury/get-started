@@ -1,30 +1,6 @@
-import { useState, useMemo } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Icon } from '@/components/ui/icon';
-import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card'
+import {Icon} from '@/components/ui/icon'
 import {
-  // Regular (far)
-  faArrowUpFromBracket,
-  faBookmark,
-  faBell,
-  faBuilding,
-  faCalendar,
-  faChartBar,
-  faCircle,
-  faCircleQuestion,
-  faCircleUp,
-  faClock,
-  faCreditCard,
-  faEnvelope,
-  faFile,
-  faFileText,
-  faGear,
-  faHome,
-  faMessage,
-  faPaperPlane,
-  faSquare,
-  faTag,
-  faUser,
   // Solid (fas)
   faArrowDown,
   faArrowDownRight,
@@ -36,12 +12,20 @@ import {
   faArrowTrendDown,
   faArrowTrendUp,
   faArrowUp,
+  // Regular (far)
+  faArrowUpFromBracket,
   faArrowUpFromLine,
   faArrowUpRight,
   faBars,
   faBarsFilter,
+  faBell,
+  faBookmark,
+  faBookOpen,
+  faBuilding,
   faBuildingColumns,
+  faCalendar,
   faCaretDown,
+  faChartBar,
   faChartColumn,
   faChartLine,
   faCheck,
@@ -49,31 +33,43 @@ import {
   faChevronLeft,
   faChevronRight,
   faChevronUp,
+  faCircle,
   faCircleCheck,
   faCircleInfo,
+  faCircleQuestion,
+  faCircleUp,
+  faClock,
   faCopy,
+  faCreditCard,
   faDollarSign,
   faDownLeftAndUpRightToCenter,
   faDownload,
   faEllipsis,
   faEllipsisVertical,
+  faEnvelope,
   faEquals,
   faEye,
   faEyeSlash,
+  faFile,
+  faFileText,
   faFont,
   faGavel,
+  faGear,
   faGlobe,
   faGreaterThanEqual,
   faGrip,
+  faHome,
   faInbox,
   faLayerGroup,
   faLessThanEqual,
   faLink,
   faList,
   faMagnifyingGlass,
+  faMessage,
   faMicrophone,
   faPalette,
   faPaperclip,
+  faPaperPlane,
   faPencil,
   faPlus,
   faRotateRight,
@@ -81,23 +77,27 @@ import {
   faSnowflake,
   faSort,
   faSpinner,
+  faSquare,
+  faTag,
   faThumbsDown,
   faThumbsUp,
   faUniversity,
   faUpRightAndDownLeftFromCenter,
+  faUser,
   faUserCircle,
   faXmark,
-  faBookOpen,
-} from '@/icons';
+} from '@/icons'
+import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
+import {useMemo, useState} from 'react'
 
 interface IconEntry {
-  name: string;
-  icon: IconDefinition;
-  style: 'regular' | 'solid';
+  name: string
+  icon: IconDefinition
+  style: 'regular' | 'solid'
 }
 
 function entry(name: string, icon: IconDefinition): IconEntry {
-  return { name, icon, style: icon.prefix === 'far' ? 'regular' : 'solid' };
+  return {name, icon, style: icon.prefix === 'far' ? 'regular' : 'solid'}
 }
 
 const USED_ICONS: IconEntry[] = [
@@ -186,57 +186,72 @@ const USED_ICONS: IconEntry[] = [
   entry('faUpRightAndDownLeftFromCenter', faUpRightAndDownLeftFromCenter),
   entry('faUserCircle', faUserCircle),
   entry('faXmark', faXmark),
-].sort((a, b) => a.name.localeCompare(b.name));
+].sort((a, b) => a.name.localeCompare(b.name))
 
-type StyleFilter = 'all' | 'regular' | 'solid';
+type StyleFilter = 'all' | 'regular' | 'solid'
 
-function IconCard({ entry }: { entry: IconEntry }) {
-  const [copied, setCopied] = useState(false);
+function IconCard({entry}: {entry: IconEntry}) {
+  const [copied, setCopied] = useState(false)
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(entry.name);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  };
+    navigator.clipboard.writeText(entry.name)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1500)
+  }
 
   return (
-    <button
-      onClick={handleCopy}
-      className="ds-icon-gallery-card"
-    >
+    <button onClick={handleCopy} className="ds-icon-gallery-card">
       <div className="ds-icon-gallery-preview">
         <Icon icon={entry.icon} />
       </div>
-      <div className="ds-icon-gallery-label text-tiny" style={{ color: 'var(--ds-text-secondary)', textTransform: 'none' }}>
+      <div
+        className="ds-icon-gallery-label text-tiny"
+        style={{color: 'var(--ds-text-secondary)', textTransform: 'none'}}
+      >
         {copied ? 'Copied!' : entry.name}
       </div>
     </button>
-  );
+  )
 }
 
 export function IconsGallery() {
-  const [search, setSearch] = useState('');
-  const [styleFilter, setStyleFilter] = useState<StyleFilter>('all');
+  const [search, setSearch] = useState('')
+  const [styleFilter, setStyleFilter] = useState<StyleFilter>('all')
 
   const filtered = useMemo(() => {
-    const q = search.toLowerCase();
-    return USED_ICONS.filter((e) => {
-      if (styleFilter !== 'all' && e.style !== styleFilter) return false;
-      if (q && !e.name.toLowerCase().includes(q) && !e.icon.iconName.toLowerCase().includes(q)) return false;
-      return true;
-    });
-  }, [search, styleFilter]);
+    const q = search.toLowerCase()
+    return USED_ICONS.filter(e => {
+      if (styleFilter !== 'all' && e.style !== styleFilter) return false
+      if (
+        q &&
+        !e.name.toLowerCase().includes(q) &&
+        !e.icon.iconName.toLowerCase().includes(q)
+      )
+        return false
+      return true
+    })
+  }, [search, styleFilter])
 
-  const regularCount = USED_ICONS.filter((e) => e.style === 'regular').length;
-  const solidCount = USED_ICONS.filter((e) => e.style === 'solid').length;
+  const regularCount = USED_ICONS.filter(e => e.style === 'regular').length
+  const solidCount = USED_ICONS.filter(e => e.style === 'solid').length
 
   return (
     <div className="ds-page-stack-loose">
       <div>
         <h1 className="text-title-hero mb-2">Icons</h1>
-        <p className="text-body-lg" style={{ color: 'var(--ds-text-secondary)' }}>
-          {USED_ICONS.length} Font Awesome icons used across the app via the <code className="text-body-sm-demi" style={{ backgroundColor: 'var(--ds-bg-secondary)', padding: '2px 6px', borderRadius: 4 }}>{'<Icon />'}</code> component.
-          Click any icon to copy its import name.
+        <p className="text-body-lg" style={{color: 'var(--ds-text-secondary)'}}>
+          {USED_ICONS.length} Font Awesome icons used across the app via the{' '}
+          <code
+            className="text-body-sm-demi"
+            style={{
+              backgroundColor: 'var(--ds-bg-secondary)',
+              padding: '2px 6px',
+              borderRadius: 4,
+            }}
+          >
+            {'<Icon />'}
+          </code>{' '}
+          component. Click any icon to copy its import name.
         </p>
       </div>
 
@@ -244,38 +259,61 @@ export function IconsGallery() {
       <div className="flex gap-6">
         <div>
           <span className="text-title-main">{USED_ICONS.length}</span>
-          <span className="text-label ml-2" style={{ color: 'var(--ds-text-tertiary)' }}>In Use</span>
+          <span
+            className="text-label ml-2"
+            style={{color: 'var(--ds-text-tertiary)'}}
+          >
+            In Use
+          </span>
         </div>
         <div>
           <span className="text-title-main">{regularCount}</span>
-          <span className="text-label ml-2" style={{ color: 'var(--ds-text-tertiary)' }}>Regular</span>
+          <span
+            className="text-label ml-2"
+            style={{color: 'var(--ds-text-tertiary)'}}
+          >
+            Regular
+          </span>
         </div>
         <div>
           <span className="text-title-main">{solidCount}</span>
-          <span className="text-label ml-2" style={{ color: 'var(--ds-text-tertiary)' }}>Solid</span>
+          <span
+            className="text-label ml-2"
+            style={{color: 'var(--ds-text-tertiary)'}}
+          >
+            Solid
+          </span>
         </div>
       </div>
 
       {/* Search + Filter */}
       <div className="flex items-center gap-4">
         <div className="ds-icon-gallery-search">
-          <Icon icon={faMagnifyingGlass} size="small" style={{ color: 'var(--ds-icon-tertiary)', flexShrink: 0 }} />
+          <Icon
+            icon={faMagnifyingGlass}
+            size="small"
+            style={{color: 'var(--ds-icon-tertiary)', flexShrink: 0}}
+          />
           <input
             type="text"
             placeholder="Search icons..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={e => setSearch(e.target.value)}
             className="ds-icon-gallery-search-input text-body"
           />
         </div>
         <div className="flex gap-1">
-          {(['all', 'regular', 'solid'] as StyleFilter[]).map((f) => (
+          {(['all', 'regular', 'solid'] as StyleFilter[]).map(f => (
             <button
               key={f}
               onClick={() => setStyleFilter(f)}
               className={`ds-icon-gallery-filter-btn text-label-demi ${styleFilter === f ? 'active' : ''}`}
             >
-              {f === 'all' ? 'All' : f === 'regular' ? 'Regular (far)' : 'Solid (fas)'}
+              {f === 'all'
+                ? 'All'
+                : f === 'regular'
+                  ? 'Regular (far)'
+                  : 'Solid (fas)'}
             </button>
           ))}
         </div>
@@ -284,20 +322,20 @@ export function IconsGallery() {
       {/* Icon Grid */}
       {filtered.length === 0 ? (
         <div className="py-16 text-center">
-          <p className="text-body" style={{ color: 'var(--ds-text-tertiary)' }}>
+          <p className="text-body" style={{color: 'var(--ds-text-tertiary)'}}>
             No icons match "{search}"
           </p>
         </div>
       ) : (
         <div className="ds-icon-gallery-grid">
-          {filtered.map((e) => (
+          {filtered.map(e => (
             <IconCard key={e.name} entry={e} />
           ))}
         </div>
       )}
 
       {/* Usage Guidelines */}
-      <Card style={{ backgroundColor: 'var(--ds-bg-secondary)' }}>
+      <Card style={{backgroundColor: 'var(--ds-bg-secondary)'}}>
         <CardHeader>
           <CardTitle className="text-title-secondary">Usage</CardTitle>
         </CardHeader>
@@ -305,7 +343,7 @@ export function IconsGallery() {
           <div>
             <h3 className="text-label-demi mb-2">Import & Render</h3>
             <pre className="ds-icon-gallery-code text-body-sm">
-{`import { Icon } from '@/components/ui/icon';
+              {`import { Icon } from '@/components/ui/icon';
 import { faHome } from '@/icons';
 
 <Icon icon={faHome} />           // Default (24×24)
@@ -315,20 +353,21 @@ import { faHome } from '@/icons';
           <div>
             <h3 className="text-label-demi mb-2">Applying Color</h3>
             <pre className="ds-icon-gallery-code text-body-sm">
-{`<Icon icon={faCheck} style={{ color: 'var(--ds-icon-success)' }} />
+              {`<Icon icon={faCheck} style={{ color: 'var(--ds-icon-success)' }} />
 <Icon icon={faXmark} style={{ color: 'var(--ds-icon-error)' }} />
 <Icon icon={faPlus}  style={{ color: 'var(--ds-icon-primary)' }} />`}
             </pre>
           </div>
           <div>
             <h3 className="text-label-demi mb-2">Styles</h3>
-            <p style={{ color: 'var(--ds-text-secondary)' }}>
-              <strong>Regular (far)</strong> is the default outline style.
-              Use <strong>Solid (fas)</strong> only when the design specifically calls for filled icons.
+            <p style={{color: 'var(--ds-text-secondary)'}}>
+              <strong>Regular (far)</strong> is the default outline style. Use{' '}
+              <strong>Solid (fas)</strong> only when the design specifically calls
+              for filled icons.
             </p>
           </div>
         </CardContent>
       </Card>
     </div>
-  );
+  )
 }

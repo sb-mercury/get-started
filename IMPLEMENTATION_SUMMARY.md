@@ -35,21 +35,25 @@ This mimics the behavior of the left navigation sidebar while maintaining all ex
 ## Key Features
 
 ### Automatic Screen Detection
+
 - Monitors window width in real-time
 - Automatically switches between modes when window resizes
 - Smooth transitions between modes
 
 ### Content Area Adjustment
+
 - Main content area dynamically adjusts width on large screens
 - Uses CSS variable for panel width (supports dynamic resizing)
 - Smooth transitions (disabled during drag for performance)
 
 ### Action Toolbar Integration
+
 - Bottom input toolbar adjusts position when panel is open
 - Maintains proper spacing from panel edge
 - Smooth transitions match panel animations
 
 ### Maintained Functionality
+
 - All existing features work in both modes:
   - Panel resizing (min 300px)
   - Full screen toggle
@@ -88,6 +92,7 @@ This mimics the behavior of the left navigation sidebar while maintaining all ex
 ### Large Screen Behavior
 
 **Opening:**
+
 1. User triggers chat panel (via command palette or quick action)
 2. Panel slides in from right edge (300ms animation)
 3. Content area smoothly pushes left to accommodate panel
@@ -95,12 +100,14 @@ This mimics the behavior of the left navigation sidebar while maintaining all ex
 5. Demo FAB (if visible) hides to avoid overlap
 
 **Resizing:**
+
 1. User drags resize handle on left edge of panel
 2. Panel width updates in real-time (no transition for performance)
 3. Content area adjusts width dynamically
 4. When released, if near full screen threshold (60%), snaps to full screen
 
 **Closing:**
+
 1. User clicks X button or presses Escape
 2. Panel slides out to right (250ms animation)
 3. Content area expands to full width
@@ -146,6 +153,7 @@ This mimics the behavior of the left navigation sidebar while maintaining all ex
 ## Testing
 
 Comprehensive test checklist provided in `TEST_CHECKLIST.md` covering:
+
 - Large screen behavior
 - Small screen behavior
 - Responsive transitions (window resize)
@@ -187,12 +195,14 @@ Comprehensive test checklist provided in `TEST_CHECKLIST.md` covering:
 ## Breakpoint Rationale
 
 **1440px chosen as breakpoint:**
+
 - Matches 14-inch MacBook Pro scaled resolution
 - Common breakpoint in responsive design
 - Provides adequate space for both content and panel
 - Below this, overlay mode provides better UX
 
 **Calculation:**
+
 - Minimum content width needed: ~800px
 - Default panel width: 400px
 - Sidebar width: 231px

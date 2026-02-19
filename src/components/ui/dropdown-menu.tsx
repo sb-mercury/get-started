@@ -1,11 +1,10 @@
 'use client'
 
-import * as React from "react"
-import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu"
-import { Icon } from "@/components/ui/icon"
-import { faCircle, faCheck, faChevronRight } from "@/icons"
-
-import { cn } from "@/lib/utils"
+import {Icon} from '@/components/ui/icon'
+import {faCheck, faChevronRight, faCircle} from '@/icons'
+import {cn} from '@/lib/utils'
+import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu'
+import * as React from 'react'
 
 function DropdownMenu({
   ...props

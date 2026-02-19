@@ -19,9 +19,7 @@
           "description": "Header uses hooks to get user data"
         }
       ],
-      "variants": [
-        "Default (logged in user)"
-      ]
+      "variants": ["Default (logged in user)"]
     },
     "AccountCard": {
       "name": "AccountCard",

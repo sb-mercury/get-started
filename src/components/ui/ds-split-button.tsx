@@ -1,14 +1,14 @@
-"use client"
+'use client'
 
-import * as React from "react"
-import { cn } from "@/lib/utils"
-import { Icon } from "@/components/ui/icon"
-import { faChevronDown } from "@/icons"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from '@/components/ui/dropdown-menu'
+import {Icon} from '@/components/ui/icon'
+import {faChevronDown} from '@/icons'
+import {cn} from '@/lib/utils'
+import * as React from 'react'
 
 export interface DSSplitButtonProps {
   children: React.ReactNode
@@ -32,12 +32,12 @@ function DSSplitButton({
   const hasIcon = !!leadingIcon
 
   return (
-    <div className={cn("ds-split-btn", className)}>
+    <div className={cn('ds-split-btn', className)}>
       <button
         type="button"
         className={cn(
-          "ds-split-btn-action text-body",
-          hasIcon && "ds-split-btn-action--has-icon"
+          'ds-split-btn-action text-body',
+          hasIcon && 'ds-split-btn-action--has-icon',
         )}
         onClick={onPrimaryClick}
         disabled={disabled}
@@ -61,7 +61,7 @@ function DSSplitButton({
               icon={faChevronDown}
               size="small"
               className="ds-split-btn-icon"
-              style={{ color: 'inherit' }}
+              style={{color: 'inherit'}}
             />
           </button>
         </DropdownMenuTrigger>
@@ -77,4 +77,4 @@ function DSSplitButton({
   )
 }
 
-export { DSSplitButton }
+export {DSSplitButton}
