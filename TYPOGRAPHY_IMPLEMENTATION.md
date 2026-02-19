@@ -9,6 +9,7 @@ This document summarizes the complete implementation of the Figma Design System 
 All text styles from the Figma Design System have been implemented with pixel-perfect accuracy:
 
 #### Title Styles
+
 - **Title - Hero**: 34px, Display font, weight 380 (for hero headlines)
 - **Title - Main**: 28px, Display font, weight 380 (for page titles)
 - **Title - Secondary**: 19px, Text font, weight 400 (for section headers)
@@ -16,16 +17,19 @@ All text styles from the Figma Design System have been implemented with pixel-pe
 - **Title - Eyebrow**: 12px, Text font, weight 480, uppercase, 1px tracking (for overlines)
 
 #### Body Text Styles
+
 - **Body Large**: 17px, weight 400/480 (emphasized content)
 - **Body Default**: 15px, weight 400/480 (standard body text - most common)
 - **Body Secondary**: 14px, weight 400/480 (de-emphasized text)
 
 #### Small Text Styles
+
 - **Label**: 13px, weight 400/480 (form labels, metadata)
 - **Tiny**: 12px, weight 400/480 (fine print, helper text)
 - **Micro**: 10px, weight 400/480, uppercase (badges, tags, legal)
 
 #### Variants
+
 - All body, label, tiny, and micro styles have **demi** (bold) variants at weight 480
 - All body, label, tiny, and micro styles have **underlined** variants for links
 
@@ -96,6 +100,7 @@ import { Text } from '@/components/ui/text';
 ```
 
 The Text component provides:
+
 - **Type safety** - Only valid variants are accepted
 - **Semantic HTML** - Specify the element with `as` prop
 - **IntelliSense** - Auto-complete for all variants
@@ -104,6 +109,7 @@ The Text component provides:
 ## Complete Class Reference
 
 ### Titles
+
 ```css
 .text-title-hero          /* 34px Display 380 - Hero headlines */
 .text-title-main          /* 28px Display 380 - Page titles */
@@ -113,6 +119,7 @@ The Text component provides:
 ```
 
 ### Body Text
+
 ```css
 .text-body-lg             /* 17px Text 400 - Emphasized */
 .text-body-lg-demi        /* 17px Text 480 - Bold emphasized */
@@ -123,6 +130,7 @@ The Text component provides:
 ```
 
 ### Labels & Small
+
 ```css
 .text-label               /* 13px Text 400 - Labels */
 .text-label-demi          /* 13px Text 480 - Bold labels */
@@ -133,6 +141,7 @@ The Text component provides:
 ```
 
 ### Underlined Variants
+
 ```css
 .text-body-lg-underline
 .text-body-lg-demi-underline
@@ -151,24 +160,25 @@ The Text component provides:
 Typography automatically uses design system color tokens:
 
 ### CSS Variables
+
 ```css
 /* Light Mode */
---ds-text-title: #1e1e2a       /* Darkest - for titles */
---ds-text-emphasized: #1e1e2a  /* Emphasized text (same as title in light mode) */
---ds-text-default: #363644     /* Medium - for body text */
---ds-text-secondary: #535461   /* Lighter - for labels/small */
---ds-text-tertiary: #70707d    /* Tertiary - de-emphasized */
---ds-text-disabled: #9d9da8    /* Disabled text */
---ds-text-placeholder: #9d9da8 /* Placeholder text */
+--ds-text-title: #1e1e2a; /* Darkest - for titles */
+--ds-text-emphasized: #1e1e2a; /* Emphasized text (same as title in light mode) */
+--ds-text-default: #363644; /* Medium - for body text */
+--ds-text-secondary: #535461; /* Lighter - for labels/small */
+--ds-text-tertiary: #70707d; /* Tertiary - de-emphasized */
+--ds-text-disabled: #9d9da8; /* Disabled text */
+--ds-text-placeholder: #9d9da8; /* Placeholder text */
 
 /* Dark Mode */
---ds-text-title: #ffffff       /* White titles */
---ds-text-emphasized: #ffffff  /* Emphasized text (same as title in dark mode) */
---ds-text-default: #e5e5ea     /* Light body */
---ds-text-secondary: #a1a1aa   /* Muted text */
---ds-text-tertiary: #70707d    /* Tertiary - de-emphasized */
---ds-text-disabled: #535461    /* Disabled text */
---ds-text-placeholder: #535461 /* Placeholder text */
+--ds-text-title: #ffffff; /* White titles */
+--ds-text-emphasized: #ffffff; /* Emphasized text (same as title in dark mode) */
+--ds-text-default: #e5e5ea; /* Light body */
+--ds-text-secondary: #a1a1aa; /* Muted text */
+--ds-text-tertiary: #70707d; /* Tertiary - de-emphasized */
+--ds-text-disabled: #535461; /* Disabled text */
+--ds-text-placeholder: #535461; /* Placeholder text */
 ```
 
 These colors are automatically applied by typography classes and adapt to light/dark mode.
@@ -184,6 +194,7 @@ Visit `/typography` in the running app to see:
 - **Side-by-side comparisons** of variants
 
 The gallery is the fastest way to:
+
 - Choose the right text style for your use case
 - See how typography looks in your theme
 - Copy implementation code
@@ -214,7 +225,7 @@ Typography integrates seamlessly with the existing design token system in `src/i
   /* Font families */
   --font-sans: 'Arcadia', sans-serif;
   --font-display: 'Arcadia Display', sans-serif;
-  
+
   /* Text colors (from Figma) */
   --ds-text-title: #1e1e2a;
   --ds-text-default: #363644;
@@ -269,15 +280,15 @@ Always use appropriate HTML elements with typography classes:
 
 If updating existing code, use this mapping:
 
-| Legacy Class | New Typography Class |
-|--------------|---------------------|
-| `text-4xl font-bold` | `.text-title-hero` |
-| `text-3xl font-bold` | `.text-title-main` |
-| `text-xl` | `.text-title-secondary` |
-| `text-lg` | `.text-body-lg` |
-| `text-base` | `.text-body` ← **Default** |
-| `text-sm` | `.text-body-sm` |
-| `text-xs` | `.text-label` or `.text-tiny` |
+| Legacy Class         | New Typography Class          |
+| -------------------- | ----------------------------- |
+| `text-4xl font-bold` | `.text-title-hero`            |
+| `text-3xl font-bold` | `.text-title-main`            |
+| `text-xl`            | `.text-title-secondary`       |
+| `text-lg`            | `.text-body-lg`               |
+| `text-base`          | `.text-body` ← **Default**    |
+| `text-sm`            | `.text-body-sm`               |
+| `text-xs`            | `.text-label` or `.text-tiny` |
 
 ## Testing Checklist
 

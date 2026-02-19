@@ -5,6 +5,7 @@ This document describes the complete typography system for Mercury Vibe, based o
 ## Overview
 
 All typography uses the **Arcadia** font family:
+
 - **Arcadia Text** (Variable) - For body text, labels, and most UI
 - **Arcadia Display** (480 weight) - For large titles and hero text
 
@@ -13,7 +14,9 @@ All typography uses the **Arcadia** font family:
 ### Title Styles
 
 #### `.text-title-hero`
+
 Large hero titles for landing pages and major sections.
+
 - **Font**: Arcadia Display
 - **Size**: 34px
 - **Weight**: 380
@@ -25,7 +28,9 @@ Large hero titles for landing pages and major sections.
 ```
 
 #### `.text-title-main`
+
 Primary page titles and main headings.
+
 - **Font**: Arcadia Display
 - **Size**: 28px
 - **Weight**: 380
@@ -37,7 +42,9 @@ Primary page titles and main headings.
 ```
 
 #### `.text-title-secondary`
+
 Section titles and secondary headings.
+
 - **Font**: Arcadia Text
 - **Size**: 19px
 - **Weight**: 400
@@ -49,7 +56,9 @@ Section titles and secondary headings.
 ```
 
 #### `.text-title-minor`
+
 Subsection titles and tertiary headings.
+
 - **Font**: Arcadia Text
 - **Size**: 17px
 - **Weight**: 400
@@ -61,7 +70,9 @@ Subsection titles and tertiary headings.
 ```
 
 #### `.text-title-eyebrow`
+
 Small overline titles and labels.
+
 - **Font**: Arcadia Text
 - **Size**: 12px
 - **Weight**: 480
@@ -79,7 +90,9 @@ Small overline titles and labels.
 ### Body Text Styles
 
 #### `.text-body-lg` / `.text-body-lg-demi`
+
 Large body text for emphasis.
+
 - **Font**: Arcadia Text
 - **Size**: 17px
 - **Weight**: 400 (regular) / 480 (demi)
@@ -96,7 +109,9 @@ Large body text for emphasis.
 ```
 
 #### `.text-body` / `.text-body-demi`
+
 **Default body text** - most common style.
+
 - **Font**: Arcadia Text
 - **Size**: 15px
 - **Weight**: 400 (regular) / 480 (demi)
@@ -113,7 +128,9 @@ Large body text for emphasis.
 ```
 
 #### `.text-body-sm` / `.text-body-sm-demi`
+
 Small body text for secondary information.
+
 - **Font**: Arcadia Text
 - **Size**: 14px
 - **Weight**: 400 (regular) / 480 (demi)
@@ -121,9 +138,7 @@ Small body text for secondary information.
 - **Use for**: Supporting text, captions, secondary descriptions
 
 ```tsx
-<p className="text-body-sm">
-  Additional details or supporting information.
-</p>
+<p className="text-body-sm">Additional details or supporting information.</p>
 ```
 
 ---
@@ -131,7 +146,9 @@ Small body text for secondary information.
 ### Label & Small Text Styles
 
 #### `.text-label` / `.text-label-demi`
+
 Form labels and metadata.
+
 - **Font**: Arcadia Text
 - **Size**: 13px
 - **Weight**: 400 (regular) / 480 (demi)
@@ -147,7 +164,9 @@ Form labels and metadata.
 ```
 
 #### `.text-tiny` / `.text-tiny-demi`
+
 Very small text.
+
 - **Font**: Arcadia Text
 - **Size**: 12px
 - **Weight**: 400 (regular) / 480 (demi)
@@ -156,13 +175,13 @@ Very small text.
 - **Use for**: Fine print, helper text, tooltips
 
 ```tsx
-<span className="text-tiny">
-  Last updated 2 minutes ago
-</span>
+<span className="text-tiny">Last updated 2 minutes ago</span>
 ```
 
 #### `.text-micro` / `.text-micro-demi`
+
 Smallest text (uppercase).
+
 - **Font**: Arcadia Text
 - **Size**: 10px
 - **Weight**: 400 (regular) / 480 (demi)
@@ -202,6 +221,7 @@ All body, label, tiny, and micro styles have underlined variants available:
 Typography colors are defined with CSS variables that adapt to light/dark mode:
 
 ### Light Mode
+
 - `--ds-text-title: #1e1e2a` - For title styles (darkest)
 - `--ds-text-emphasized: #1e1e2a` - For emphasized text (same as title in light mode)
 - `--ds-text-default: #363644` - For body text (medium)
@@ -211,6 +231,7 @@ Typography colors are defined with CSS variables that adapt to light/dark mode:
 - `--ds-text-placeholder: #9d9da8` - For placeholder text
 
 ### Dark Mode
+
 - `--ds-text-title: #ffffff` - White titles
 - `--ds-text-emphasized: #ffffff` - Emphasized text (same as title in dark mode)
 - `--ds-text-default: #e5e5ea` - Light body text
@@ -268,19 +289,19 @@ Current styles are fixed-size. For responsive designs, consider:
 
 ## Quick Reference Table
 
-| Class | Font | Size | Weight | Line Height | Use Case |
-|-------|------|------|--------|-------------|----------|
-| `.text-title-hero` | Display | 34px | 380 | 44px | Hero headlines |
-| `.text-title-main` | Display | 28px | 380 | 36px | Page titles |
-| `.text-title-secondary` | Text | 19px | 400 | 28px | Section headers |
-| `.text-title-minor` | Text | 17px | 400 | 28px | Subsection headers |
-| `.text-title-eyebrow` | Text | 12px | 480 | 24px | Overline labels |
-| `.text-body-lg` | Text | 17px | 400 | 28px | Emphasized body |
-| `.text-body` | Text | 15px | 400 | 24px | **Default body** |
-| `.text-body-sm` | Text | 14px | 400 | 20px | Secondary text |
-| `.text-label` | Text | 13px | 400 | 20px | Form labels |
-| `.text-tiny` | Text | 12px | 400 | 20px | Fine print |
-| `.text-micro` | Text | 10px | 400 | 20px | Micro text |
+| Class                   | Font    | Size | Weight | Line Height | Use Case           |
+| ----------------------- | ------- | ---- | ------ | ----------- | ------------------ |
+| `.text-title-hero`      | Display | 34px | 380    | 44px        | Hero headlines     |
+| `.text-title-main`      | Display | 28px | 380    | 36px        | Page titles        |
+| `.text-title-secondary` | Text    | 19px | 400    | 28px        | Section headers    |
+| `.text-title-minor`     | Text    | 17px | 400    | 28px        | Subsection headers |
+| `.text-title-eyebrow`   | Text    | 12px | 480    | 24px        | Overline labels    |
+| `.text-body-lg`         | Text    | 17px | 400    | 28px        | Emphasized body    |
+| `.text-body`            | Text    | 15px | 400    | 24px        | **Default body**   |
+| `.text-body-sm`         | Text    | 14px | 400    | 20px        | Secondary text     |
+| `.text-label`           | Text    | 13px | 400    | 20px        | Form labels        |
+| `.text-tiny`            | Text    | 12px | 400    | 20px        | Fine print         |
+| `.text-micro`           | Text    | 10px | 400    | 20px        | Micro text         |
 
 **Note**: All styles except titles have `-demi` (weight 480) variants available.
 
@@ -334,15 +355,15 @@ Current styles are fixed-size. For responsive designs, consider:
 
 If migrating from existing typography, use this mapping:
 
-| Old Style | New Style |
-|-----------|-----------|
-| `text-4xl font-bold` | `.text-title-hero` |
-| `text-3xl font-bold` | `.text-title-main` |
-| `text-xl` | `.text-title-secondary` |
-| `text-lg` | `.text-body-lg` |
-| `text-base` | `.text-body` ← **Default** |
-| `text-sm` | `.text-body-sm` |
-| `text-xs` | `.text-label` or `.text-tiny` |
+| Old Style            | New Style                     |
+| -------------------- | ----------------------------- |
+| `text-4xl font-bold` | `.text-title-hero`            |
+| `text-3xl font-bold` | `.text-title-main`            |
+| `text-xl`            | `.text-title-secondary`       |
+| `text-lg`            | `.text-body-lg`               |
+| `text-base`          | `.text-body` ← **Default**    |
+| `text-sm`            | `.text-body-sm`               |
+| `text-xs`            | `.text-label` or `.text-tiny` |
 
 ---
 
