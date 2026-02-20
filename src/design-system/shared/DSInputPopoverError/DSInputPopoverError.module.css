@@ -1,0 +1,33 @@
+.popoverErrorWrapper {
+  width: fit-content;
+  pointer-events: none;
+  height: 100%;
+  align-items: center;
+  display: flex;
+}
+
+.popoverErrorIcon {
+  height: 13px;
+}
+
+.popoverErrorHeading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.popoverErrorBubble {
+  max-width: max-content;
+  padding: 8px 12px;
+  border-radius: var(--ds-border-radius-medium);
+  box-shadow: var(--ds-shadow-L3);
+  background: var(--ds-background-inverted);
+  color: var(--ds-text-on-inverted);
+  z-index: var(--ds-z-index-dropdown);
+}
