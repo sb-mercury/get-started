@@ -35,6 +35,7 @@ export type DSTextSize =
   | 'tiny'
   | 'tiny-demi'
   | 'cent'
+  | 'cent-demi'
   | 'micro'
   | 'micro-demi'
 

@@ -74,6 +74,10 @@
   @mixin cent;
 }
 
+.cent-demi {
+  @mixin cent-demi;
+}
+
 .micro {
   @mixin micro;
 }

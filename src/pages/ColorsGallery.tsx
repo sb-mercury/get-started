@@ -292,50 +292,188 @@ function SemanticColorsSection() {
         },
       ],
     },
+
+    // ---- Text tokens ----
     {
       category: 'Text Colors',
-      description: 'Design System text tokens (from Figma)',
+      description: 'Core text tokens for general content',
       colors: [
+        {name: 'Title', cssVar: '--ds-text-title', value: 'var(--ds-text-title)'},
         {
-          name: 'Text Title',
-          cssVar: '--ds-text-title',
-          value: 'var(--ds-text-title)',
-        },
-        {
-          name: 'Text Emphasized',
+          name: 'Emphasized',
           cssVar: '--ds-text-emphasized',
           value: 'var(--ds-text-emphasized)',
         },
         {
-          name: 'Text Default',
+          name: 'Default',
           cssVar: '--ds-text-default',
           value: 'var(--ds-text-default)',
         },
         {
-          name: 'Text Secondary',
+          name: 'Secondary',
           cssVar: '--ds-text-secondary',
           value: 'var(--ds-text-secondary)',
         },
         {
-          name: 'Text Tertiary',
+          name: 'Tertiary',
           cssVar: '--ds-text-tertiary',
           value: 'var(--ds-text-tertiary)',
         },
         {
-          name: 'Text Disabled',
+          name: 'Disabled',
           cssVar: '--ds-text-disabled',
           value: 'var(--ds-text-disabled)',
         },
         {
-          name: 'Text Placeholder',
+          name: 'Placeholder',
           cssVar: '--ds-text-placeholder',
           value: 'var(--ds-text-placeholder)',
         },
       ],
     },
     {
+      category: 'Status & Semantic Text',
+      description: 'Text colors for status and interactive states',
+      colors: [
+        {
+          name: 'Focused',
+          cssVar: '--ds-text-focused',
+          value: 'var(--ds-text-focused)',
+        },
+        {name: 'Error', cssVar: '--ds-text-error', value: 'var(--ds-text-error)'},
+        {
+          name: 'Destructive',
+          cssVar: '--ds-text-destructive',
+          value: 'var(--ds-text-destructive)',
+        },
+        {
+          name: 'Warning',
+          cssVar: '--ds-text-warning',
+          value: 'var(--ds-text-warning)',
+        },
+        {
+          name: 'Success',
+          cssVar: '--ds-text-success',
+          value: 'var(--ds-text-success)',
+        },
+      ],
+    },
+    {
+      category: 'Link Text',
+      description: 'Text colors for hyperlinks',
+      colors: [
+        {name: 'Link', cssVar: '--ds-text-link', value: 'var(--ds-text-link)'},
+        {
+          name: 'Link Hovered',
+          cssVar: '--ds-text-link-hovered',
+          value: 'var(--ds-text-link-hovered)',
+        },
+      ],
+    },
+    {
+      category: 'Money Text',
+      description: 'Text colors for monetary values',
+      colors: [
+        {name: 'Money', cssVar: '--ds-text-money', value: 'var(--ds-text-money)'},
+        {
+          name: 'Money Pending',
+          cssVar: '--ds-text-money-pending-or-null',
+          value: 'var(--ds-text-money-pending-or-null)',
+        },
+        {
+          name: 'Money Out',
+          cssVar: '--ds-text-money-out',
+          value: 'var(--ds-text-money-out)',
+        },
+        {
+          name: 'Money In',
+          cssVar: '--ds-text-money-in',
+          value: 'var(--ds-text-money-in)',
+        },
+      ],
+    },
+    {
+      category: 'Text on Surfaces',
+      description: 'Text colors for use on colored backgrounds',
+      colors: [
+        {
+          name: 'On Primary',
+          cssVar: '--ds-text-on-primary',
+          value: 'var(--ds-text-on-primary)',
+        },
+        {
+          name: 'On Secondary',
+          cssVar: '--ds-text-on-secondary',
+          value: 'var(--ds-text-on-secondary)',
+        },
+        {
+          name: 'On Secondary Hovered',
+          cssVar: '--ds-text-on-secondary-hovered',
+          value: 'var(--ds-text-on-secondary-hovered)',
+        },
+        {
+          name: 'On Inverted',
+          cssVar: '--ds-text-on-inverted',
+          value: 'var(--ds-text-on-inverted)',
+        },
+        {
+          name: 'On Inverted Secondary',
+          cssVar: '--ds-text-on-inverted-secondary',
+          value: 'var(--ds-text-on-inverted-secondary)',
+        },
+        {
+          name: 'On Emphasized',
+          cssVar: '--ds-text-on-emphasized',
+          value: 'var(--ds-text-on-emphasized)',
+        },
+        {
+          name: 'On Emphasized Hovered',
+          cssVar: '--ds-text-on-emphasized-hovered',
+          value: 'var(--ds-text-on-emphasized-hovered)',
+        },
+      ],
+    },
+    {
+      category: 'Role Text',
+      description: 'Text colors for user role badges',
+      colors: [
+        {
+          name: 'Badge User Role',
+          cssVar: '--ds-text-badge-user-role',
+          value: 'var(--ds-text-badge-user-role)',
+        },
+        {
+          name: 'Admin',
+          cssVar: '--ds-text-role-admin',
+          value: 'var(--ds-text-role-admin)',
+        },
+        {
+          name: 'Bookkeeper',
+          cssVar: '--ds-text-role-bookkeeper',
+          value: 'var(--ds-text-role-bookkeeper)',
+        },
+        {
+          name: 'Card Only',
+          cssVar: '--ds-text-role-card-only',
+          value: 'var(--ds-text-role-card-only)',
+        },
+        {
+          name: 'Custom',
+          cssVar: '--ds-text-role-custom',
+          value: 'var(--ds-text-role-custom)',
+        },
+        {
+          name: 'Employee',
+          cssVar: '--ds-text-role-employee',
+          value: 'var(--ds-text-role-employee)',
+        },
+      ],
+    },
+
+    // ---- Background tokens ----
+    {
       category: 'General Backgrounds',
-      description: 'Design System background tokens from Figma',
+      description: 'Core background tokens for surfaces',
       colors: [
         {name: 'Default', cssVar: '--ds-bg-default', value: 'var(--ds-bg-default)'},
         {
@@ -377,6 +515,44 @@ function SemanticColorsSection() {
       ],
     },
     {
+      category: 'Surface Backgrounds',
+      description: 'Elevated surface, dialog, and layout region backgrounds',
+      colors: [
+        {
+          name: 'Surface Floating',
+          cssVar: '--ds-bg-surface-floating',
+          value: 'var(--ds-bg-surface-floating)',
+        },
+        {
+          name: 'Surface Raised',
+          cssVar: '--ds-bg-surface-raised',
+          value: 'var(--ds-bg-surface-raised)',
+        },
+        {
+          name: 'Surface Dialog',
+          cssVar: '--ds-bg-surface-dialog',
+          value: 'var(--ds-bg-surface-dialog)',
+        },
+        {
+          name: 'Surface Frosted',
+          cssVar: '--ds-bg-surface-frosted',
+          value: 'var(--ds-bg-surface-frosted)',
+        },
+        {
+          name: 'Modal Scrim',
+          cssVar: '--ds-bg-modal-scrim',
+          value: 'var(--ds-bg-modal-scrim)',
+        },
+        {name: 'Canvas', cssVar: '--ds-bg-canvas', value: 'var(--ds-bg-canvas)'},
+        {name: 'Foyer', cssVar: '--ds-bg-foyer', value: 'var(--ds-bg-foyer)'},
+        {
+          name: 'Guest Portal',
+          cssVar: '--ds-bg-guest-portal',
+          value: 'var(--ds-bg-guest-portal)',
+        },
+      ],
+    },
+    {
       category: 'Action Backgrounds',
       description: 'Button and interactive element backgrounds',
       colors: [
@@ -410,6 +586,11 @@ function SemanticColorsSection() {
         {name: 'Success', cssVar: '--ds-bg-success', value: 'var(--ds-bg-success)'},
         {name: 'Error', cssVar: '--ds-bg-error', value: 'var(--ds-bg-error)'},
         {name: 'Warning', cssVar: '--ds-bg-warning', value: 'var(--ds-bg-warning)'},
+        {
+          name: 'Warning Hovered',
+          cssVar: '--ds-bg-warning-hovered',
+          value: 'var(--ds-bg-warning-hovered)',
+        },
       ],
     },
     {
@@ -441,12 +622,27 @@ function SemanticColorsSection() {
           cssVar: '--ds-bg-input-checked',
           value: 'var(--ds-bg-input-checked)',
         },
+        {
+          name: 'Input Checked Hovered',
+          cssVar: '--ds-bg-input-checked-hovered',
+          value: 'var(--ds-bg-input-checked-hovered)',
+        },
+        {
+          name: 'Input Checked Disabled',
+          cssVar: '--ds-bg-input-checked-disabled',
+          value: 'var(--ds-bg-input-checked-disabled)',
+        },
       ],
     },
     {
       category: 'Role Backgrounds',
       description: 'User role badge backgrounds',
       colors: [
+        {
+          name: 'Badge User Role',
+          cssVar: '--ds-bg-badge-user-role',
+          value: 'var(--ds-bg-badge-user-role)',
+        },
         {
           name: 'Admin',
           cssVar: '--ds-bg-role-admin',
@@ -466,6 +662,271 @@ function SemanticColorsSection() {
           name: 'Card Only',
           cssVar: '--ds-bg-role-card-only',
           value: 'var(--ds-bg-role-card-only)',
+        },
+        {
+          name: 'Employee',
+          cssVar: '--ds-bg-role-employee',
+          value: 'var(--ds-bg-role-employee)',
+        },
+      ],
+    },
+
+    // ---- Icon tokens ----
+    {
+      category: 'Icon Colors',
+      description: 'Semantic icon colors from Figma',
+      colors: [
+        {
+          name: 'Default',
+          cssVar: '--ds-icon-default',
+          value: 'var(--ds-icon-default)',
+        },
+        {
+          name: 'Primary',
+          cssVar: '--ds-icon-primary',
+          value: 'var(--ds-icon-primary)',
+        },
+        {
+          name: 'Primary Hovered',
+          cssVar: '--ds-icon-primary-hovered',
+          value: 'var(--ds-icon-primary-hovered)',
+        },
+        {
+          name: 'Secondary',
+          cssVar: '--ds-icon-secondary',
+          value: 'var(--ds-icon-secondary)',
+        },
+        {
+          name: 'Tertiary',
+          cssVar: '--ds-icon-tertiary',
+          value: 'var(--ds-icon-tertiary)',
+        },
+        {
+          name: 'Emphasized',
+          cssVar: '--ds-icon-emphasized',
+          value: 'var(--ds-icon-emphasized)',
+        },
+        {
+          name: 'Success',
+          cssVar: '--ds-icon-success',
+          value: 'var(--ds-icon-success)',
+        },
+        {name: 'Error', cssVar: '--ds-icon-error', value: 'var(--ds-icon-error)'},
+        {
+          name: 'Destructive',
+          cssVar: '--ds-icon-destructive',
+          value: 'var(--ds-icon-destructive)',
+        },
+        {
+          name: 'Warning',
+          cssVar: '--ds-icon-warning',
+          value: 'var(--ds-icon-warning)',
+        },
+        {
+          name: 'Money In',
+          cssVar: '--ds-icon-money-in',
+          value: 'var(--ds-icon-money-in)',
+        },
+        {
+          name: 'Money Out',
+          cssVar: '--ds-icon-money-out',
+          value: 'var(--ds-icon-money-out)',
+        },
+        {
+          name: 'On Primary',
+          cssVar: '--ds-icon-on-primary',
+          value: 'var(--ds-icon-on-primary)',
+        },
+        {
+          name: 'On Inverted',
+          cssVar: '--ds-icon-on-inverted',
+          value: 'var(--ds-icon-on-inverted)',
+        },
+        {
+          name: 'On Inverted Success',
+          cssVar: '--ds-icon-on-inverted-success',
+          value: 'var(--ds-icon-on-inverted-success)',
+        },
+        {
+          name: 'On Inverted Error',
+          cssVar: '--ds-icon-on-inverted-error',
+          value: 'var(--ds-icon-on-inverted-error)',
+        },
+      ],
+    },
+
+    // ---- Border tokens ----
+    {
+      category: 'Border Colors',
+      description: 'Semantic border colors from Figma',
+      colors: [
+        {
+          name: 'Default',
+          cssVar: '--ds-border-default',
+          value: 'var(--ds-border-default)',
+        },
+        {
+          name: 'Emphasized',
+          cssVar: '--ds-border-emphasized',
+          value: 'var(--ds-border-emphasized)',
+        },
+        {
+          name: 'Error',
+          cssVar: '--ds-border-error',
+          value: 'var(--ds-border-error)',
+        },
+        {
+          name: 'On Inverted',
+          cssVar: '--ds-border-on-inverted',
+          value: 'var(--ds-border-on-inverted)',
+        },
+        {
+          name: 'Avatar',
+          cssVar: '--ds-border-avatar',
+          value: 'var(--ds-border-avatar)',
+        },
+        {
+          name: 'Input',
+          cssVar: '--ds-border-input',
+          value: 'var(--ds-border-input)',
+        },
+        {
+          name: 'Input Emphasized',
+          cssVar: '--ds-border-input-emphasized',
+          value: 'var(--ds-border-input-emphasized)',
+        },
+        {
+          name: 'Input Focused',
+          cssVar: '--ds-border-input-focused',
+          value: 'var(--ds-border-input-focused)',
+        },
+        {
+          name: 'Input Focused Underline',
+          cssVar: '--ds-border-input-focused-underline',
+          value: 'var(--ds-border-input-focused-underline)',
+        },
+        {
+          name: 'Input Error',
+          cssVar: '--ds-border-input-error',
+          value: 'var(--ds-border-input-error)',
+        },
+        {
+          name: 'Input Error Underline',
+          cssVar: '--ds-border-input-error-underline',
+          value: 'var(--ds-border-input-error-underline)',
+        },
+        {
+          name: 'Frosted',
+          cssVar: '--ds-border-frosted',
+          value: 'var(--ds-border-frosted)',
+        },
+        {
+          name: 'Focus Ring',
+          cssVar: '--ds-border-focus-ring',
+          value: 'var(--ds-border-focus-ring)',
+        },
+        {
+          name: 'Badge User Role',
+          cssVar: '--ds-border-badge-user-role',
+          value: 'var(--ds-border-badge-user-role)',
+        },
+      ],
+    },
+
+    // ---- Data visualization tokens ----
+    {
+      category: 'Data Visualization Colors',
+      description: 'Colors for charts, graphs, and data visualization elements',
+      colors: [
+        {
+          name: 'Line',
+          cssVar: '--ds-data-visualization-line',
+          value: 'var(--ds-data-visualization-line)',
+        },
+        {
+          name: 'Line Primary',
+          cssVar: '--ds-data-visualization-line-primary',
+          value: 'var(--ds-data-visualization-line-primary)',
+        },
+        {
+          name: 'Line Money In',
+          cssVar: '--ds-data-visualization-line-money-in',
+          value: 'var(--ds-data-visualization-line-money-in)',
+        },
+        {
+          name: 'Line Money Out',
+          cssVar: '--ds-data-visualization-line-money-out',
+          value: 'var(--ds-data-visualization-line-money-out)',
+        },
+        {
+          name: 'Line Marker',
+          cssVar: '--ds-data-visualization-line-marker',
+          value: 'var(--ds-data-visualization-line-marker)',
+        },
+        {
+          name: 'Line Secondary',
+          cssVar: '--ds-data-visualization-line-secondary',
+          value: 'var(--ds-data-visualization-line-secondary)',
+        },
+        {
+          name: 'Axis Line',
+          cssVar: '--ds-data-visualization-axis-line',
+          value: 'var(--ds-data-visualization-axis-line)',
+        },
+        {
+          name: 'Tick Line',
+          cssVar: '--ds-data-visualization-tick-line',
+          value: 'var(--ds-data-visualization-tick-line)',
+        },
+        {
+          name: 'Tick Line Minor',
+          cssVar: '--ds-data-visualization-tick-line-minor',
+          value: 'var(--ds-data-visualization-tick-line-minor)',
+        },
+        {
+          name: 'Segment Primary',
+          cssVar: '--ds-data-visualization-segment-primary',
+          value: 'var(--ds-data-visualization-segment-primary)',
+        },
+        {
+          name: 'Segment Secondary',
+          cssVar: '--ds-data-visualization-segment-secondary',
+          value: 'var(--ds-data-visualization-segment-secondary)',
+        },
+        {
+          name: 'Segment Background',
+          cssVar: '--ds-data-visualization-segment-background',
+          value: 'var(--ds-data-visualization-segment-background)',
+        },
+        {
+          name: 'Area Primary Start',
+          cssVar: '--ds-data-visualization-area-primary-gradient-start',
+          value: 'var(--ds-data-visualization-area-primary-gradient-start)',
+        },
+        {
+          name: 'Area Primary Stop',
+          cssVar: '--ds-data-visualization-area-primary-gradient-stop',
+          value: 'var(--ds-data-visualization-area-primary-gradient-stop)',
+        },
+        {
+          name: 'Area Money In Start',
+          cssVar: '--ds-data-visualization-area-money-in-gradient-start',
+          value: 'var(--ds-data-visualization-area-money-in-gradient-start)',
+        },
+        {
+          name: 'Area Money In Stop',
+          cssVar: '--ds-data-visualization-area-money-in-gradient-stop',
+          value: 'var(--ds-data-visualization-area-money-in-gradient-stop)',
+        },
+        {
+          name: 'Area Money Out Start',
+          cssVar: '--ds-data-visualization-area-money-out-gradient-start',
+          value: 'var(--ds-data-visualization-area-money-out-gradient-start)',
+        },
+        {
+          name: 'Area Money Out Stop',
+          cssVar: '--ds-data-visualization-area-money-out-gradient-stop',
+          value: 'var(--ds-data-visualization-area-money-out-gradient-stop)',
         },
       ],
     },
