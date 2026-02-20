@@ -50,4 +50,4 @@ export * from './avatar-demos'
 export * from './link-demos'
 
 // Re-exports from misc
-export {Badge, TopNav} from './misc-demos'
+export {TopNav} from './misc-demos'

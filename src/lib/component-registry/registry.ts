@@ -1,6 +1,4 @@
 import {TopNav} from '@/components/core'
-import {Badge} from '@/components/ui/badge'
-import type React from 'react'
 import {DSAvatarAllStatesDemo} from './demos/avatar-demos'
 import {DSButtonSmallDemo} from './demos/button-demos'
 import {ChipDefaultDemo} from './demos/chip-demos'
@@ -354,70 +352,7 @@ export const componentRegistry: ComponentInfo[] = [
     ],
     component: DSTableDetailPanelBasicDemo,
   },
-  {
-    name: 'Badge',
-    category: 'ui',
-    description: 'Status badges with multiple type variants.',
-    usedIn: ['ComponentGallery.tsx'],
-    variants: [
-      {
-        name: 'Neutral',
-        description: 'Default gray text on dark background',
-        props: {type: 'neutral', children: 'Label'},
-      },
-      {
-        name: 'Pearl',
-        description: 'Subtle purple-tinted background with gray text',
-        props: {type: 'pearl', children: 'Label'},
-      },
-      {
-        name: 'Highlight',
-        description: 'Blue accent color for emphasis',
-        props: {type: 'highlight', children: 'Label'},
-      },
-      {
-        name: 'Success',
-        description: 'Green color for positive states',
-        props: {type: 'success', children: 'Label'},
-      },
-      {
-        name: 'Warning',
-        description: 'Orange color for warnings',
-        props: {type: 'warning', children: 'Label'},
-      },
-      {
-        name: 'Error',
-        description: 'Red/pink color for errors',
-        props: {type: 'error', children: 'Label'},
-      },
-      {
-        name: 'With Icon (Neutral)',
-        description: 'Neutral badge with circle icon',
-        props: {type: 'neutral', hasIcon: true, children: 'Label'},
-      },
-      {
-        name: 'With Icon (Highlight)',
-        description: 'Highlight badge with circle icon',
-        props: {type: 'highlight', hasIcon: true, children: 'Label'},
-      },
-      {
-        name: 'With Icon (Success)',
-        description: 'Success badge with circle icon',
-        props: {type: 'success', hasIcon: true, children: 'Label'},
-      },
-      {
-        name: 'With Icon (Warning)',
-        description: 'Warning badge with circle icon',
-        props: {type: 'warning', hasIcon: true, children: 'Label'},
-      },
-      {
-        name: 'With Icon (Error)',
-        description: 'Error badge with circle icon',
-        props: {type: 'error', hasIcon: true, children: 'Label'},
-      },
-    ],
-    component: Badge as React.ComponentType<unknown>,
-  },
+
   {
     name: 'TopNav',
     category: 'core',
