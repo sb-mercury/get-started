@@ -15,11 +15,16 @@ import * as React from 'react'
  * The component uses the CSS variable `--ds-icon-default` for color, which defaults to #363644.
  */
 
-export interface IconProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+export interface IconProps extends Omit<
+  React.ComponentProps<'div'>,
+  'children' | 'color'
+> {
   /** Font Awesome icon definition */
   icon: IconDefinition
   /** Size variant - default is 24x24px, small is 20x20px */
   size?: 'default' | 'small'
+  /** Icon color — accepts a CSS value or colorNameToVar() result */
+  color?: string
   /** Optional className for additional styling */
   className?: string
 }
@@ -27,11 +32,11 @@ export interface IconProps extends Omit<React.ComponentProps<'div'>, 'children'>
 export function Icon({
   icon,
   size = 'default',
+  color,
   className,
   style,
   ...props
 }: IconProps) {
-  // Size configurations matching Figma design
   const sizeConfig = {
     default: {
       container: '24px',
@@ -53,8 +58,7 @@ export function Icon({
     alignItems: 'center',
     justifyContent: 'center',
     padding: config.padding,
-    // Default icon color; consumers can override via `style={{ color: ... }}`.
-    color: 'var(--ds-icon-default, #363644)',
+    color: color ?? 'var(--ds-icon-default, #363644)',
     ...style,
   }
 
