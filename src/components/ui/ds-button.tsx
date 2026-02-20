@@ -88,7 +88,7 @@ function DSButton({
         'ds-button',
         variantClass,
         sizeClass,
-        (leadingIcon || trailingIcon) && !iconOnly && 'gap-2',
+        !!(leadingIcon || trailingIcon) && !iconOnly && 'gap-2',
         className,
       )}
       style={{...getPaddingStyle(), ...iconOnlyStyle}}
