@@ -3,7 +3,7 @@ import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card'
 interface RadiusSampleProps {
   name: string
   value: string
-  tailwindClass: string
+  utilityClass: string
   cssVar: string
   description: string
 }
@@ -11,41 +11,43 @@ interface RadiusSampleProps {
 function RadiusSample({
   name,
   value,
-  tailwindClass,
+  utilityClass,
   cssVar,
   description,
 }: RadiusSampleProps) {
   return (
-    <div className="flex items-start gap-6 p-6 bg-[var(--ds-neutral-base-100)] rounded-lg">
-      {/* Visual sample */}
+    <div className="flex items-start gap-6 p-6 bg-[var(--color-bg-secondary)] rounded-lg">
+      {/* Visual sample - white container with border */}
       <div
-        className="w-24 h-24 flex-shrink-0 bg-[var(--ds-purple-magic-600)] flex items-center justify-center"
-        style={{borderRadius: value}}
+        className="w-24 h-24 flex-shrink-0 flex items-center justify-center"
+        style={{
+          backgroundColor: 'white',
+          border: '1px solid var(--color-border)',
+          borderRadius: value,
+        }}
       >
-        <span className="text-white text-label-demi">{value}</span>
+        <span className="text-[var(--ds-text-secondary)] text-tiny">{value}</span>
       </div>
 
       {/* Details */}
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-3 mb-2">
           <h3 className="text-title-secondary">{name}</h3>
-          <code className="text-tiny bg-[var(--ds-neutral-base-150)] px-2 py-1 rounded font-mono">
-            {tailwindClass}
+          <code className="text-tiny bg-[var(--color-bg-tertiary)] px-2 py-1 rounded font-mono">
+            {utilityClass}
           </code>
         </div>
-        <p className="text-body text-[var(--ds-neutral-base-600)] mb-3">
+        <p className="text-body text-[var(--ds-text-secondary)] mb-3">
           {description}
         </p>
         <div className="flex flex-wrap gap-4 text-tiny">
           <div>
-            <span className="text-[var(--ds-neutral-base-500)]">CSS Variable:</span>{' '}
-            <code className="font-mono text-[var(--ds-neutral-base-700)]">
-              {cssVar}
-            </code>
+            <span className="text-[var(--ds-text-tertiary)]">CSS Variable:</span>{' '}
+            <code className="font-mono text-[var(--ds-text-default)]">{cssVar}</code>
           </div>
           <div>
-            <span className="text-[var(--ds-neutral-base-500)]">Value:</span>{' '}
-            <code className="font-mono text-[var(--ds-neutral-base-700)]">{value}</code>
+            <span className="text-[var(--ds-text-tertiary)]">Value:</span>{' '}
+            <code className="font-mono text-[var(--ds-text-default)]">{value}</code>
           </div>
         </div>
       </div>
@@ -53,122 +55,15 @@ function RadiusSample({
   )
 }
 
-function ComponentExamples() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-title-secondary">Component Examples</CardTitle>
-        <p className="text-body-sm text-[var(--ds-neutral-base-600)] mt-1">
-          See how each border radius is applied to common UI elements
-        </p>
-      </CardHeader>
-      <CardContent>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Small - Checkbox example */}
-          <div className="space-y-4">
-            <h4 className="text-label-demi text-[var(--ds-neutral-base-700)]">
-              Small (4px)
-            </h4>
-            <div className="space-y-3">
-              <div className="flex items-center gap-2">
-                <div className="w-5 h-5 rounded-sm border-2 border-[var(--ds-purple-magic-600)] bg-[var(--ds-purple-magic-600)] flex items-center justify-center">
-                  <svg
-                    className="w-3 h-3 text-white"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={3}
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                </div>
-                <span className="text-body-sm">Checkbox</span>
-              </div>
-              <div className="inline-block px-2 py-0.5 rounded-sm bg-[var(--ds-purple-base-100)] text-[var(--ds-purple-magic-600)] text-tiny">
-                Small Badge
-              </div>
-            </div>
-          </div>
-
-          {/* Medium - Button example */}
-          <div className="space-y-4">
-            <h4 className="text-label-demi text-[var(--ds-neutral-base-700)]">
-              Medium (8px)
-            </h4>
-            <div className="space-y-3">
-              <button className="px-4 py-2 rounded-md bg-[var(--ds-purple-magic-600)] text-white text-label-demi">
-                Button
-              </button>
-              <input
-                type="text"
-                placeholder="Input field"
-                className="w-full px-3 py-2 rounded-md border border-[var(--ds-border-default)] bg-white text-body-sm"
-              />
-            </div>
-          </div>
-
-          {/* Large - Card example */}
-          <div className="space-y-4">
-            <h4 className="text-label-demi text-[var(--ds-neutral-base-700)]">
-              Large (12px)
-            </h4>
-            <div className="p-4 rounded-lg border border-[var(--ds-border-default)] bg-white">
-              <div className="text-label-demi">Card Title</div>
-              <div className="text-body-sm text-[var(--ds-neutral-base-600)]">
-                Card content
-              </div>
-            </div>
-          </div>
-
-          {/* Round - Avatar example */}
-          <div className="space-y-4">
-            <h4 className="text-label-demi text-[var(--ds-neutral-base-700)]">
-              Round (9999px)
-            </h4>
-            <div className="space-y-3">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[var(--ds-purple-magic-600)] flex items-center justify-center text-white text-label-demi">
-                  JD
-                </div>
-                <span className="text-body-sm">Avatar</span>
-              </div>
-              <div className="inline-block px-3 py-1 rounded-full bg-[var(--ds-green-base-100)] text-[var(--ds-green-magic-600)] text-tiny">
-                Pill Badge
-              </div>
-            </div>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
-  )
-}
-
-function TailwindMappingTable() {
-  const mappings = [
-    {tailwind: 'rounded-none', maps: '0px', description: 'No border radius'},
-    {tailwind: 'rounded-xs', maps: '4px (Small)', description: 'Maps to Small'},
+function UtilityClassReference() {
+  const classes = [
+    {class: 'rounded-sm', value: '4px', description: 'Small: compact elements'},
+    {class: 'rounded-md', value: '8px', description: 'Medium: DEFAULT'},
+    {class: 'rounded-lg', value: '12px', description: 'Large: large containers'},
     {
-      tailwind: 'rounded-sm',
-      maps: '4px (Small)',
-      description: 'Small: compact elements',
-    },
-    {tailwind: 'rounded-md', maps: '8px (Medium)', description: 'Medium: DEFAULT'},
-    {
-      tailwind: 'rounded-lg',
-      maps: '12px (Large)',
-      description: 'Large: large containers',
-    },
-    {tailwind: 'rounded-xl', maps: '12px (Large)', description: 'Maps to Large'},
-    {tailwind: 'rounded-2xl', maps: '12px (Large)', description: 'Maps to Large'},
-    {tailwind: 'rounded-3xl', maps: '12px (Large)', description: 'Maps to Large'},
-    {
-      tailwind: 'rounded-full',
-      maps: '9999px (Round)',
-      description: 'Circular elements',
+      class: 'rounded-full',
+      value: '9999px',
+      description: 'Round: circular elements',
     },
   ]
 
@@ -176,48 +71,48 @@ function TailwindMappingTable() {
     <Card>
       <CardHeader>
         <CardTitle className="text-title-secondary">
-          Tailwind Class Mapping
+          Utility Class Reference
         </CardTitle>
-        <p className="text-body-sm text-[var(--ds-neutral-base-600)] mt-1">
-          All Tailwind{' '}
-          <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded">
-            rounded-*
+        <p className="text-body-sm text-[var(--ds-text-secondary)] mt-1">
+          Use these classes from{' '}
+          <code className="bg-[var(--color-bg-tertiary)] px-1 rounded">
+            utilities.css
           </code>{' '}
-          utilities are mapped to the 4-tier system
+          for border radius
         </p>
       </CardHeader>
       <CardContent>
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="border-b border-[var(--ds-border-default)]">
-                <th className="text-label-demi text-[var(--ds-neutral-base-700)] py-3 pr-4">
-                  Tailwind Class
+              <tr className="border-b border-[var(--color-border)]">
+                <th className="text-label-demi text-[var(--ds-text-default)] py-3 pr-4">
+                  Class
                 </th>
-                <th className="text-label-demi text-[var(--ds-neutral-base-700)] py-3 pr-4">
-                  Maps To
+                <th className="text-label-demi text-[var(--ds-text-default)] py-3 pr-4">
+                  Value
                 </th>
-                <th className="text-label-demi text-[var(--ds-neutral-base-700)] py-3">
+                <th className="text-label-demi text-[var(--ds-text-default)] py-3">
                   Description
                 </th>
               </tr>
             </thead>
             <tbody>
-              {mappings.map(mapping => (
+              {classes.map(row => (
                 <tr
-                  key={mapping.tailwind}
-                  className="border-b border-[var(--ds-border-default)] last:border-0"
+                  key={row.class}
+                  className="border-b border-[var(--color-border)] last:border-0"
                 >
                   <td className="py-3 pr-4">
-                    <code className="text-body-sm font-mono bg-[var(--ds-neutral-base-100)] px-2 py-1 rounded">
-                      {mapping.tailwind}
+                    <code className="text-body-sm font-mono bg-[var(--color-bg-secondary)] px-2 py-1 rounded">
+                      {row.class}
                     </code>
                   </td>
-                  <td className="py-3 pr-4 text-body-sm text-[var(--ds-neutral-base-700)]">
-                    {mapping.maps}
+                  <td className="py-3 pr-4 text-body-sm text-[var(--ds-text-default)]">
+                    {row.value}
                   </td>
-                  <td className="py-3 text-body-sm text-[var(--ds-neutral-base-600)]">
-                    {mapping.description}
+                  <td className="py-3 text-body-sm text-[var(--ds-text-secondary)]">
+                    {row.description}
                   </td>
                 </tr>
               ))}
@@ -234,66 +129,61 @@ export function BorderRadiusGallery() {
     {
       name: 'Small',
       value: '4px',
-      tailwindClass: 'rounded-sm',
-      cssVar: '--radius-sm',
+      utilityClass: 'rounded-sm',
+      cssVar: '--ds-border-radius-small',
       description:
         'For compact elements like checkboxes, small badges, and inline tags',
     },
     {
       name: 'Medium',
       value: '8px',
-      tailwindClass: 'rounded-md',
-      cssVar: '--radius-md',
+      utilityClass: 'rounded-md',
+      cssVar: '--ds-border-radius-medium',
       description:
         'DEFAULT — Most UI elements: buttons, inputs, cards, dropdowns, modals',
     },
     {
       name: 'Large',
       value: '12px',
-      tailwindClass: 'rounded-lg',
-      cssVar: '--radius-lg',
+      utilityClass: 'rounded-lg',
+      cssVar: '--ds-border-radius-large',
       description:
         'Large containers only when specifically needed: large modal dialogs, feature cards',
     },
     {
       name: 'Round',
       value: '9999px',
-      tailwindClass: 'rounded-full',
-      cssVar: '--radius-full',
+      utilityClass: 'rounded-full',
+      cssVar: '--ds-border-radius-round',
       description:
         'Circular elements: avatars, round icon buttons, pills, status indicators',
     },
   ]
 
   return (
-    <div className="space-y-12">
+    <div className="ds-page-stack-loose">
       {/* Header */}
       <div>
         <h1 className="text-title-hero mb-2">Border Radius</h1>
-        <p className="text-body-lg text-[var(--ds-neutral-base-600)]">
+        <p className="text-body-lg text-[var(--ds-text-secondary)]">
           A 4-tier border radius system for visual consistency. All border radius
           values should use one of these 4 defined values.
         </p>
       </div>
 
       {/* The 4 Radius Values */}
-      <section>
-        <h2 className="text-title-secondary mb-6">The 4 Border Radius Values</h2>
-        <div className="space-y-4">
+      <section className="ds-page-stack">
+        <h2 className="text-title-secondary mb-2">The 4 Border Radius Values</h2>
+        <div className="ds-page-stack-tight">
           {radiusTokens.map(token => (
             <RadiusSample key={token.name} {...token} />
           ))}
         </div>
       </section>
 
-      {/* Component Examples */}
+      {/* Utility Class Reference */}
       <section>
-        <ComponentExamples />
-      </section>
-
-      {/* Tailwind Mapping */}
-      <section>
-        <TailwindMappingTable />
+        <UtilityClassReference />
       </section>
 
       {/* Usage Guidelines */}
@@ -365,7 +255,7 @@ export function BorderRadiusGallery() {
                 </svg>
                 Don't
               </h3>
-              <ul className="space-y-2 text-body text-[var(--ds-neutral-base-600)]">
+              <ul className="space-y-2 text-body text-[var(--ds-text-secondary)]">
                 <li>
                   • Don't use arbitrary values like{' '}
                   <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded">
@@ -394,7 +284,7 @@ export function BorderRadiusGallery() {
 
           <div className="pt-4 border-t border-[var(--ds-border-default)]">
             <h3 className="text-label-demi mb-2">CSS Variables</h3>
-            <p className="text-body text-[var(--ds-neutral-base-600)] mb-3">
+            <p className="text-body text-[var(--ds-text-secondary)] mb-3">
               All border radius values are available as CSS variables in{' '}
               <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded">
                 src/index.css

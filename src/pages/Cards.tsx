@@ -1,23 +1,26 @@
+import {Chip} from '@/components/ui/chip'
 import {DSButton} from '@/components/ui/ds-button'
 import {DSLink} from '@/components/ui/ds-link'
+import {DSTabBar} from '@/components/ui/ds-tab-bar'
 import {
   DSTable,
   type DSTableColumn,
   type DSTableDetailPanelRenderContext,
 } from '@/components/ui/ds-table'
-import {DSTableToolbar} from '@/components/ui/ds-table-toolbar'
 import {Icon} from '@/components/ui/icon'
 import {
+  faBarsFilter,
   faChevronDown,
   faChevronRight,
   faCopy,
   faList,
   faPencil,
+  faPlus,
   faSnowflake,
   faXmark,
 } from '@/icons'
 import {cn} from '@/lib/utils'
-import {useMemo, useRef, useState} from 'react'
+import {useRef, useState} from 'react'
 
 // Card data type with additional fields for the detail panel
 interface Card {
@@ -235,53 +238,7 @@ const cardsData: Card[] = [
 export function Cards() {
   const lastRowRef = useRef<Card | null>(null)
 
-  // Keyword search state
-  const [keywordSearch, setKeywordSearch] = useState('')
-  const [selectedKeywords, setSelectedKeywords] = useState<string[]>([])
-
-  // Filter cards based on search
-  const filteredCards = useMemo(() => {
-    // If no search criteria, return all cards
-    if (!keywordSearch && selectedKeywords.length === 0) {
-      return cardsData
-    }
-
-    return cardsData.filter(card => {
-      const cardNumberLower = card.card.toLowerCase()
-      const cardholderLower = card.cardholder.toLowerCase()
-      const nicknameLower = (card.nickname || '').toLowerCase()
-
-      // Check if keyword search matches card number, nickname, or cardholder
-      if (keywordSearch) {
-        const searchLower = keywordSearch.toLowerCase()
-        if (
-          cardNumberLower.includes(searchLower) ||
-          cardholderLower.includes(searchLower) ||
-          nicknameLower.includes(searchLower)
-        ) {
-          return true
-        }
-      }
-
-      // Check if any selected keyword matches
-      if (selectedKeywords.length > 0) {
-        const matchesSelectedKeyword = selectedKeywords.some(keyword => {
-          const k = keyword.toLowerCase()
-          return (
-            cardNumberLower.includes(k) ||
-            cardholderLower.includes(k) ||
-            nicknameLower.includes(k)
-          )
-        })
-        if (matchesSelectedKeyword) {
-          return true
-        }
-      }
-
-      // If we have search criteria but no matches, exclude
-      return false
-    })
-  }, [keywordSearch, selectedKeywords])
+  const filteredCards = cardsData
 
   // Format currency for display
   const formatCurrency = (amount: number, showCents = true) => {
@@ -654,35 +611,70 @@ export function Cards() {
     )
   }
 
-  // Quick filters for the toolbar - keyword filter for searching
-  const quickFilters = [{id: 'keyword', label: 'Search'}]
+  const [activeTab, setActiveTab] = useState<'manage' | 'subscriptions'>('manage')
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-title-main">Cards</h1>
+    <div className="h-full flex flex-col items-center">
+      <div className="w-full flex flex-col" style={{maxWidth: 1080}}>
+        {/* Header: Title + Create card button */}
+        <div
+          className="flex items-center justify-between"
+          style={{paddingTop: 24, paddingBottom: 20}}
+        >
+          <h1 className="text-title-main" style={{margin: 0}}>
+            Cards
+          </h1>
+          <DSButton
+            variant="secondary"
+            size="small"
+            leadingIcon={<Icon icon={faPlus} size="small" />}
+          >
+            Create card
+          </DSButton>
+        </div>
 
-      <DSTableToolbar
-        viewMenuLabel="All Cards"
-        showFilters={false}
-        quickFilters={quickFilters}
-        keywordSearchQuery={keywordSearch}
-        keywordSelectedKeywords={selectedKeywords}
-        onKeywordSearchChange={setKeywordSearch}
-        onKeywordSelectionChange={setSelectedKeywords}
-        showGroupButton={false}
-        showSortButton={false}
-        showDisplayButton={false}
-        showExportButton={false}
-      />
+        {/* Tabs */}
+        <div>
+          <DSTabBar
+            tabs={[
+              {value: 'manage' as const, label: 'Manage'},
+              {value: 'subscriptions' as const, label: 'Subscriptions'},
+            ]}
+            value={activeTab}
+            onChange={setActiveTab}
+            aria-label="Card sections"
+          />
+        </div>
 
-      <DSTable
-        columns={columns}
-        data={filteredCards}
-        getRowKey={row => row.id}
-        variant="centered"
-        emptyMessage="No cards found"
-        renderDetailPanel={renderCardDetailPanel}
-      />
+        {/* Filter row */}
+        <div
+          className="flex items-center gap-3"
+          style={{paddingTop: 16, paddingBottom: 16}}
+        >
+          <Chip
+            leadingIcon={
+              <Icon icon={faBarsFilter} size="small" style={{color: 'inherit'}} />
+            }
+            label="Add filter"
+            trailingAction="dropdown"
+          />
+          <span className="text-body" style={{color: 'var(--ds-text-tertiary)'}}>
+            No filters applied
+          </span>
+        </div>
+
+        {/* Table */}
+        <div className="flex-1 overflow-auto">
+          <DSTable
+            columns={columns}
+            data={filteredCards}
+            getRowKey={row => row.id}
+            variant="fullWidth"
+            emptyMessage="No cards found"
+            renderDetailPanel={renderCardDetailPanel}
+          />
+        </div>
+      </div>
     </div>
   )
 }

@@ -103,7 +103,9 @@ function SummaryItem({
         style={{
           fontSize: 20,
           lineHeight: '28px',
-          color: isPositive ? 'var(--ds-green-magic-600)' : 'var(--ds-neutral-base-900)',
+          color: isPositive
+            ? 'var(--ds-green-magic-600)'
+            : 'var(--ds-neutral-base-900)',
         }}
       >
         {main}

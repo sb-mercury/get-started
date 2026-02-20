@@ -35,7 +35,7 @@ function BadgeIcon({type = 'neutral'}: {type?: string}) {
 }
 
 export interface BadgeProps extends React.ComponentProps<'span'> {
-  type?: 'neutral' | 'pearl' | 'highlight' | 'success' | 'warning' | 'error'
+  type?: 'neutral' | 'pearl' | 'highlight' | 'success' | 'warning' | 'error' | 'pro'
   asChild?: boolean
   hasIcon?: boolean
   label?: string

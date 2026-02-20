@@ -53,10 +53,10 @@ Use `rounded-full` for:
 The design tokens are defined in `src/index.css`:
 
 ```css
---radius-sm: 4px;     /* Small */
---radius-md: 8px;     /* Medium - DEFAULT */
---radius-lg: 12px;    /* Large */
---radius-full: 9999px; /* Round */
+--ds-border-radius-small: 4px;     /* Small */
+--ds-border-radius-medium: 8px;     /* Medium - DEFAULT */
+--ds-border-radius-large: 12px;    /* Large */
+--ds-border-radius-round: 9999px; /* Round */
 
 /* Alias for shadcn/ui compatibility */
 --radius: 8px;

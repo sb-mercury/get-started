@@ -766,7 +766,10 @@ const TimelineRange: React.FC<TimelineRangeProps> = ({
       data-state={dragState}
     >
       {/* Month labels */}
-      <div className="absolute left-0 right-0" style={{bottom: '20px'}}>
+      <div
+        className="absolute left-0 right-0"
+        style={{bottom: '20px', paddingBottom: '4px'}}
+      >
         {bottomLabelTicks.map(({t, x}, i) => {
           const isSelected = t.date >= valueStart && t.date < valueEnd
           return (

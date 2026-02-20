@@ -20,6 +20,7 @@ The fonts are automatically loaded via `src/fonts.css` and are available through
 ## Variable Font Features
 
 These are variable fonts supporting:
+
 - **Weight axis**: 100 (Thin) to 900 (Black)
 - **Style**: Regular and Italic variants
 - **Format**: WOFF2 (optimized for web performance)

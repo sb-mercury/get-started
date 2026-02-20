@@ -1,17 +1,18 @@
 'use client'
 
+import {Icon} from '@/components/ui/icon'
 import {
   faArrowUp,
   faBookmark,
   faChevronDown,
   faChevronUp,
   faDownload,
+  faFilter,
   faSliders,
   faSort,
   faXmark,
 } from '@/icons'
 import {cn} from '@/lib/utils'
-import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import {cva, type VariantProps} from 'class-variance-authority'
 import * as React from 'react'
 import {AmountFilter, type AmountFilterValues} from './amount-filter-dropdown'
@@ -33,90 +34,35 @@ import {SortButton, type SortValue} from './sort-button'
 // ============================================================================
 
 function BookmarkIcon({className}: {className?: string}) {
-  return (
-    <FontAwesomeIcon
-      icon={faBookmark}
-      style={{width: '13px', height: '13px'}}
-      className={className}
-    />
-  )
+  return <Icon icon={faBookmark} size="small" className={className} />
 }
 
 function FilterIcon({className}: {className?: string}) {
-  return (
-    <svg
-      style={{width: '11px', height: '11px'}}
-      viewBox="0 0 512 512"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="42"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M32 144h448M96 256h320M192 368h128" />
-    </svg>
-  )
+  return <Icon icon={faFilter} size="small" className={className} />
 }
 
 function ArrowsUpToLineIcon({className}: {className?: string}) {
-  return (
-    <FontAwesomeIcon
-      icon={faArrowUp}
-      style={{width: '11px', height: '11px', display: 'block'}}
-      className={className}
-    />
-  )
+  return <Icon icon={faArrowUp} size="small" className={className} />
 }
 
 function SortIcon({className}: {className?: string}) {
-  return (
-    <FontAwesomeIcon
-      icon={faSort}
-      style={{width: '11px', height: '11px'}}
-      className={className}
-    />
-  )
+  return <Icon icon={faSort} size="small" className={className} />
 }
 
 function SlidersIcon({className}: {className?: string}) {
-  return (
-    <FontAwesomeIcon
-      icon={faSliders}
-      style={{width: '11px', height: '11px'}}
-      className={className}
-    />
-  )
+  return <Icon icon={faSliders} size="small" className={className} />
 }
 
 function DownloadIcon({className}: {className?: string}) {
-  return (
-    <FontAwesomeIcon
-      icon={faDownload}
-      style={{width: '11px', height: '11px'}}
-      className={className}
-    />
-  )
+  return <Icon icon={faDownload} size="small" className={className} />
 }
 
 function ChevronDownIcon({className}: {className?: string}) {
-  return (
-    <FontAwesomeIcon
-      icon={faChevronDown}
-      style={{width: '13px', height: '13px', color: 'var(--ds-icon-default)'}}
-      className={className}
-    />
-  )
+  return <Icon icon={faChevronDown} className={className} />
 }
 
 function ChevronUpIcon({className}: {className?: string}) {
-  return (
-    <FontAwesomeIcon
-      icon={faChevronUp}
-      style={{width: '13px', height: '13px', color: 'var(--ds-icon-default)'}}
-      className={className}
-    />
-  )
+  return <Icon icon={faChevronUp} className={className} />
 }
 
 // ============================================================================
@@ -182,13 +128,7 @@ function ToolbarDivider() {
 }
 
 function TimesIcon({className}: {className?: string}) {
-  return (
-    <FontAwesomeIcon
-      icon={faXmark}
-      style={{width: '13px', height: '13px', color: 'var(--ds-icon-default)'}}
-      className={className}
-    />
-  )
+  return <Icon icon={faXmark} className={className} />
 }
 
 // ============================================================================

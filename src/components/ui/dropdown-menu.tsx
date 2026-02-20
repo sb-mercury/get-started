@@ -1,8 +1,8 @@
 'use client'
 
+import {Icon} from '@/components/ui/icon'
 import {faCheck, faChevronRight, faCircle} from '@/icons'
 import {cn} from '@/lib/utils'
-import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu'
 import * as React from 'react'
 
@@ -87,7 +87,7 @@ function DropdownMenuCheckboxItem({
         style={{width: 14, height: 14}}
       >
         <DropdownMenuPrimitive.ItemIndicator>
-          <FontAwesomeIcon icon={faCheck} style={{width: 16, height: 16}} />
+          <Icon icon={faCheck} size="small" />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -122,7 +122,7 @@ function DropdownMenuRadioItem({
         style={{width: 14, height: 14}}
       >
         <DropdownMenuPrimitive.ItemIndicator>
-          <FontAwesomeIcon icon={faCircle} style={{width: 8, height: 8}} />
+          <Icon icon={faCircle} size="small" />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -192,11 +192,7 @@ function DropdownMenuSubTrigger({
       {...props}
     >
       {children}
-      <FontAwesomeIcon
-        icon={faChevronRight}
-        className="ml-auto"
-        style={{width: 16, height: 16}}
-      />
+      <Icon icon={faChevronRight} className="ml-auto" size="small" />
     </DropdownMenuPrimitive.SubTrigger>
   )
 }

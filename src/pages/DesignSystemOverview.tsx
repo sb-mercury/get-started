@@ -1,8 +1,8 @@
 import {Badge} from '@/components/ui/badge'
 import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card'
-import {faFont, faLayerGroup, faPalette, faSquare} from '@/icons'
+import {Icon} from '@/components/ui/icon'
+import {faFont, faGrip, faLayerGroup, faPalette, faSquare} from '@/icons'
 import {componentRegistry} from '@/lib/component-registry'
-import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import {Link} from 'react-router-dom'
 
 export function DesignSystemOverview() {
@@ -10,7 +10,7 @@ export function DesignSystemOverview() {
   const coreComponents = componentRegistry.filter(c => c.category === 'core')
 
   return (
-    <div className="space-y-8">
+    <div className="ds-page-stack">
       {/* Hero Section */}
       <div className="border-b border-border pb-8">
         <h1 className="text-title-main mb-4">Design System</h1>
@@ -21,15 +21,15 @@ export function DesignSystemOverview() {
       </div>
 
       {/* Quick Links */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <Link to="/components/list">
           <Card className="h-full hover:border-primary transition-colors cursor-pointer">
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
-                  <FontAwesomeIcon
+                  <Icon
                     icon={faLayerGroup}
-                    className="w-5 h-5 text-[var(--ds-purple-magic-600)]"
+                    style={{color: 'var(--ds-icon-primary)'}}
                   />
                 </div>
                 <CardTitle className="text-title-secondary">Components</CardTitle>
@@ -53,10 +53,7 @@ export function DesignSystemOverview() {
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
-                  <FontAwesomeIcon
-                    icon={faPalette}
-                    className="w-5 h-5 text-[var(--ds-purple-magic-600)]"
-                  />
+                  <Icon icon={faPalette} style={{color: 'var(--ds-icon-primary)'}} />
                 </div>
                 <CardTitle className="text-title-secondary">Colors</CardTitle>
               </div>
@@ -72,10 +69,7 @@ export function DesignSystemOverview() {
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
-                  <FontAwesomeIcon
-                    icon={faFont}
-                    className="w-5 h-5 text-[var(--ds-purple-magic-600)]"
-                  />
+                  <Icon icon={faFont} style={{color: 'var(--ds-icon-primary)'}} />
                 </div>
                 <CardTitle className="text-title-secondary">Typography</CardTitle>
               </div>
@@ -91,10 +85,7 @@ export function DesignSystemOverview() {
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
-                  <FontAwesomeIcon
-                    icon={faSquare}
-                    className="w-5 h-5 text-[var(--ds-purple-magic-600)]"
-                  />
+                  <Icon icon={faSquare} style={{color: 'var(--ds-icon-primary)'}} />
                 </div>
                 <CardTitle className="text-title-secondary">Border Radius</CardTitle>
               </div>
@@ -104,10 +95,26 @@ export function DesignSystemOverview() {
             </CardHeader>
           </Card>
         </Link>
+
+        <Link to="/icons">
+          <Card className="h-full hover:border-primary transition-colors cursor-pointer">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
+                  <Icon icon={faGrip} style={{color: 'var(--ds-icon-primary)'}} />
+                </div>
+                <CardTitle className="text-title-secondary">Icons</CardTitle>
+              </div>
+              <p className="text-body-sm text-muted-foreground">
+                Browse all Font Awesome icons used in the app
+              </p>
+            </CardHeader>
+          </Card>
+        </Link>
       </div>
 
       {/* Component Categories */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* UI Components */}
         <Card>
           <CardHeader>

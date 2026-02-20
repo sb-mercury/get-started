@@ -45,6 +45,7 @@ const iconMapping = {
   'rotate-right': ['faRotateRight', 'solid'],
   'book-open': ['faBookOpen', 'solid'],
   'chevron-down': ['faChevronDown', 'solid'],
+  'chevron-down-regular': ['faChevronDownRegular', 'regular'],
   'chevron-up': ['faChevronUp', 'solid'],
   'chevron-left': ['faChevronLeft', 'solid'],
   'chevron-right': ['faChevronRight', 'solid'],
@@ -64,7 +65,7 @@ const iconMapping = {
   'ellipsis-vertical': ['faEllipsisVertical', 'solid'],
   'snowflake': ['faSnowflake', 'solid'],
   'pencil': ['faPencil', 'solid'],
-  'copy': ['faCopy', 'solid'],
+  'copy': ['faCopy', 'regular'],
   'link': ['faLink', 'solid'],
   'circle-check': ['faCircleCheck', 'solid'],
   'greater-than-equal': ['faGreaterThanEqual', 'solid'],
@@ -80,6 +81,9 @@ const iconMapping = {
   'arrow-down-right': ['faArrowDownRight', 'solid'],
   'sort': ['faSort', 'solid'],
   'sliders': ['faSliders', 'solid'],
+  'filter': ['faFilter', 'solid'],
+  'bars': ['faBars', 'solid'],
+  'bars-filter': ['faBarsFilter', 'solid'],
   'download': ['faDownload', 'solid'],
   'caret-down': ['faCaretDown', 'solid'],
   'check': ['faCheck', 'solid'],
@@ -95,25 +99,83 @@ const iconMapping = {
   'eye-slash': ['faEyeSlash', 'solid'],
   'arrow-left': ['faArrowLeft', 'solid'],
   'arrow-right': ['faArrowRight', 'solid'],
+  'chart-column': ['faChartColumn', 'solid'],
+  'arrow-left-to-line': ['faArrowLeftToLine', 'solid'],
+  'arrows-left-right': ['faArrowsLeftRight', 'solid'],
+  'trash-can': ['faTrashCan', 'solid'],
+  'pen-to-square': ['faPenToSquare', 'solid'],
+  'arrow-down': ['faArrowDown', 'solid'],
+  'share-nodes': ['faShareNodes', 'solid'],
+  'lock': ['faLock', 'solid'],
+  'unlock': ['faUnlock', 'solid'],
+  'shield': ['faShield', 'solid'],
+  'star': ['faStar', 'solid'],
+  'heart': ['faHeart', 'solid'],
+  'circle-exclamation': ['faCircleExclamation', 'solid'],
+  'triangle-exclamation': ['faTriangleExclamation', 'solid'],
+  'circle-xmark': ['faCircleXmark', 'solid'],
+  'print': ['faPrint', 'solid'],
+  'receipt': ['faReceipt', 'solid'],
+  'money-bill': ['faMoneyBill', 'solid'],
+  'wallet': ['faWallet', 'solid'],
+  'hand-holding-dollar': ['faHandHoldingDollar', 'solid'],
+  'landmark': ['faLandmark', 'solid'],
+  'piggy-bank': ['faPiggyBank', 'solid'],
+  'money-bill-transfer': ['faMoneyBillTransfer', 'solid'],
+  'clock-rotate-left': ['faClockRotateLeft', 'solid'],
+  'file-invoice-dollar': ['faFileInvoiceDollar', 'solid'],
+  'users': ['faUsers', 'solid'],
+  'user-plus': ['faUserPlus', 'solid'],
+  'user-minus': ['faUserMinus', 'solid'],
+  'user-gear': ['faUserGear', 'solid'],
+  'address-book': ['faAddressBook', 'solid'],
+  'grip': ['faGrip', 'solid'],
+  'table-cells': ['faTableCells', 'solid'],
+  'chart-pie': ['faChartPie', 'solid'],
+  'arrow-down-arrow-up': ['faArrowDownArrowUp', 'solid'],
+  'bolt': ['faBolt', 'solid'],
+  'wand-magic-sparkles': ['faWandMagicSparkles', 'solid'],
+  'code': ['faCode', 'solid'],
+  'database': ['faDatabase', 'solid'],
+  'server': ['faServer', 'solid'],
+  'cloud': ['faCloud', 'solid'],
+  'plug': ['faPlug', 'solid'],
+  'key': ['faKey', 'solid'],
+  'thumbtack': ['faThumbtack', 'solid'],
+  'flag': ['faFlag', 'solid'],
+  'location-dot': ['faLocationDot', 'solid'],
+  'phone': ['faPhone', 'solid'],
+  'image': ['faImage', 'solid'],
+  'camera': ['faCamera', 'solid'],
+  'video': ['faVideo', 'solid'],
+  'music': ['faMusic', 'solid'],
+  'volume-high': ['faVolumeHigh', 'solid'],
+  'wifi': ['faWifi', 'solid'],
+  'battery-full': ['faBatteryFull', 'solid'],
+  'thumbs-up': ['faThumbsUp', 'solid'],
+  'thumbs-down': ['faThumbsDown', 'solid'],
   
   // Also try legacy names / university mapping
   'university': ['faUniversity', 'solid'], // might be building-columns now
 };
 
-// Find icon by name (checking aliases too)
+// Find icon by name (checking aliases and style-suffix fallbacks)
 function findIcon(iconName) {
   // Direct lookup
   if (icons[iconName]) {
     return { name: iconName, data: icons[iconName] };
   }
-  
+  // Style-suffix fallback (e.g. chevron-down-regular -> chevron-down)
+  const baseName = iconName.replace(/-regular$/, '');
+  if (baseName !== iconName && icons[baseName]) {
+    return { name: baseName, data: icons[baseName] };
+  }
   // Search through all icons for alias matches
   for (const [name, data] of Object.entries(icons)) {
     if (data.aliases && data.aliases.names && data.aliases.names.includes(iconName)) {
       return { name, data };
     }
   }
-  
   return null;
 }
 

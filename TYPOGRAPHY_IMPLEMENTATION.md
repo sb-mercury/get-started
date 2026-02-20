@@ -212,8 +212,8 @@ Typography integrates seamlessly with the existing design token system in `src/i
 ```css
 :root {
   /* Font families */
-  --font-sans: 'Arcadia', sans-serif;
-  --font-display: 'Arcadia Display', sans-serif;
+  --ds-font-family-text: 'Arcadia', sans-serif;
+  --ds-font-family-display: 'Arcadia Display', sans-serif;
   
   /* Text colors (from Figma) */
   --ds-text-title: #1e1e2a;

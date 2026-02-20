@@ -14,6 +14,7 @@ import {
 import {GroupedTableDefaultDemo} from './demos/grouped-table-demos'
 import {IconDefaultDemo} from './demos/icon-demos'
 import {DSLinkAllStatesDemo} from './demos/link-demos'
+import {DSSplitButtonDemo} from './demos/split-button-demos'
 // Demo component imports
 import {DSTableDefaultDemo, DSTableDetailPanelBasicDemo} from './demos/table-demos'
 import {
@@ -398,6 +399,21 @@ export const componentRegistry: ComponentInfo[] = [
       },
     ],
     component: DSButtonSmallDemo,
+  },
+  {
+    name: 'DSSplitButton',
+    category: 'ui',
+    description:
+      'Split button combining a primary action with a dropdown trigger for secondary actions. Supports an optional leading icon.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Split button with text-only and icon variants',
+        props: {},
+      },
+    ],
+    component: DSSplitButtonDemo,
   },
   {
     name: 'MonthlySummary',

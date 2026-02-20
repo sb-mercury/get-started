@@ -1,6 +1,7 @@
 import {Badge} from '@/components/ui/badge'
 import {Chip} from '@/components/ui/chip'
 import {DSButton} from '@/components/ui/ds-button'
+import {DSTabBar} from '@/components/ui/ds-tab-bar'
 import {
   DSTable,
   type DSTableColumn,
@@ -33,12 +34,6 @@ interface Bill {
 }
 
 type TabId = 'inbox' | 'needs_approval' | 'scheduled' | 'paid'
-
-interface Tab {
-  id: TabId
-  label: string
-  count?: number
-}
 
 // ============================================================================
 // Mock Data
@@ -77,11 +72,11 @@ const mockBills: Bill[] = [
   },
 ]
 
-const tabs: Tab[] = [
-  {id: 'inbox', label: 'Inbox', count: 3},
-  {id: 'needs_approval', label: 'Needs Approval', count: 1},
-  {id: 'scheduled', label: 'Scheduled', count: 3},
-  {id: 'paid', label: 'Paid'},
+const tabsConfig = [
+  {value: 'inbox' as const, label: 'Inbox', count: 3},
+  {value: 'needs_approval' as const, label: 'Needs Approval', count: 1},
+  {value: 'scheduled' as const, label: 'Scheduled', count: 3},
+  {value: 'paid' as const, label: 'Paid'},
 ]
 
 // ============================================================================
@@ -144,7 +139,9 @@ function SummaryCard({count, label, amount, highlight = false}: SummaryCardProps
     >
       <span
         className="text-title-main"
-        style={{color: highlight ? 'var(--ds-orange-magic-600)' : 'var(--ds-text-title)'}}
+        style={{
+          color: highlight ? 'var(--ds-orange-magic-600)' : 'var(--ds-text-title)',
+        }}
       >
         {count}
       </span>
@@ -158,57 +155,6 @@ function SummaryCard({count, label, amount, highlight = false}: SummaryCardProps
         ${dollars}.{cents}
       </span>
     </div>
-  )
-}
-
-// ============================================================================
-// Tab Component
-// ============================================================================
-
-interface TabButtonProps {
-  tab: Tab
-  isActive: boolean
-  onClick: () => void
-}
-
-function TabButton({tab, isActive, onClick}: TabButtonProps) {
-  return (
-    <button
-      type="button"
-      className="flex items-center gap-2 pb-3 relative"
-      onClick={onClick}
-      style={{
-        background: 'none',
-        border: 'none',
-        cursor: 'pointer',
-      }}
-    >
-      <span
-        className="text-body"
-        style={{
-          color: isActive ? 'var(--ds-text-default)' : 'var(--ds-text-tertiary)',
-        }}
-      >
-        {tab.label}
-      </span>
-      {tab.count !== undefined && (
-        <span
-          className="text-label px-1.5 rounded"
-          style={{
-            backgroundColor: 'var(--ds-bg-secondary)',
-            color: 'var(--ds-text-tertiary)',
-          }}
-        >
-          {tab.count}
-        </span>
-      )}
-      {isActive && (
-        <div
-          className="absolute bottom-0 left-0 right-0 h-0.5"
-          style={{backgroundColor: 'var(--ds-orange-magic-600)'}}
-        />
-      )}
-    </button>
   )
 }
 
@@ -353,6 +299,7 @@ export function BillPay() {
       header: 'Due date',
       accessor: 'dueDate',
       sortable: true,
+      align: 'left',
       width: '100px',
       cell: value => (
         <span className="text-body">{formatDueDate(value as string)}</span>
@@ -420,145 +367,147 @@ export function BillPay() {
   }
 
   return (
-    <div className="h-full flex flex-col">
-      {/* Header */}
-      <div className="px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <h1 className="text-title-main m-0">Bill Pay</h1>
-          <DSButton
-            variant="secondary"
-            size="small"
-            leadingIcon={
+    <div className="h-full flex flex-col items-center">
+      <div className="w-full flex flex-col" style={{maxWidth: 968}}>
+        {/* Header */}
+        <div className="px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <h1 className="text-title-main m-0">Bill Pay</h1>
+            <DSButton
+              variant="secondary"
+              size="small"
+              leadingIcon={
+                <Icon
+                  icon={faMessage}
+                  size="small"
+                  style={{color: 'var(--ds-icon-secondary)'}}
+                />
+              }
+            >
+              Feedback
+            </DSButton>
+          </div>
+          <div className="flex items-center gap-3">
+            <DSButton
+              variant="tertiary"
+              size="small"
+              leadingIcon={
+                <Icon
+                  icon={faPaperPlane}
+                  size="small"
+                  style={{color: 'var(--ds-icon-default)'}}
+                />
+              }
+            >
+              Send Money
+            </DSButton>
+            <DSButton
+              variant="secondary"
+              size="small"
+              leadingIcon={
+                <Icon
+                  icon={faArrowUpFromBracket}
+                  size="small"
+                  style={{color: 'var(--ds-icon-default)'}}
+                />
+              }
+            >
+              Upload Bill
+            </DSButton>
+          </div>
+        </div>
+
+        {/* Summary Cards */}
+        <div className="px-6 mb-6">
+          <div className="grid grid-cols-3 gap-4">
+            <SummaryCard
+              count={summary.totalOutstanding}
+              label="Total outstanding"
+              amount={summary.totalAmount}
+            />
+            <SummaryCard
+              count={summary.overdue}
+              label="Overdue"
+              amount={summary.overdueAmount}
+              highlight
+            />
+            <SummaryCard
+              count={summary.dueNext7Days}
+              label="Due in next 7 days"
+              amount={summary.dueNext7DaysAmount}
+            />
+          </div>
+        </div>
+
+        {/* Tabs and Email */}
+        <div className="px-6 flex items-center justify-between">
+          <DSTabBar
+            tabs={tabsConfig.map(t => ({
+              value: t.value,
+              label: t.label,
+              ...(t.count !== undefined && {badge: t.count}),
+            }))}
+            value={activeTab}
+            onChange={setActiveTab}
+            aria-label="Bill pay sections"
+          />
+          <div className="flex items-center gap-3 pb-3">
+            <div className="flex items-center gap-2">
               <Icon
-                icon={faMessage}
+                icon={faEnvelope}
                 size="small"
                 style={{color: 'var(--ds-icon-secondary)'}}
               />
-            }
-          >
-            Feedback
-          </DSButton>
-        </div>
-        <div className="flex items-center gap-3">
-          <DSButton
-            variant="tertiary"
-            size="small"
-            leadingIcon={
+              <span
+                className="text-body"
+                style={{color: 'var(--ds-text-secondary)'}}
+              >
+                my-company-name@ap.mercury.com
+              </span>
+            </div>
+            <button
+              type="button"
+              className="flex items-center justify-center w-8 h-8 rounded-md"
+              style={{
+                background: 'none',
+                border: 'none',
+                cursor: 'pointer',
+              }}
+            >
               <Icon
-                icon={faPaperPlane}
+                icon={faGear}
                 size="small"
-                style={{color: 'var(--ds-icon-default)'}}
+                style={{color: 'var(--ds-icon-secondary)'}}
               />
-            }
-          >
-            Send Money
-          </DSButton>
-          <DSButton
-            variant="secondary"
-            size="small"
-            leadingIcon={
-              <Icon
-                icon={faArrowUpFromBracket}
-                size="small"
-                style={{color: 'var(--ds-icon-default)'}}
-              />
-            }
-          >
-            Upload Bill
-          </DSButton>
-        </div>
-      </div>
-
-      {/* Summary Cards */}
-      <div className="px-6 mb-6">
-        <div className="grid grid-cols-3 gap-4">
-          <SummaryCard
-            count={summary.totalOutstanding}
-            label="Total outstanding"
-            amount={summary.totalAmount}
-          />
-          <SummaryCard
-            count={summary.overdue}
-            label="Overdue"
-            amount={summary.overdueAmount}
-            highlight
-          />
-          <SummaryCard
-            count={summary.dueNext7Days}
-            label="Due in next 7 days"
-            amount={summary.dueNext7DaysAmount}
-          />
-        </div>
-      </div>
-
-      {/* Tabs and Email */}
-      <div
-        className="px-6 flex items-center justify-between border-b"
-        style={{borderColor: 'var(--ds-border-default)'}}
-      >
-        <div className="flex items-center gap-6">
-          {tabs.map(tab => (
-            <TabButton
-              key={tab.id}
-              tab={tab}
-              isActive={activeTab === tab.id}
-              onClick={() => setActiveTab(tab.id)}
-            />
-          ))}
-        </div>
-        <div className="flex items-center gap-3 pb-3">
-          <div className="flex items-center gap-2">
-            <Icon
-              icon={faEnvelope}
-              size="small"
-              style={{color: 'var(--ds-icon-secondary)'}}
-            />
-            <span className="text-body" style={{color: 'var(--ds-text-secondary)'}}>
-              my-company-name@ap.mercury.com
-            </span>
+            </button>
           </div>
-          <button
-            type="button"
-            className="flex items-center justify-center w-8 h-8 rounded-md"
-            style={{
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-            }}
-          >
-            <Icon
-              icon={faGear}
-              size="small"
-              style={{color: 'var(--ds-icon-secondary)'}}
-            />
-          </button>
         </div>
-      </div>
 
-      {/* Filter Row */}
-      <div className="px-6 py-3">
-        <Chip
-          label="Status"
-          trailingAction="dropdown"
-          isOpen={statusFilterOpen}
-          onClick={() => setStatusFilterOpen(!statusFilterOpen)}
-        />
-      </div>
+        {/* Filter Row */}
+        <div className="px-6 py-3">
+          <Chip
+            label="Status"
+            trailingAction="dropdown"
+            isOpen={statusFilterOpen}
+            onClick={() => setStatusFilterOpen(!statusFilterOpen)}
+          />
+        </div>
 
-      {/* Table */}
-      <div className="flex-1 overflow-auto">
-        <DSTable
-          columns={columns}
-          data={sortedBills}
-          getRowKey={row => row.id}
-          sortState={sortState}
-          onSort={handleSort}
-          variant="fullWidth"
-          selectable
-          selectedRowKeys={selectedRowKeys}
-          onSelectionChange={setSelectedRowKeys}
-          emptyMessage="No bills found"
-        />
+        {/* Table */}
+        <div className="flex-1 overflow-auto">
+          <DSTable
+            columns={columns}
+            data={sortedBills}
+            getRowKey={row => row.id}
+            sortState={sortState}
+            onSort={handleSort}
+            variant="centered"
+            selectable
+            selectedRowKeys={selectedRowKeys}
+            onSelectionChange={setSelectedRowKeys}
+            emptyMessage="No bills found"
+          />
+        </div>
       </div>
     </div>
   )

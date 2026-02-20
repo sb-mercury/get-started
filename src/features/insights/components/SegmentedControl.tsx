@@ -10,6 +10,7 @@ export interface SegmentedControlProps<T extends string = string> {
   onChange: (value: T) => void
   className?: string
   size?: 'sm' | 'md'
+  disabled?: boolean
   'aria-label'?: string
 }
 
@@ -28,6 +29,7 @@ function SegmentedControl<T extends string = string>({
   onChange,
   className = '',
   size = 'md',
+  disabled = false,
   'aria-label': ariaLabel = 'Selection',
 }: SegmentedControlProps<T>) {
   const dividerHeight = size === 'sm' ? '10px' : '12px'
@@ -38,9 +40,12 @@ function SegmentedControl<T extends string = string>({
       style={{
         border: '1px solid rgba(112, 115, 147, 0.16)',
         backgroundColor: 'var(--ds-neutral-base-050)',
+        opacity: disabled ? 0.5 : 1,
+        pointerEvents: disabled ? 'none' : 'auto',
       }}
       role="radiogroup"
       aria-label={ariaLabel}
+      aria-disabled={disabled}
     >
       {options.map((option, index) => {
         const {value: optionValue, label} = getOptionDetails(option)
@@ -66,18 +71,22 @@ function SegmentedControl<T extends string = string>({
               type="button"
               role="radio"
               aria-checked={isActive}
-              onClick={() => onChange(optionValue)}
+              disabled={disabled}
+              onClick={() => !disabled && onChange(optionValue)}
               className={size === 'sm' ? 'text-label' : 'text-body'}
               style={{
                 padding: size === 'sm' ? '4px 10px' : '4px 12px',
                 borderRadius: 'var(--ds-border-radius-medium)',
                 transition: 'all 0.15s',
+                cursor: disabled ? 'not-allowed' : 'pointer',
                 ...(isActive
                   ? {
                       backgroundColor: 'white',
-                      boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)',
+                      boxShadow: disabled ? 'none' : '0 1px 2px rgba(0, 0, 0, 0.05)',
                       fontWeight: 480,
-                      color: 'var(--ds-neutral-base-900)',
+                      color: disabled
+                        ? 'var(--ds-text-disabled)'
+                        : 'var(--ds-text-emphasized)',
                       border: '1px solid rgba(112, 115, 147, 0.22)',
                       margin: '-1px',
                       zIndex: 10,
@@ -86,17 +95,19 @@ function SegmentedControl<T extends string = string>({
                   : {
                       backgroundColor: 'transparent',
                       border: 'none',
-                      color: 'var(--ds-neutral-base-500)',
+                      color: disabled
+                        ? 'var(--ds-neutral-base-300)'
+                        : 'var(--ds-text-tertiary)',
                     }),
               }}
               onMouseEnter={e => {
-                if (!isActive) {
-                  e.currentTarget.style.color = 'var(--ds-neutral-base-700)'
+                if (!isActive && !disabled) {
+                  e.currentTarget.style.color = 'var(--ds-text-default)'
                 }
               }}
               onMouseLeave={e => {
-                if (!isActive) {
-                  e.currentTarget.style.color = 'var(--ds-neutral-base-500)'
+                if (!isActive && !disabled) {
+                  e.currentTarget.style.color = 'var(--ds-text-tertiary)'
                 }
               }}
             >

@@ -71,9 +71,7 @@ export function Tasks() {
                   ? 'var(--ds-bg-emphasized)'
                   : 'var(--ds-bg-input-default)',
               borderColor:
-                tab === 'incomplete'
-                  ? 'transparent'
-                  : 'var(--ds-border-emphasized)',
+                tab === 'incomplete' ? 'transparent' : 'var(--ds-border-emphasized)',
               color:
                 tab === 'incomplete'
                   ? 'var(--ds-text-default)'
@@ -93,9 +91,7 @@ export function Tasks() {
                   ? 'var(--ds-bg-emphasized)'
                   : 'var(--ds-bg-input-default)',
               borderColor:
-                tab === 'completed'
-                  ? 'transparent'
-                  : 'var(--ds-border-emphasized)',
+                tab === 'completed' ? 'transparent' : 'var(--ds-border-emphasized)',
               color:
                 tab === 'completed'
                   ? 'var(--ds-text-default)'

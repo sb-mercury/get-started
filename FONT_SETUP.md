@@ -23,16 +23,16 @@ The Arcadia variable font family has been integrated as the **exclusive typograp
 ### 3. CSS Variables Updated
 In `src/index.css`, updated font family variables:
 ```css
---font-sans: 'Arcadia', sans-serif;      /* Body text (default) */
---font-display: 'Arcadia Display', sans-serif;  /* Headings */
+--ds-font-family-text: 'Arcadia', sans-serif;      /* Body text (default) */
+--ds-font-family-display: 'Arcadia Display', sans-serif;  /* Headings */
 --font-mono: 'Arcadia', monospace;       /* Code/monospace */
 ```
 
 ### 4. Utility Classes Added
 Added utility classes in `src/index.css`:
 ```css
-.font-display { font-family: var(--font-display); }
-.font-sans { font-family: var(--font-sans); }
+.font-display { font-family: var(--ds-font-family-display); }
+.font-sans { font-family: var(--ds-font-family-text); }
 ```
 
 ### 5. Documentation Updated

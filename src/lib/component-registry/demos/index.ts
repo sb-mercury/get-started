@@ -4,6 +4,9 @@ export * from './table-demos'
 // Button demos
 export * from './button-demos'
 
+// Split button demos
+export * from './split-button-demos'
+
 // Toolbar demos (includes GroupBy, Sort, MonthlySummary)
 export * from './toolbar-demos'
 
