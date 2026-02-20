@@ -18,7 +18,6 @@
 .defaultErrorIcon {
   height: 13px;
   margin-left: 2px;
-  color: var(--ds-icon-error);
   position: relative;
   top: -1px;
 }

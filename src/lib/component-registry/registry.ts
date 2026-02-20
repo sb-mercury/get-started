@@ -4,6 +4,12 @@ import type React from 'react'
 import {DSAvatarAllStatesDemo} from './demos/avatar-demos'
 import {DSButtonSmallDemo} from './demos/button-demos'
 import {ChipDefaultDemo} from './demos/chip-demos'
+import {DSSelectDefaultDemo} from './demos/ds-select-demos'
+import {
+  DSDefaultInputErrorDefaultDemo,
+  DSInputLabelDefaultDemo,
+  DSTextDefaultDemo,
+} from './demos/ds-text-demos'
 import {FilterMenuDefaultDemo, InlineComboboxDefaultDemo} from './demos/filter-demos'
 import {
   DSCheckboxDefaultDemo,
@@ -15,7 +21,6 @@ import {GroupedTableDefaultDemo} from './demos/grouped-table-demos'
 import {IconDefaultDemo} from './demos/icon-demos'
 import {DSLinkAllStatesDemo} from './demos/link-demos'
 import {DSSplitButtonDemo} from './demos/split-button-demos'
-// Demo component imports
 import {DSTableDefaultDemo, DSTableDetailPanelBasicDemo} from './demos/table-demos'
 import {
   DSTableToolbarTransactionsDemo,
@@ -665,6 +670,126 @@ export const componentRegistry: ComponentInfo[] = [
       },
     ],
     component: DSCheckboxDefaultDemo,
+  },
+  {
+    name: 'DSSelect',
+    category: 'ui',
+    description:
+      'Select dropdown built on Ariakit with label, error/help text, sub-labels, and keyboard navigation.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Empty select with placeholder',
+        props: {},
+      },
+      {
+        name: 'With Value',
+        description: 'Select with a pre-selected value',
+        props: {variant: 'withValue'},
+      },
+      {
+        name: 'With Sub-labels',
+        description: 'Options with sub-labels for additional context',
+        props: {variant: 'subLabels'},
+      },
+      {
+        name: 'Error State',
+        description: 'Select in error state with error message',
+        props: {variant: 'error'},
+      },
+      {
+        name: 'Disabled',
+        description: 'Select in disabled state',
+        props: {variant: 'disabled'},
+      },
+      {
+        name: 'With Help Text',
+        description: 'Select with helper text below',
+        props: {variant: 'helpText'},
+      },
+    ],
+    component: DSSelectDefaultDemo,
+  },
+  {
+    name: 'DSText',
+    category: 'ui',
+    description:
+      'Typography component with 18 text sizes, 25 semantic colours, and modifiers (bold, italic, underline, ellipsis). Polymorphic tag prop.',
+    usedIn: ['DSSelect.tsx', 'DSDefaultInputError.tsx'],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Overview of sizes and modifiers',
+        props: {},
+      },
+      {
+        name: 'All Sizes',
+        description: 'Every text size from title-hero to micro-demi',
+        props: {variant: 'allSizes'},
+      },
+      {
+        name: 'Colors',
+        description: 'All semantic colour options',
+        props: {variant: 'colors'},
+      },
+      {
+        name: 'Modifiers',
+        description: 'Bold, italic, underline, and ellipsis',
+        props: {variant: 'modifiers'},
+      },
+      {
+        name: 'Custom Tags',
+        description: 'Rendering as h1, h2, p, label, span',
+        props: {variant: 'customTags'},
+      },
+    ],
+    component: DSTextDefaultDemo,
+  },
+  {
+    name: 'DSInputLabel',
+    category: 'ui',
+    description:
+      'Shared input label component with default, error, and disabled states. Wraps DSText as a <label> element.',
+    usedIn: ['DSSelect.tsx'],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Normal label state',
+        props: {},
+      },
+      {
+        name: 'Error State',
+        description: 'Label in error state (red text)',
+        props: {variant: 'error'},
+      },
+      {
+        name: 'Disabled',
+        description: 'Label in disabled state (grey text)',
+        props: {variant: 'disabled'},
+      },
+    ],
+    component: DSInputLabelDefaultDemo,
+  },
+  {
+    name: 'DSDefaultInputError',
+    category: 'ui',
+    description:
+      'Error message component with warning icon and red text. Used below form inputs to display validation errors.',
+    usedIn: ['DSSelect.tsx'],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Single error message',
+        props: {},
+      },
+      {
+        name: 'Multiple Errors',
+        description: 'Multiple error messages stacked',
+        props: {variant: 'multiple'},
+      },
+    ],
+    component: DSDefaultInputErrorDefaultDemo,
   },
   {
     name: 'DSRadioGroup',
