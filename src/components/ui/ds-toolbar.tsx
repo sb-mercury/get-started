@@ -13,7 +13,6 @@ import {
   faXmark,
 } from '@/icons'
 import {cn} from '@/lib/utils'
-import {cva, type VariantProps} from 'class-variance-authority'
 import * as React from 'react'
 import {AmountFilter, type AmountFilterValues} from './amount-filter-dropdown'
 import {Chip} from './chip'
@@ -69,18 +68,16 @@ function ChevronUpIcon({className}: {className?: string}) {
 // DSToolbar Variants
 // ============================================================================
 
-const dsToolbarVariants = cva('flex items-center justify-between w-full', {
-  variants: {
-    size: {
-      sm: 'h-10 gap-2',
-      md: 'h-11 gap-2',
-      lg: 'h-12 gap-3',
-    },
-  },
-  defaultVariants: {
-    size: 'md',
-  },
-})
+type DSToolbarSize = 'sm' | 'md' | 'lg'
+
+function dsToolbarVariants({size = 'md'}: {size?: DSToolbarSize | null} = {}) {
+  return cn(
+    'flex items-center justify-between w-full',
+    size === 'sm' && 'h-10 gap-2',
+    size === 'md' && 'h-11 gap-2',
+    size === 'lg' && 'h-12 gap-3',
+  )
+}
 
 // ============================================================================
 // Sub-components
@@ -215,7 +212,8 @@ export interface QuickFilter {
   onClear?: () => void
 }
 
-export interface DSToolbarProps extends VariantProps<typeof dsToolbarVariants> {
+export interface DSToolbarProps {
+  size?: DSToolbarSize | null
   /** Additional className */
   className?: string
   /** View menu label */
