@@ -1,0 +1,38 @@
+.dollarDisplay {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+
+  &.green {
+    color: var(--ds-text-money-in);
+  }
+}
+
+.strikethrough {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    transparent 58%,
+    currentColor 58%,
+    currentColor 65%,
+    transparent 65%,
+    transparent
+  );
+}
+
+.integerDelimiter {
+  padding-right: 0.03em;
+}
+
+/* Faux superscript; Arcadia's OpenType superscript is
+   small and unreadable at body font sizes */
+.superscript {
+  font-size: 0.73em;
+  letter-spacing: 0.0005em;
+  position: relative;
+  top: -0.265em;
+
+  & .fractionalDelimiter {
+    padding-left: 0.07em;
+  }
+}

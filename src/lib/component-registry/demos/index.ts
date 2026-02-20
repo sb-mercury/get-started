@@ -34,5 +34,20 @@ export * from './ds-select-demos'
 // DS Text, InputLabel, DefaultInputError demos
 export * from './ds-text-demos'
 
+// DS Badge demos
+export * from './ds-badge-demos'
+
+// DS Money Amount demos
+export * from './ds-money-amount-demos'
+
+// DS Payment Card Icon demos
+export * from './ds-payment-card-icon-demos'
+
+// Avatar demos
+export * from './avatar-demos'
+
+// Link demos
+export * from './link-demos'
+
 // Re-exports from misc
-export {Badge, TopNav} from './misc-demos'
+export {TopNav} from './misc-demos'

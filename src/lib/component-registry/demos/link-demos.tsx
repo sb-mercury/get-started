@@ -1,8 +1,8 @@
-import {DSLink} from '@/components/ui/ds-link'
-import {faCircle} from '@/icons'
-import * as React from 'react'
+import DSLink from '@/design-system/DSLink/DSLink'
+import {faArrowUpRight} from '@/icons'
+import type {ReactNode} from 'react'
 
-function DemoRow({title, children}: {title: string; children: React.ReactNode}) {
+function DemoRow({title, children}: {title: string; children: ReactNode}) {
   return (
     <div className="flex items-center justify-between" style={{gap: 16}}>
       <span className="text-label" style={{color: 'var(--ds-text-tertiary)'}}>
@@ -22,74 +22,109 @@ export function DSLinkAllStatesDemo() {
         <DSLink
           href="#"
           variant="primary"
-          icon={faCircle}
-          iconPosition="right"
-          label="Link Label"
-        />
+          size="default"
+          icon={{
+            definition: faArrowUpRight,
+            position: 'right',
+          }}
+        >
+          Link Label
+        </DSLink>
       </DemoRow>
 
       <DemoRow title="Primary / Hovered">
         <DSLink
           href="#"
           variant="primary"
-          icon={faCircle}
-          iconPosition="right"
-          label="Link Label"
-          className="ds-link--force-hover"
-        />
-      </DemoRow>
-
-      <DemoRow title="Primary / Focused">
-        <DSLink
-          href="#"
-          variant="primary"
-          icon={faCircle}
-          iconPosition="right"
-          label="Link Label"
-          className="ds-link--force-focus"
-        />
-      </DemoRow>
-
-      <DemoRow title="Primary / Disabled">
-        <DSLink
-          href="#"
-          variant="primary"
-          icon={faCircle}
-          iconPosition="right"
-          label="Link Label"
-          disabled
-        />
+          size="default"
+          hover
+          icon={{
+            definition: faArrowUpRight,
+            position: 'right',
+          }}
+        >
+          Link Label
+        </DSLink>
       </DemoRow>
 
       <DemoRow title="Secondary / Default">
         <DSLink
           href="#"
           variant="secondary"
-          icon={faCircle}
-          iconPosition="right"
-          label="Link Label"
-        />
+          size="default"
+          icon={{
+            definition: faArrowUpRight,
+            position: 'right',
+          }}
+        >
+          Link Label
+        </DSLink>
+      </DemoRow>
+
+      <DemoRow title="Secondary / Hovered">
+        <DSLink
+          href="#"
+          variant="secondary"
+          size="default"
+          hover
+          icon={{
+            definition: faArrowUpRight,
+            position: 'right',
+          }}
+        >
+          Link Label
+        </DSLink>
       </DemoRow>
 
       <DemoRow title="Secondary / Left icon">
         <DSLink
           href="#"
           variant="secondary"
-          icon={faCircle}
-          iconPosition="left"
-          label="Link Label"
-        />
+          size="default"
+          icon={{
+            definition: faArrowUpRight,
+            position: 'left',
+          }}
+        >
+          Link Label
+        </DSLink>
       </DemoRow>
 
-      <DemoRow title="Small size">
+      <DemoRow title="Small size / Primary">
         <DSLink
           href="#"
-          size="small"
           variant="primary"
-          icon={faCircle}
-          iconPosition="right"
-          label="Link Label"
-        />
+          size="small"
+          icon={{
+            definition: faArrowUpRight,
+            position: 'right',
+          }}
+        >
+          Link Label
+        </DSLink>
+      </DemoRow>
+
+      <DemoRow title="Custom (inherit color)">
+        <span style={{color: 'var(--ds-text-secondary)'}}>
+          <DSLink href="#" underline="always">
+            Link Label
+          </DSLink>
+        </span>
+      </DemoRow>
+
+      <DemoRow title="New tab">
+        <DSLink
+          href="#"
+          variant="primary"
+          size="default"
+          newTab
+          icon={{
+            definition: faArrowUpRight,
+            position: 'right',
+          }}
+        >
+          External Link
+        </DSLink>
       </DemoRow>
     </div>
   )

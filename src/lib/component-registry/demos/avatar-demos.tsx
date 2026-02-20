@@ -1,153 +1,92 @@
-import {DSAvatar} from '@/components/ui/ds-avatar'
+import DSAvatar from '@/design-system/DSAvatar/DSAvatar'
+import type {AvatarSize} from '@/design-system/DSAvatar/DSAvatar'
 
-/**
- * Demo component showing all DSAvatar variants and sizes
- */
+const letterNames = [
+  'Acme Corp',
+  'Global Industries',
+  'Mercury',
+  'Stripe',
+  'Walmart',
+]
+
+const digitNames = ['0x Labs', '4th Wall', '7-Eleven']
+
+const sizes: AvatarSize[] = ['small', 'large']
+
+const sizeLabel: Record<AvatarSize, string> = {
+  small: 'Small (28px)',
+  large: 'Large (40px)',
+  custom: 'Custom',
+}
+
+function SizeRow({size, children}: {size: AvatarSize; children: React.ReactNode}) {
+  return (
+    <div className="flex flex-col gap-2 items-center">
+      <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
+        {sizeLabel[size]}
+      </span>
+      <div className="flex items-center gap-2">{children}</div>
+    </div>
+  )
+}
+
 export function DSAvatarAllStatesDemo() {
-  const letters = ['A', 'G', 'M', 'S', 'W']
-  const digits = ['0', '4', '7']
-
   return (
     <div className="flex flex-col gap-6">
-      {/* Trx (Transaction) Avatars - Letters */}
       <div className="flex flex-col gap-3">
         <span
           className="text-label-demi"
           style={{color: 'var(--ds-text-secondary)'}}
         >
-          Transaction Avatars (Letters)
+          Text Avatars (Letters)
         </span>
         <div className="flex items-center gap-4">
-          {/* Small */}
-          <div className="flex flex-col gap-2 items-center">
-            <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
-              Small
-            </span>
-            <div className="flex items-center gap-2">
-              {letters.map(letter => (
-                <DSAvatar key={letter} type="trx" name={letter} size="small" />
+          {sizes.map(size => (
+            <SizeRow key={size} size={size}>
+              {letterNames.map(n => (
+                <DSAvatar key={n} name={n} size={size} />
               ))}
-            </div>
-          </div>
-          {/* Large */}
-          <div className="flex flex-col gap-2 items-center">
-            <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
-              Large
-            </span>
-            <div className="flex items-center gap-2">
-              {letters.map(letter => (
-                <DSAvatar key={letter} type="trx" name={letter} size="large" />
-              ))}
-            </div>
-          </div>
+            </SizeRow>
+          ))}
         </div>
       </div>
 
-      {/* Trx (Transaction) Avatars - Digits */}
       <div className="flex flex-col gap-3">
         <span
           className="text-label-demi"
           style={{color: 'var(--ds-text-secondary)'}}
         >
-          Transaction Avatars (Digits)
+          Text Avatars (Digits)
         </span>
         <div className="flex items-center gap-4">
-          {/* Small */}
-          <div className="flex flex-col gap-2 items-center">
-            <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
-              Small
-            </span>
-            <div className="flex items-center gap-2">
-              {digits.map(digit => (
-                <DSAvatar key={digit} type="trx" name={digit} size="small" />
+          {sizes.map(size => (
+            <SizeRow key={size} size={size}>
+              {digitNames.map(n => (
+                <DSAvatar key={n} name={n} size={size} />
               ))}
-            </div>
-          </div>
-          {/* Large */}
-          <div className="flex flex-col gap-2 items-center">
-            <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
-              Large
-            </span>
-            <div className="flex items-center gap-2">
-              {digits.map(digit => (
-                <DSAvatar key={digit} type="trx" name={digit} size="large" />
-              ))}
-            </div>
-          </div>
+            </SizeRow>
+          ))}
         </div>
       </div>
 
-      {/* Role Avatars */}
       <div className="flex flex-col gap-3">
         <span
           className="text-label-demi"
           style={{color: 'var(--ds-text-secondary)'}}
         >
-          Role Avatars
+          Org Style (Square)
         </span>
         <div className="flex items-center gap-4">
-          {/* Small */}
-          <div className="flex flex-col gap-2 items-center">
-            <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
-              Small
-            </span>
-            <div className="flex items-center gap-2">
-              <DSAvatar type="role-admin" size="small" />
-              <DSAvatar type="role-custom" size="small" />
-              <DSAvatar type="role-bookkeeper" size="small" />
-              <DSAvatar type="role-card-only" size="small" />
-            </div>
-          </div>
-          {/* Large */}
-          <div className="flex flex-col gap-2 items-center">
-            <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
-              Large
-            </span>
-            <div className="flex items-center gap-2">
-              <DSAvatar type="role-admin" size="large" />
-              <DSAvatar type="role-custom" size="large" />
-              <DSAvatar type="role-bookkeeper" size="large" />
-              <DSAvatar type="role-card-only" size="large" />
-            </div>
-          </div>
+          {sizes.map(size => (
+            <SizeRow key={size} size={size}>
+              {letterNames.slice(0, 3).map(n => (
+                <DSAvatar key={n} name={n} size={size} orgStyle />
+              ))}
+            </SizeRow>
+          ))}
         </div>
       </div>
 
-      {/* Special Avatars */}
-      <div className="flex flex-col gap-3">
-        <span
-          className="text-label-demi"
-          style={{color: 'var(--ds-text-secondary)'}}
-        >
-          Special Avatars
-        </span>
-        <div className="flex items-center gap-4">
-          {/* Small */}
-          <div className="flex flex-col gap-2 items-center">
-            <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
-              Small
-            </span>
-            <div className="flex items-center gap-2">
-              <DSAvatar type="mercury" size="small" />
-              <DSAvatar type="merchant" size="small" />
-              <DSAvatar type="financial-institution" size="small" />
-            </div>
-          </div>
-          {/* Large */}
-          <div className="flex flex-col gap-2 items-center">
-            <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
-              Large
-            </span>
-            <div className="flex items-center gap-2">
-              <DSAvatar type="mercury" size="large" />
-              <DSAvatar type="merchant" size="large" />
-              <DSAvatar type="financial-institution" size="large" />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Image Avatars */}
       <div className="flex flex-col gap-3">
         <span
           className="text-label-demi"
@@ -156,33 +95,63 @@ export function DSAvatarAllStatesDemo() {
           Image Avatars
         </span>
         <div className="flex items-center gap-4">
-          {/* Small */}
-          <div className="flex flex-col gap-2 items-center">
-            <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
-              Small
-            </span>
-            <div className="flex items-center gap-2">
-              <DSAvatar type="image" size="small" />
+          {sizes.map(size => (
+            <SizeRow key={size} size={size}>
               <DSAvatar
-                type="image"
-                size="small"
-                src="https://i.pravatar.cc/100?u=1"
+                avatarSrc="https://i.pravatar.cc/100?u=1"
+                name="Jane Doe"
+                size={size}
               />
-            </div>
+              <DSAvatar
+                avatarSrc="https://i.pravatar.cc/100?u=2"
+                name="John Smith"
+                size={size}
+              />
+            </SizeRow>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-3">
+        <span
+          className="text-label-demi"
+          style={{color: 'var(--ds-text-secondary)'}}
+        >
+          Hover States
+        </span>
+        <div className="flex items-center gap-4">
+          <div className="flex flex-col gap-2 items-center">
+            <span
+              className="text-tiny"
+              style={{
+                color: 'var(--ds-text-tertiary)',
+              }}
+            >
+              Default
+            </span>
+            <DSAvatar name="Acme Corp" size="large" />
           </div>
-          {/* Large */}
           <div className="flex flex-col gap-2 items-center">
-            <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
-              Large
+            <span
+              className="text-tiny"
+              style={{
+                color: 'var(--ds-text-tertiary)',
+              }}
+            >
+              Force Hover
             </span>
-            <div className="flex items-center gap-2">
-              <DSAvatar type="image" size="large" />
-              <DSAvatar
-                type="image"
-                size="large"
-                src="https://i.pravatar.cc/100?u=2"
-              />
-            </div>
+            <DSAvatar name="Acme Corp" size="large" forceHover />
+          </div>
+          <div className="flex flex-col gap-2 items-center">
+            <span
+              className="text-tiny"
+              style={{
+                color: 'var(--ds-text-tertiary)',
+              }}
+            >
+              No Hover
+            </span>
+            <DSAvatar name="Acme Corp" size="large" noHover />
           </div>
         </div>
       </div>
@@ -190,94 +159,48 @@ export function DSAvatarAllStatesDemo() {
   )
 }
 
-/**
- * Demo component showing Trx avatars in small size
- */
 export function DSAvatarTrxSmallDemo() {
-  const names = ['Acme Corp', 'Bank of America', 'Costco', 'Delta Airlines', 'eBay']
-
   return (
     <div className="flex items-center gap-3">
-      {names.map(name => (
-        <DSAvatar key={name} type="trx" name={name} size="small" />
+      {letterNames.map(n => (
+        <DSAvatar key={n} name={n} size="small" />
       ))}
     </div>
   )
 }
 
-/**
- * Demo component showing Trx avatars in large size
- */
 export function DSAvatarTrxLargeDemo() {
-  const names = ['Acme Corp', 'Bank of America', 'Costco', 'Delta Airlines', 'eBay']
-
   return (
     <div className="flex items-center gap-3">
-      {names.map(name => (
-        <DSAvatar key={name} type="trx" name={name} size="large" />
+      {letterNames.map(n => (
+        <DSAvatar key={n} name={n} size="large" />
       ))}
     </div>
   )
 }
 
-/**
- * Demo component showing Role avatars
- */
 export function DSAvatarRoleDemo() {
   return (
     <div className="flex items-center gap-3">
-      <div className="flex flex-col items-center gap-1">
-        <DSAvatar type="role-admin" size="large" />
-        <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
-          Admin
-        </span>
-      </div>
-      <div className="flex flex-col items-center gap-1">
-        <DSAvatar type="role-custom" size="large" />
-        <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
-          Custom
-        </span>
-      </div>
-      <div className="flex flex-col items-center gap-1">
-        <DSAvatar type="role-bookkeeper" size="large" />
-        <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
-          Bookkeeper
-        </span>
-      </div>
-      <div className="flex flex-col items-center gap-1">
-        <DSAvatar type="role-card-only" size="large" />
-        <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
-          Card Only
-        </span>
-      </div>
+      <DSAvatar name="Admin User" size="large" />
+      <DSAvatar name="Custom Role" size="large" orgStyle />
     </div>
   )
 }
 
-/**
- * Demo component showing Special avatars (Mercury, Merchant, Financial Institution)
- */
 export function DSAvatarSpecialDemo() {
   return (
     <div className="flex items-center gap-3">
-      <div className="flex flex-col items-center gap-1">
-        <DSAvatar type="mercury" size="large" />
-        <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
-          Mercury
-        </span>
-      </div>
-      <div className="flex flex-col items-center gap-1">
-        <DSAvatar type="merchant" size="large" />
-        <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
-          Merchant
-        </span>
-      </div>
-      <div className="flex flex-col items-center gap-1">
-        <DSAvatar type="financial-institution" size="large" />
-        <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
-          Bank
-        </span>
-      </div>
+      <DSAvatar
+        avatarSrc="https://i.pravatar.cc/100?u=3"
+        name="Mercury"
+        size="large"
+      />
+      <DSAvatar
+        avatarSrc="https://i.pravatar.cc/100?u=4"
+        name="Merchant"
+        size="large"
+      />
     </div>
   )
 }
