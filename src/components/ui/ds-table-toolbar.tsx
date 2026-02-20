@@ -13,7 +13,6 @@ import {
   faXmark,
 } from '@/icons'
 import {cn} from '@/lib/utils'
-import {cva, type VariantProps} from 'class-variance-authority'
 import * as React from 'react'
 import {useEffect, useMemo, useRef, useState} from 'react'
 import {AmountFilter, type AmountFilterValues} from './amount-filter-dropdown'
@@ -85,18 +84,18 @@ function DownloadIcon() {
 // DSTableToolbar Variants
 // ============================================================================
 
-const dsTableToolbarVariants = cva('flex items-center justify-between w-full', {
-  variants: {
-    size: {
-      sm: 'h-10 gap-2',
-      md: 'h-11 gap-2',
-      lg: 'h-12 gap-3',
-    },
-  },
-  defaultVariants: {
-    size: 'md',
-  },
-})
+type DSTableToolbarSize = 'sm' | 'md' | 'lg'
+
+function dsTableToolbarVariants({
+  size = 'md',
+}: {size?: DSTableToolbarSize | null} = {}) {
+  return cn(
+    'flex items-center justify-between w-full',
+    size === 'sm' && 'h-10 gap-2',
+    size === 'md' && 'h-11 gap-2',
+    size === 'lg' && 'h-12 gap-3',
+  )
+}
 
 // ============================================================================
 // Sub-components
@@ -315,9 +314,8 @@ export interface QuickFilter {
   onClear?: () => void
 }
 
-export interface DSTableToolbarProps extends VariantProps<
-  typeof dsTableToolbarVariants
-> {
+export interface DSTableToolbarProps {
+  size?: DSTableToolbarSize | null
   /** Additional className */
   className?: string
 

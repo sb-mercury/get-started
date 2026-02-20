@@ -1,7 +1,6 @@
 'use client'
 
 import {cn} from '@/lib/utils'
-import {cva, type VariantProps} from 'class-variance-authority'
 import * as React from 'react'
 import {DSCheckbox} from './ds-checkbox'
 import {DSMoneyAmount} from './ds-money-amount'
@@ -11,127 +10,97 @@ import {DSTableDetailPanel, type DetailPanelField} from './ds-table-detail-panel
 // DSTable Variants
 // ============================================================================
 
-const dsTableVariants = cva('w-full caption-bottom table-fixed border-collapse', {
-  variants: {
-    size: {
-      sm: 'text-tiny',
-      md: 'text-body',
-      lg: 'text-body-lg',
-    },
-    variant: {
-      default: '',
-      striped: 'ds-table-striped',
-      bordered: 'border border-border rounded-lg overflow-hidden',
-      fullWidth: 'ds-table-full-width', // Full width with no side borders
-      centered: '', // Centered with max-width 968px (container handles width)
-    },
-  },
-  defaultVariants: {
-    size: 'md',
-    variant: 'default',
-  },
-})
+type DSTableSize = 'sm' | 'md' | 'lg'
+type DSTableVariant = 'default' | 'striped' | 'bordered' | 'fullWidth' | 'centered'
 
-const dsTableHeaderVariants = cva('ds-table-header-cell', {
-  variants: {
-    size: {
-      sm: 'h-10 py-2',
-      md: 'h-11 py-2.5',
-      lg: 'h-12 py-3',
-    },
-    sortable: {
-      true: 'cursor-pointer select-none ds-table-header-sortable',
-      false: '',
-    },
-    isFirst: {
-      true: 'pl-4',
-      false: 'pl-3',
-    },
-    isLast: {
-      true: 'pr-4',
-      false: 'pr-3',
-    },
-    isFirstCentered: {
-      true: 'ds-table-first-centered',
-      false: '',
-    },
-  },
-  defaultVariants: {
-    size: 'md',
-    sortable: false,
-    isFirst: false,
-    isLast: false,
-    isFirstCentered: false,
-  },
-})
+function dsTableVariants({
+  size = 'md',
+  variant = 'default',
+}: {
+  size?: DSTableSize | null
+  variant?: DSTableVariant | null
+} = {}) {
+  return cn(
+    'w-full caption-bottom table-fixed border-collapse',
+    size === 'sm' && 'text-tiny',
+    size === 'md' && 'text-body',
+    size === 'lg' && 'text-body-lg',
+    variant === 'striped' && 'ds-table-striped',
+    variant === 'bordered' && 'border border-border rounded-lg overflow-hidden',
+    variant === 'fullWidth' && 'ds-table-full-width',
+  )
+}
 
-const dsTableRowVariants = cva(
-  'group border-b border-border transition-colors bg-background cursor-pointer relative',
-  {
-    variants: {
-      interactive: {
-        true: '',
-        false: '',
-      },
-      selected: {
-        true: 'ds-table-row-selected',
-        false: '',
-      },
-      extendedHover: {
-        // Centered tables use per-cell hover background + rounded edges (see render below)
-        // Hide the hovered row border + the "top border" (previous row's bottom border)
-        // so only the hover container border remains visible.
-        true: 'ds-table-row-extended-hover',
-        false: 'ds-table-row-hover',
-      },
-    },
-    defaultVariants: {
-      interactive: true,
-      selected: false,
-      extendedHover: false,
-    },
-  },
-)
+function dsTableHeaderVariants({
+  size = 'md',
+  sortable = false,
+  isFirst = false,
+  isLast = false,
+  isFirstCentered = false,
+}: {
+  size?: DSTableSize | null
+  sortable?: boolean | null
+  isFirst?: boolean | null
+  isLast?: boolean | null
+  isFirstCentered?: boolean | null
+} = {}) {
+  return cn(
+    'ds-table-header-cell',
+    size === 'sm' && 'h-10 py-2',
+    size === 'md' && 'h-11 py-2.5',
+    size === 'lg' && 'h-12 py-3',
+    sortable && 'cursor-pointer select-none ds-table-header-sortable',
+    isFirst ? 'pl-4' : 'pl-3',
+    isLast ? 'pr-4' : 'pr-3',
+    isFirstCentered && 'ds-table-first-centered',
+  )
+}
 
-const dsTableCellVariants = cva(
-  // Body row height: 64px (border is on <tr>, so not included here)
-  'ds-table-body-cell',
-  {
-    variants: {
-      size: {
-        // Row height is controlled via `.ds-table-body-cell { height: 50px; }` in CSS.
-        // Keep vertical padding at 0 so rows are exactly 50px excluding the <tr> border.
-        sm: 'py-0',
-        md: 'py-0',
-        lg: 'py-0',
-      },
-      align: {
-        left: 'text-left',
-        center: 'text-center',
-        right: 'text-right',
-      },
-      isFirst: {
-        true: 'pl-4',
-        false: 'pl-3',
-      },
-      isLast: {
-        true: 'pr-4',
-        false: 'pr-3',
-      },
-      isFirstCentered: {
-        true: 'ds-table-first-centered',
-        false: '',
-      },
-    },
-    defaultVariants: {
-      size: 'md',
-      align: 'left',
-      isFirst: false,
-      isLast: false,
-      isFirstCentered: false,
-    },
-  },
-)
+function dsTableRowVariants({
+  interactive: _interactive = true,
+  selected = false,
+  extendedHover = false,
+}: {
+  interactive?: boolean | null
+  selected?: boolean | null
+  extendedHover?: boolean | null
+} = {}) {
+  return cn(
+    'group border-b border-border transition-colors bg-background cursor-pointer relative',
+    selected && 'ds-table-row-selected',
+    extendedHover ? 'ds-table-row-extended-hover' : 'ds-table-row-hover',
+  )
+}
+
+type DSTableCellAlign = 'left' | 'center' | 'right'
+
+function dsTableCellVariants({
+  size: _size = 'md',
+  align = 'left',
+  isFirst = false,
+  isLast = false,
+  isFirstCentered = false,
+}: {
+  size?: DSTableSize | null
+  align?: DSTableCellAlign | null
+  isFirst?: boolean | null
+  isLast?: boolean | null
+  isFirstCentered?: boolean | null
+} = {}) {
+  return cn(
+    // Body row height: 64px (border is on <tr>, so not included here)
+    'ds-table-body-cell',
+    // Row height is controlled via `.ds-table-body-cell { height: 50px; }` in CSS.
+    // Keep vertical padding at 0 so rows are exactly 50px excluding the <tr> border.
+    'py-0',
+    align === 'left' && 'text-left',
+    align === 'center' && 'text-center',
+    align === 'right' && 'text-right',
+    isFirst ? 'pl-4' : 'pl-3',
+    isLast ? 'pr-4' : 'pr-3',
+    isFirstCentered && 'ds-table-first-centered',
+  )
+}
 
 // ============================================================================
 // Column Header Icons (SVG)
@@ -385,7 +354,11 @@ export interface DSTableDetailPanelRenderContext<T> {
   close: () => void
 }
 
-export interface DSTableProps<T> extends VariantProps<typeof dsTableVariants> {
+export interface DSTableProps<T> {
+  /** Table size variant */
+  size?: DSTableSize | null
+  /** Table style variant */
+  variant?: DSTableVariant | null
   /** Array of column definitions */
   columns: DSTableColumn<T>[]
   /** Array of data rows */
@@ -1208,10 +1181,10 @@ export function DSTableContainer({
   )
 }
 
-interface DSTableRootProps
-  extends
-    React.HTMLAttributes<HTMLTableElement>,
-    VariantProps<typeof dsTableVariants> {}
+interface DSTableRootProps extends React.HTMLAttributes<HTMLTableElement> {
+  size?: DSTableSize | null
+  variant?: DSTableVariant | null
+}
 
 export function DSTableRoot({className, size, variant, ...props}: DSTableRootProps) {
   return (
@@ -1248,10 +1221,10 @@ export function DSTableBody({
   return <tbody data-slot="ds-table-body" className={className} {...props} />
 }
 
-interface DSTableRowProps
-  extends
-    React.HTMLAttributes<HTMLTableRowElement>,
-    VariantProps<typeof dsTableRowVariants> {}
+interface DSTableRowProps extends React.HTMLAttributes<HTMLTableRowElement> {
+  interactive?: boolean | null
+  selected?: boolean | null
+}
 
 export function DSTableRow({
   className,
@@ -1271,10 +1244,10 @@ export function DSTableRow({
   )
 }
 
-interface DSTableHeadProps
-  extends
-    React.ThHTMLAttributes<HTMLTableCellElement>,
-    VariantProps<typeof dsTableHeaderVariants> {}
+interface DSTableHeadProps extends React.ThHTMLAttributes<HTMLTableCellElement> {
+  size?: DSTableSize | null
+  sortable?: boolean | null
+}
 
 export function DSTableHead({
   className,
@@ -1291,10 +1264,13 @@ export function DSTableHead({
   )
 }
 
-interface DSTableCellProps
-  extends
-    Omit<React.TdHTMLAttributes<HTMLTableCellElement>, 'align'>,
-    VariantProps<typeof dsTableCellVariants> {}
+interface DSTableCellProps extends Omit<
+  React.TdHTMLAttributes<HTMLTableCellElement>,
+  'align'
+> {
+  size?: DSTableSize | null
+  align?: DSTableCellAlign | null
+}
 
 export function DSTableCell({className, size, align, ...props}: DSTableCellProps) {
   return (

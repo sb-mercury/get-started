@@ -123,7 +123,7 @@ export function Chip({
         'ds-chip',
         variant === 'selected' && 'ds-chip--selected',
         hasTrailingAction ? 'ds-chip--has-trailing' : 'ds-chip--no-trailing',
-        leadingIcon && 'ds-chip--has-leading',
+        !!leadingIcon && 'ds-chip--has-leading',
         isOpen && 'ds-chip--open',
         className,
       )}

@@ -15,13 +15,15 @@ const icons = JSON.parse(fs.readFileSync(iconsPath, 'utf8'));
 // Map from Font Awesome icon names to our camelCase export names
 // Format: 'fa-icon-name': ['faIconName', 'preferredStyle']
 const iconMapping = {
-  // Regular style icons (far)
+  // =============================================
+  // Regular style icons (far) — primary style
+  // =============================================
   'house': ['faHome', 'regular'],
   'chart-bar': ['faChartBar', 'regular'],
   'credit-card': ['faCreditCard', 'regular'],
   'building': ['faBuilding', 'regular'],
   'envelope': ['faEnvelope', 'regular'],
-  'file-lines': ['faFileText', 'regular'], // was file-text in older versions
+  'file-lines': ['faFileText', 'regular'],
   'bookmark': ['faBookmark', 'regular'],
   'bell': ['faBell', 'regular'],
   'user': ['faUser', 'regular'],
@@ -36,8 +38,12 @@ const iconMapping = {
   'message': ['faMessage', 'regular'],
   'arrow-up-from-bracket': ['faArrowUpFromBracket', 'regular'],
   'circle-up': ['faCircleUp', 'regular'],
-  
-  // Solid style icons (fas)
+  'copy': ['faCopy', 'regular'],
+  'tag': ['faTag', 'regular'],
+
+  // =============================================
+  // Solid style icons (fas) — primary style
+  // =============================================
   'inbox': ['faInbox', 'solid'],
   'list': ['faList', 'solid'],
   'arrow-right-arrow-left': ['faArrowRightArrowLeft', 'solid'],
@@ -45,7 +51,6 @@ const iconMapping = {
   'rotate-right': ['faRotateRight', 'solid'],
   'book-open': ['faBookOpen', 'solid'],
   'chevron-down': ['faChevronDown', 'solid'],
-  'chevron-down-regular': ['faChevronDownRegular', 'regular'],
   'chevron-up': ['faChevronUp', 'solid'],
   'chevron-left': ['faChevronLeft', 'solid'],
   'chevron-right': ['faChevronRight', 'solid'],
@@ -56,7 +61,7 @@ const iconMapping = {
   'xmark': ['faXmark', 'solid'],
   'globe': ['faGlobe', 'solid'],
   'building-columns': ['faBuildingColumns', 'solid'],
-  'circle-user': ['faUserCircle', 'solid'], // was user-circle in older versions
+  'circle-user': ['faUserCircle', 'solid'],
   'arrow-trend-up': ['faArrowTrendUp', 'solid'],
   'arrow-trend-down': ['faArrowTrendDown', 'solid'],
   'right-left': ['faRightLeft', 'solid'],
@@ -65,7 +70,6 @@ const iconMapping = {
   'ellipsis-vertical': ['faEllipsisVertical', 'solid'],
   'snowflake': ['faSnowflake', 'solid'],
   'pencil': ['faPencil', 'solid'],
-  'copy': ['faCopy', 'regular'],
   'link': ['faLink', 'solid'],
   'circle-check': ['faCircleCheck', 'solid'],
   'greater-than-equal': ['faGreaterThanEqual', 'solid'],
@@ -75,7 +79,6 @@ const iconMapping = {
   'paperclip': ['faPaperclip', 'solid'],
   'equals': ['faEquals', 'solid'],
   'less-than-equal': ['faLessThanEqual', 'solid'],
-  'tag': ['faTag', 'regular'],
   'arrow-up': ['faArrowUp', 'solid'],
   'arrow-up-right': ['faArrowUpRight', 'solid'],
   'arrow-down-right': ['faArrowDownRight', 'solid'],
@@ -154,9 +157,118 @@ const iconMapping = {
   'battery-full': ['faBatteryFull', 'solid'],
   'thumbs-up': ['faThumbsUp', 'solid'],
   'thumbs-down': ['faThumbsDown', 'solid'],
-  
-  // Also try legacy names / university mapping
-  'university': ['faUniversity', 'solid'], // might be building-columns now
+  'university': ['faUniversity', 'solid'],
+
+  // =============================================
+  // mercury-web DS icons — new additions
+  // =============================================
+
+  // New regular-only icons
+  'acorn': ['faAcorn', 'regular'],
+  'alt': ['faAlt', 'regular'],
+  'angle-right': ['faAngleRight', 'regular'],
+  'angle-up': ['faAngleUp', 'regular'],
+  'arrow-down-to-line': ['faArrowDownToLine', 'regular'],
+  'coins': ['faCoins', 'regular'],
+  'command': ['faCommand', 'regular'],
+  'code-merge': ['faCodeMerge', 'regular'],
+  'code-pull-request': ['faCodePullRequest', 'regular'],
+  'code-pull-request-closed': ['faCodePullRequestClosed', 'regular'],
+  'external-link': ['faExternalLink', 'regular'],
+  'hand': ['faHand', 'regular'],
+  'image-slash': ['faImageSlash', 'regular'],
+  'infinity': ['faInfinity', 'regular'],
+  'info-circle': ['faInfoCircle', 'regular'],
+  'moon': ['faMoon', 'regular'],
+  'option': ['faOption', 'regular'],
+  'pen': ['faPen', 'regular'],
+  'planet-ringed': ['faPlanetRinged', 'regular'],
+  'question-circle': ['faQuestionCircle', 'regular'],
+  'search': ['faSearch', 'regular'],
+  'slash-forward': ['faSlashForward', 'regular'],
+  'sparkles': ['faSparkles', 'regular'],
+  'sun': ['faSun', 'regular'],
+  'trash': ['faTrash', 'regular'],
+  'wreath-laurel': ['faWreathLaurel', 'regular'],
+  'x': ['faX', 'regular'],
+
+  // New solid-only icons
+  'anchor': ['faAnchor', 'solid'],
+  'arrow-up-arrow-down': ['faArrowUpArrowDown', 'solid'],
+  'bow-arrow': ['faBowArrow', 'solid'],
+  'campfire': ['faCampfire', 'solid'],
+  'check-circle': ['faCheckCircle', 'solid'],
+  'cloud-bolt': ['faCloudBolt', 'solid'],
+  'clouds-moon': ['faCloudsMoon', 'solid'],
+  'crown': ['faCrown', 'solid'],
+  'deer': ['faDeer', 'solid'],
+  'delete-left': ['faDeleteLeft', 'solid'],
+  'dharmachakra': ['faDharmachakra', 'solid'],
+  'exclamation-triangle': ['faExclamationTriangle', 'solid'],
+  'fire-flame': ['faFireFlame', 'solid'],
+  'hammer-war': ['faHammerWar', 'solid'],
+  'olive-branch': ['faOliveBranch', 'solid'],
+  'rocket-launch': ['faRocketLaunch', 'solid'],
+  'sickle': ['faSickle', 'solid'],
+  'skull-cow': ['faSkullCow', 'solid'],
+  'staff-snake': ['faStaffSnake', 'solid'],
+  'sword': ['faSword', 'solid'],
+  'warning': ['faWarning', 'solid'],
+  'wheat-awn': ['faWheatAwn', 'solid'],
+
+  // Light style icons (fal)
+  'file-upload-light': ['faFileUploadLight', 'light'],
+  'link-light': ['faLinkLight', 'light'],
+  'times-light': ['faTimesLight', 'light'],
+  'xmark-light': ['faXmarkLight', 'light'],
+
+  // Duotone style icons (fad)
+  'check-duotone': ['faCheckDuotone', 'duotone'],
+  'xmark-duotone': ['faXmarkDuotone', 'duotone'],
+  'spinner-third-duotone': ['faSpinnerThird', 'duotone'],
+
+  // =============================================
+  // Alternate-style variants of existing icons
+  // (mercury-web DS uses these in a different style than above)
+  // =============================================
+  'house-solid': ['faHomeSolid', 'solid'],
+  'chevron-down-regular': ['faChevronDownRegular', 'regular'],
+  'chevron-up-regular': ['faChevronUpRegular', 'regular'],
+  'chevron-left-regular': ['faChevronLeftRegular', 'regular'],
+  'chevron-right-regular': ['faChevronRightRegular', 'regular'],
+  'arrow-down-regular': ['faArrowDownRegular', 'regular'],
+  'arrow-left-regular': ['faArrowLeftRegular', 'regular'],
+  'arrow-right-regular': ['faArrowRightRegular', 'regular'],
+  'arrow-up-regular': ['faArrowUpRegular', 'regular'],
+  'arrow-up-from-line-regular': ['faArrowUpFromLineRegular', 'regular'],
+  'arrow-turn-down-left-regular': ['faArrowTurnDownLeftRegular', 'regular'],
+  'bars-filter-regular': ['faBarsFilterRegular', 'regular'],
+  'building-columns-regular': ['faBuildingColumnsRegular', 'regular'],
+  'chart-column-regular': ['faChartColumnRegular', 'regular'],
+  'check-regular': ['faCheckRegular', 'regular'],
+  'circle-exclamation-regular': ['faCircleExclamationRegular', 'regular'],
+  'circle-info-regular': ['faCircleInfoRegular', 'regular'],
+  'close-regular': ['faClose', 'regular'],
+  'ellipsis-regular': ['faEllipsisRegular', 'regular'],
+  'exclamation-triangle-regular': ['faExclamationTriangleRegular', 'regular'],
+  'link-regular': ['faLinkRegular', 'regular'],
+  'list-regular': ['faListRegular', 'regular'],
+  'lock-regular': ['faLockRegular', 'regular'],
+  'magnifying-glass-regular': ['faMagnifyingGlassRegular', 'regular'],
+  'pencil-regular': ['faPencilRegular', 'regular'],
+  'plus-regular': ['faPlusRegular', 'regular'],
+  'table-cells-regular': ['faTableCellsRegular', 'regular'],
+  'university-regular': ['faUniversityRegular', 'regular'],
+  'user-solid': ['faUserSolid', 'solid'],
+  'bookmark-solid': ['faBookmarkSolid', 'solid'],
+  'moon-solid': ['faMoonSolid', 'solid'],
+  'sun-solid': ['faSunSolid', 'solid'],
+  'planet-ringed-solid': ['faPlanetRingedSolid', 'solid'],
+  'search-solid': ['faSearchSolid', 'solid'],
+  'wreath-laurel-solid': ['faWreathLaurelSolid', 'solid'],
+  'times-regular': ['faTimesRegular', 'regular'],
+  'times-solid': ['faTimesSolid', 'solid'],
+  'xmark-regular': ['faXmarkRegular', 'regular'],
 };
 
 // Find icon by name (checking aliases and style-suffix fallbacks)
@@ -166,14 +278,18 @@ function findIcon(iconName) {
     return { name: iconName, data: icons[iconName] };
   }
   // Style-suffix fallback (e.g. chevron-down-regular -> chevron-down)
-  const baseName = iconName.replace(/-regular$/, '');
+  const baseName = iconName.replace(/-(regular|solid|light|thin|duotone)$/, '');
   if (baseName !== iconName && icons[baseName]) {
     return { name: baseName, data: icons[baseName] };
   }
-  // Search through all icons for alias matches
-  for (const [name, data] of Object.entries(icons)) {
-    if (data.aliases && data.aliases.names && data.aliases.names.includes(iconName)) {
-      return { name, data };
+  // Search through all icons for alias matches (including on base name)
+  const namesToCheck = [iconName];
+  if (baseName !== iconName) namesToCheck.push(baseName);
+  for (const checkName of namesToCheck) {
+    for (const [name, data] of Object.entries(icons)) {
+      if (data.aliases && data.aliases.names && data.aliases.names.includes(checkName)) {
+        return { name, data };
+      }
     }
   }
   return null;
