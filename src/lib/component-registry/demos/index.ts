@@ -28,5 +28,11 @@ export * from './icon-demos'
 // Shared icons
 export * from './shared-icons'
 
+// DS Select demos
+export * from './ds-select-demos'
+
+// DS Text, InputLabel, DefaultInputError demos
+export * from './ds-text-demos'
+
 // Re-exports from misc
 export {Badge, TopNav} from './misc-demos'

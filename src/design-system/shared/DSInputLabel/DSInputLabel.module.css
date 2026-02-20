@@ -1,0 +1,13 @@
+@import './mixins.css';
+
+.label {
+  @mixin input-label-base;
+
+  &.error {
+    @mixin input-label-error;
+  }
+
+  &.disabled {
+    @mixin input-label-disabled;
+  }
+}

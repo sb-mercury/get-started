@@ -1,0 +1,51 @@
+@import '../../DSText/mixins.css';
+
+/**
+ * Base styles for input labels in the DS
+ */
+@define-mixin input-label-base {
+  @mixin label;
+  color: var(--ds-text-secondary);
+  flex-direction: row;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+/**
+ * Disabled state styles
+ */
+@define-mixin input-label-disabled {
+  user-select: none;
+  color: var(--ds-text-disabled);
+}
+
+/**
+ * Error state styles
+ */
+@define-mixin input-label-error {
+  color: var(--ds-text-error);
+}
+
+/**
+ * Shared focus styles - use this as a base for other focus mixins
+ */
+@define-mixin input-label-focused-base {
+  @mixin label-demi;
+}
+
+/**
+ * Default focus state styles
+ */
+@define-mixin input-label-focused {
+  @mixin input-label-focused-base;
+  color: var(--ds-text-focused);
+}
+
+/**
+ * Error focus state styles - use when input is both focused and in error state
+ */
+@define-mixin input-label-focused-error {
+  @mixin input-label-focused-base;
+  @mixin input-label-error;
+}

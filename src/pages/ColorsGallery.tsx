@@ -1,9 +1,53 @@
-import {colors} from '@/colors'
 import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card'
+import aura from '@/design-system/tokens/colors/aura'
+import type {TDSAuraColorName} from '@/design-system/tokens/colors/aura'
 import {useEffect, useMemo, useState} from 'react'
 
-type ColorFamily = keyof typeof colors
+const COLOR_FAMILIES = [
+  'neutral',
+  'purple',
+  'beige',
+  'blue',
+  'red',
+  'orange',
+  'green',
+] as const
+
+type ColorFamily = (typeof COLOR_FAMILIES)[number]
 type ColorSeries = 'base' | 'magic'
+
+/**
+ * Group flat aura keys like 'neutral-base-700' into
+ * { neutral: { base: { '700': '#363644' }, magic: { ... } } }
+ *
+ * Alpha tokens (keys containing '-alpha-') are excluded from
+ * the foundational grid.
+ */
+function groupAuraTokens() {
+  const grouped: Record<string, Record<string, Record<string, string>>> = {}
+
+  for (const [key, hex] of Object.entries(aura)) {
+    if (key.includes('-alpha-')) {
+      continue
+    }
+
+    const match = key.match(
+      /^(neutral|purple|beige|blue|red|orange|green)-(base|magic)-(.+)$/,
+    )
+    if (!match) {
+      continue
+    }
+
+    const [, family, series, shade] = match
+    grouped[family] ??= {}
+    grouped[family][series] ??= {}
+    grouped[family][series][shade] = hex
+  }
+
+  return grouped
+}
+
+const groupedColors = groupAuraTokens()
 
 interface ColorSwatchProps {
   color: string
@@ -15,12 +59,16 @@ function rgbToHex(color: string): string | null {
   const rgbMatch = color
     .replace(/\s+/g, '')
     .match(/^rgba?\((\d{1,3}),(\d{1,3}),(\d{1,3})(?:,([0-9.]+))?\)$/i)
-  if (!rgbMatch) return null
+  if (!rgbMatch) {
+    return null
+  }
 
   const r = Number(rgbMatch[1])
   const g = Number(rgbMatch[2])
   const b = Number(rgbMatch[3])
-  if ([r, g, b].some(n => Number.isNaN(n) || n < 0 || n > 255)) return null
+  if ([r, g, b].some(n => Number.isNaN(n) || n < 0 || n > 255)) {
+    return null
+  }
 
   const to2 = (n: number) => n.toString(16).padStart(2, '0')
   return `#${to2(r)}${to2(g)}${to2(b)}`.toLowerCase()
@@ -30,12 +78,16 @@ function useResolvedCssColor(cssVarName?: string) {
   const [hex, setHex] = useState<string | null>(null)
 
   const cssVar = useMemo(() => {
-    if (!cssVarName) return null
+    if (!cssVarName) {
+      return null
+    }
     return cssVarName.startsWith('--') ? cssVarName : `--${cssVarName}`
   }, [cssVarName])
 
   useEffect(() => {
-    if (!cssVar) return
+    if (!cssVar) {
+      return
+    }
 
     const resolve = () => {
       const el = document.createElement('span')
@@ -55,7 +107,10 @@ function useResolvedCssColor(cssVarName?: string) {
     // Re-resolve when theme toggles (e.g. .dark class changes)
     const root = document.documentElement
     const observer = new MutationObserver(resolve)
-    observer.observe(root, {attributes: true, attributeFilter: ['class', 'style']})
+    observer.observe(root, {
+      attributes: true,
+      attributeFilter: ['class', 'style'],
+    })
 
     return () => observer.disconnect()
   }, [cssVar])
@@ -147,14 +202,11 @@ function ColorFamilySection({
   family: ColorFamily
   series: ColorSeries
 }) {
-  const familyColors = colors[family][series] as Record<string, string>
+  const familyColors = groupedColors[family]?.[series] ?? {}
   const familyName = family.charAt(0).toUpperCase() + family.slice(1)
   const seriesName = series === 'magic' ? 'Magic' : 'Base'
 
-  // Filter out alpha objects
-  const colorEntries = Object.entries(familyColors).filter(
-    ([_, value]) => typeof value === 'string',
-  )
+  const colorEntries = Object.entries(familyColors)
 
   return (
     <Card>
@@ -174,8 +226,10 @@ function ColorFamilySection({
             <ColorSwatch
               key={`${family}-${series}-${shade}`}
               color={color}
-              name={`${shade}`}
-              cssVar={`--${family}-${series}-${shade}`}
+              name={shade}
+              cssVar={
+                `--ds-${family}-${series}-${shade}` as `--ds-${TDSAuraColorName}`
+              }
             />
           ))}
         </div>
@@ -448,16 +502,6 @@ function SemanticColorsSection() {
 }
 
 export function ColorsGallery() {
-  const colorFamilies: ColorFamily[] = [
-    'neutral',
-    'purple',
-    'beige',
-    'blue',
-    'red',
-    'orange',
-    'green',
-  ]
-
   return (
     <div className="ds-page-stack-loose">
       <div>
@@ -478,7 +522,7 @@ export function ColorsGallery() {
       <section className="ds-page-stack">
         <h2 className="text-title-secondary mb-2">Foundational Colors</h2>
         <div className="ds-page-stack">
-          {colorFamilies.map(family => (
+          {COLOR_FAMILIES.map(family => (
             <div key={family} className="ds-page-stack-tight">
               <ColorFamilySection family={family} series="base" />
               <ColorFamilySection family={family} series="magic" />

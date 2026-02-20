@@ -1,0 +1,205 @@
+@import './mixins.css';
+
+/* ---- Title sizes ---- */
+
+.title-hero {
+  @mixin title-hero;
+}
+
+.title-main {
+  @mixin title-main;
+}
+
+.title-secondary {
+  @mixin title-secondary;
+}
+
+.title-minor {
+  @mixin title-minor;
+}
+
+.title-eyebrow {
+  @mixin title-eyebrow;
+}
+
+/* ---- Body sizes ---- */
+
+.body-large {
+  @mixin body-large;
+}
+
+.body-large-demi {
+  @mixin body-large-demi;
+}
+
+.body-default {
+  @mixin body-default;
+
+  & b {
+    font-weight: 480;
+  }
+}
+
+.body-default-demi {
+  @mixin body-default-demi;
+}
+
+.body-secondary {
+  @mixin body-secondary;
+}
+
+.body-secondary-demi {
+  @mixin body-secondary-demi;
+}
+
+/* ---- Label & small sizes ---- */
+
+.label {
+  @mixin label;
+}
+
+.label-demi {
+  @mixin label-demi;
+}
+
+.tiny {
+  @mixin tiny;
+}
+
+.tiny-demi {
+  @mixin tiny-demi;
+}
+
+.cent {
+  @mixin cent;
+}
+
+.micro {
+  @mixin micro;
+}
+
+.micro-demi {
+  @mixin micro-demi;
+}
+
+/* ---- Modifiers ---- */
+
+.underline {
+  text-decoration: underline;
+}
+
+.force-demi {
+  font-weight: 480;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---- Semantic colour classes ---- */
+
+.text-default {
+  color: var(--ds-text-default);
+}
+
+.text-secondary {
+  color: var(--ds-text-secondary);
+}
+
+.text-tertiary {
+  color: var(--ds-text-tertiary);
+}
+
+.text-emphasized {
+  color: var(--ds-text-emphasized);
+}
+
+.text-disabled {
+  color: var(--ds-text-disabled);
+}
+
+.text-placeholder {
+  color: var(--ds-text-placeholder);
+}
+
+.text-focused {
+  color: var(--ds-text-focused);
+}
+
+.text-title {
+  color: var(--ds-text-title);
+}
+
+.text-error {
+  color: var(--ds-text-error);
+}
+
+.text-destructive {
+  color: var(--ds-text-destructive);
+}
+
+.text-warning {
+  color: var(--ds-text-warning);
+}
+
+.text-success {
+  color: var(--ds-text-success);
+}
+
+.text-link {
+  color: var(--ds-text-link);
+}
+
+.text-on-primary {
+  color: var(--ds-text-on-primary);
+}
+
+.text-on-secondary {
+  color: var(--ds-text-on-secondary);
+}
+
+.text-on-inverted {
+  color: var(--ds-text-on-inverted);
+}
+
+.icon-default {
+  color: var(--ds-icon-default);
+}
+
+.icon-primary {
+  color: var(--ds-icon-primary);
+}
+
+.icon-secondary {
+  color: var(--ds-icon-secondary);
+}
+
+.icon-tertiary {
+  color: var(--ds-icon-tertiary);
+}
+
+.icon-emphasized {
+  color: var(--ds-icon-emphasized);
+}
+
+.icon-success {
+  color: var(--ds-icon-success);
+}
+
+.icon-error {
+  color: var(--ds-icon-error);
+}
+
+.icon-destructive {
+  color: var(--ds-icon-destructive);
+}
+
+.icon-warning {
+  color: var(--ds-icon-warning);
+}

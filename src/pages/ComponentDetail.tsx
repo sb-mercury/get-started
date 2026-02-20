@@ -7,11 +7,15 @@ import {
   dsButtonVariantComponents,
   dsCheckboxVariantComponents,
   dsComboboxVariantComponents,
+  dsDefaultInputErrorVariantComponents,
+  dsInputLabelVariantComponents,
   dsRadioGroupVariantComponents,
+  dsSelectVariantComponents,
   dsTableDetailPanelVariantComponents,
   dsTableToolbarVariantComponents,
   dsTableVariantComponents,
   dsTextInputVariantComponents,
+  dsTextVariantComponents,
   getComponentById,
   iconVariantComponents,
   inlineComboboxVariantComponents,
@@ -127,6 +131,16 @@ export function ComponentDetail() {
               VariantComponent = chipVariantComponents[variant.name] || Component
             } else if (info.name === 'Icon') {
               VariantComponent = iconVariantComponents[variant.name] || Component
+            } else if (info.name === 'DSSelect') {
+              VariantComponent = dsSelectVariantComponents[variant.name] || Component
+            } else if (info.name === 'DSText') {
+              VariantComponent = dsTextVariantComponents[variant.name] || Component
+            } else if (info.name === 'DSInputLabel') {
+              VariantComponent =
+                dsInputLabelVariantComponents[variant.name] || Component
+            } else if (info.name === 'DSDefaultInputError') {
+              VariantComponent =
+                dsDefaultInputErrorVariantComponents[variant.name] || Component
             }
 
             return (
@@ -156,7 +170,11 @@ export function ComponentDetail() {
                     info.name === 'DSCheckbox' ||
                     info.name === 'DSRadioGroup' ||
                     info.name === 'Chip' ||
-                    info.name === 'Icon' ? (
+                    info.name === 'Icon' ||
+                    info.name === 'DSSelect' ||
+                    info.name === 'DSText' ||
+                    info.name === 'DSInputLabel' ||
+                    info.name === 'DSDefaultInputError' ? (
                     <VariantComponent />
                   ) : (
                     <Component {...variant.props} />
