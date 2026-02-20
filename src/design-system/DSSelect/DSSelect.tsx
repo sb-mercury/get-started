@@ -1,6 +1,7 @@
 import {Icon} from '@/components/ui/icon'
 import DSText from '@/design-system/DSText/DSText'
 import DSDefaultInputError from '@/design-system/shared/DSDefaultInputError/DSDefaultInputError'
+import DSInputHelpText from '@/design-system/shared/DSInputHelpText/DSInputHelpText'
 import DSInputLabel from '@/design-system/shared/DSInputLabel/DSInputLabel'
 import {faCaretDown, faCheck} from '@/icons'
 import {cn} from '@/lib/utils'
@@ -220,14 +221,13 @@ const DSSelect = <T extends string>({
       </SelectPopover>
 
       {showHelpText && (
-        <DSText
+        <DSInputHelpText
           className={styles.selectHelpText}
-          color="text-tertiary"
+          disabled={disabled}
           id={helpTextId}
-          size="tiny"
         >
           {helpText}
-        </DSText>
+        </DSInputHelpText>
       )}
 
       {showError && (

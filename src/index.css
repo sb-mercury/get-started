@@ -506,6 +506,16 @@
     0px 8px 12px 0px hsla(240, 86%, 11%, 0.03);
 
   /* ============================================
+     Z-INDEX SCALE
+     ============================================ */
+  --ds-z-index-dropdown: 50;
+  --ds-z-index-sticky: 40;
+  --ds-z-index-overlay: 100;
+  --ds-z-index-modal: 200;
+  --ds-z-index-tooltip: 300;
+  --ds-z-index-toast: 1000;
+
+  /* ============================================
      SHADCN/UI COMPATIBILITY TOKENS
      ============================================ */
   --background: var(--ds-background-default);

@@ -1,0 +1,4 @@
+.highlight {
+  color: var(--ds-text-emphasized);
+  text-decoration: underline;
+}

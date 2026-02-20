@@ -1,0 +1,21 @@
+@define-mixin ds-loading-keyframes {
+  @keyframes loadingPulseAnimation {
+    0% {
+      background-color: var(--ds-background-secondary);
+    }
+    100% {
+      background-color: var(--ds-background-secondary-high-contrast);
+    }
+  }
+}
+
+@define-mixin ds-loading-background {
+  background-color: var(--ds-background-secondary);
+}
+
+@define-mixin ds-loading-pulse {
+  animation-name: loadingPulseAnimation;
+  animation-direction: alternate;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+}
