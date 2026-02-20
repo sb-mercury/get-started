@@ -4,6 +4,9 @@ import type React from 'react'
 import {DSAvatarAllStatesDemo} from './demos/avatar-demos'
 import {DSButtonSmallDemo} from './demos/button-demos'
 import {ChipDefaultDemo} from './demos/chip-demos'
+import {DSBadgeAllTypesDemo} from './demos/ds-badge-demos'
+import {DSMoneyAmountAllDemo} from './demos/ds-money-amount-demos'
+import {DSPaymentCardIconAllDemo} from './demos/ds-payment-card-icon-demos'
 import {DSSelectDefaultDemo} from './demos/ds-select-demos'
 import {
   DSDefaultInputErrorDefaultDemo,
@@ -87,6 +90,53 @@ export const componentRegistry: ComponentInfo[] = [
       },
     ],
     component: DSLinkAllStatesDemo,
+  },
+  {
+    name: 'DSBadge',
+    category: 'ui',
+    description:
+      'Badge component for status indicators with 11 types (neutral, pearl, highlight, success, warning, error, pending, failed, cancelled, user-role, locked), optional icon, hovered states, and text truncation.',
+    usedIn: ['Transactions.tsx', 'Cards.tsx'],
+    variants: [
+      {
+        name: 'All Types',
+        description:
+          'All badge types, transaction states, user roles, icons, hover states, and truncation',
+        props: {},
+      },
+    ],
+    component: DSBadgeAllTypesDemo,
+  },
+  {
+    name: 'DSMoneyAmount',
+    category: 'ui',
+    description:
+      'Formatted dollar amount with superscript cents, abbreviation (K/M/B/T), sign control, green-positive coloring, and strikethrough.',
+    usedIn: ['Transactions.tsx', 'Dashboard.tsx', 'ds-table-detail-panel.tsx'],
+    variants: [
+      {
+        name: 'All Variants',
+        description:
+          'Sizes, positive/negative, abbreviated, no superscript, strikethrough, hidden currency',
+        props: {},
+      },
+    ],
+    component: DSMoneyAmountAllDemo,
+  },
+  {
+    name: 'DSPaymentCardIcon',
+    category: 'ui',
+    description:
+      'Small icon-sized representation of a Mercury card. Supports debit/credit types, physical/virtual realms, and two sizes.',
+    usedIn: ['Cards.tsx'],
+    variants: [
+      {
+        name: 'All Variants',
+        description: 'Small and large sizes for debit/credit physical/virtual cards',
+        props: {},
+      },
+    ],
+    component: DSPaymentCardIconAllDemo,
   },
   {
     name: 'Chip',

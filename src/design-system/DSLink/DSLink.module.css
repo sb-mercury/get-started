@@ -1,0 +1,64 @@
+@import '../DSText/mixins.css';
+
+.link {
+  cursor: pointer;
+
+  &.underlineNever {
+    text-decoration: none;
+  }
+
+  &.underlineAlways {
+    text-decoration: underline;
+  }
+
+  &.underlineOnHover {
+    text-decoration: none;
+
+    &:hover,
+    &.hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.sizeDefault {
+  @mixin body-default;
+}
+
+.sizeSmall {
+  @mixin label;
+}
+
+.variantPrimary {
+  color: var(--ds-text-link);
+  text-decoration: none;
+
+  &:hover,
+  &.hover {
+    color: var(--ds-text-link-hovered);
+    text-decoration: underline;
+  }
+}
+
+.variantSecondary {
+  color: var(--ds-text-secondary);
+  text-decoration: none;
+
+  &:hover,
+  &.hover {
+    color: var(--ds-text-emphasized);
+    text-decoration: underline;
+  }
+}
+
+.iconLeft {
+  margin-right: 0.5em;
+  margin-bottom: 0.1em;
+  height: 0.7em;
+}
+
+.iconRight {
+  margin-left: 0.5em;
+  margin-bottom: 0.1em;
+  height: 0.7em;
+}

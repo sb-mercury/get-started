@@ -1,0 +1,162 @@
+.badge {
+  align-items: center;
+  display: inline-flex;
+  flex-direction: row;
+  padding: 0px 8px;
+  white-space: nowrap;
+  position: relative;
+  border-radius: 4px;
+  height: 20px;
+
+  &:has(.badgeIcon) {
+    gap: 6px;
+  }
+}
+
+.badgeBackground {
+  content: '';
+  left: 0;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  border-radius: 4px;
+}
+
+.truncateText {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100px;
+}
+
+/* Standard Badge Types */
+
+.neutral {
+  color: var(--ds-text-default);
+
+  &:not(.badgeIcon) {
+    background-color: var(--ds-bg-secondary-high-contrast);
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+.pearl {
+  color: var(--ds-text-default);
+
+  &:not(.badgeIcon) {
+    background-color: var(--ds-bg-emphasized);
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+.highlight {
+  color: var(--ds-text-default);
+
+  &:not(.badgeIcon) {
+    background-color: var(--ds-bg-highlight);
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+.error {
+  color: var(--ds-text-error);
+
+  &:not(.badgeIcon) {
+    background-color: var(--ds-bg-error);
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+.success {
+  color: var(--ds-text-success);
+
+  &:not(.badgeIcon) {
+    background-color: var(--ds-bg-success);
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+.warning {
+  color: var(--ds-text-warning);
+
+  &:not(.badgeIcon) {
+    background-color: var(--ds-bg-warning);
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+/* Transaction State Badge Types */
+
+.pending {
+  color: var(--ds-text-tertiary);
+
+  &:not(.badgeIcon) {
+    border: 1px solid var(--ds-border-emphasized);
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+.failed,
+.cancelled {
+  color: var(--ds-text-error);
+
+  &:not(.badgeIcon) {
+    border: 1px solid var(--ds-border-error);
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+/* Hovered states */
+
+.neutral-hovered,
+.pearl-hovered,
+.highlight-hovered,
+.error-hovered,
+.success-hovered,
+.warning-hovered,
+.pending-hovered,
+.failed-hovered,
+.cancelled-hovered {
+  color: var(--ds-text-default);
+
+  &:not(.badgeIcon) {
+    background-color: var(--ds-bg-emphasized-hovered);
+  }
+}
+
+.pending-hovered,
+.failed-hovered,
+.cancelled-hovered {
+  &:not(.badgeIcon) {
+    border: 1px solid var(--ds-bg-emphasized-hovered);
+  }
+}
+
+/* User Role Badge */
+
+.user-role {
+  color: var(--ds-text-default);
+
+  &:not(.badgeIcon) {
+    border: 1px solid var(--ds-border-emphasized);
+  }
+}
+
+.user-role-hovered {
+  background-color: var(--ds-bg-secondary-high-contrast);
+}
+
+.locked {
+  color: var(--ds-text-tertiary);
+
+  &:not(.badgeIcon) {
+    border: 1px solid var(--ds-border-emphasized);
+  }
+}
+
+.locked-hovered {
+  &:not(.badgeIcon) {
+    background-color: var(--ds-bg-secondary-high-contrast);
+  }
+}

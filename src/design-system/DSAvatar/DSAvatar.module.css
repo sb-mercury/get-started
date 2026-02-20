@@ -1,0 +1,188 @@
+.circle,
+.square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ds-font-family-text);
+  font-weight: 480;
+  line-height: 24px;
+  text-transform: uppercase;
+  user-select: none;
+  --avatar-hover-tint: var(--ds-icon-primary);
+  --avatar-hover-tint-opacity: 8%;
+  --avatar-gradient-start: oklch(from var(--ds-green-base-200) l c h);
+  --avatar-gradient-middle: oklch(from var(--ds-blue-base-200) l c h);
+  --avatar-gradient-stop: oklch(from var(--ds-purple-base-200) l c h);
+}
+
+.circle {
+  border-radius: 50%;
+}
+
+.square {
+  border-radius: var(--ds-border-radius-medium);
+  letter-spacing: 1.6px;
+}
+
+.small {
+  height: 28px;
+  width: 28px;
+  min-width: 28px;
+  font-size: 10px;
+}
+
+.large {
+  font-size: 12px;
+  height: 40px;
+  width: 40px;
+  min-width: 40px;
+}
+
+.last-letter {
+  letter-spacing: 0;
+}
+
+.offsetUpwards {
+  position: relative;
+  top: -1px;
+}
+
+.textAvatar {
+  padding-top: 1px;
+}
+
+:where(.textAvatar) {
+  color: var(--ds-text-default);
+  --avatar-background-base: var(--avatar-gradient-start);
+  background-color: var(--avatar-background-base);
+}
+
+:where(.textAvatar:hover:not(.noHover)),
+:where(.textAvatar.forceHover) {
+  background-color: color-mix(
+    in srgb,
+    var(--avatar-hover-tint) var(--avatar-hover-tint-opacity),
+    var(--avatar-background-base)
+  );
+}
+
+:where(.iconAvatar) {
+  background-color: var(--ds-bg-secondary);
+}
+
+:where(.iconAvatar:hover:not(.noHover)),
+:where(.iconAvatar.forceHover) {
+  background-color: var(--ds-bg-default-hovered);
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  outline: 1px solid var(--ds-border-default);
+  outline-offset: -1px;
+}
+
+:where(.backup-color) {
+  --avatar-background-base: var(--avatar-gradient-start);
+}
+
+:where(.starts-with-0),
+:where(.starts-with-1),
+:where(.starts-with-2),
+:where(.starts-with-3) {
+  --avatar-background-base: var(--avatar-gradient-start);
+}
+
+:where(.starts-with-4),
+:where(.starts-with-5),
+:where(.starts-with-6) {
+  --avatar-background-base: color-mix(
+    in oklch,
+    var(--avatar-gradient-start) 80%,
+    var(--avatar-gradient-middle) 20%
+  );
+}
+
+:where(.starts-with-7),
+:where(.starts-with-8),
+:where(.starts-with-9) {
+  --avatar-background-base: color-mix(
+    in oklch,
+    var(--avatar-gradient-start) 60%,
+    var(--avatar-gradient-middle) 40%
+  );
+}
+
+:where(.starts-with-A),
+:where(.starts-with-B),
+:where(.starts-with-C) {
+  --avatar-background-base: color-mix(
+    in oklch,
+    var(--avatar-gradient-start) 40%,
+    var(--avatar-gradient-middle) 60%
+  );
+}
+
+:where(.starts-with-D),
+:where(.starts-with-E),
+:where(.starts-with-F) {
+  --avatar-background-base: color-mix(
+    in oklch,
+    var(--avatar-gradient-start) 20%,
+    var(--avatar-gradient-middle) 80%
+  );
+}
+
+:where(.starts-with-G),
+:where(.starts-with-H),
+:where(.starts-with-I) {
+  --avatar-background-base: var(--avatar-gradient-middle);
+}
+
+:where(.starts-with-J),
+:where(.starts-with-K),
+:where(.starts-with-L) {
+  --avatar-background-base: color-mix(
+    in oklch,
+    var(--avatar-gradient-middle) 80%,
+    var(--avatar-gradient-stop) 20%
+  );
+}
+
+:where(.starts-with-M),
+:where(.starts-with-N),
+:where(.starts-with-O) {
+  --avatar-background-base: color-mix(
+    in oklch,
+    var(--avatar-gradient-middle) 60%,
+    var(--avatar-gradient-stop) 40%
+  );
+}
+
+:where(.starts-with-P),
+:where(.starts-with-Q),
+:where(.starts-with-R) {
+  --avatar-background-base: color-mix(
+    in oklch,
+    var(--avatar-gradient-middle) 40%,
+    var(--avatar-gradient-stop) 60%
+  );
+}
+
+:where(.starts-with-S),
+:where(.starts-with-T),
+:where(.starts-with-U),
+:where(.starts-with-V) {
+  --avatar-background-base: color-mix(
+    in oklch,
+    var(--avatar-gradient-middle) 20%,
+    var(--avatar-gradient-stop) 80%
+  );
+}
+
+:where(.starts-with-W),
+:where(.starts-with-X),
+:where(.starts-with-Y),
+:where(.starts-with-Z) {
+  --avatar-background-base: var(--avatar-gradient-stop);
+}
