@@ -1,3 +1,5 @@
+@import '../shared/DSInputLabel/mixins.css';
+
 /* ============================================================================
    DSSelect — CSS Module
    Visual parity with mercury-web/src/design-system/DSSelect/styles.module.css
@@ -10,41 +12,15 @@
   --listbox-max-height: 600px;
 }
 
-.selectWrapper:focus-within .label {
-  font-family: var(--ds-font-family-text);
-  font-size: 13px;
-  font-weight: 480;
-  line-height: 20px;
-  letter-spacing: 0.2px;
+.selectWrapper:focus-within label {
+  @mixin input-label-focused-base;
 }
 
-.selectWrapper:focus-within .label:not(.error) {
+.selectWrapper:focus-within label:not([class*='error']) {
   color: var(--ds-text-focused);
 }
 
 /* ---- Label ---- */
-
-.label {
-  font-family: var(--ds-font-family-text);
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 20px;
-  letter-spacing: 0.1px;
-  color: var(--ds-text-secondary);
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  margin-bottom: 4px;
-}
-
-.label.disabled {
-  user-select: none;
-  color: var(--ds-text-disabled);
-}
-
-.label.error {
-  color: var(--ds-text-error);
-}
 
 .hiddenLabel {
   clip: rect(0 0 0 0);
@@ -207,35 +183,6 @@
 .selectHelpText {
   display: block;
   margin-top: 4px;
-  font-family: var(--ds-font-family-text);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 20px;
-  letter-spacing: 0.2px;
-  color: var(--ds-text-tertiary);
-}
-
-.errorContainer {
-  display: flex;
-  align-items: flex-start;
-  gap: 4px;
-  margin-top: 4px;
-}
-
-.errorIcon {
-  flex-shrink: 0;
-  margin-top: 3px;
-  font-size: 11px;
-  color: var(--ds-icon-error);
-}
-
-.errorMessage {
-  font-family: var(--ds-font-family-text);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 20px;
-  letter-spacing: 0.2px;
-  color: var(--ds-text-error);
 }
 
 /* ---- Disabled wrapper ---- */

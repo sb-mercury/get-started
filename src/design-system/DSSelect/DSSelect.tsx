@@ -1,3 +1,8 @@
+import {Icon} from '@/components/ui/icon'
+import DSText from '@/design-system/DSText/DSText'
+import DSDefaultInputError from '@/design-system/shared/DSDefaultInputError/DSDefaultInputError'
+import DSInputLabel from '@/design-system/shared/DSInputLabel/DSInputLabel'
+import {faCaretDown, faCheck} from '@/icons'
 import {cn} from '@/lib/utils'
 import type {SelectPopoverProps} from '@ariakit/react'
 import {
@@ -8,12 +13,6 @@ import {
   SelectPopover,
   useSelectStore,
 } from '@ariakit/react'
-import {
-  faCaretDown,
-  faCheck,
-  faTriangleExclamation,
-} from '@fortawesome/free-solid-svg-icons'
-import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import * as React from 'react'
 import styles from './DSSelect.module.css'
 
@@ -130,6 +129,7 @@ const DSSelect = <T extends string>({
     value: value ?? FAKE_VALUE,
   })
 
+  const labelId = React.useId()
   const errorMessageId = React.useId()
   const helpTextId = React.useId()
 
@@ -147,16 +147,14 @@ const DSSelect = <T extends string>({
       )}
     >
       <SelectLabel store={selectStore}>
-        <label
-          className={cn(
-            styles.label,
-            labelHidden && styles.hiddenLabel,
-            disabled && styles.disabled,
-            showError && styles.error,
-          )}
-        >
-          {label}
-        </label>
+        <DSInputLabel
+          className={cn(labelHidden && styles.hiddenLabel)}
+          disabled={disabled}
+          error={showError}
+          htmlFor={undefined}
+          id={labelId}
+          label={label}
+        />
       </SelectLabel>
 
       <Select
@@ -167,18 +165,15 @@ const DSSelect = <T extends string>({
         disabled={disabled}
         store={selectStore}
       >
-        <span
-          className={cn(styles.displayedValue, 'text-body')}
-          style={{
-            color: isAnOptionSelected
-              ? 'var(--ds-text-default)'
-              : 'var(--ds-text-placeholder)',
-          }}
+        <DSText
+          className={styles.displayedValue}
+          color={isAnOptionSelected ? 'text-default' : 'text-placeholder'}
+          size="body-default"
         >
           {isAnOptionSelected ? selectedOptionLabel : placeholder}
-        </span>
+        </DSText>
         <SelectArrow>
-          <FontAwesomeIcon className={styles.caretIcon} icon={faCaretDown} />
+          <Icon className={styles.caretIcon} icon={faCaretDown} />
         </SelectArrow>
       </Select>
 
@@ -201,25 +196,23 @@ const DSSelect = <T extends string>({
           >
             <div className={styles.selectItemVisual}>
               {option.value === value && (
-                <FontAwesomeIcon className={styles.selectItemIcon} icon={faCheck} />
+                <Icon className={styles.selectItemIcon} icon={faCheck} />
               )}
-              <span
-                className={cn(styles.selectItemLabel, 'text-body')}
-                style={{
-                  color: 'var(--ds-text-emphasized)',
-                }}
+              <DSText
+                className={styles.selectItemLabel}
+                color="text-emphasized"
+                size="body-default"
               >
                 {option.label}
-              </span>
+              </DSText>
               {option.subLabel && (
-                <span
-                  className={cn(styles.selectItemSubLabel, 'text-tiny')}
-                  style={{
-                    color: 'var(--ds-text-default)',
-                  }}
+                <DSText
+                  className={styles.selectItemSubLabel}
+                  color="text-default"
+                  size="tiny"
                 >
                   {option.subLabel}
-                </span>
+                </DSText>
               )}
             </div>
           </SelectItem>
@@ -227,19 +220,20 @@ const DSSelect = <T extends string>({
       </SelectPopover>
 
       {showHelpText && (
-        <span className={styles.selectHelpText} id={helpTextId}>
+        <DSText
+          className={styles.selectHelpText}
+          color="text-tertiary"
+          id={helpTextId}
+          size="tiny"
+        >
           {helpText}
-        </span>
+        </DSText>
       )}
 
       {showError && (
-        <div className={styles.errorContainer} id={errorMessageId}>
-          <FontAwesomeIcon
-            className={styles.errorIcon}
-            icon={faTriangleExclamation}
-          />
-          <span className={styles.errorMessage}>{errorMessage}</span>
-        </div>
+        <DSDefaultInputError className={styles.selectError} id={errorMessageId}>
+          {errorMessage}
+        </DSDefaultInputError>
       )}
     </div>
   )

@@ -1,0 +1,142 @@
+@define-mixin title-hero {
+  font-family: var(--ds-font-family-display);
+  font-size: 34px;
+  font-weight: 380;
+  line-height: 44px;
+}
+
+@define-mixin title-main {
+  font-family: var(--ds-font-family-display);
+  font-size: 28px;
+  font-weight: 380;
+  line-height: 36px;
+}
+
+@define-mixin title-secondary {
+  font-family: var(--ds-font-family-text);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 28px;
+}
+
+@define-mixin title-minor {
+  font-family: var(--ds-font-family-text);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 28px;
+}
+
+@define-mixin title-eyebrow {
+  font-family: var(--ds-font-family-text);
+  font-size: 12px;
+  font-weight: 480;
+  line-height: 24px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+@define-mixin body-large {
+  font-family: var(--ds-font-family-text);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 28px;
+}
+
+@define-mixin body-large-demi {
+  font-family: var(--ds-font-family-text);
+  font-size: 17px;
+  font-weight: 480;
+  line-height: 28px;
+}
+
+@define-mixin body-default {
+  font-family: var(--ds-font-family-text);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+@define-mixin body-default-demi {
+  font-family: var(--ds-font-family-text);
+  font-size: 15px;
+  font-weight: 480;
+  line-height: 24px;
+}
+
+@define-mixin body-secondary {
+  font-family: var(--ds-font-family-text);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+@define-mixin body-secondary-demi {
+  font-family: var(--ds-font-family-text);
+  font-size: 14px;
+  font-weight: 480;
+  line-height: 20px;
+}
+
+@define-mixin label {
+  font-family: var(--ds-font-family-text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+}
+
+@define-mixin label-demi {
+  font-family: var(--ds-font-family-text);
+  font-size: 13px;
+  font-weight: 480;
+  line-height: 20px;
+  letter-spacing: 0.2px;
+}
+
+@define-mixin tiny {
+  font-family: var(--ds-font-family-text);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.2px;
+}
+
+@define-mixin tiny-demi {
+  font-family: var(--ds-font-family-text);
+  font-size: 12px;
+  font-weight: 480;
+  line-height: 20px;
+  letter-spacing: 0.2px;
+}
+
+@define-mixin cent {
+  font-family: var(--ds-font-family-text);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+@define-mixin cent-demi {
+  font-family: var(--ds-font-family-text);
+  font-size: 11px;
+  font-weight: 480;
+  line-height: 20px;
+}
+
+@define-mixin micro {
+  font-family: var(--ds-font-family-text);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+
+@define-mixin micro-demi {
+  font-family: var(--ds-font-family-text);
+  font-size: 10px;
+  font-weight: 480;
+  line-height: 20px;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
