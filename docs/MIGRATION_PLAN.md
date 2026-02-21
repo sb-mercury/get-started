@@ -1,0 +1,572 @@
+# Design System Migration Plan
+
+> Snapshot taken Feb 20, 2026. Source: `mercury-web/src/design-system/`
+> Target: `mercury-vibe-design/src/design-system/`
+
+## Progress at a Glance
+
+| | Done | Remaining | Skipped | Total |
+|---|---|---|---|---|
+| Components | 22 | 31 | — | 53 |
+| Shared helpers | 7 | — | 2 | 9 |
+| Token sets | 7 | — | — | 7 |
+| Utils | 6 | — | — | 6 |
+
+---
+
+## Already Migrated
+
+### Components (22)
+
+DSAvatar, DSBadge, DSBanner, DSButton, DSButtonGroup, DSCard,
+DSCheckbox, DSExpandable, DSIconList, DSKeyboardKey, DSLink,
+DSLoadingIndicator (DSLoadingDots, DSLoadingSpinner,
+DSLoadingProgress), DSLoadingSkeleton, DSMercuryLogo, DSMoneyAmount,
+DSPaymentCardIcon, DSSelect, DSTabBar, DSTag, DSText, DSToast,
+DSToggleSwitch
+
+### Shared Helpers (7)
+
+| Helper | Location |
+|--------|----------|
+| DSDefaultInputError | `src/design-system/shared/DSDefaultInputError/` |
+| DSInputLabel | `src/design-system/shared/DSInputLabel/` |
+| DSInputHelpText | `src/design-system/shared/DSInputHelpText/` |
+| DSInputPopoverError | `src/design-system/shared/DSInputPopoverError/` |
+| DSVisualCheckbox | `src/design-system/shared/DSVisualCheckbox/` |
+| utils/copyTextToClipboard | `src/design-system/shared/utils/copyTextToClipboard/` |
+| utils/highlightText | `src/design-system/shared/utils/highlightText/` |
+
+### Tokens (7 — all done)
+
+| Token Set | Location in this repo |
+|-----------|----------------------|
+| colors | `src/design-system/tokens/colors/` (TS) + `src/index.css` (CSS vars) |
+| borderRadius | `src/index.css` (`--ds-border-radius-*`) |
+| fonts | `src/index.css` (`--ds-font-family-*`) + `src/typography.css` + `DSText/mixins.css` |
+| spacing | `src/index.css` (`--space-*`) + `src/design-system/tokens/spacing/index.ts` (base + semantic) |
+| shadows | `src/index.css` (`--ds-shadow-L1/L2/L3/L4`) |
+| mediaQueries | `src/design-system/tokens/mediaQueries/index.ts` |
+| loading | `src/design-system/tokens/loading/mixins.css` |
+
+### Utils (6)
+
+| Util | Location |
+|------|----------|
+| DSImageWithFallback | `src/design-system/utils/DSImageWithFallback/` |
+| ScrollIntoView | `src/design-system/utils/ScrollIntoView/` |
+| Map | `src/utils/Map/` |
+| Set | `src/utils/Set/` |
+| safely | `src/utils/safely.ts` |
+| ToastContainerProvider | `src/utils/ToastContainerProvider/` |
+
+---
+
+## Skipped
+
+| Item | Why |
+|------|-----|
+| `deprecated/DSRadioGroupDeprecated` | Already deprecated upstream |
+| `WIP/` (DSChipBeta, DSComboboxBeta, DSOptionBeta, DSRadioGroupBeta) | Unstable / not in production |
+| `shared/form-utilities` | ProvideForm/MercuryForm wrappers — app-level integration, excluded by migration rules |
+| `shared/test-utilities` | Contains only a test JPEG for storybook, no code |
+
+---
+
+## Infrastructure Additions
+
+| Item | Location | Notes |
+|------|----------|-------|
+| Z-index tokens | `src/index.css` (`--ds-z-index-*`) | dropdown 50, sticky 40, overlay 100, modal 200, tooltip 300, toast 1000 |
+| useMediaQuery hooks | `src/hooks/useMediaQuery.ts` | `useMediaQuery`, `useIsPortraitPhoneOrThinner`, `useIsLandscapePhoneOrThinner`, `useIsTabletOrWider`, `useIsTabletOrThinner`, `usePrefersReducedMotion`, `useIsPortraitOrientation` |
+
+## Known TODOs
+
+- **DSInputPopoverError z-index**: Currently uses `--ds-z-index-dropdown`
+  (50). In mercury-web this component reads `DSModalContext` to escalate
+  its z-index above modals (`--tooltip-over-modal-z-index: 7`). When
+  DSModal is migrated, add a `DSModalContext` provider so the popover
+  can switch to `--ds-z-index-tooltip` when rendered inside a modal.
+
+- **Missing icons for future phases**: The following FA Pro icons are
+  needed by components not yet migrated. Add them to
+  `src/icons/generate-icons.cjs` and regenerate when those components
+  are in scope:
+  - `faFileUpload` (light) — DSFileUpload
+
+---
+
+## Per-Step Documentation Updates (REQUIRED)
+
+Every step that replaces an old component or migrates a new one **must**
+also update documentation so consumers know what to use. Treat these as
+part of the step — not a follow-up.
+
+There are two audiences: **AI agents** (Cursor rules, OpenCode skills)
+and **humans** (docs/, README, designer guide, gallery pages). Both
+must stay accurate.
+
+### AI-facing docs
+
+1. **Cursor rules** (`.cursor/rules/`)
+   - `component-development.mdc` — "Reference Components" section
+     currently points to old prototype files (`ds-button.tsx`,
+     `ds-text-input.tsx`, `chip.tsx`, `ds-table.tsx`). Update each
+     path as the old file is deleted.
+   - `figma.mdc` — "Available DS Components" list (Step 1 in the
+     workflow). Add newly migrated components, remove old names.
+   - `icons.mdc` — If the migrated component changes icon import
+     patterns, update examples.
+
+2. **OpenCode skill** (`.agents/skills/ds-migration/SKILL.md`)
+   - "Already-migrated shared helpers available for use" list — add
+     newly migrated components so future migrations know what's
+     available.
+   - "Common Pitfalls" table — add any gotchas discovered during
+     the step.
+
+3. **Cursor commands** (`.cursor/commands/figma-implementation.md`)
+   - If the command references old component names, update.
+
+### Human-facing docs
+
+4. **Component registry** (`src/lib/component-registry/registry.ts`)
+   - Remove or deprecate the old component entry.
+   - Ensure the DS replacement has a registry entry with demos.
+
+5. **Demo files** (`src/lib/component-registry/demos/`)
+   - Update demos that import old components to use DS versions.
+   - Remove demo files for deleted old components.
+
+6. **Gallery pages** (`/components`, `/colors`, etc.)
+   - Ensure the DS component is visible in the `/components` gallery.
+   - Remove any gallery references to the deleted old component.
+
+7. **Designer Guide** (`docs/DESIGNER_GUIDE.md`)
+   - "What You Can Safely Edit" table — if component paths change,
+     update.
+   - "Common Tasks" section — update code examples if they reference
+     old components.
+
+8. **README.md**
+   - If the component is mentioned in feature lists or examples,
+     update to reflect the DS version.
+
+9. **This plan** (`docs/MIGRATION_PLAN.md`)
+   - Mark the step as complete with date.
+   - Move component to "Already Migrated" if newly migrated.
+
+---
+
+## Migration Order
+
+### ~~Phase 0 — Foundations~~ COMPLETE
+
+All tokens, shared helpers, and utils have been migrated. See
+"Already Migrated" above for the full list.
+
+---
+
+### ~~Phase 1 — Low Complexity, High Usage~~ COMPLETE
+
+Small components (<750 LOC), minimal DS dependencies, heavily imported
+across mercury-web. Best effort-to-value ratio.
+
+| # | Component | LOC | Files | Imports | DS Deps | Status |
+|---|-----------|-----|-------|---------|---------|--------|
+| 1 | DSBanner | 297 | 5 | 401 | DSText | **Done** |
+| 2 | DSCard | 542 | 5 | 309 | DSText, tokens | **Done** |
+| 3 | DSButtonGroup | 121 | 3 | 86 | _(none)_ | **Done** |
+| 4 | DSLoadingIndicator | 497 | 10 | 168 | DSText | **Done** |
+| 5 | DSLoadingSkeleton | 210 | 4 | 150 | DSText | **Done** |
+| 6 | DSExpandable | 687 | 5 | 62 | DSButton, DSText | **Done** |
+| 7 | DSTag | 680 | 5 | 59 | DSText | **Done** |
+| 8 | DSMercuryLogo | 145 | 4 | 56 | _(none)_ | **Done** |
+| 9 | DSToggleSwitch | 669 | 7 | 55 | DSText | **Done** |
+| 10 | DSTabBar | 709 | 5 | 48 | DSText | **Done** |
+| 11 | DSIconList | 290 | 6 | 40 | DSText, tokens | **Done** |
+| 12 | DSToast | 718 | 6 | 33 | DSText | **Done** |
+| 13 | DSKeyboardKey | 470 | 6 | 11 | DSText | **Done** |
+
+---
+
+### Step 1 — Replace Old Prototype Components with Migrated DS
+
+These `src/components/ui/` files already have DS equivalents in
+`src/design-system/`. No new migration needed — swap imports across
+pages and core files, update props, delete the old file.
+
+#### Step 1a — Replace `badge` → `DSBadge` (~1 session)
+
+Swap imports in 10 files (13 total import sites). The old component is
+an independent implementation with hardcoded hex colors; the DS version
+uses tokens.
+
+| File | Old import |
+|------|-----------|
+| `src/components/core/TransactionRow.tsx` | badge |
+| `src/components/core/Sidebar.tsx` | badge |
+| `src/pages/BillPay.tsx` | badge |
+| `src/pages/Cards.tsx` | badge |
+| `src/pages/ComponentDetail.tsx` | badge |
+| `src/pages/ComponentGallery.tsx` | badge |
+| `src/pages/Dashboard.tsx` | badge |
+| `src/pages/DesignSystemOverview.tsx` | badge |
+| `src/pages/Recipients.tsx` | badge |
+| `src/pages/TaxesFiling.tsx` | badge |
+| `src/pages/VisualTestPage.tsx` | badge |
+
+Delete `src/components/ui/badge.tsx` when done.
+- **Doc update**: Remove old badge from registry + demos. Update
+  `figma.mdc` "Available DS Components" to list DSBadge.
+
+#### Step 1b — Replace `ds-button` → `DSButton` (~1 session)
+
+25 imports across ~15 files. API is similar (both have `variant`,
+`size`, `leadingIcon`, `trailingIcon`). Old: 173 LOC. New: 443 LOC
+(richer API with `loading`, `iconOnly`, `asChild`).
+
+Delete `src/components/ui/ds-button.tsx` when done.
+- **Doc update (AI)**: In `component-development.mdc`, replace
+  "canonical example" from `src/components/ui/ds-button.tsx` →
+  `src/design-system/DSButton/DSButton.tsx`. Same for "Reference
+  Components" list. Update `figma.mdc` DSButton entry.
+- **Doc update (human)**: Update button demos in registry. If
+  DESIGNER_GUIDE.md references old button patterns, update.
+
+#### Step 1c — Replace `card` → `DSCard` (~1 session)
+
+8 imports across 6 files (mostly gallery pages: ColorsGallery,
+BorderRadiusGallery, IconsGallery, ComponentDetail, ComponentGallery,
+DesignSystemOverview). Also used in `AccountCard.tsx`.
+
+Delete `src/components/ui/card.tsx` when done.
+- **Doc update**: Update gallery pages (Colors, BorderRadius, Icons,
+  Components) that used shadcn Card imports → DSCard. Update registry.
+
+#### Step 1d — Replace remaining low-count components (~1 session)
+
+| Old file | Imports | DS Replacement |
+|----------|---------|---------------|
+| `ds-avatar.tsx` | 6 | DSAvatar |
+| `ds-tab-bar.tsx` | 3 | DSTabBar |
+| `ds-money-amount.tsx` | 4 | DSMoneyAmount |
+| `ds-checkbox.tsx` | 2 | DSCheckbox |
+| `ds-link.tsx` | 2 | DSLink |
+| `toggle-switch.tsx` | 1 | DSToggleSwitch |
+| `toast.tsx` | 2 | DSToast |
+
+Delete all 7 old files when done.
+- **Doc update**: Remove old registry entries for all 7. Update demos.
+  Update `figma.mdc` available components list with DS names.
+
+**Step 1 total: ~4 sessions, 0 new migrations, 10 old files deleted.**
+
+---
+
+### Step 2 — Migrate Simple Phase 2 Components (No New Dependencies)
+
+#### Step 2a — Migrate `DSTextArea` (~1 session)
+
+- **Source**: 1,181 LOC, 5 files
+- **DS Deps**: DSText, shared, tokens (all migrated)
+- **Notes**: Simplest Phase 2 component. No old prototype equivalent
+  exists in `src/components/ui/`
+- **Doc update**: Add registry entry + demo. Visible in gallery.
+  Add to `ds-migration` skill "available for use" list.
+
+#### Step 2b — Migrate `DSSegmentedControl` (~1 session)
+
+- **Source**: 1,000 LOC, 9 files (1 variant: ForForm — skip)
+- **DS Deps**: DSCard, DSText (migrated)
+- **Doc update**: Add registry entry + demo. Add to `ds-migration`
+  skill "available for use" list.
+
+#### Step 2c — Migrate `DSChip` (~1 session)
+
+- **Source**: 1,444 LOC, 12 files (2 variants: BooleanChip, DropdownChip)
+- **DS Deps**: DSButton, DSText (migrated)
+- **Then replace**: `src/components/ui/chip.tsx` (7 imports: BillPay,
+  Cards, Dashboard, Invoicing, Recipients)
+- Delete `src/components/ui/chip.tsx` when done
+- **Doc update**: Replace old chip demos + registry entry. Add DSChip
+  to `figma.mdc` and `ds-migration` skill. Update
+  `component-development.mdc` if Chip is referenced.
+
+**Step 2 total: ~3 sessions, 3 migrations, 1 old file deleted.**
+
+---
+
+### Step 3 — Migrate Input Layer
+
+#### Step 3a — Migrate `DSRadioGroup` (~1 session)
+
+- **Source**: 1,939 LOC, 14 files (1 subcomponent: DSRadioButton)
+- **DS Deps**: DSText, shared (migrated)
+- **Then replace**: `src/components/ui/ds-radio-group.tsx` (2 imports)
+- Delete old file
+- **Doc update**: Add registry + demo. Add to `ds-migration` skill
+  and `figma.mdc`. Remove old registry entry.
+
+#### Step 3b — Migrate `DSDropdown` (~1 session)
+
+- **Source**: 1,915 LOC, 16 files (3 subcomponents: Menu, MenuButton, MenuItem)
+- **DS Deps**: DSButton, DSText, shared, tokens (migrated)
+- **Then replace**: `src/components/ui/dropdown-menu.tsx` (15 imports —
+  high impact across Sidebar, TopNav, ActionToolbar, AccountDetail,
+  Recipients, TaxesFiling)
+- Delete old file
+- **Doc update**: Add registry + demo. Add to `figma.mdc` and
+  `ds-migration` skill. Remove old dropdown-menu registry entry.
+
+#### Step 3c — Migrate `DSTextInput` (~1-2 sessions)
+
+- **Source**: 2,561 LOC, 20 files (4 variants: Cleave, Dollar, Masked, ForForm — skip ForForm)
+- **DS Deps**: DSLink, DSText, DSTooltip, shared, tokens
+- **Depends on DSTooltip** (not yet migrated). Check if Tooltip
+  usage is optional / help-text only and can be stubbed initially.
+  If not, move this step after Step 4b.
+- **Then replace**: `src/components/ui/ds-text-input.tsx` (1 import)
+- Delete old file
+- **Doc update (AI)**: In `component-development.mdc`, replace
+  "Reference Components → Input" from `src/components/ui/ds-text-input.tsx`
+  → `src/design-system/DSTextInput/DSTextInput.tsx`. Add to
+  `ds-migration` skill and `figma.mdc`.
+- **Doc update (human)**: Add registry + demo. Remove old entry.
+
+**Step 3 total: ~3-4 sessions, 3 migrations, 3 old files deleted.**
+
+---
+
+### Step 4 — Migrate Modal + Tooltip Chain
+
+These two have a hard dependency: DSTooltip imports DSModalContext.
+
+#### Step 4a — Migrate `DSModal` (~2 sessions)
+
+- **Source**: 1,518 LOC, 22 files, 3 variants (Dialog, Form, SplitForm)
+- **DS Deps**: DSButton, DSCard, DSText, tokens (migrated)
+- **Notes**: Portal rendering, animation, focus management, scroll
+  locking. No old prototype equivalent.
+- **Resolves TODO**: After this, update DSInputPopoverError to read
+  DSModalContext for z-index escalation.
+- **Doc update**: Add registry + demo. Add to `ds-migration` skill
+  and `figma.mdc`. Remove the z-index TODO from this plan once
+  resolved.
+
+#### Step 4b — Migrate `DSTooltip` (~1-2 sessions)
+
+- **Source**: 3,111 LOC, 25 files, 3 variants (Copyable, Hint, HintWithLabel)
+- **DS Deps**: DSButton, DSLink, **DSModal**, DSText, shared, tokens
+- **Blocked by Step 4a** — needs DSModalContext
+- **Notes**: Once done, unblocks DSTextInput (if deferred),
+  DSCheckboxGroup, DSFileUpload, DSCombobox
+- **Doc update**: Add registry + demo. Add to `ds-migration` skill
+  and `figma.mdc`.
+
+**Step 4 total: ~3-4 sessions, 2 migrations.**
+
+---
+
+### Step 5 — Migrate Complex Phase 2 Components
+
+All blocked by Step 4 (need DSTooltip and/or DSModal).
+
+#### Step 5a — Migrate `DSCheckboxGroup` (~1 session)
+
+- **Source**: 2,068 LOC, 13 files (2 variants: ForForm — skip, WithHeader)
+- **DS Deps**: DSCheckbox, DSText, **DSTooltip**, shared
+- **Blocked by Step 4b**
+- **Doc update**: Add registry + demo. Add to `ds-migration` skill.
+
+#### Step 5b — Migrate `DSFileUpload` (~1-2 sessions)
+
+- **Source**: 3,481 LOC, 16 files (1 subcomponent, 2 variants)
+- **DS Deps**: DSBadge, DSButton, **DSModal**, DSTag, DSText,
+  **DSTooltip**, shared, tokens
+- **Blocked by Step 4a and 4b**
+- Needs `faFileUpload` icon — add to `generate-icons.cjs`
+- **Doc update**: Add registry + demo. Add to `ds-migration` skill.
+  Remove the `faFileUpload` icon TODO from this plan once added.
+
+#### Step 5c — Migrate `DSCombobox` (~2-3 sessions)
+
+- **Source**: 4,969 LOC, 22 files. **Largest component in the DS.**
+- 4 subcomponents: Input, ListBox, TagsInput, Option
+- **DS Deps**: DSBadge, DSButton, DSCard, DSSelect, DSTag,
+  **DSTagInput** (Phase 3), DSText, **DSTextInput**, **DSTooltip**,
+  shared, tokens, utils
+- **Blocked by Step 3c and Step 4b**
+- Needs DSTagInput — pull into this step or migrate just before
+- **Then replace**: `src/components/ui/ds-combobox.tsx` (8 imports)
+- Delete old file
+- **Doc update (AI)**: Add to `figma.mdc`, `ds-migration` skill,
+  `component-development.mdc`. DSCombobox replaces multiple old
+  references — update all.
+- **Doc update (human)**: Add registry + demo. Remove old combobox
+  entry + demo. Update DESIGNER_GUIDE.md if combobox is referenced.
+
+**Step 5 total: ~4-6 sessions, 3 migrations, 1 old file deleted.**
+
+---
+
+### Step 6 — Phase 3: As-Needed Components
+
+Useful but not on the critical path. Migrate individually when needed
+by a page or feature. Each is ~1 session unless noted.
+
+| # | Component | LOC | DS Deps (unmigrated) | Notes |
+|---|-----------|-----|---------------------|-------|
+| 1 | **DSTagInput** | 2,149 | _(none)_ | **Needed by DSCombobox (Step 5c)**. Migrate just before or with it |
+| 2 | **DSSplitButton** | 1,000 | **DSDropdown** (Step 3b) | Then replace `ds-split-button.tsx` (4 imports) |
+| 3 | DSAccordion | 1,886 | _(none)_ | — |
+| 4 | DSBreadcrumbs | 601 | _(none)_ | — |
+| 5 | DSBulkActionIsland | 503 | _(none)_ | — |
+| 6 | DSCopyableText | 613 | **DSTooltip** (Step 4b) | — |
+| 7 | DSDateRangeSelector | 3,609 | **DSCombobox** (Step 5c), **DSTextInput** (Step 3c) | ~2 sessions |
+| 8 | DSEditableText | 977 | **DSTooltip** (Step 4b) | — |
+| 9 | DSInlineTextInput | 1,798 | **DSTextInput** (Step 3c) | — |
+| 10 | DSPasswordInput | 1,007 | **DSTextInput** (Step 3c), **DSTooltip** (Step 4b) | — |
+| 11 | DSTimezoneTooltip | 1,472 | **DSTooltip** (Step 4b) | — |
+| 12 | DSPageHeader | 305 | DSEditableText (#8), DSSplitButton (#2) | Migrate last in this group |
+
+**Doc update per component**: Same checklist as above — registry +
+demo, `ds-migration` skill, `figma.mdc`, remove old file's registry
+entry if one existed. For DSSplitButton (#2), also update
+`component-development.mdc` if referenced.
+
+---
+
+### Step 7 — Phase 4: High Complexity
+
+Migrate last. Most depend on nearly the entire DS.
+
+#### Step 7a — Migrate `DSTable` (~5+ sessions)
+
+- **Source**: 14,437 LOC, 96 files. **Largest component by far.**
+- **DS Deps**: 20+ (nearly the entire DS)
+- **Then replace**: `ds-table.tsx`, `grouped-table.tsx`,
+  `ds-table-toolbar.tsx`, `ds-table-detail-panel.tsx`,
+  `filter-menu.tsx`, `sort-button.tsx`, `group-by-button.tsx`,
+  `display-settings-menu.tsx`, `inline-combobox.tsx`,
+  `amount-filter-dropdown.tsx`, `date-filter-dropdown.tsx`,
+  `keyword-filter-dropdown.tsx`, `monthly-summary.tsx`,
+  `save-view-dialog.tsx`, `bulk-action-bar.tsx`
+- Delete ~15 old files. Single biggest cleanup payoff.
+- **Doc update (AI)**: Major update to `component-development.mdc` —
+  replace "Reference Components → Table" from
+  `src/components/ui/ds-table.tsx` → `src/design-system/DSTable/`.
+  Add DSTable + all sub-components to `figma.mdc` and `ds-migration`
+  skill. Remove all old table/filter/toolbar registry entries.
+- **Doc update (human)**: Overhaul table demos. Remove ~10 old demo
+  files. Update any DESIGNER_GUIDE references to table patterns.
+
+#### Step 7b-7h — Remaining Phase 4 (each ~1-2 sessions)
+
+| # | Component | LOC | Key DS Deps |
+|---|-----------|-----|-------------|
+| b | DSAccountSelector | 3,440 | DSModal, DSTooltip |
+| c | DSPaymentCard | 4,844 | DSTooltip |
+| d | DSFoyer | 2,233 | DSDropdown |
+| e | DSPhoneInput | 2,449 | DSTextInput, DSTooltip |
+| f | DSAddressInput | 1,196 | DSCombobox |
+| g | DSConsolidateToDropdown | 579 | DSDropdown |
+| h | DSSubNav | 668 | DSCheckboxGroup, DSSelect |
+
+**Doc update per component**: Same checklist — registry + demo,
+`ds-migration` skill, `figma.mdc`. Remove old entries if applicable.
+
+---
+
+## Old Prototype Component Inventory
+
+These `src/components/ui/` files are independent implementations
+(not wrappers) that will be deleted as their DS replacements land.
+
+| Old file | LOC | Imports | Replacement | Blocked by |
+|----------|-----|---------|-------------|-----------|
+| `icon.tsx` | — | 41 | _(keep — app-level wrapper)_ | — |
+| `ds-button.tsx` | 173 | 25 | DSButton | Step 1b |
+| `dropdown-menu.tsx` | 229 | 15 | DSDropdown | Step 3b |
+| `badge.tsx` | ~100 | 13 | DSBadge | Step 1a |
+| `ds-table.tsx` | 1,311 | 9 | DSTable | Step 7a |
+| `ds-combobox.tsx` | 285 | 8 | DSCombobox | Step 5c |
+| `card.tsx` | ~100 | 8 | DSCard | Step 1c |
+| `chip.tsx` | ~200 | 7 | DSChip | Step 2c |
+| `ds-avatar.tsx` | 352 | 6 | DSAvatar | Step 1d |
+| `ds-split-button.tsx` | ~150 | 4 | DSSplitButton | Step 6 #2 |
+| `ds-money-amount.tsx` | ~100 | 4 | DSMoneyAmount | Step 1d |
+| `inline-combobox.tsx` | ~100 | 4 | DSTable sub | Step 7a |
+| `ds-tab-bar.tsx` | ~100 | 3 | DSTabBar | Step 1d |
+| `toast.tsx` | ~50 | 2 | DSToast | Step 1d |
+| `ds-radio-group.tsx` | 234 | 2 | DSRadioGroup | Step 3a |
+| `ds-checkbox.tsx` | 202 | 2 | DSCheckbox | Step 1d |
+| `ds-link.tsx` | ~50 | 2 | DSLink | Step 1d |
+| `ds-text-input.tsx` | ~100 | 1 | DSTextInput | Step 3c |
+| `toggle-switch.tsx` | ~80 | 1 | DSToggleSwitch | Step 1d |
+| `dialog.tsx` | ~80 | 2 | DSModal | Step 4a |
+| `filter-menu.tsx` | 1,544 | 2 | DSTable sub | Step 7a |
+| `ds-table-toolbar.tsx` | 1,117 | 2 | DSTable sub | Step 7a |
+| `ds-table-detail-panel.tsx` | 482 | 2 | DSTable sub | Step 7a |
+| `grouped-table.tsx` | 300 | 2 | DSTable sub | Step 7a |
+| `sort-button.tsx` | 212 | 2 | DSTable sub | Step 7a |
+| `monthly-summary.tsx` | 166 | 2 | DSTable sub | Step 7a |
+| `group-by-button.tsx` | ~100 | 2 | DSTable sub | Step 7a |
+| `display-settings-menu.tsx` | 466 | ~1 | DSTable sub | Step 7a |
+| `ds-toolbar.tsx` | 664 | ~1 | DSTable sub | Step 7a |
+| `date-filter-dropdown.tsx` | 669 | 1 | DSTable sub | Step 7a |
+| `amount-filter-dropdown.tsx` | 390 | ~1 | DSTable sub | Step 7a |
+| `keyword-filter-dropdown.tsx` | 450 | ~1 | DSTable sub | Step 7a |
+| `save-view-dialog.tsx` | ~100 | 1 | DSTable sub | Step 7a |
+| `bulk-action-bar.tsx` | ~100 | ~1 | DSTable sub | Step 7a |
+| `mercury-pro-badge.tsx` | ~50 | 2 | _(app-specific, keep)_ | — |
+
+---
+
+## Critical Path
+
+```
+Step 1 (replace existing)     -->  no blockers, start immediately
+Step 2a,2b,2c (simple)        -->  no blockers, parallelizable
+Step 3a (RadioGroup)           -->  no blockers
+Step 3b (Dropdown)             -->  no blockers
+
+                                    Step 4a (Modal)
+                                        |
+                                    Step 4b (Tooltip)
+                                        |
+            +--------------------------++--------------+
+            |                           |               |
+    Step 3c (TextInput)         Step 5a (ChkboxGrp)  Step 5b (FileUpload)
+            |
+    Step 5c (Combobox)  <-- also needs DSTagInput (Step 6 #1)
+```
+
+If DSTextInput's Tooltip usage can be stubbed, Step 3c moves before
+the Modal/Tooltip chain. Otherwise it slots after Step 4b.
+
+---
+
+## Effort Summary
+
+| Step | Sessions | Migrations | Old files deleted |
+|------|----------|------------|-------------------|
+| 1 — Replace existing | ~4 | 0 | 10 |
+| 2 — Simple Phase 2 | ~3 | 3 | 1 |
+| 3 — Input layer | ~3-4 | 3 | 3 |
+| 4 — Modal chain | ~3-4 | 2 | 0 |
+| 5 — Complex Phase 2 | ~4-6 | 3 | 1 |
+| 6 — Phase 3 as-needed | ~12 | 12 | 1 |
+| 7 — Phase 4 heavy | ~12+ | 8 | ~15 |
+| **Total** | **~41-45** | **31** | **~31** |
+
+---
+
+## Column Definitions
+
+| Column | Meaning |
+|--------|---------|
+| LOC | Lines of TypeScript/TSX in the component directory (source + tests + stories) |
+| Files | Number of `.ts` / `.tsx` files |
+| Imports | Number of files in `mercury-web/src/` (outside the component itself, excluding tests/stories) that import from this component |
+| DS Deps | Other design-system modules this component imports internally |

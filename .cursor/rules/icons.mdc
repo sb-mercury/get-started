@@ -107,4 +107,4 @@ Use `--ds-icon-*` CSS variables via inline style:
 <Icon icon={faEllipsis} style={{ color: 'var(--ds-icon-secondary)' }} />
 ```
 
-**For full icon color reference, see `@figma-colors.mdc`**
+**For full icon color reference, see `@figma.mdc`**
