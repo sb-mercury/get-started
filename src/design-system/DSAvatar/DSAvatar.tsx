@@ -7,7 +7,7 @@
  * and DSImageWithFallback.
  */
 import {cn} from '@/lib/utils'
-import * as React from 'react'
+import React from 'react'
 import styles from './DSAvatar.module.css'
 
 export type AvatarSize = 'small' | 'large' | 'custom'

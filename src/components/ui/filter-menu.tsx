@@ -21,8 +21,7 @@ import {
   faTag,
 } from '@/icons'
 import {cn} from '@/lib/utils'
-import * as React from 'react'
-import {useEffect, useRef, useState} from 'react'
+import React, {useEffect, useRef, useState} from 'react'
 import {Chip} from './chip'
 import {DSCheckbox} from './ds-checkbox'
 import {DSRadioGroup, type RadioOption} from './ds-radio-group'

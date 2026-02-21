@@ -9,7 +9,7 @@ import {
 import {Icon} from '@/components/ui/icon'
 import {faCaretDown} from '@/icons'
 import {cn} from '@/lib/utils'
-import * as React from 'react'
+import React from 'react'
 
 // ============================================================================
 // Types

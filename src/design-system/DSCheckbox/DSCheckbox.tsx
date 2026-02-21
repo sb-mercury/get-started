@@ -6,7 +6,7 @@
  * Removed analytics integration.
  */
 import {cn} from '@/lib/utils'
-import * as React from 'react'
+import React from 'react'
 import styles from './DSCheckbox.module.css'
 
 export type TChecked = boolean | 'indeterminate'

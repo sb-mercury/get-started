@@ -1,8 +1,7 @@
 'use client'
 
 import {cn} from '@/lib/utils'
-import * as React from 'react'
-import {useEffect, useRef, useState} from 'react'
+import React, {useEffect, useRef, useState} from 'react'
 import {Chip} from './chip'
 
 // ============================================================================

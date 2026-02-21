@@ -3,7 +3,7 @@ import DSText from '@/design-system/DSText/DSText'
 import {colorNameToVar} from '@/design-system/tokens/colors/utils'
 import {faTriangleExclamation} from '@/icons'
 import {cn} from '@/lib/utils'
-import * as React from 'react'
+import React from 'react'
 import styles from './DSDefaultInputError.module.css'
 
 export interface DSDefaultInputErrorProps {

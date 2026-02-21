@@ -1,5 +1,5 @@
 import {cn} from '@/lib/utils'
-import * as React from 'react'
+import React from 'react'
 
 /**
  * Avatar color mapping for each letter/digit based on Figma design system (Light Mode)

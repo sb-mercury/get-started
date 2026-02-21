@@ -4,7 +4,7 @@ import {Icon} from '@/components/ui/icon'
 import {cn} from '@/lib/utils'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
 import {Slot} from '@radix-ui/react-slot'
-import * as React from 'react'
+import React from 'react'
 
 export interface DSLinkProps extends Omit<React.ComponentProps<'a'>, 'children'> {
   /** Visual variant */

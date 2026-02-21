@@ -8,7 +8,7 @@ import {
 import {DSButton} from '@/components/ui/ds-button'
 import {InlineCombobox, type ComboboxOption} from '@/components/ui/inline-combobox'
 import {cn} from '@/lib/utils'
-import * as React from 'react'
+import React from 'react'
 
 // ============================================================================
 // Icons
