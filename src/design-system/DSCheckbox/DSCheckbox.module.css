@@ -1,3 +1,4 @@
+@import '../../mixins.css';
 @import '../DSText/mixins.css';
 
 /* Shared checkbox + input sizing */
@@ -151,9 +152,7 @@
 
   &:not(.disabled) {
     & .defaultInput:focus-visible + .defaultCheckbox {
-      box-shadow:
-        0px 0px 0px 1px var(--ds-background-default),
-        0px 0px 0px 3px var(--ds-border-focus-ring);
+      @mixin focus-ring-default-background;
     }
   }
 }
@@ -216,9 +215,7 @@
     }
 
     &:has(:focus-visible) {
-      box-shadow:
-        0px 0px 0px 1px var(--ds-background-default),
-        0px 0px 0px 3px var(--ds-border-focus-ring);
+      @mixin focus-ring-default-background;
     }
   }
 }

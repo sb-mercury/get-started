@@ -1,3 +1,5 @@
+@import '../../mixins.css';
+
 .hidden {
   visibility: hidden;
   height: 0;
@@ -5,14 +7,7 @@
 }
 
 .visuallyHiddenLabel {
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  height: 1px;
-  overflow: hidden;
-  position: absolute;
-  white-space: nowrap;
-  width: 1px;
-  margin: -1px;
+  @mixin visually-hidden;
 }
 
 .appearDisabled:not(.floating) {
@@ -33,13 +28,11 @@
 
   &:focus,
   &:focus-visible {
-    outline: transparent;
+    @mixin transparent-outline;
   }
 
   &:focus-visible {
-    box-shadow:
-      0px 0px 0px 1px var(--ds-background-default),
-      0px 0px 0px 3px var(--ds-border-focus-ring);
+    @mixin focus-ring-default-background;
   }
 
   &:active:not(:disabled) {
@@ -184,9 +177,7 @@
     }
 
     &:focus-visible {
-      box-shadow:
-        0px 0px 0px 1px var(--ds-background-default),
-        0px 0px 0px 3px var(--ds-border-focus-ring);
+      @mixin focus-ring-default-background;
     }
 
     &:hover,

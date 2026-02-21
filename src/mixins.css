@@ -1,5 +1,5 @@
 /*
- * Design System Mixins — Plain CSS equivalents
+ * Design System Mixins
  * Source: mercury-web/src/styles/mixins.css
  *         mercury-web/src/design-system/tokens/shadows/mixins.css
  *         mercury-web/src/design-system/tokens/loading/mixins.css
@@ -8,20 +8,17 @@
  *         mercury-web/src/design-system/shared/utils/highlightText/mixins.css
  *         mercury-web/src/design-system/DSRadioGroup/mixins.css
  *
- * mercury-web uses PostCSS @define-mixin / @mixin syntax.
- * We expose the same patterns as composable CSS classes.
+ * PostCSS @define-mixin / @mixin syntax, matching mercury-web.
+ * Usage in component CSS modules:
+ *   @import '../../mixins.css';
+ *   .myClass { @mixin visually-hidden; }
  */
 
 /* =====================================================================
    ACCESSIBILITY
    ===================================================================== */
 
-/*
- * Hides an element visually while keeping it accessible to screen readers.
- * Equivalent: @mixin visually-hidden
- * Reference: https://css-tricks.com/inclusively-hidden/
- */
-.visually-hidden {
+@define-mixin visually-hidden {
   clip: rect(0 0 0 0);
   clip-path: inset(50%);
   height: 1px;
@@ -32,40 +29,32 @@
   margin: -1px;
 }
 
-/*
- * Hides outline via transparency so assistive tech still sees it
- * in high-contrast / accessible color modes.
- * Equivalent: @mixin transparent-outline
- */
-.transparent-outline {
+/* Plain-class alias kept for composes usage */
+.visually-hidden {
+  @mixin visually-hidden;
+}
+
+@define-mixin transparent-outline {
   outline: transparent;
+}
+
+.transparent-outline {
+  @mixin transparent-outline;
 }
 
 /* =====================================================================
    FOCUS RINGS
    ===================================================================== */
 
-/*
- * Focus ring for interactive elements on the default background.
- * Uses a double box-shadow: inner ring matches bg, outer ring is the
- * focus color. Automatically respects the element's border-radius.
- * Equivalent: @mixin focus-ring-default-background
- *
- * Usage:
- *   .my-button:focus-visible { @extend .focus-ring-default-background; }
- *   — or compose in your component CSS:
- *   .my-button:focus-visible {
- *     outline: transparent;
- *     box-shadow:
- *       0px 0px 0px 1px var(--ds-background-default),
- *       0px 0px 0px 3px var(--ds-border-focus-ring);
- *   }
- */
-.focus-ring-default-background {
-  outline: transparent;
+@define-mixin focus-ring-default-background {
+  @mixin transparent-outline;
   box-shadow:
     0px 0px 0px 1px var(--ds-background-default),
     0px 0px 0px 3px var(--ds-border-focus-ring);
+}
+
+.focus-ring-default-background {
+  @mixin focus-ring-default-background;
 }
 
 /*

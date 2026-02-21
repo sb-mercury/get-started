@@ -13,17 +13,7 @@ import styles from './DSMoneyAmount.module.css'
 
 export type TDisplaySignAs = 'positive' | 'negative' | 'initial'
 
-type TDSTextSizeThatSupportsSuperscript =
-  | 'title-hero'
-  | 'title-main'
-  | 'title-secondary'
-  | 'title-minor'
-  | 'body-large'
-  | 'body-large-demi'
-  | 'body-default'
-  | 'body-default-demi'
-
-const superscriptWeights: Record<TDSTextSizeThatSupportsSuperscript, number> = {
+const superscriptWeights: Partial<Record<DSTextSize, number>> = {
   'title-hero': 448,
   'title-main': 440,
   'title-secondary': 470,
@@ -170,13 +160,14 @@ const DSMoneyAmount = ({
   const [integerPart, fractionalPart] = formattedDollars.split('.')
   const commaGroups = (integerPart ?? '').split(',')
 
-  const fontWeightStyle = canSuperscript
-    ? {
-        fontVariationSettings: `'wght' ${
-          superscriptWeights[size as TDSTextSizeThatSupportsSuperscript]
-        }`,
-      }
-    : {}
+  const superscriptWeight = size != null ? superscriptWeights[size] : undefined
+
+  const fontWeightStyle =
+    canSuperscript && superscriptWeight != null
+      ? {
+          fontVariationSettings: `'wght' ${superscriptWeight}`,
+        }
+      : {}
 
   return (
     <DSText
