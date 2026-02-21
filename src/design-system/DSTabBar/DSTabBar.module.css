@@ -1,0 +1,102 @@
+.dsTabView {
+  display: flex;
+  flex-flow: row nowrap;
+  box-shadow: inset 0 -1px 0 var(--ds-border-default);
+
+  & .dsTabViewTab:not(:last-child) {
+    margin-right: 24px;
+  }
+
+  & .dsTabViewTab {
+    padding: 10px 0;
+    cursor: pointer;
+    color: var(--ds-text-tertiary);
+    white-space: nowrap;
+
+    &.selected {
+      color: var(--ds-text-default);
+      box-shadow: inset 0 -2px 0 var(--ds-border-input-focused-underline);
+      cursor: default;
+    }
+
+    &.disabled {
+      color: var(--ds-text-disabled);
+      cursor: default;
+    }
+
+    &:not(.selected):not(.disabled):hover {
+      color: var(--ds-text-default);
+      box-shadow: inset 0 -2px 0 var(--ds-border-input-emphasized);
+    }
+  }
+}
+
+.dsTabViewVertical {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    border-radius: var(--ds-border-radius-small);
+    background-color: var(--ds-border-default);
+  }
+
+  & .dsTabViewTab {
+    position: relative;
+    padding: 4px 16px;
+    margin: 4px 0;
+    cursor: pointer;
+    color: var(--ds-text-default);
+    max-width: fit-content;
+
+    &:first-child {
+      margin-top: 0;
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    &.disabled {
+      color: var(--ds-text-disabled);
+      cursor: default;
+    }
+
+    &.selected {
+      color: var(--ds-text-emphasized);
+      cursor: default;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 2px;
+        height: 100%;
+        border-radius: var(--ds-border-radius-small);
+        background-color: var(--ds-border-input-focused-underline);
+      }
+    }
+
+    &:not(.selected):not(.disabled):hover {
+      color: var(--ds-text-emphasized);
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 2px;
+        height: 100%;
+        border-radius: var(--ds-border-radius-small);
+        background-color: var(--ds-border-input-emphasized);
+      }
+    }
+  }
+}

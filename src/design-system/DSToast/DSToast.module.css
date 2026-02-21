@@ -1,0 +1,102 @@
+.default {
+  --toast-distance-from-bottom: 48px;
+  left: 0;
+}
+
+.toastContainer {
+  position: fixed;
+  bottom: var(--toast-distance-from-bottom);
+  right: 0;
+  z-index: var(--ds-z-index-toast);
+  margin-left: auto;
+  margin-right: auto;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  color: var(--ds-text-on-inverted);
+  background-color: var(--ds-background-inverted);
+  box-shadow: var(--ds-shadow-L3);
+  border-radius: var(--ds-border-radius-medium);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition-timing-function: cubic-bezier(0.12, 0.8, 0.58, 1);
+  box-sizing: content-box;
+
+  & > svg {
+    margin-right: 12px;
+    box-sizing: border-box;
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    bottom: 0;
+    opacity: 0;
+  }
+
+  100% {
+    bottom: var(--toast-distance-from-bottom);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    bottom: var(--toast-distance-from-bottom);
+    opacity: 1;
+  }
+
+  100% {
+    bottom: var(--toast-distance-from-bottom);
+    opacity: 0;
+  }
+}
+
+.successDefaultGreen {
+  color: var(--ds-icon-on-inverted-success);
+}
+
+.errorDefaultRed {
+  color: var(--ds-icon-on-inverted-error);
+}
+
+.spinIcon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.actionButton {
+  appearance: none;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  border-radius: var(--ds-border-radius-medium);
+  margin-left: 12px;
+  color: var(--ds-purple-magic-200);
+  padding: 2px;
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 480;
+
+  &:focus,
+  &:focus-visible {
+    box-shadow:
+      0 0 0 1px var(--ds-background-inverted),
+      0 0 0 3px var(--ds-border-focus-ring);
+
+    &::after {
+      border-radius: var(--ds-border-radius-large);
+    }
+  }
+}

@@ -1,0 +1,151 @@
+@import '../../mixins.css';
+
+.tag {
+  outline: 2px solid transparent;
+  align-items: center;
+  border-radius: var(--ds-border-radius-medium);
+  color: var(--ds-text-default);
+  cursor: default;
+  display: inline-flex;
+  flex-direction: row;
+  height: 32px;
+  padding: 0px 0px 0px 12px;
+  user-select: none;
+  white-space: nowrap;
+  position: relative;
+  z-index: 1;
+
+  & .tagBackground {
+    background-color: var(--ds-background-emphasized);
+    border-radius: var(--ds-border-radius-medium);
+    content: '';
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: -1;
+  }
+
+  &.nonRemovable {
+    padding-right: 12px;
+  }
+
+  &.disabled {
+    color: var(--ds-text-disabled);
+
+    & .tagBackground {
+      background-color: var(--ds-background-secondary);
+    }
+  }
+
+  &:not(.disabled).clickable {
+    cursor: pointer;
+
+    &:focus-visible .tagBackground {
+      @mixin focus-ring-default-background;
+    }
+
+    &:hover,
+    &:focus,
+    &:focus-visible {
+      color: var(--ds-text-emphasized);
+    }
+
+    &:hover .tagBackground,
+    &:focus .tagBackground,
+    &:focus-visible .tagBackground {
+      background-color: var(--ds-background-emphasized-hovered);
+    }
+  }
+
+  &:not(.disabled) .removeButton:hover ~ .tagBackground,
+  &:not(.disabled) .removeButton:focus ~ .tagBackground,
+  &:not(.disabled) .removeButton:focus-visible ~ .tagBackground {
+    background-color: var(--ds-background-error);
+  }
+}
+
+.removeButton {
+  align-items: center;
+  border-radius: var(--ds-border-radius-medium);
+  display: flex;
+  height: 32px;
+  justify-content: space-around;
+  outline: none;
+  width: 32px;
+  background: none;
+  border: none;
+  padding: 0;
+
+  & .focusRing {
+    align-items: center;
+    border-radius: var(--ds-border-radius-small);
+    display: inline-flex;
+    height: 20px;
+    justify-content: space-around;
+    width: 20px;
+  }
+
+  & .xIcon {
+    width: 9px;
+
+    &.hovered {
+      display: none;
+    }
+
+    &.nonHovered {
+      display: inline;
+    }
+  }
+
+  &:disabled {
+    cursor: default;
+    color: var(--ds-icon-tertiary);
+  }
+
+  &:focus,
+  &:focus-visible {
+    @mixin transparent-outline;
+  }
+
+  &:not(:disabled) {
+    cursor: pointer;
+
+    &:focus,
+    &:focus-visible {
+      @mixin transparent-outline;
+    }
+
+    &:focus-visible {
+      & .focusRing {
+        background-color: var(--ds-background-error);
+        box-shadow:
+          0px 0px 0px 1px var(--ds-background-error),
+          0px 0px 0px 3px var(--ds-border-focus-ring);
+      }
+    }
+
+    &:hover,
+    &:focus,
+    &:focus-visible {
+      & .hovered {
+        display: inline;
+      }
+
+      & .nonHovered {
+        display: none;
+      }
+    }
+  }
+}
+
+.tagText {
+  height: 24px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &.limitWidth {
+    max-width: 200px;
+  }
+}

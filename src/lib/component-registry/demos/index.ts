@@ -79,5 +79,14 @@ export * from './ds-expandable-demos'
 // DS KeyboardKey demos
 export * from './ds-keyboard-key-demos'
 
+// DS Tag demos
+export * from './ds-tag-demos'
+
+// DS TabBar demos
+export * from './ds-tab-bar-demos'
+
+// DS Toast demos
+export * from './ds-toast-demos'
+
 // Re-exports from misc
 export {TopNav} from './misc-demos'
