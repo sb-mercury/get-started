@@ -256,7 +256,7 @@ svg[data-icon] {
   border: none;
   outline: none;
   cursor: pointer;
-  background-color: var(--ds-bg-secondary);
+  background-color: var(--ds-background-secondary);
   color: var(--ds-text-default);
   font-family: var(--ds-font-family-text);
   font-size: 15px;
@@ -270,15 +270,15 @@ svg[data-icon] {
 }
 
 .ds-split-btn-action:hover {
-  background-color: var(--ds-bg-secondary-hovered);
+  background-color: var(--ds-background-secondary-hovered);
   color: var(--ds-text-emphasized);
 }
 
 .ds-split-btn-action:focus-visible {
-  background-color: var(--ds-bg-secondary-hovered);
+  background-color: var(--ds-background-secondary-hovered);
   color: var(--ds-text-emphasized);
   box-shadow:
-    0 0 0 1px var(--ds-bg-default),
+    0 0 0 1px var(--ds-background-default),
     0 0 0 3px var(--ds-border-focus-ring);
   z-index: 3;
   overflow: clip;
@@ -313,7 +313,7 @@ svg[data-icon] {
   position: relative;
   width: 1px;
   align-self: stretch;
-  background-color: var(--ds-bg-secondary);
+  background-color: var(--ds-background-secondary);
   flex-shrink: 0;
   z-index: 2;
 }
@@ -337,7 +337,7 @@ svg[data-icon] {
   border: none;
   outline: none;
   cursor: pointer;
-  background-color: var(--ds-bg-secondary);
+  background-color: var(--ds-background-secondary);
   color: var(--ds-icon-default);
   border-radius: 0 16px 16px 0;
   transition:
@@ -347,15 +347,15 @@ svg[data-icon] {
 }
 
 .ds-split-btn-trigger:hover {
-  background-color: var(--ds-bg-secondary-hovered);
+  background-color: var(--ds-background-secondary-hovered);
   color: var(--ds-icon-primary);
 }
 
 .ds-split-btn-trigger:focus-visible {
-  background-color: var(--ds-bg-secondary-hovered);
+  background-color: var(--ds-background-secondary-hovered);
   color: var(--ds-icon-primary);
   box-shadow:
-    0 0 0 1px var(--ds-bg-default),
+    0 0 0 1px var(--ds-background-default),
     0 0 0 3px var(--ds-border-focus-ring);
   z-index: 3;
   overflow: clip;
@@ -900,14 +900,14 @@ svg[data-icon] {
 }
 
 .ds-badge-pro {
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   color: var(--ds-text-default);
   border: 1px solid var(--ds-border-default);
   cursor: pointer;
 }
 
 .ds-badge-pro:hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
 }
 
 /* Mercury Pro Badge Popover */
@@ -923,7 +923,7 @@ svg[data-icon] {
   z-index: 50;
   width: 340px;
   padding: 24px;
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   border: 1px solid var(--ds-border-default);
   border-radius: var(--ds-border-radius-large);
   box-shadow:
@@ -1093,7 +1093,7 @@ svg[data-icon] {
 }
 
 .data-views-action-btn:hover {
-  background-color: var(--ds-bg-secondary);
+  background-color: var(--ds-background-secondary);
   color: var(--ds-text-default);
 }
 
@@ -1592,7 +1592,7 @@ svg[data-icon] {
 
 /* Selected row background - primary border top/bottom with hover background */
 .ds-table-row-selected {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
   /* Inset borders so the row never changes layout/height */
   box-shadow:
     inset 0 1px 0 0 var(--ds-icon-primary),
@@ -1601,7 +1601,7 @@ svg[data-icon] {
 
 /* Non-centered tables: ensure selected row has proper border color */
 tr[data-state='selected'].ds-table-row-hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
   box-shadow:
     inset 0 1px 0 0 var(--ds-icon-primary),
     inset 0 -1px 0 0 var(--ds-icon-primary);
@@ -1707,7 +1707,7 @@ tr:hover .ds-table-cell-hover-layer::before {
 
 /* Selected state for cells - primary border with hover background */
 tr[data-state='selected'] .ds-table-cell-hover-layer::before {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
   border-color: var(--ds-icon-primary);
 }
 
@@ -2639,11 +2639,11 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 }
 
 .ds-combobox-item:hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
 }
 
 .ds-combobox-item.selected {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
   color: var(--ds-text-default);
 }
 
@@ -2814,7 +2814,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 
 .ds-chip {
   height: 32px;
-  background-color: var(--ds-bg-input-default);
+  background-color: var(--ds-background-input);
   border: 1px solid var(--ds-border-input);
   border-radius: var(--ds-border-radius-medium);
   display: inline-flex;
@@ -2827,7 +2827,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 }
 
 .ds-chip:hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
   border-color: var(--ds-border-input-emphasized);
 }
 
@@ -2980,7 +2980,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 
 /* DSToolbar: QuickFilterDate */
 .ds-quickfilter-date {
-  background-color: var(--ds-bg-input-default);
+  background-color: var(--ds-background-input);
   border: 1px solid var(--ds-border-input);
   transition:
     background-color 150ms ease,
@@ -2988,16 +2988,16 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 }
 
 .ds-quickfilter-date[data-has-value='true'] {
-  background-color: var(--ds-bg-emphasized);
+  background-color: var(--ds-background-emphasized);
   border-color: transparent;
 }
 
 .ds-quickfilter-date[data-has-value='false'][data-open='true'] {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
 }
 
 .ds-quickfilter-date[data-has-value='false']:hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
   border-color: var(--ds-border-input-emphasized);
 }
 
@@ -3007,12 +3007,12 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 }
 
 .ds-display-settings-menu-row:hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
 }
 
 /* Shared: dropdown trigger "open" state (GroupByButton, SortButton, etc.) */
 .ds-menu-trigger[data-state='open'] {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
 }
 
 /* ToggleSwitch */
@@ -3033,7 +3033,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 }
 
 .ds-toggle-switch[data-checked='true'] {
-  background-color: var(--ds-bg-input-checked);
+  background-color: var(--ds-background-input-checked);
 }
 
 .ds-toggle-switch:disabled {
@@ -3070,7 +3070,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 
 .ds-task-row:hover .ds-task-row-overlay {
   border-color: var(--ds-border-emphasized);
-  background-color: var(--ds-bg-input-default);
+  background-color: var(--ds-background-input);
 }
 
 .ds-task-action-link {
@@ -3100,7 +3100,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 }
 
 .ds-pagination-btn:hover:not(:disabled) {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
 }
 
 .ds-pagination-btn:disabled {
@@ -3155,7 +3155,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
   align-items: center;
   justify-content: center;
   border-radius: var(--ds-border-radius-round);
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   transition:
     background-color 150ms ease,
     box-shadow 150ms ease;
@@ -3165,7 +3165,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 }
 
 .detail-panel-icon-btn:hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
 }
 
 .detail-panel-icon-btn:focus-visible {
@@ -3197,13 +3197,13 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 
 .detail-panel-textarea:hover {
   border-color: var(--ds-neutral-magic-600-alpha-5);
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
 }
 
 .detail-panel-textarea:focus {
   border-color: var(--ds-border-input-focused);
   border-bottom: 2px solid var(--ds-purple-magic-600);
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
 }
 
 /* Legacy panel styles - kept for backwards compatibility */
@@ -3434,35 +3434,35 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 }
 
 .ds-sidebar-btn.active {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
   color: var(--ds-text-default);
   font-weight: 480;
 }
 
 .ds-sidebar-btn:hover:not(.active) {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
   color: var(--ds-text-default);
 }
 
 .ds-sidebar-btn.active:hover {
-  background-color: var(--ds-bg-secondary);
+  background-color: var(--ds-background-secondary);
 }
 
 /* L1 Simple (Non-expandable) Items */
 .ds-sidebar-btn-simple:hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
   color: var(--ds-text-default);
 }
 
 .ds-sidebar-btn-simple.active {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
   color: var(--ds-text-default);
   font-weight: 400;
 }
 
 /* L1 Accordion (Expandable) Items */
 .ds-sidebar-btn-accordion:hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
   color: var(--ds-text-default);
 }
 
@@ -3504,13 +3504,13 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 }
 
 .ds-sidebar-btn-accordion.active {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
   color: var(--ds-text-default);
   font-weight: 400;
 }
 
 .ds-sidebar-btn-accordion.active:hover {
-  background-color: var(--ds-bg-secondary);
+  background-color: var(--ds-background-secondary);
 }
 
 .ds-sidebar-btn-accordion.active.expanded .ds-sidebar-accordion-icon {
@@ -3544,18 +3544,18 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 }
 
 .ds-sidebar-btn-l2:hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
   color: var(--ds-text-default);
 }
 
 .ds-sidebar-btn-l2.active {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
   color: var(--ds-text-default);
   font-weight: 400;
 }
 
 .ds-sidebar-btn-l2.active:hover {
-  background-color: var(--ds-bg-secondary);
+  background-color: var(--ds-background-secondary);
 }
 
 .ds-sidebar-btn-content {
@@ -3679,7 +3679,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 }
 
 .ds-sidebar-chevron-toggle:hover {
-  background-color: var(--ds-bg-secondary);
+  background-color: var(--ds-background-secondary);
   color: var(--ds-icon-default);
 }
 
@@ -3928,7 +3928,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 }
 
 .ds-dropdown-menu-item:hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
 }
 
 /* Account items with icons */
@@ -4035,7 +4035,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 }
 
 .ds-grouped-table-row:hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
 }
 
 .ds-grouped-table-row:focus-visible {
@@ -4258,12 +4258,12 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 }
 
 .ds-time-period-tab:hover:not(.active) {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
   border-radius: 6px;
 }
 
 .ds-time-period-tab.active {
-  background-color: var(--ds-bg-emphasized);
+  background-color: var(--ds-background-emphasized);
   border-radius: 6px;
 }
 
@@ -4281,7 +4281,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 }
 
 .ds-data-summary-tab:hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
 }
 
 .ds-data-summary-tab.active {
@@ -4357,7 +4357,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
   font-weight: 480;
   line-height: 20px;
   color: var(--ds-text-default);
-  background-color: var(--ds-bg-secondary);
+  background-color: var(--ds-background-secondary);
   border-radius: var(--ds-border-radius-small);
 }
 
@@ -4435,7 +4435,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 
 .ds-tax-docs-sidebar-item:hover {
   color: var(--ds-text-default);
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
 }
 
 .ds-tax-docs-sidebar-item--active {
@@ -4483,7 +4483,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 }
 
 .ds-account-row:hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
 }
 
 /* Treasury Bar Chart */
@@ -4502,7 +4502,7 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 }
 
 .ds-transaction-row:hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
 }
 
 /* ========================================
@@ -4554,7 +4554,7 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
   align-items: center;
   gap: 10px;
   padding: 8px;
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   border-radius: 40px;
   box-shadow:
     0px 0px 8px 0px rgba(175, 178, 206, 0.24),
@@ -4741,7 +4741,7 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
 
 .ds-action-result-item:hover,
 .ds-action-result-item.selected {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
 }
 
 .ds-action-result-icon {
@@ -4759,7 +4759,7 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
   min-width: 0;
   height: 40px;
   padding: 4px 16px;
-  background-color: var(--ds-bg-input-default);
+  background-color: var(--ds-background-input);
   border: 1px solid var(--ds-border-input);
   border-radius: 55px;
   overflow: visible;
@@ -4775,12 +4775,12 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
 
 .ds-action-composer:hover:not(.focused) {
   border-color: var(--ds-border-input-emphasized);
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
 }
 
 .ds-action-composer.focused {
   box-shadow:
-    0px 0px 0px 1px var(--ds-bg-default),
+    0px 0px 0px 1px var(--ds-background-default),
     0px 0px 0px 3px var(--ds-border-focus-ring);
 }
 
@@ -4829,7 +4829,7 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
 }
 
 .ds-action-close-btn:hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
 }
 
 /* Action buttons - fade in when appearing */
@@ -4938,7 +4938,7 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
   right: 16px;
   bottom: 16px;
   width: 400px;
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   border-left: 1px solid var(--ds-border-default);
   border-radius: var(--ds-border-radius-large);
   display: flex;
@@ -4990,7 +4990,7 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
 }
 
 .ds-insights-panel-icon-btn:hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
 }
 
 .ds-insights-panel-content {
@@ -5006,7 +5006,7 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
   align-self: flex-end;
   max-width: 80%;
   padding: 12px 16px;
-  background-color: var(--ds-bg-emphasized);
+  background-color: var(--ds-background-emphasized);
   border-radius: var(--ds-border-radius-medium);
 }
 
@@ -5057,7 +5057,7 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
   flex-direction: column;
   gap: 8px;
   padding: 12px;
-  background-color: var(--ds-bg-secondary);
+  background-color: var(--ds-background-secondary);
   border-radius: var(--ds-border-radius-medium);
   border: 1px solid var(--ds-border-default);
 }
@@ -5093,7 +5093,7 @@ body.ds-panel-open-side.ds-panel-resizing .ds-action-container {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--ds-bg-inverted);
+  background-color: var(--ds-background-inverted);
   border: none;
   border-radius: var(--ds-border-radius-medium);
   cursor: pointer;
@@ -5153,7 +5153,7 @@ body.ds-panel-resizing * {
 
 .ds-insights-panel-resize-handle:hover,
 .ds-insights-panel-resize-handle.active {
-  background-color: var(--ds-bg-secondary);
+  background-color: var(--ds-background-secondary);
 }
 
 /* Full Screen Mode */
@@ -5182,7 +5182,7 @@ body.ds-panel-resizing * {
   justify-content: space-between;
   width: 100%;
   padding: 10px 12px;
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   border: 1px solid var(--ds-border-default);
   border-radius: var(--ds-border-radius-medium);
   cursor: pointer;
@@ -5197,12 +5197,12 @@ body.ds-panel-resizing * {
 }
 
 .ds-insight-action-btn:hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
   border-color: var(--ds-border-emphasized);
 }
 
 .ds-insight-action-btn:active {
-  background-color: var(--ds-bg-secondary);
+  background-color: var(--ds-background-secondary);
 }
 
 /* ========================================
@@ -5217,7 +5217,7 @@ body.ds-panel-resizing * {
   bottom: 0;
   left: var(--sidebar-width); /* Sidebar width - retains sidebar visibility */
   display: flex;
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   z-index: 300;
   pointer-events: auto;
   border-left: 1px solid var(--ds-border-default);
@@ -5316,7 +5316,7 @@ body.ds-panel-resizing * {
   flex: 1;
   display: flex;
   flex-direction: column;
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   padding-left: 40px;
   padding-right: 40px;
   position: relative;
@@ -5342,7 +5342,7 @@ body.ds-panel-resizing * {
 }
 
 .ds-chat-panel-back-btn:hover {
-  background-color: var(--ds-bg-secondary-hovered);
+  background-color: var(--ds-background-secondary-hovered);
 }
 
 .ds-chat-panel-container {
@@ -5368,7 +5368,7 @@ body.ds-panel-resizing * {
   align-self: flex-end;
   max-width: 360px;
   padding: 8px 12px;
-  background-color: var(--ds-bg-emphasized);
+  background-color: var(--ds-background-emphasized);
   border-radius: var(--ds-border-radius-medium);
 }
 
@@ -5415,7 +5415,7 @@ body.ds-panel-resizing * {
 .ds-chat-chart-container {
   margin: 16px 0;
   padding: 12px;
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   border: 1px solid var(--ds-border-default);
   border-radius: var(--ds-border-radius-medium);
 }
@@ -5583,7 +5583,7 @@ body.ds-panel-resizing * {
 .ds-chat-burnrate-chart {
   margin-top: 16px;
   padding: 12px;
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   border: 1px solid var(--ds-border-default);
   border-radius: var(--ds-border-radius-large);
   animation: chatMessageSlideIn 400ms cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
@@ -5713,7 +5713,7 @@ body.ds-panel-resizing * {
   flex-direction: column;
   gap: 8px;
   padding: 12px 8px 8px 8px;
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   border: 1.25px solid var(--ds-border-default);
   border-radius: var(--ds-border-radius-large);
   transition:
@@ -5762,7 +5762,7 @@ body.ds-panel-resizing * {
 
 .ds-recurring-form-pane {
   flex: 1;
-  background-color: var(--ds-bg-secondary);
+  background-color: var(--ds-background-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5772,7 +5772,7 @@ body.ds-panel-resizing * {
 
 .ds-recurring-form-card {
   width: 420px;
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   border-radius: var(--ds-border-radius-large);
   padding: 24px;
   display: flex;
@@ -5933,7 +5933,7 @@ body.ds-recurring-open .ds-demo-settings-fab {
 
 .ds-chat-panel-resize-handle:hover,
 .ds-chat-panel-resize-handle.active {
-  background-color: var(--ds-bg-secondary);
+  background-color: var(--ds-background-secondary);
 }
 
 /* Prevent text selection during resize */
@@ -5979,7 +5979,7 @@ body.ds-panel-open-side.ds-panel-resizing
   gap: 4px;
   padding: 12px 16px;
   padding-bottom: 20px; /* Extra padding at bottom to bridge gap to button */
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   border-radius: var(--ds-border-radius-medium);
   box-shadow:
     0px 1px 4px 0px rgba(183, 187, 219, 0.14),
@@ -6028,7 +6028,7 @@ body.ds-panel-open-side.ds-panel-resizing
 }
 
 .send-hover-menu-item.hovered {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
 }
 
 .send-hover-menu-search {
@@ -6038,7 +6038,7 @@ body.ds-panel-open-side.ds-panel-resizing
   padding: 6px 8px;
   margin-bottom: 4px;
   border-radius: var(--ds-border-radius-small);
-  background-color: var(--ds-bg-secondary);
+  background-color: var(--ds-background-secondary);
 }
 
 .send-hover-menu-search-input {
@@ -6123,7 +6123,7 @@ body.ds-panel-open-side.ds-panel-resizing
   width: 280px;
   max-height: calc(100vh - 100px);
   overflow-y: auto;
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   border: 1px solid var(--ds-border-default);
   border-radius: var(--ds-border-radius-large);
   padding: 16px;
@@ -6157,7 +6157,7 @@ body.ds-panel-open-side.ds-panel-resizing
 }
 
 .ds-chart-settings-close:hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
 }
 
 .ds-chart-settings-section {
@@ -6200,7 +6200,7 @@ body.ds-panel-open-side.ds-panel-resizing
   gap: 6px;
   padding: 6px 12px;
   border-radius: var(--ds-border-radius-medium);
-  background-color: var(--ds-bg-input-default);
+  background-color: var(--ds-background-input);
   border: 1px solid var(--ds-border-input);
   cursor: pointer;
   font-family: var(--ds-font-family-text);
@@ -6214,7 +6214,7 @@ body.ds-panel-open-side.ds-panel-resizing
 }
 
 .ds-chart-settings-toggle:hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
   border-color: var(--ds-border-input-emphasized);
 }
 
@@ -6293,7 +6293,7 @@ body.ds-panel-open-side.ds-panel-resizing
   width: 100%;
   padding: 6px 8px;
   border-radius: var(--ds-border-radius-medium);
-  background-color: var(--ds-bg-input-default);
+  background-color: var(--ds-background-input);
   border: 1px solid var(--ds-border-input);
   font-family: var(--ds-font-family-text);
   font-size: 13px;
@@ -6305,13 +6305,13 @@ body.ds-panel-open-side.ds-panel-resizing
 }
 
 .ds-chart-settings-input:hover {
-  background-color: var(--ds-bg-input-hovered);
+  background-color: var(--ds-background-input-hovered);
   border-color: var(--ds-border-input-emphasized);
 }
 
 .ds-chart-settings-input:focus {
   outline: none;
-  background-color: var(--ds-bg-input-focused);
+  background-color: var(--ds-background-input-focused);
   border-color: var(--ds-border-input-focused);
   box-shadow: 0 0 0 2px var(--ds-border-focus-ring);
 }
@@ -6354,7 +6354,7 @@ body.ds-panel-open-side.ds-panel-resizing
   bottom: 72px;
   left: 16px;
   width: 280px;
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   border: 1px solid var(--ds-border-default);
   border-radius: var(--ds-border-radius-large);
   padding: 16px;
@@ -6372,7 +6372,7 @@ body.ds-panel-open-side.ds-panel-resizing
   bottom: 108px;
   left: 16px;
   width: 280px;
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   border: 1px solid var(--ds-border-default);
   border-radius: var(--ds-border-radius-large);
   padding: 16px;
@@ -6404,7 +6404,7 @@ body.ds-panel-open-side.ds-panel-resizing
 .ds-preset-btn {
   padding: 6px 12px;
   border-radius: var(--ds-border-radius-medium);
-  background-color: var(--ds-bg-secondary);
+  background-color: var(--ds-background-secondary);
   border: 1px solid var(--ds-border-default);
   cursor: pointer;
   font-family: var(--ds-font-family-text);
@@ -6419,7 +6419,7 @@ body.ds-panel-open-side.ds-panel-resizing
 }
 
 .ds-preset-btn:hover {
-  background-color: var(--ds-bg-secondary-hovered);
+  background-color: var(--ds-background-secondary-hovered);
   border-color: var(--ds-border-emphasized);
   color: var(--ds-text-default);
 }
@@ -6469,7 +6469,7 @@ body.ds-panel-open-side.ds-panel-resizing
   height: 60px;
   padding-left: 20px;
   padding-right: 12px;
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   border-radius: var(--ds-border-radius-round);
   pointer-events: auto;
   box-shadow:
@@ -6504,7 +6504,7 @@ body.ds-panel-open-side.ds-panel-resizing
   height: 40px;
   min-height: 40px;
   padding: 4px 16px;
-  background-color: var(--ds-bg-input-default);
+  background-color: var(--ds-background-input);
   border: 1px solid var(--ds-border-input);
   border-radius: 55px;
   font-family: var(--ds-font-family-text);
@@ -6525,17 +6525,17 @@ body.ds-panel-open-side.ds-panel-resizing
     .error
   ):not(.focus) {
   border-color: var(--ds-border-input-emphasized);
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
 }
 
 .bulk-action-bar-combobox-trigger.ds-combobox-trigger.focus {
-  background-color: var(--ds-bg-input-default);
+  background-color: var(--ds-background-input);
   border: 1px solid var(--ds-border-input-focused);
   border-bottom: 1px solid var(--ds-border-input-focused);
 }
 
 .bulk-action-bar-combobox-trigger.ds-combobox-trigger[data-state='open'] {
-  background-color: var(--ds-bg-input-default);
+  background-color: var(--ds-background-input);
   border-color: var(--ds-border-input-emphasized);
 }
 
@@ -6546,7 +6546,7 @@ body.ds-panel-open-side.ds-panel-resizing
   align-items: center;
   justify-content: center;
   border-radius: var(--ds-border-radius-round);
-  background-color: var(--ds-bg-secondary);
+  background-color: var(--ds-background-secondary);
   border: none;
   cursor: pointer;
   transition:
@@ -6556,13 +6556,13 @@ body.ds-panel-open-side.ds-panel-resizing
 }
 
 .bulk-action-bar-overflow-btn:hover {
-  background-color: var(--ds-bg-secondary-hovered);
+  background-color: var(--ds-background-secondary-hovered);
 }
 
 .bulk-action-bar-overflow-btn.open {
-  background-color: var(--ds-bg-secondary-hovered);
+  background-color: var(--ds-background-secondary-hovered);
   box-shadow:
-    0px 0px 0px 1px var(--ds-bg-default),
+    0px 0px 0px 1px var(--ds-background-default),
     0px 0px 0px 3px var(--ds-border-focus-ring);
 }
 
@@ -6592,7 +6592,7 @@ body.ds-panel-open-side.ds-panel-resizing
 }
 
 .bulk-action-bar-dropdown-item:hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
 }
 
 .bulk-action-bar-dropdown-icon {
@@ -6627,7 +6627,7 @@ body.ds-panel-open-side.ds-panel-resizing
   align-items: center;
   gap: 12px;
   padding: 12px 16px;
-  background-color: var(--ds-bg-inverted);
+  background-color: var(--ds-background-inverted);
   border-radius: var(--ds-border-radius-medium);
   pointer-events: auto;
   box-shadow:
@@ -6759,7 +6759,7 @@ body.ds-panel-open-side.ds-panel-resizing
   align-items: center;
   gap: 4px;
   padding: 4px;
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   border: 1px solid var(--ds-border-default);
   border-radius: var(--ds-border-radius-medium);
 }
@@ -6820,7 +6820,7 @@ body.ds-panel-open-side.ds-panel-resizing
   width: 576px;
   height: 97px;
   padding: 12px 8px 8px 8px;
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   border: 1.25px solid var(--ds-border-default);
   border-radius: 12px;
   overflow: hidden;
@@ -6883,7 +6883,7 @@ body.ds-panel-open-side.ds-panel-resizing
   display: flex;
   gap: 24px;
   padding: 16px 24px;
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   border-top: 1px solid var(--ds-border-default);
 }
 
@@ -6895,7 +6895,7 @@ body.ds-panel-open-side.ds-panel-resizing
   justify-content: flex-start;
   height: 106px;
   padding: 24px;
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   border: 1px solid var(--ds-border-default);
   border-radius: var(--ds-border-radius-medium);
   cursor: pointer;
@@ -6904,7 +6904,7 @@ body.ds-panel-open-side.ds-panel-resizing
 }
 
 .command-shortcut-card:hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
   border-color: var(--ds-border-emphasized);
 }
 
@@ -6938,7 +6938,7 @@ body.ds-panel-open-side.ds-panel-resizing
   width: 40px;
   height: 40px;
   border-radius: var(--ds-border-radius-medium);
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   border: 1px solid var(--ds-border-default);
   color: var(--ds-icon-default);
   cursor: pointer;
@@ -6950,7 +6950,7 @@ body.ds-panel-open-side.ds-panel-resizing
 }
 
 .mobile-hamburger-btn:hover {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
 }
 
 .mobile-hamburger-btn:focus-visible {
@@ -7359,7 +7359,7 @@ body.ds-panel-open-side.ds-panel-resizing
   padding: 4px;
   border-radius: 8px;
   border: none;
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   box-shadow:
     0px 1px 4px 0px rgba(183, 187, 219, 0.14),
     0px 0px 1px 0px rgba(175, 178, 206, 0.9),
@@ -7378,7 +7378,7 @@ body.ds-panel-open-side.ds-panel-resizing
 }
 
 .move-money-dropdown-item:focus {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
 }
 
 .move-money-dropdown-item svg {
@@ -7411,12 +7411,12 @@ body.ds-panel-open-side.ds-panel-resizing
 }
 
 .ds-icon-gallery-card:hover {
-  background-color: var(--ds-bg-secondary);
+  background-color: var(--ds-background-secondary);
   border-color: var(--ds-border-default);
 }
 
 .ds-icon-gallery-card:active {
-  background-color: var(--ds-bg-secondary-hovered);
+  background-color: var(--ds-background-secondary-hovered);
 }
 
 .ds-icon-gallery-preview {
@@ -7445,7 +7445,7 @@ body.ds-panel-open-side.ds-panel-resizing
   padding: 8px 12px;
   border: 1px solid var(--ds-border-default);
   border-radius: 8px;
-  background-color: var(--ds-bg-input-default);
+  background-color: var(--ds-background-input);
   flex: 1;
   max-width: 400px;
 }
@@ -7481,17 +7481,17 @@ body.ds-panel-open-side.ds-panel-resizing
 }
 
 .ds-icon-gallery-filter-btn:hover {
-  background-color: var(--ds-bg-secondary);
+  background-color: var(--ds-background-secondary);
 }
 
 .ds-icon-gallery-filter-btn.active {
-  background-color: var(--ds-bg-emphasized);
+  background-color: var(--ds-background-emphasized);
   color: var(--ds-text-on-emphasized);
-  border-color: var(--ds-bg-emphasized);
+  border-color: var(--ds-background-emphasized);
 }
 
 .ds-icon-gallery-code {
-  background-color: var(--ds-bg-default);
+  background-color: var(--ds-background-default);
   border: 1px solid var(--ds-border-default);
   border-radius: 8px;
   padding: 16px;
@@ -7531,14 +7531,14 @@ body.ds-panel-open-side.ds-panel-resizing
   height: 34px;
   border-radius: 9999px;
   border: 1px solid transparent;
-  background: var(--ds-bg-secondary);
+  background: var(--ds-background-secondary);
   color: var(--ds-text-default);
   padding: 0 12px;
   cursor: pointer;
 }
 
 .account-detail-pill-button:hover {
-  background: var(--ds-bg-secondary-hovered);
+  background: var(--ds-background-secondary-hovered);
 }
 
 .account-detail-transfer-button {

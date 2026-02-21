@@ -320,7 +320,7 @@ export function AccountDetail() {
           className="account-detail-balance-card flex flex-col rounded-lg flex-1 self-start"
           style={{
             border: '1px solid var(--ds-border-default)',
-            backgroundColor: 'var(--ds-bg-default)',
+            backgroundColor: 'var(--ds-background-default)',
           }}
         >
           {/* Top Section */}
@@ -473,7 +473,7 @@ export function AccountDetail() {
           style={{
             width: 340,
             border: '1px solid var(--ds-border-default)',
-            backgroundColor: 'var(--ds-bg-default)',
+            backgroundColor: 'var(--ds-background-default)',
           }}
         >
           {/* Routing Number */}

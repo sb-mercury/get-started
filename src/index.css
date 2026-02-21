@@ -431,37 +431,6 @@
   );
 
   /* ============================================
-     DS SEMANTIC SHORT ALIASES
-     --ds-bg-* convenience aliases for --ds-background-*
-     ============================================ */
-  --ds-bg-default: var(--ds-background-default);
-  --ds-bg-default-hovered: var(--ds-background-default-hovered);
-  --ds-bg-sidebar: var(--ds-background-sidebar);
-  --ds-bg-secondary: var(--ds-background-secondary);
-  --ds-bg-secondary-hovered: var(--ds-background-secondary-hovered);
-  --ds-bg-secondary-high-contrast: var(--ds-background-secondary-high-contrast);
-  --ds-bg-emphasized: var(--ds-background-emphasized);
-  --ds-bg-emphasized-hovered: var(--ds-background-emphasized-hovered);
-  --ds-bg-inverted: var(--ds-background-inverted);
-  --ds-bg-primary: var(--ds-background-primary);
-  --ds-bg-primary-hovered: var(--ds-background-primary-hovered);
-  --ds-bg-highlight: var(--ds-background-highlight);
-  --ds-bg-success: var(--ds-background-success);
-  --ds-bg-error: var(--ds-background-error);
-  --ds-bg-warning: var(--ds-background-warning);
-  --ds-bg-destructive: var(--ds-background-destructive);
-  --ds-bg-destructive-hovered: var(--ds-background-destructive-hovered);
-  --ds-bg-input-default: var(--ds-background-input);
-  --ds-bg-input-hovered: var(--ds-background-input-hovered);
-  --ds-bg-input-focused: var(--ds-background-input-focused);
-  --ds-bg-input-disabled: var(--ds-background-input-disabled);
-  --ds-bg-input-checked: var(--ds-background-input-checked);
-  --ds-bg-role-admin: var(--ds-background-role-admin);
-  --ds-bg-role-custom: var(--ds-background-role-custom);
-  --ds-bg-role-bookkeeper: var(--ds-background-role-bookkeeper);
-  --ds-bg-role-card-only: var(--ds-background-role-card-only);
-
-  /* ============================================
      SPACING TOKENS
      ============================================ */
   --space-0: 0px;

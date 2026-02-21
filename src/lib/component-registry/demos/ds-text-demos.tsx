@@ -116,7 +116,7 @@ export function DSTextColorsDemo() {
   return (
     <div
       className="flex flex-col gap-2 p-4 rounded-md"
-      style={{backgroundColor: 'var(--ds-bg-default)'}}
+      style={{backgroundColor: 'var(--ds-background-default)'}}
     >
       {textColors.map(color => (
         <div key={color} className="flex items-center gap-4">
@@ -136,13 +136,13 @@ export function DSTextColorsDemo() {
             style={
               color === 'text-on-primary'
                 ? {
-                    backgroundColor: 'var(--ds-bg-primary)',
+                    backgroundColor: 'var(--ds-background-primary)',
                     padding: '2px 8px',
                     borderRadius: 4,
                   }
                 : color === 'text-on-inverted'
                   ? {
-                      backgroundColor: 'var(--ds-bg-inverted)',
+                      backgroundColor: 'var(--ds-background-inverted)',
                       padding: '2px 8px',
                       borderRadius: 4,
                     }

@@ -152,7 +152,7 @@ function TaxDocIcon({status}: {status: TaxDocStatus}) {
             height: 8,
             borderRadius: '50%',
             backgroundColor: '#188554',
-            border: '1.5px solid var(--ds-bg-default)',
+            border: '1.5px solid var(--ds-background-default)',
           }}
         />
       </span>

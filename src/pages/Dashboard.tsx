@@ -807,7 +807,7 @@ export function Dashboard() {
             style={{
               borderTop: '1px solid var(--ds-border-default)',
               position: 'relative',
-              backgroundColor: 'var(--ds-bg-default)',
+              backgroundColor: 'var(--ds-background-default)',
             }}
           >
             <div className="flex flex-col items-start" style={{width: 1024}}>
@@ -1178,7 +1178,7 @@ export function Dashboard() {
                       width: `${selectionStart * 100}%`,
                       top: 0,
                       bottom: 0,
-                      backgroundColor: 'var(--ds-bg-default)',
+                      backgroundColor: 'var(--ds-background-default)',
                       opacity: 0.6,
                       pointerEvents: 'none',
                       zIndex: 3,
@@ -1194,7 +1194,7 @@ export function Dashboard() {
                       right: 0,
                       top: 0,
                       bottom: 0,
-                      backgroundColor: 'var(--ds-bg-default)',
+                      backgroundColor: 'var(--ds-background-default)',
                       opacity: 0.6,
                       pointerEvents: 'none',
                       zIndex: 3,
@@ -1209,7 +1209,7 @@ export function Dashboard() {
                     width: `${(selectionEnd - selectionStart) * 100}%`,
                     top: 0,
                     bottom: 0,
-                    backgroundColor: 'var(--ds-bg-secondary)',
+                    backgroundColor: 'var(--ds-background-secondary)',
                     opacity: 0.2,
                     pointerEvents: 'none',
                     zIndex: 1,
@@ -1291,7 +1291,7 @@ export function Dashboard() {
                     backgroundColor:
                       hoveredDotIndex === index
                         ? 'var(--ds-purple-magic-700)'
-                        : 'var(--ds-bg-primary)',
+                        : 'var(--ds-background-primary)',
                     border: '2px solid white',
                     transition: 'transform 150ms ease, background-color 150ms ease',
                     boxShadow:
@@ -1956,7 +1956,7 @@ function InsightPanel({
               className="text-tiny rounded-full"
               style={{
                 padding: '2px 8px',
-                backgroundColor: 'var(--ds-bg-secondary)',
+                backgroundColor: 'var(--ds-background-secondary)',
                 color: 'var(--ds-text-secondary)',
               }}
             >
@@ -1976,7 +1976,7 @@ function InsightPanel({
         {/* Trend insight */}
         <div
           className="flex items-start gap-3 rounded-md p-3"
-          style={{backgroundColor: 'var(--ds-bg-secondary)'}}
+          style={{backgroundColor: 'var(--ds-background-secondary)'}}
         >
           <Icon
             icon={insight.type === 'spend' ? faArrowUpRight : faArrowDownRight}
@@ -2125,7 +2125,7 @@ function DashboardCards() {
           <div
             className="flex flex-col gap-4 flex-1"
             style={{
-              backgroundColor: 'var(--ds-bg-default)',
+              backgroundColor: 'var(--ds-background-default)',
               paddingTop: 24,
               paddingBottom: 16,
               paddingLeft: 16,
@@ -2227,7 +2227,7 @@ function DashboardCards() {
           <div
             className="flex flex-col gap-6"
             style={{
-              backgroundColor: 'var(--ds-bg-default)',
+              backgroundColor: 'var(--ds-background-default)',
               borderTop: '1px solid var(--ds-border-default)',
               paddingTop: 16,
               paddingBottom: 24,
@@ -2303,7 +2303,7 @@ function DashboardCards() {
           className="flex flex-col gap-4 rounded-lg relative overflow-clip"
           style={{
             width: 500,
-            backgroundColor: 'var(--ds-bg-default)',
+            backgroundColor: 'var(--ds-background-default)',
             border: '1px solid var(--ds-border-default)',
             paddingTop: 24,
             paddingBottom: 16,
@@ -2480,7 +2480,7 @@ function TimeSensitiveSection() {
         <div
           className="flex flex-col rounded-lg overflow-clip"
           style={{
-            backgroundColor: 'var(--ds-bg-default)',
+            backgroundColor: 'var(--ds-background-default)',
             boxShadow:
               '0px 0px 2px 0px rgba(175, 178, 206, 0.56), 0px 1px 4px 0px rgba(4, 4, 52, 0.1)',
           }}
@@ -2492,7 +2492,7 @@ function TimeSensitiveSection() {
               style={{
                 width: 40,
                 height: 40,
-                backgroundColor: 'var(--ds-bg-secondary)',
+                backgroundColor: 'var(--ds-background-secondary)',
                 flexShrink: 0,
               }}
             >
@@ -2562,7 +2562,7 @@ function TimeSensitiveSection() {
                   className="flex items-center gap-2 rounded-md"
                   style={{
                     padding: '8px 12px',
-                    backgroundColor: 'var(--ds-bg-emphasized)',
+                    backgroundColor: 'var(--ds-background-emphasized)',
                     border: '1px solid var(--ds-border-default)',
                   }}
                 >
@@ -2572,7 +2572,7 @@ function TimeSensitiveSection() {
                     style={{
                       width: 28,
                       height: 28,
-                      backgroundColor: 'var(--ds-bg-secondary)',
+                      backgroundColor: 'var(--ds-background-secondary)',
                       flexShrink: 0,
                     }}
                   >

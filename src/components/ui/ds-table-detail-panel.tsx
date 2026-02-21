@@ -220,7 +220,7 @@ function FileAttachment({filename, uploaded = true}: FileAttachmentProps) {
       className="flex items-center gap-3 p-4 rounded-lg border"
       style={{
         borderColor: 'var(--ds-border-default)',
-        backgroundColor: 'var(--ds-bg-default)',
+        backgroundColor: 'var(--ds-background-default)',
       }}
     >
       {/* File preview placeholder */}
@@ -431,7 +431,7 @@ export function DSTableDetailPanel<T = unknown>({
               className="flex flex-col gap-4"
               style={{
                 padding: '24px',
-                backgroundColor: 'var(--ds-bg-default)',
+                backgroundColor: 'var(--ds-background-default)',
               }}
             >
               {hero(row)}
@@ -444,7 +444,7 @@ export function DSTableDetailPanel<T = unknown>({
               className="flex flex-col gap-4"
               style={{
                 padding: hero ? '0 24px 24px 24px' : '24px',
-                backgroundColor: 'var(--ds-bg-default)',
+                backgroundColor: 'var(--ds-background-default)',
               }}
             >
               <div className="flex flex-col w-full">
@@ -468,7 +468,7 @@ export function DSTableDetailPanel<T = unknown>({
               padding: '24px',
               borderTop:
                 hero || timeline ? '1px solid var(--ds-border-default)' : 'none',
-              backgroundColor: 'var(--ds-bg-default)',
+              backgroundColor: 'var(--ds-background-default)',
             }}
           >
             {fields.map(field => (

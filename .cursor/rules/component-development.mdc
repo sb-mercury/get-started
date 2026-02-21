@@ -46,7 +46,7 @@ Create demo wrappers for interactive variants (e.g., `MyComponentDefaultDemo`).
 
 Reference existing `.ds-*` classes for patterns.
 
-- Use CSS variables for colors (`--ds-bg-*`, `--ds-text-*`, `--color-*`)
+- Use CSS variables for colors (`--ds-background-*`, `--ds-text-*`, `--color-*`)
 - Use `var(--ds-border-radius-medium)` for border radius
 - Handle states in CSS: `:hover`, `:focus-visible`, `:disabled`, `[data-state]`
 - Include transitions: `transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease`

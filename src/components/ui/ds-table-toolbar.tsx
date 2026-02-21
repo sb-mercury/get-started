@@ -1031,7 +1031,7 @@ export function DSTableToolbar({
                           right: 7,
                           width: 6,
                           height: 6,
-                          backgroundColor: 'var(--ds-bg-primary)',
+                          backgroundColor: 'var(--ds-background-primary)',
                         }}
                       />
                     )}

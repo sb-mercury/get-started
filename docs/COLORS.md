@@ -75,43 +75,43 @@ Semantic colors are mapped from foundational colors and available as CSS variabl
 - `--color-primary-light` → `--purple-magic-400`
 - `--color-primary-dark` → `--purple-magic-800`
 
-#### Background Colors (Design System - `--ds-bg-*`)
+#### Background Colors (Design System - `--ds-background-*`)
 
 **General Backgrounds:**
-- `--ds-bg-default` → `--neutral-base-0` (light) / `--neutral-base-950` (dark)
-- `--ds-bg-default-hovered` → `--neutral-magic-600-alpha2` (light) / `--neutral-magic-400-alpha1` (dark)
-- `--ds-bg-sidebar` → `--neutral-base-50` (light) / `--neutral-base-1000` (dark)
-- `--ds-bg-secondary` → `--neutral-magic-600-alpha3` (light) / `--neutral-magic-400-alpha2` (dark)
-- `--ds-bg-secondary-hovered` → `--neutral-magic-600-alpha4` (light) / `--neutral-magic-400-alpha3` (dark)
-- `--ds-bg-secondary-high-contrast` → `--neutral-magic-600-alpha4` (light) / `--neutral-magic-400-alpha4` (dark)
-- `--ds-bg-emphasized` → `--purple-magic-600-alpha3` (light) / `--purple-magic-400-alpha3` (dark)
-- `--ds-bg-emphasized-hovered` → `--purple-magic-600-alpha4` (light) / `--purple-magic-400-alpha4` (dark)
-- `--ds-bg-inverted` → `--neutral-base-900` (light) / `--neutral-base-700` (dark)
+- `--ds-background-default` → `--neutral-base-0` (light) / `--neutral-base-950` (dark)
+- `--ds-background-default-hovered` → `--neutral-magic-600-alpha2` (light) / `--neutral-magic-400-alpha1` (dark)
+- `--ds-background-sidebar` → `--neutral-base-50` (light) / `--neutral-base-1000` (dark)
+- `--ds-background-secondary` → `--neutral-magic-600-alpha3` (light) / `--neutral-magic-400-alpha2` (dark)
+- `--ds-background-secondary-hovered` → `--neutral-magic-600-alpha4` (light) / `--neutral-magic-400-alpha3` (dark)
+- `--ds-background-secondary-high-contrast` → `--neutral-magic-600-alpha4` (light) / `--neutral-magic-400-alpha4` (dark)
+- `--ds-background-emphasized` → `--purple-magic-600-alpha3` (light) / `--purple-magic-400-alpha3` (dark)
+- `--ds-background-emphasized-hovered` → `--purple-magic-600-alpha4` (light) / `--purple-magic-400-alpha4` (dark)
+- `--ds-background-inverted` → `--neutral-base-900` (light) / `--neutral-base-700` (dark)
 
 **Action/Button Backgrounds:**
-- `--ds-bg-primary` → `--purple-magic-600` (both modes)
-- `--ds-bg-primary-hovered` → `--purple-magic-700` (both modes)
+- `--ds-background-primary` → `--purple-magic-600` (both modes)
+- `--ds-background-primary-hovered` → `--purple-magic-700` (both modes)
 
 **Status Backgrounds (alpha-based tints):**
-- `--ds-bg-highlight` → `--blue-magic-600-alpha3` (light) / `--blue-magic-400-alpha3` (dark)
-- `--ds-bg-success` → `--green-magic-600-alpha3` (light) / `--green-magic-400-alpha3` (dark)
-- `--ds-bg-error` → `--red-magic-600-alpha3` (light) / `--red-magic-400-alpha3` (dark)
-- `--ds-bg-warning` → `--orange-magic-600-alpha3` (light) / `--orange-magic-400-alpha3` (dark)
-- `--ds-bg-destructive` → `--red-magic-600-alpha3` (light) / `--red-magic-400-alpha3` (dark)
-- `--ds-bg-destructive-hovered` → `--red-magic-600-alpha4` (light) / `--red-magic-400-alpha4` (dark)
+- `--ds-background-highlight` → `--blue-magic-600-alpha3` (light) / `--blue-magic-400-alpha3` (dark)
+- `--ds-background-success` → `--green-magic-600-alpha3` (light) / `--green-magic-400-alpha3` (dark)
+- `--ds-background-error` → `--red-magic-600-alpha3` (light) / `--red-magic-400-alpha3` (dark)
+- `--ds-background-warning` → `--orange-magic-600-alpha3` (light) / `--orange-magic-400-alpha3` (dark)
+- `--ds-background-destructive` → `--red-magic-600-alpha3` (light) / `--red-magic-400-alpha3` (dark)
+- `--ds-background-destructive-hovered` → `--red-magic-600-alpha4` (light) / `--red-magic-400-alpha4` (dark)
 
 **Input Backgrounds:**
-- `--ds-bg-input-default` → `--neutral-base-50` (light) / `--neutral-magic-400-alpha1` (dark)
-- `--ds-bg-input-hovered` → `--neutral-base-0` (light) / `--neutral-magic-400-alpha2` (dark)
-- `--ds-bg-input-focused` → `--neutral-base-0` (light) / `--neutral-magic-400-alpha2` (dark)
-- `--ds-bg-input-disabled` → `--neutral-base-100` (light) / `--neutral-base-800` (dark)
-- `--ds-bg-input-checked` → `--purple-magic-600` (both modes)
+- `--ds-background-input` → `--neutral-base-50` (light) / `--neutral-magic-400-alpha1` (dark)
+- `--ds-background-input-hovered` → `--neutral-base-0` (light) / `--neutral-magic-400-alpha2` (dark)
+- `--ds-background-input-focused` → `--neutral-base-0` (light) / `--neutral-magic-400-alpha2` (dark)
+- `--ds-background-input-disabled` → `--neutral-base-100` (light) / `--neutral-base-800` (dark)
+- `--ds-background-input-checked` → `--purple-magic-600` (both modes)
 
 **Role Backgrounds:**
-- `--ds-bg-role-admin` → `--blue-base-200` (light) / `--blue-base-700` (dark)
-- `--ds-bg-role-custom` → `--purple-base-200` (light) / `--purple-base-700` (dark)
-- `--ds-bg-role-bookkeeper` → `--neutral-base-200` (light) / `--neutral-base-700` (dark)
-- `--ds-bg-role-card-only` → `--green-base-200` (light) / `--green-base-700` (dark)
+- `--ds-background-role-admin` → `--blue-base-200` (light) / `--blue-base-700` (dark)
+- `--ds-background-role-custom` → `--purple-base-200` (light) / `--purple-base-700` (dark)
+- `--ds-background-role-bookkeeper` → `--neutral-base-200` (light) / `--neutral-base-700` (dark)
+- `--ds-background-role-card-only` → `--green-base-200` (light) / `--green-base-700` (dark)
 
 #### Text Colors (Neutral Base)
 - `--color-text-primary` → `--neutral-base-900` (light) / `--neutral-base-0` (dark)
