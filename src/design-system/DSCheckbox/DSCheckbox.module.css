@@ -12,7 +12,7 @@
 }
 
 .checkbox {
-  background: var(--ds-bg-input-default);
+  background: var(--ds-background-input);
   border: 1px solid var(--ds-border-input-emphasized);
   color: var(--ds-icon-default);
   pointer-events: none;
@@ -48,7 +48,7 @@
 
   & .input:checked + .checkbox,
   & .input:indeterminate + .checkbox {
-    background: var(--ds-bg-input-checked);
+    background: var(--ds-background-input-checked);
     border: none;
   }
 
@@ -74,7 +74,7 @@
 
     & .input:checked + .checkbox,
     & .input:indeterminate + .checkbox {
-      background: var(--ds-bg-input-disabled);
+      background: var(--ds-background-input-checked-disabled);
       opacity: 1;
     }
   }
@@ -99,7 +99,7 @@
 
   &:not(.disabled):hover .checkbox::before,
   &:not(.disabled) .input:focus-visible + .checkbox::before {
-    background-color: var(--ds-bg-default-hovered);
+    background-color: var(--ds-background-default-hovered);
     border-radius: 50%;
     content: '';
     position: absolute;
@@ -152,7 +152,7 @@
   &:not(.disabled) {
     & .defaultInput:focus-visible + .defaultCheckbox {
       box-shadow:
-        0px 0px 0px 1px var(--ds-bg-default),
+        0px 0px 0px 1px var(--ds-background-default),
         0px 0px 0px 3px var(--ds-border-focus-ring);
     }
   }
@@ -191,7 +191,7 @@
   display: flex;
   height: 48px;
   padding: 12px 24px 12px 20px;
-  background: var(--ds-bg-input-default);
+  background: var(--ds-background-input);
 
   &:not(.fillContainer) {
     width: fit-content;
@@ -211,13 +211,13 @@
 
     &:hover,
     &:has(:focus-visible) {
-      background: var(--ds-bg-input-hovered);
+      background: var(--ds-background-input-hovered);
       box-shadow: var(--ds-box-shadow-input-hovered);
     }
 
     &:has(:focus-visible) {
       box-shadow:
-        0px 0px 0px 1px var(--ds-bg-default),
+        0px 0px 0px 1px var(--ds-background-default),
         0px 0px 0px 3px var(--ds-border-focus-ring);
     }
   }
@@ -232,11 +232,11 @@
     &:has(:focus-visible) {
       & .defaultCheckbox,
       & .blockCheckbox {
-        background: var(--ds-bg-input-hovered);
+        background: var(--ds-background-input-hovered);
         box-shadow: var(--ds-box-shadow-input-hovered);
 
         &:is(:checked, :indeterminate) {
-          background: var(--ds-bg-input-checked);
+          background: var(--ds-background-input-checked);
         }
       }
 

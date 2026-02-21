@@ -36,7 +36,7 @@
   color: var(--ds-text-default);
 
   &:not(.badgeIcon) {
-    background-color: var(--ds-bg-secondary-high-contrast);
+    background-color: var(--ds-background-secondary-high-contrast);
     -webkit-print-color-adjust: exact;
   }
 }
@@ -45,7 +45,7 @@
   color: var(--ds-text-default);
 
   &:not(.badgeIcon) {
-    background-color: var(--ds-bg-emphasized);
+    background-color: var(--ds-background-emphasized);
     -webkit-print-color-adjust: exact;
   }
 }
@@ -54,7 +54,7 @@
   color: var(--ds-text-default);
 
   &:not(.badgeIcon) {
-    background-color: var(--ds-bg-highlight);
+    background-color: var(--ds-background-highlight);
     -webkit-print-color-adjust: exact;
   }
 }
@@ -63,7 +63,7 @@
   color: var(--ds-text-error);
 
   &:not(.badgeIcon) {
-    background-color: var(--ds-bg-error);
+    background-color: var(--ds-background-error);
     -webkit-print-color-adjust: exact;
   }
 }
@@ -72,7 +72,7 @@
   color: var(--ds-text-success);
 
   &:not(.badgeIcon) {
-    background-color: var(--ds-bg-success);
+    background-color: var(--ds-background-success);
     -webkit-print-color-adjust: exact;
   }
 }
@@ -81,7 +81,7 @@
   color: var(--ds-text-warning);
 
   &:not(.badgeIcon) {
-    background-color: var(--ds-bg-warning);
+    background-color: var(--ds-background-warning);
     -webkit-print-color-adjust: exact;
   }
 }
@@ -121,7 +121,7 @@
   color: var(--ds-text-default);
 
   &:not(.badgeIcon) {
-    background-color: var(--ds-bg-emphasized-hovered);
+    background-color: var(--ds-background-emphasized-hovered);
   }
 }
 
@@ -129,22 +129,22 @@
 .failed-hovered,
 .cancelled-hovered {
   &:not(.badgeIcon) {
-    border: 1px solid var(--ds-bg-emphasized-hovered);
+    border: 1px solid var(--ds-background-emphasized-hovered);
   }
 }
 
 /* User Role Badge */
 
 .user-role {
-  color: var(--ds-text-default);
+  color: var(--ds-text-badge-user-role);
 
   &:not(.badgeIcon) {
-    border: 1px solid var(--ds-border-emphasized);
+    border: 1px solid var(--ds-border-badge-user-role);
   }
 }
 
 .user-role-hovered {
-  background-color: var(--ds-bg-secondary-high-contrast);
+  background-color: var(--ds-background-badge-user-role);
 }
 
 .locked {
@@ -157,6 +157,6 @@
 
 .locked-hovered {
   &:not(.badgeIcon) {
-    background-color: var(--ds-bg-secondary-high-contrast);
+    background-color: var(--ds-background-secondary-high-contrast);
   }
 }
