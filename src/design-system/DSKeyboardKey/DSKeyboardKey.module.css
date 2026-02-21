@@ -1,0 +1,48 @@
+@import '../../mixins.css';
+
+.wrapper {
+  display: inline-block;
+  border-radius: var(--ds-border-radius-small);
+  border: 1px solid var(--ds-border-emphasized);
+  background: var(--ds-background-default);
+
+  & .text {
+    color: var(--ds-text-default);
+  }
+
+  & .icon {
+    color: var(--ds-icon-default);
+  }
+
+  &.onInvertedBackground {
+    border: 1px solid var(--ds-border-on-inverted);
+    background: none;
+
+    & .text {
+      color: var(--ds-text-on-inverted);
+    }
+
+    & .icon {
+      color: var(--ds-icon-on-inverted);
+    }
+  }
+}
+
+.textKey {
+  padding: 0 6px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.iconKey {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.visuallyHidden {
+  @mixin visually-hidden;
+}

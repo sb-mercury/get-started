@@ -227,6 +227,9 @@ const iconMapping = {
   'xmark-duotone': ['faXmarkDuotone', 'duotone'],
   'spinner-third-duotone': ['faSpinnerThird', 'duotone'],
 
+  // Brand icons (fab)
+  'windows': ['faWindows', 'brands'],
+
   // =============================================
   // Alternate-style variants of existing icons
   // (mercury-web DS uses these in a different style than above)
@@ -303,6 +306,7 @@ function getPrefix(style) {
     'light': 'fal',
     'thin': 'fat',
     'duotone': 'fad',
+    'brands': 'fab',
   };
   return prefixMap[style] || 'fas';
 }
@@ -379,7 +383,7 @@ function createIcon(
   
   // Generate exports
   for (const [prefix, defs] of Object.entries(byPrefix)) {
-    const prefixName = prefix === 'far' ? 'Regular' : prefix === 'fas' ? 'Solid' : prefix === 'fal' ? 'Light' : 'Other';
+    const prefixName = prefix === 'far' ? 'Regular' : prefix === 'fas' ? 'Solid' : prefix === 'fal' ? 'Light' : prefix === 'fab' ? 'Brands' : 'Other';
     output += `// ${prefixName} Style Icons (${prefix})\n`;
     
     for (const def of defs) {

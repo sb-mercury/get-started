@@ -1,9 +1,9 @@
 /**
  * Font Awesome Pro 7.1.0 Icon Definitions
- *
+ * 
  * This file is auto-generated from the FA Pro metadata.
  * Run `node src/icons/generate-icons.cjs` to regenerate.
- *
+ * 
  * @fortawesome/fontawesome-pro License - Commercial License
  * Copyright 2025 Fonticons, Inc.
  */
@@ -264,6 +264,9 @@ export const faXmarkLight: IconDefinition = createIcon('fal' as IconPrefix, 'xma
 export const faCheckDuotone: IconDefinition = createIcon('fad' as IconPrefix, 'check' as IconName, 448, 512, [], 'f00c', ["M434.8 70.1c14.3 10.4 17.5 30.4 7.1 44.7l-256 352c-5.5 7.6-14 12.3-23.4 13.1s-18.5-2.7-25.1-9.3l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l101.5 101.5 234-321.7c10.4-14.3 30.4-17.5 44.7-7.1z",""]);
 export const faXmarkDuotone: IconDefinition = createIcon('fad' as IconPrefix, 'xmark' as IconName, 384, 512, [], 'f00d', ["M55.1 73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L147.2 256 9.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192.5 301.3 329.9 438.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.8 256 375.1 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192.5 210.7 55.1 73.4z",""]);
 export const faSpinnerThird: IconDefinition = createIcon('fad' as IconPrefix, 'spinner-third' as IconName, 512, 512, [], 'f3f4', ["M0 256c0 141.4 114.6 256 256 256 107.8 0 200-66.6 237.8-160.9-6.6 16.4-25.2 24.4-41.6 17.8s-24.4-25.2-17.8-41.7C406.1 398 336.9 448 256 448 150 448 64 362 64 256S150 64 256 64c9.3 0 18.5 .7 27.5 1.9-17.5-2.5-29.6-18.7-27.1-36.2 2.5-17.2 18.2-29.3 35.4-27.3-11.7-1.6-23.6-2.5-35.8-2.5-141.4 0-256 114.6-256 256z","M256.3 29.7c2.5-17.5 18.7-29.6 36.2-27.1 124.1 17.8 219.5 124.4 219.5 253.4 0 33.5-6.5 65.6-18.2 95.1-6.6 16.4-25.2 24.4-41.6 17.8s-24.4-25.2-17.8-41.6c8.8-22 13.7-46 13.7-71.3 0-96.7-71.5-176.7-164.5-190.1-17.5-2.5-29.6-18.7-27.1-36.2z"]);
+
+// Brands Style Icons (fab)
+export const faWindows: IconDefinition = createIcon('fab' as IconPrefix, 'windows' as IconName, 448, 512, [], 'f17a', "M0 93.7l183.6-25.3 0 177.4-183.6 0 0-152.1zM0 418.3l183.6 25.3 0-175.2-183.6 0 0 149.9zm203.8 28l244.2 33.7 0-211.6-244.2 0 0 177.9zm0-380.6l0 180.1 244.2 0 0-213.8-244.2 33.7z");
 
 // Re-export types from fontawesome-svg-core for convenience
 export type { IconDefinition, IconPrefix, IconName } from '@fortawesome/fontawesome-svg-core';

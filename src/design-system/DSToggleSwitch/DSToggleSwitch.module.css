@@ -1,0 +1,164 @@
+@import '../../mixins.css';
+
+.dsToggleSwitchWrapper {
+  display: flex;
+  align-items: center;
+  position: relative;
+  gap: 12px;
+  width: fit-content;
+
+  &:hover:not(.disabled) .switch {
+    &::after {
+      box-shadow:
+        0px 0px 1px rgba(0, 0, 0, 0.12),
+        2px 4px 12px rgba(0, 0, 0, 0.16);
+    }
+
+    &:checked {
+      &::after {
+        box-shadow:
+          0px 1px 1px rgba(0, 0, 0, 0.12),
+          1px 2px 12px rgba(0, 0, 0, 0.12);
+      }
+    }
+  }
+
+  &.rightLabel {
+    flex-direction: row-reverse;
+  }
+
+  &.leftLabel {
+    & .switch::after {
+      left: unset;
+      right: 22px;
+      transition:
+        right 0.1s ease-in-out,
+        box-shadow 0.1s ease-in-out;
+    }
+
+    &.checked {
+      & .switch::after {
+        right: 2px;
+      }
+    }
+  }
+
+  &:hover:not(.disabled) .label,
+  &.checked .label {
+    color: var(--ds-text-emphasized);
+  }
+
+  &.disabled .label {
+    color: var(--ds-text-disabled);
+    cursor: not-allowed;
+  }
+}
+
+.label {
+  color: var(--ds-text-secondary);
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.1s ease-in-out;
+
+  &.hidden {
+    @mixin visually-hidden;
+  }
+}
+
+.switch {
+  appearance: none;
+  display: flex;
+  position: relative;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+  height: 20px;
+  width: 40px;
+
+  &::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 20px;
+    border-radius: 10px;
+    background: var(--ds-background-secondary);
+    border: 1px solid var(--ds-border-input);
+    flex-shrink: 0;
+    transition: background 0.1s ease-in-out;
+  }
+
+  &::after {
+    content: '';
+    width: 16px;
+    height: 16px;
+    border-radius: 16px;
+    background: var(--ds-icon-on-inverted);
+    position: absolute;
+    left: 2px;
+    box-shadow:
+      0px 0px 1px rgba(0, 0, 0, 0.12),
+      1px 2px 12px rgba(0, 0, 0, 0.12);
+    transition:
+      left 0.1s ease-in-out,
+      box-shadow 0.1s ease-in-out;
+  }
+
+  &:focus:not(:disabled) {
+    outline: 2px solid transparent;
+  }
+
+  &:focus-visible:not(:disabled) {
+    @mixin focus-ring-default-background;
+
+    &::after {
+      box-shadow: 0px 2px 12px rgba(65, 65, 90, 0.2);
+    }
+
+    &:checked {
+      &::after {
+        box-shadow: 0px 2px 12px rgba(31, 31, 48, 0.5);
+      }
+    }
+  }
+
+  &:checked {
+    &::before {
+      background: var(--ds-background-input-checked);
+      border: 1px solid var(--ds-border-input);
+    }
+
+    &::after {
+      left: 22px;
+      box-shadow: 0px 0px 8px rgba(31, 31, 48, 0.25);
+    }
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+
+    &::before {
+      background: var(--ds-background-input-disabled);
+      border: 1px solid var(--ds-border-input);
+    }
+
+    &::after {
+      box-shadow: 0px 2px 12px rgba(65, 65, 90, 0.2);
+      opacity: 0.5;
+    }
+
+    &:checked {
+      &::before {
+        background: var(--ds-background-input-checked-disabled);
+        border: 1px solid var(--ds-border-input);
+        opacity: 0.5;
+      }
+
+      &::after {
+        box-shadow: 0px 2px 12px rgba(31, 31, 48, 0.5);
+        opacity: 0.5;
+      }
+    }
+  }
+}
