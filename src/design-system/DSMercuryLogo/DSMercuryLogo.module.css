@@ -1,0 +1,7 @@
+.defaultBackground {
+  color: var(--ds-icon-emphasized);
+}
+
+.invertedBackground {
+  color: var(--ds-icon-on-inverted);
+}

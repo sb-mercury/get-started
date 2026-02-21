@@ -1,0 +1,50 @@
+.bannerDiv {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+
+  &:not(.noBorderRadius) {
+    border-radius: var(--ds-border-radius-medium);
+  }
+}
+
+.default {
+  background-color: var(--ds-background-secondary);
+}
+
+.important {
+  background-color: var(--ds-background-emphasized);
+}
+
+.warning {
+  background-color: var(--ds-background-warning);
+}
+
+.alert {
+  background-color: var(--ds-background-error);
+}
+
+.bannerIcon {
+  &.infoCircle {
+    margin-right: 12px;
+    color: var(--ds-icon-default);
+    height: 19px;
+    width: 13px;
+  }
+
+  &.default-icon {
+    color: var(--ds-icon-default);
+  }
+
+  &.important-icon {
+    color: var(--ds-icon-primary);
+  }
+
+  &.warning-icon {
+    color: var(--ds-icon-warning);
+  }
+
+  &.alert-icon {
+    color: var(--ds-icon-error);
+  }
+}

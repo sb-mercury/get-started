@@ -3,6 +3,11 @@ import {DSAvatarAllStatesDemo} from './demos/avatar-demos'
 import {DSButtonSmallDemo} from './demos/button-demos'
 import {ChipDefaultDemo} from './demos/chip-demos'
 import {DSBadgeAllTypesDemo} from './demos/ds-badge-demos'
+import {DSBannerDefaultDemo} from './demos/ds-banner-demos'
+import {DSButtonGroupDefaultDemo} from './demos/ds-button-group-demos'
+import {DSLoadingIndicatorDefaultDemo} from './demos/ds-loading-indicator-demos'
+import {DSLoadingSkeletonDefaultDemo} from './demos/ds-loading-skeleton-demos'
+import {DSMercuryLogoDefaultDemo} from './demos/ds-mercury-logo-demos'
 import {DSMoneyAmountAllDemo} from './demos/ds-money-amount-demos'
 import {DSPaymentCardIconAllDemo} from './demos/ds-payment-card-icon-demos'
 import {DSSelectDefaultDemo} from './demos/ds-select-demos'
@@ -819,5 +824,90 @@ export const componentRegistry: ComponentInfo[] = [
       },
     ],
     component: DSRadioGroupDefaultDemo,
+  },
+  {
+    name: 'DSBanner',
+    category: 'ui',
+    description:
+      'Displays a prominent message with optional icon and action. Used for alerts, warnings, and informational banners.',
+    usedIn: ['Dashboard.tsx'],
+    variants: [
+      {
+        name: 'Default',
+        description: 'All banner variants',
+        props: {},
+      },
+    ],
+    component: DSBannerDefaultDemo,
+  },
+  {
+    name: 'DSButtonGroup',
+    category: 'ui',
+    description:
+      'Groups multiple buttons together with shared styling and optional selection state.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Button group variants',
+        props: {},
+      },
+    ],
+    component: DSButtonGroupDefaultDemo,
+  },
+  {
+    name: 'DSLoadingIndicator',
+    category: 'ui',
+    description:
+      'Animated loading indicators: dots, spinner, and circular progress bar. Each supports dark-background mode.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'All three indicator types',
+        props: {},
+      },
+      {
+        name: 'Animated Progress',
+        description: 'Progress bar with live animation',
+        props: {variant: 'progress'},
+      },
+      {
+        name: 'Dark Background',
+        description: 'Indicators on dark background',
+        props: {variant: 'dark'},
+      },
+    ],
+    component: DSLoadingIndicatorDefaultDemo,
+  },
+  {
+    name: 'DSLoadingSkeleton',
+    category: 'ui',
+    description:
+      'Placeholder skeleton shapes (line, circle, rectangle) shown while content is loading.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Skeleton shape variants',
+        props: {},
+      },
+    ],
+    component: DSLoadingSkeletonDefaultDemo,
+  },
+  {
+    name: 'DSMercuryLogo',
+    category: 'ui',
+    description:
+      'Mercury logo in multiple color variants (default, black, white) and two sizes.',
+    usedIn: ['Header.tsx'],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Logo color and size variants',
+        props: {},
+      },
+    ],
+    component: DSMercuryLogoDefaultDemo,
   },
 ]

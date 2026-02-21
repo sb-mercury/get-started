@@ -1,4 +1,3 @@
-import {Icon} from '@/components/ui/icon'
 import DSText from '@/design-system/DSText/DSText'
 import DSDefaultInputError from '@/design-system/shared/DSDefaultInputError/DSDefaultInputError'
 import DSInputHelpText from '@/design-system/shared/DSInputHelpText/DSInputHelpText'
@@ -14,6 +13,7 @@ import {
   SelectPopover,
   useSelectStore,
 } from '@ariakit/react'
+import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import React from 'react'
 import styles from './DSSelect.module.css'
 
@@ -175,7 +175,7 @@ const DSSelect = <T extends string>({
           {isAnOptionSelected ? selectedOptionLabel : placeholder}
         </DSText>
         <SelectArrow>
-          <Icon className={styles.caretIcon} icon={faCaretDown} />
+          <FontAwesomeIcon className={styles.caretIcon} icon={faCaretDown} />
         </SelectArrow>
       </Select>
 
@@ -198,7 +198,7 @@ const DSSelect = <T extends string>({
           >
             <div className={styles.selectItemVisual}>
               {option.value === value && (
-                <Icon className={styles.selectItemIcon} icon={faCheck} />
+                <FontAwesomeIcon className={styles.selectItemIcon} icon={faCheck} />
               )}
               <DSText
                 className={styles.selectItemLabel}

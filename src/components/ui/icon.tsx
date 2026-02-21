@@ -12,7 +12,9 @@ import React from 'react'
  * - default: 24x24px container, 13px font size (most icons should use this)
  * - small: 20x20px container, 11px font size
  *
- * The component uses the CSS variable `--ds-icon-default` for color, which defaults to #363644.
+ * Default color comes from the `.ds-icon` CSS class (`--ds-icon-default`).
+ * When an explicit `color` prop is passed, it overrides the CSS default via inline style.
+ * When no `color` is passed, CSS cascade applies — parent classes can override the default.
  */
 
 export interface IconProps extends Omit<
@@ -58,7 +60,7 @@ export function Icon({
     alignItems: 'center',
     justifyContent: 'center',
     padding: config.padding,
-    color: color ?? 'var(--ds-icon-default, #363644)',
+    ...(color != null ? {color} : {}),
     ...style,
   }
 

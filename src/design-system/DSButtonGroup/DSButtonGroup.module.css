@@ -1,0 +1,14 @@
+.buttonGroup {
+  --DSButtonGroup-spacing-button-group-gap: 12px;
+
+  display: grid;
+  grid-gap: var(--DSButtonGroup-spacing-button-group-gap);
+
+  &.vertical {
+    grid-auto-flow: row;
+  }
+
+  &.horizontal {
+    grid-auto-flow: column;
+  }
+}
