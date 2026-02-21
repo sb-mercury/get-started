@@ -1,7 +1,7 @@
 'use client'
 
 import {DSRadioGroup, type RadioOption} from '@/components/ui/ds-radio-group'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React, {useEffect, useRef, useState} from 'react'
 import {Chip} from './chip'
 
@@ -124,13 +124,13 @@ function AmountInput({
   return (
     <div className="ds-text-input-container">
       <label
-        className={cn('ds-text-input-label', focused && 'focused')}
+        className={classnames('ds-text-input-label', focused && 'focused')}
         style={{color: focused ? '#4354c8' : '#535461'}}
       >
         {label}
       </label>
       <div
-        className={cn('ds-text-input-wrapper', focused && 'focused')}
+        className={classnames('ds-text-input-wrapper', focused && 'focused')}
         style={{
           height: 40,
           padding: '0 12px 0 0',
@@ -259,7 +259,7 @@ export function AmountFilterDropdown({
   return (
     <div
       ref={ref}
-      className={cn('absolute z-50 bg-white rounded-lg p-6', className)}
+      className={classnames('absolute z-50 bg-white rounded-lg p-6', className)}
       style={{
         top: 35,
         left: -1,
@@ -369,7 +369,7 @@ export function AmountFilter({
   const hasValue = !!displayValue
 
   return (
-    <div ref={setContainerEl} className={cn('relative', className)}>
+    <div ref={setContainerEl} className={classnames('relative', className)}>
       <Chip
         label={displayValue || 'Amount'}
         variant={hasValue ? 'selected' : 'default'}

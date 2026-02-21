@@ -6,7 +6,7 @@
  * a single file. Removed ramda dependency, session replay masks,
  * and DSImageWithFallback.
  */
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 import styles from './DSAvatar.module.css'
 
@@ -123,7 +123,7 @@ const DSAvatar = ({
     <div
       {...divProps}
       ref={divRef}
-      className={cn(
+      className={classnames(
         size !== 'custom' && styles[size],
         !orgStyle ? styles.circle : styles.square,
         noHover && styles.noHover,
@@ -146,7 +146,7 @@ const DSAvatar = ({
         <img
           src={avatarSrc}
           alt=""
-          className={cn(styles.avatarImg, !orgStyle ? styles.circle : styles.square)}
+          className={classnames(styles.avatarImg, !orgStyle ? styles.circle : styles.square)}
           onError={() => setImgError(true)}
         />
       ) : imgError && fallback ? (
@@ -154,7 +154,7 @@ const DSAvatar = ({
       ) : (
         <>
           <span
-            className={cn(
+            className={classnames(
               secondLetter ? '' : styles['last-letter'],
               styles.offsetUpwards,
             )}
@@ -162,7 +162,7 @@ const DSAvatar = ({
             {firstLetter}
           </span>
           {secondLetter && (
-            <span className={cn(styles['last-letter'], styles.offsetUpwards)}>
+            <span className={classnames(styles['last-letter'], styles.offsetUpwards)}>
               {secondLetter}
             </span>
           )}

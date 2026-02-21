@@ -1,6 +1,6 @@
 'use client'
 
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 
 // ============================================================================
@@ -49,7 +49,7 @@ export function ToggleSwitch({
       disabled={disabled}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
-      className={cn('ds-toggle-switch', className)}
+      className={classnames('ds-toggle-switch', className)}
       data-checked={checked ? 'true' : 'false'}
     >
       <span className="ds-toggle-switch-thumb" />

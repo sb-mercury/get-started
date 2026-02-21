@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/group-by-button'
 import {InlineCombobox, type ComboboxOption} from '@/components/ui/inline-combobox'
 import {ToggleSwitch} from '@/components/ui/toggle-switch'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 
 // ============================================================================
@@ -256,7 +256,7 @@ function MenuRow({icon, label, rightContent, onClick, className}: MenuRowProps) 
     <Component
       type={onClick ? 'button' : undefined}
       onClick={onClick}
-      className={cn(
+      className={classnames(
         'ds-display-settings-menu-row flex items-center justify-between w-full px-2 py-2 rounded-md',
         onClick && 'cursor-pointer',
         className,
@@ -370,7 +370,7 @@ export function DisplaySettingsMenu({
           backgroundColor: 'var(--ds-background-default)',
           border: 'none',
         }}
-        className={cn('p-1 rounded-md shadow-lg', className)}
+        className={classnames('p-1 rounded-md shadow-lg', className)}
       >
         {/* Group by section */}
         <div className="px-2 pt-2 pb-0">

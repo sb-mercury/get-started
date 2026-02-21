@@ -5,7 +5,7 @@
  * Flattened: DSUnstyledCheckbox + DSCheckbox merged into one file.
  * Removed analytics integration.
  */
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 import styles from './DSCheckbox.module.css'
 
@@ -95,7 +95,7 @@ const DSCheckbox = React.forwardRef<HTMLInputElement, DSCheckboxProps>(
       },
     }
 
-    const wrapperClass = cn(
+    const wrapperClass = classnames(
       className,
       styles.checkboxWrapper,
       isDefault && styles.defaultCheckboxWrapper,
@@ -106,13 +106,13 @@ const DSCheckbox = React.forwardRef<HTMLInputElement, DSCheckboxProps>(
       inTable && styles.inTable,
     )
 
-    const checkboxClass = cn(
+    const checkboxClass = classnames(
       styles.checkbox,
       isDefault && styles.defaultCheckbox,
       isBlock && styles.blockCheckbox,
     )
 
-    const inputClass = cn(styles.input, isDefault && styles.defaultInput)
+    const inputClass = classnames(styles.input, isDefault && styles.defaultInput)
 
     if (!label) {
       return (
@@ -129,7 +129,7 @@ const DSCheckbox = React.forwardRef<HTMLInputElement, DSCheckboxProps>(
         <div className={checkboxClass} />
 
         <div
-          className={cn(
+          className={classnames(
             isDefault && styles.defaultCheckboxLabel,
             isBlock && styles.blockCheckboxLabel,
             isBlock && fillContainer && styles.fillContainer,

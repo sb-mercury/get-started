@@ -1,4 +1,4 @@
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import {Slot} from '@radix-ui/react-slot'
 import React from 'react'
 
@@ -60,7 +60,7 @@ function Badge({
   return (
     <Comp
       data-slot="badge"
-      className={cn('ds-badge', typeClass, hasIcon && 'has-icon', className)}
+      className={classnames('ds-badge', typeClass, hasIcon && 'has-icon', className)}
       {...props}
     >
       {hasIcon && (icon || <BadgeIcon type={type} />)}

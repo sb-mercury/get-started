@@ -17,7 +17,7 @@ import personalDebitPhysicalLarge from '@/icons/cards/payment-card-icons/persona
 import personalDebitPhysicalSmall from '@/icons/cards/payment-card-icons/personal-debit-physical-small.svg?raw'
 import personalDebitVirtualLarge from '@/icons/cards/payment-card-icons/personal-debit-virtual-large.svg?raw'
 import personalDebitVirtualSmall from '@/icons/cards/payment-card-icons/personal-debit-virtual-small.svg?raw'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import styles from './DSPaymentCardIcon.module.css'
 
 export type TPaymentCardIconSize = 'small' | 'large'
@@ -107,7 +107,7 @@ export default function DSPaymentCardIcon({
 
   return (
     <span
-      className={cn(styles.wrapper, type === 'debit' && styles.debitCard, className)}
+      className={classnames(styles.wrapper, type === 'debit' && styles.debitCard, className)}
       role="img"
       aria-label={`${type} ${realm} card`}
       dangerouslySetInnerHTML={{__html: svg}}

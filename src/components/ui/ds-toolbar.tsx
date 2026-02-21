@@ -12,7 +12,7 @@ import {
   faSort,
   faXmark,
 } from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 import {AmountFilter, type AmountFilterValues} from './amount-filter-dropdown'
 import {Chip} from './chip'
@@ -71,7 +71,7 @@ function ChevronUpIcon({className}: {className?: string}) {
 type DSToolbarSize = 'sm' | 'md' | 'lg'
 
 function dsToolbarVariants({size = 'md'}: {size?: DSToolbarSize | null} = {}) {
-  return cn(
+  return classnames(
     'flex items-center justify-between w-full',
     size === 'sm' && 'h-10 gap-2',
     size === 'md' && 'h-11 gap-2',
@@ -96,14 +96,14 @@ function IconButton({icon, label, onClick, active, className}: IconButtonProps) 
     <button
       type="button"
       onClick={onClick}
-      className={cn(
+      className={classnames(
         'ds-icon-button',
         label ? 'px-3 pl-3 pr-4' : 'px-1.5',
         active && 'active',
         className,
       )}
     >
-      <span className={cn('flex items-center justify-center', label ? '' : 'w-5')}>
+      <span className={classnames('flex items-center justify-center', label ? '' : 'w-5')}>
         {icon}
       </span>
       {label && (
@@ -160,7 +160,7 @@ export function QuickFilterDate({
       onClick={hasValue ? undefined : onClick}
       data-has-value={hasValue ? 'true' : 'false'}
       data-open={isOpen ? 'true' : 'false'}
-      className={cn(
+      className={classnames(
         'ds-quickfilter-date flex items-center rounded-md shrink-0 pl-3 pr-0 py-1',
         className,
       )}
@@ -362,7 +362,7 @@ export function DSToolbar({
   // Use provided display settings or default
   const currentDisplaySettings = displaySettings || defaultDisplaySettings
   return (
-    <div data-slot="ds-toolbar" className={cn(dsToolbarVariants({size}), className)}>
+    <div data-slot="ds-toolbar" className={classnames(dsToolbarVariants({size}), className)}>
       {/* Left Section: Facets + Filters */}
       <div className="flex items-center gap-2 shrink-0">
         {leftContent ? (

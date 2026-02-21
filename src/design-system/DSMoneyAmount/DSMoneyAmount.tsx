@@ -7,7 +7,7 @@
  */
 import DSText from '@/design-system/DSText/DSText'
 import type {DSTextColorName, DSTextSize} from '@/design-system/DSText/DSText'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 import styles from './DSMoneyAmount.module.css'
 
@@ -174,11 +174,11 @@ const DSMoneyAmount = ({
       tag="div"
       size={size}
       color={color}
-      className={cn(styles.dollarDisplay, isGreen && styles.green, className)}
+      className={classnames(styles.dollarDisplay, isGreen && styles.green, className)}
       {...divProps}
     >
       {isNegative ? MINUS_SIGN : null}
-      <span className={cn(strikethrough && styles.strikethrough)}>
+      <span className={classnames(strikethrough && styles.strikethrough)}>
         {!hideCurrencySymbol && '$'}
         {commaGroups.map((group, index) => {
           const isLast = index === commaGroups.length - 1
@@ -192,7 +192,7 @@ const DSMoneyAmount = ({
 
         {fractionalPart && (
           <span
-            className={cn(canSuperscript && styles.superscript)}
+            className={classnames(canSuperscript && styles.superscript)}
             style={fontWeightStyle}
           >
             <span className={styles.fractionalDelimiter}>.</span>

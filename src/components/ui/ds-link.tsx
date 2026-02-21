@@ -1,7 +1,7 @@
 'use client'
 
 import {Icon} from '@/components/ui/icon'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
 import {Slot} from '@radix-ui/react-slot'
 import React from 'react'
@@ -61,7 +61,7 @@ export function DSLink({
       data-size={size}
       data-icon-position={iconPosition}
       data-disabled={disabled ? 'true' : 'false'}
-      className={cn('ds-link ds-link-base', className)}
+      className={classnames('ds-link ds-link-base', className)}
       href={disabled ? undefined : href}
       aria-disabled={disabled || undefined}
       tabIndex={disabled ? -1 : props.tabIndex}

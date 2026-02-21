@@ -5,10 +5,10 @@
  * A decorative indicator for statuses or other simple values.
  * Badges are meant to indicate status, and should be presented simply.
  */
-import {Icon} from '@/components/ui/icon'
 import DSText from '@/design-system/DSText/DSText'
-import {cn} from '@/lib/utils'
-import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
+import type {IconDefinition, SizeProp} from '@fortawesome/fontawesome-svg-core'
+import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
+import classnames from 'classnames'
 import React from 'react'
 import styles from './DSBadge.module.css'
 
@@ -70,6 +70,8 @@ export interface DSBadgeProps {
     className?: string
     /** The FontAwesome IconDefinition for the Badge's icon. */
     definition: IconDefinition
+    /** @default 'xs' */
+    size?: SizeProp
   }
 
   /**
@@ -92,7 +94,7 @@ const DSBadge = React.forwardRef<HTMLSpanElement, DSBadgeProps>(
     return (
       <span
         ref={ref}
-        className={cn(
+        className={classnames(
           styles.badge,
           className,
           badgeType !== 'custom' && styles[badgeType],
@@ -100,19 +102,22 @@ const DSBadge = React.forwardRef<HTMLSpanElement, DSBadgeProps>(
         )}
       >
         {icon && (
-          <Icon
+          <FontAwesomeIcon
             icon={icon.definition}
-            className={cn(
+            className={classnames(
               icon.className,
               styles.badgeIcon,
               badgeType !== 'custom' && styles[badgeType],
               hovered && badgeType !== 'custom' && styles[`${badgeType}-hovered`],
             )}
-            size="small"
+            size={icon.size ?? 'xs'}
           />
         )}
 
-        <DSText className={cn(truncateText && styles.truncateText)} size="tiny">
+        <DSText
+          className={classnames(truncateText && styles.truncateText)}
+          size="tiny"
+        >
           {label}
         </DSText>
 

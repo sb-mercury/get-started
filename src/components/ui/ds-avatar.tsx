@@ -1,4 +1,4 @@
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 
 /**
@@ -159,7 +159,7 @@ export function DSAvatar({
   // Image type
   if (type === 'image') {
     return (
-      <div className={cn('ds-avatar', className)} style={baseStyles}>
+      <div className={classnames('ds-avatar', className)} style={baseStyles}>
         {src ? (
           <img
             src={src}
@@ -187,7 +187,7 @@ export function DSAvatar({
   if (type === 'custom-icon') {
     return (
       <div
-        className={cn('ds-avatar', className)}
+        className={classnames('ds-avatar', className)}
         style={{
           ...baseStyles,
           backgroundColor: 'var(--ds-background-secondary)',
@@ -204,7 +204,7 @@ export function DSAvatar({
   if (type === 'mercury') {
     return (
       <div
-        className={cn('ds-avatar', className)}
+        className={classnames('ds-avatar', className)}
         style={{
           ...baseStyles,
           backgroundColor: 'var(--ds-background-inverted)',
@@ -233,7 +233,7 @@ export function DSAvatar({
   if (type === 'merchant') {
     return (
       <div
-        className={cn('ds-avatar', className)}
+        className={classnames('ds-avatar', className)}
         style={{
           ...baseStyles,
           backgroundColor: 'var(--ds-background-secondary)',
@@ -261,7 +261,7 @@ export function DSAvatar({
   if (type === 'financial-institution') {
     return (
       <div
-        className={cn('ds-avatar', className)}
+        className={classnames('ds-avatar', className)}
         style={{
           ...baseStyles,
           backgroundColor: 'var(--ds-blue-magic-600)',
@@ -294,7 +294,7 @@ export function DSAvatar({
     // Role icon (shield or similar)
     return (
       <div
-        className={cn('ds-avatar', className)}
+        className={classnames('ds-avatar', className)}
         style={{
           ...baseStyles,
           backgroundColor: colors.bg,
@@ -325,7 +325,7 @@ export function DSAvatar({
 
   return (
     <div
-      className={cn('ds-avatar ds-avatar-trx', className)}
+      className={classnames('ds-avatar ds-avatar-trx', className)}
       style={{
         ...baseStyles,
         backgroundColor: bgColor,

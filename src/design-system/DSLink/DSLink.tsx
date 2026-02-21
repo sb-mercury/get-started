@@ -5,9 +5,9 @@
  * Simplified: renders plain <a> tags instead of react-router Link.
  * Removes analytics, lazy route preloading, and color token imports.
  */
-import {Icon} from '@/components/ui/icon'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
+import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import React from 'react'
 import styles from './DSLink.module.css'
 
@@ -70,17 +70,17 @@ const DSLink = React.forwardRef<HTMLAnchorElement, DSLinkProps>(
   ) => {
     const usesFigmaVariant = variant !== 'custom'
 
-    const linkContent = (
-      <>
-        {icon?.position === 'left' && (
-          <Icon icon={icon.definition} className={styles.iconLeft} size="small" />
-        )}
-        {children}
-        {icon?.position === 'right' && (
-          <Icon icon={icon.definition} className={styles.iconRight} size="small" />
-        )}
-      </>
-    )
+     const linkContent = (
+       <>
+         {icon?.position === 'left' && (
+           <FontAwesomeIcon icon={icon.definition} className={styles.iconLeft} />
+         )}
+         {children}
+         {icon?.position === 'right' && (
+           <FontAwesomeIcon icon={icon.definition} className={styles.iconRight} />
+         )}
+       </>
+     )
 
     const computedRel = newTab ? (rel ? 'noopener ' + rel : 'noopener') : rel
 
@@ -92,7 +92,7 @@ const DSLink = React.forwardRef<HTMLAnchorElement, DSLinkProps>(
           ref={ref}
           target={newTab ? '_blank' : target}
           rel={computedRel}
-          className={cn(className, styles.link, {
+          className={classnames(className, styles.link, {
             [styles.hover]: hover,
             [styles.underlineNever]:
               !usesFigmaVariant && (underline === 'never' || underline === false),

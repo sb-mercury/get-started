@@ -19,7 +19,7 @@ import {
   faSnowflake,
   faXmark,
 } from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import {useRef, useState} from 'react'
 
 // Card data type with additional fields for the detail panel
@@ -279,7 +279,7 @@ export function Cards() {
 
     return (
       <div
-        className={cn(
+        className={classnames(
           'detail-panel flex flex-col overflow-hidden rounded-lg',
           !isOpen ? 'pointer-events-none' : '',
         )}

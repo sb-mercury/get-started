@@ -5,7 +5,7 @@ import {
   faUpRightAndDownLeftFromCenter,
   faXmark,
 } from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import {useEffect, useRef, useState, type ReactNode} from 'react'
 
 // ============================================================================
@@ -247,7 +247,7 @@ export function OverlayPanel({
 
   return (
     <div
-      className={cn(
+      className={classnames(
         'ds-chat-panel-overlay',
         // Large screen modes - use same class for both panel and fullscreen
         isLargeScreen && 'ds-chat-panel-as-sidebar',
@@ -272,12 +272,12 @@ export function OverlayPanel({
       {/* Resize Handle - only visible when not full screen */}
       {!isPanelFullScreen && (
         <div
-          className={cn('ds-chat-panel-resize-handle', isResizing && 'active')}
+          className={classnames('ds-chat-panel-resize-handle', isResizing && 'active')}
           onMouseDown={handleResizeStart}
         />
       )}
       <div
-        className={cn('ds-chat-panel', !isPanelFullScreen && 'ds-chat-panel-side')}
+        className={classnames('ds-chat-panel', !isPanelFullScreen && 'ds-chat-panel-side')}
       >
         <div className="ds-chat-panel-header">
           <button className="ds-chat-panel-back-btn" onClick={handleClosePanel}>

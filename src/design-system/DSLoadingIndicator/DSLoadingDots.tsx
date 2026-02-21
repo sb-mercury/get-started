@@ -1,4 +1,4 @@
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import styles from './DSLoadingIndicator.module.css'
 
 export interface IDSLoadingDotsProps {
@@ -15,7 +15,7 @@ const DSLoadingDots = ({
   onDarkBackground = false,
 }: IDSLoadingDotsProps) => (
   <div
-    className={cn(
+    className={classnames(
       styles.dotsStyleDefault,
       onDarkBackground && styles.dotsStyleDarkBackground,
       styles.dotsWrapper,

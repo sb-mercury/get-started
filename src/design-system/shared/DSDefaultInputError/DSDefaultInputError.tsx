@@ -1,8 +1,8 @@
-import {Icon} from '@/components/ui/icon'
 import DSText from '@/design-system/DSText/DSText'
 import {colorNameToVar} from '@/design-system/tokens/colors/utils'
 import {faTriangleExclamation} from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
+import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import React from 'react'
 import styles from './DSDefaultInputError.module.css'
 
@@ -23,14 +23,14 @@ const DSDefaultInputError = ({
   className,
   id,
 }: DSDefaultInputErrorProps) => (
-  <div className={cn(styles.defaultErrorContainer, className)}>
-    <div className={styles.defaultErrorIconWrapper}>
-      <Icon
-        icon={faTriangleExclamation}
-        className={styles.defaultErrorIcon}
-        color={colorNameToVar('icon-error')}
-      />
-    </div>
+  <div className={classnames(styles.defaultErrorContainer, className)}>
+     <div className={styles.defaultErrorIconWrapper}>
+       <FontAwesomeIcon
+         icon={faTriangleExclamation}
+         className={styles.defaultErrorIcon}
+         color={colorNameToVar('icon-error')}
+       />
+     </div>
 
     <DSText
       size="tiny"

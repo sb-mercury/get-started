@@ -4,7 +4,7 @@
  *
  * SVG files imported via vite-plugin-svgr as React components.
  */
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import IconAndWordmarkLogo from './logos/mercury-logo-icon-and-wordmark.svg'
 import IconLogo from './logos/mercury-logo-icon.svg'
 import WordmarkLogo from './logos/mercury-logo-wordmark.svg'
@@ -21,7 +21,7 @@ const DSMercuryLogo = ({
   variant = 'icon',
   backgroundMode = 'default',
 }: DSLogoProps) => {
-  const logoClasses = cn(
+  const logoClasses = classnames(
     backgroundMode === 'default' && styles.defaultBackground,
     backgroundMode === 'inverted' && styles.invertedBackground,
     className,

@@ -1,6 +1,6 @@
 import DSText from '@/design-system/DSText/DSText'
 import type {DSTextProps} from '@/design-system/DSText/DSText'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import styles from './DSInputHelpText.module.css'
 
 export interface IDSInputHelpTextProps extends Pick<
@@ -18,7 +18,7 @@ const DSInputHelpText = ({
 }: IDSInputHelpTextProps) => {
   return (
     <DSText
-      className={cn(styles.helpText, disabled && styles.disabled, className)}
+      className={classnames(styles.helpText, disabled && styles.disabled, className)}
       size="tiny"
       {...props}
     >

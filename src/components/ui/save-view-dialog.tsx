@@ -9,7 +9,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import {DSButton} from '@/components/ui/ds-button'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import {useEffect, useState} from 'react'
 
 export interface SaveViewDialogProps {
@@ -61,7 +61,7 @@ export function SaveViewDialog({
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
-        className={cn('save-view-dialog', className)}
+        className={classnames('save-view-dialog', className)}
         onPointerDownOutside={e => e.preventDefault()}
       >
         <DialogHeader>

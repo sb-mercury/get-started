@@ -5,7 +5,7 @@
 import DSUnstyledButton from '@/design-system/DSButton/Subcomponents/DSUnstyledButton'
 import DSText from '@/design-system/DSText/DSText'
 import {faTimesRegular, faTimesSolid} from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import {isNil} from 'ramda'
 import React from 'react'
@@ -113,7 +113,7 @@ const DSTag = React.forwardRef<HTMLElement, IDSTagProps>(
       children: (
         <>
           <DSText
-            className={cn(styles.tagText, truncateText && styles.limitWidth)}
+            className={classnames(styles.tagText, truncateText && styles.limitWidth)}
             size="body-default"
           >
             {children}
@@ -132,11 +132,11 @@ const DSTag = React.forwardRef<HTMLElement, IDSTagProps>(
             >
               <span className={styles.focusRing}>
                 <FontAwesomeIcon
-                  className={cn(styles.xIcon, styles.nonHovered)}
+                  className={classnames(styles.xIcon, styles.nonHovered)}
                   icon={faTimesRegular}
                 />
                 <FontAwesomeIcon
-                  className={cn(styles.xIcon, styles.hovered)}
+                  className={classnames(styles.xIcon, styles.hovered)}
                   icon={faTimesSolid}
                 />
               </span>
@@ -146,7 +146,7 @@ const DSTag = React.forwardRef<HTMLElement, IDSTagProps>(
           <div className={styles.tagBackground} style={style} />
         </>
       ),
-      className: cn(
+      className: classnames(
         styles.tag,
         className,
         isClickable && styles.clickable,

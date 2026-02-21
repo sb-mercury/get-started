@@ -1,5 +1,5 @@
 import DSText from '@/design-system/DSText/DSText'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 import styles from './DSInputLabel.module.css'
 
@@ -41,7 +41,7 @@ const DSInputLabel = ({
 }: DSInputLabelProps) => {
   return (
     <DSText
-      className={cn(
+      className={classnames(
         styles.label,
         error && styles.error,
         disabled && styles.disabled,

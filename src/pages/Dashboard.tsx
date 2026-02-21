@@ -21,7 +21,7 @@ import {
   faSliders,
   faXmark,
 } from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import {useEffect, useMemo, useRef, useState} from 'react'
 import {Link} from 'react-router-dom'
 
@@ -738,7 +738,7 @@ export function Dashboard() {
                   <button
                     key={period}
                     onClick={() => setSelectedPeriod(period)}
-                    className={cn(
+                    className={classnames(
                       'ds-time-period-tab',
                       selectedPeriod === period && 'active',
                     )}
@@ -817,7 +817,7 @@ export function Dashboard() {
                   <div className="flex items-center self-stretch">
                     <button
                       onClick={() => setSelectedTab('Net Cashflow')}
-                      className={cn(
+                      className={classnames(
                         'ds-data-summary-tab',
                         selectedTab === 'Net Cashflow' && 'active',
                       )}
@@ -906,7 +906,7 @@ export function Dashboard() {
                   <div className="flex items-center self-stretch">
                     <button
                       onClick={() => setSelectedTab('Mercury Balance')}
-                      className={cn(
+                      className={classnames(
                         'ds-data-summary-tab',
                         selectedTab === 'Mercury Balance' && 'active',
                       )}
@@ -1675,7 +1675,7 @@ function DemoSettingsFAB({settings, onSettingsChange}: DemoSettingsFABProps) {
                   <div className="flex gap-2" style={{marginTop: 4}}>
                     <button
                       onClick={() => handleSlopeChange('up')}
-                      className={cn(
+                      className={classnames(
                         'ds-chart-settings-toggle',
                         settings.slopeDirection === 'up' && 'active',
                       )}
@@ -1685,7 +1685,7 @@ function DemoSettingsFAB({settings, onSettingsChange}: DemoSettingsFABProps) {
                     </button>
                     <button
                       onClick={() => handleSlopeChange('down')}
-                      className={cn(
+                      className={classnames(
                         'ds-chart-settings-toggle',
                         settings.slopeDirection === 'down' && 'active',
                       )}
@@ -1785,7 +1785,7 @@ function DemoSettingsFAB({settings, onSettingsChange}: DemoSettingsFABProps) {
                       <button
                         key={color.value + '-top'}
                         onClick={() => handleTopColorChange(color.value)}
-                        className={cn(
+                        className={classnames(
                           'ds-chart-settings-color-btn',
                           settings.gradientTopColor === color.value && 'active',
                         )}
@@ -1804,7 +1804,7 @@ function DemoSettingsFAB({settings, onSettingsChange}: DemoSettingsFABProps) {
                       <button
                         key={color.value + '-bottom'}
                         onClick={() => handleBottomColorChange(color.value)}
-                        className={cn(
+                        className={classnames(
                           'ds-chart-settings-color-btn',
                           settings.gradientBottomColor === color.value && 'active',
                         )}

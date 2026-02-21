@@ -1,4 +1,4 @@
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import * as SeparatorPrimitive from '@radix-ui/react-separator'
 import React from 'react'
 
@@ -13,7 +13,7 @@ function Separator({
       data-slot="separator"
       decorative={decorative}
       orientation={orientation}
-      className={cn('ds-separator', className)}
+      className={classnames('ds-separator', className)}
       {...props}
     />
   )

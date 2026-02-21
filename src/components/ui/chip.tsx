@@ -1,6 +1,6 @@
 'use client'
 
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 
 // ============================================================================
@@ -119,7 +119,7 @@ export function Chip({
   return (
     <button
       type="button"
-      className={cn(
+      className={classnames(
         'ds-chip',
         variant === 'selected' && 'ds-chip--selected',
         hasTrailingAction ? 'ds-chip--has-trailing' : 'ds-chip--no-trailing',
@@ -139,7 +139,7 @@ export function Chip({
       {/* Trailing action */}
       {hasTrailingAction && (
         <span
-          className={cn(
+          className={classnames(
             'ds-chip-trailing',
             trailingAction === 'clear' && 'ds-chip-trailing--clear',
           )}

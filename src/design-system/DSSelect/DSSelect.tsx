@@ -3,7 +3,7 @@ import DSDefaultInputError from '@/design-system/shared/DSDefaultInputError/DSDe
 import DSInputHelpText from '@/design-system/shared/DSInputHelpText/DSInputHelpText'
 import DSInputLabel from '@/design-system/shared/DSInputLabel/DSInputLabel'
 import {faCaretDown, faCheck} from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import type {SelectPopoverProps} from '@ariakit/react'
 import {
   Select,
@@ -142,7 +142,7 @@ const DSSelect = <T extends string>({
 
   return (
     <div
-      className={cn(
+      className={classnames(
         styles.selectWrapper,
         classNames?.wrapper,
         disabled && styles.disabled,
@@ -150,7 +150,7 @@ const DSSelect = <T extends string>({
     >
       <SelectLabel store={selectStore}>
         <DSInputLabel
-          className={cn(labelHidden && styles.hiddenLabel)}
+          className={classnames(labelHidden && styles.hiddenLabel)}
           disabled={disabled}
           error={showError}
           htmlFor={undefined}
@@ -163,7 +163,7 @@ const DSSelect = <T extends string>({
         aria-describedby={showHelpText ? helpTextId : undefined}
         aria-errormessage={showError ? errorMessageId : undefined}
         aria-invalid={showError}
-        className={cn(styles.select, showError && styles.error)}
+        className={classnames(styles.select, showError && styles.error)}
         disabled={disabled}
         store={selectStore}
       >
@@ -183,7 +183,7 @@ const DSSelect = <T extends string>({
         onClose={onClose}
         autoFocus={autoFocus}
         autoFocusOnHide={false}
-        className={cn(styles.selectPopover, open && styles.open)}
+        className={classnames(styles.selectPopover, open && styles.open)}
         flip={flip}
         gutter={6}
         sameWidth

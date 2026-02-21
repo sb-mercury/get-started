@@ -12,7 +12,7 @@ import {
   faSort,
   faXmark,
 } from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React, {useEffect, useMemo, useRef, useState} from 'react'
 import {AmountFilter, type AmountFilterValues} from './amount-filter-dropdown'
 import {Chip} from './chip'
@@ -88,7 +88,7 @@ type DSTableToolbarSize = 'sm' | 'md' | 'lg'
 function dsTableToolbarVariants({
   size = 'md',
 }: {size?: DSTableToolbarSize | null} = {}) {
-  return cn(
+  return classnames(
     'flex items-center justify-between w-full',
     size === 'sm' && 'h-10 gap-2',
     size === 'md' && 'h-11 gap-2',
@@ -706,7 +706,7 @@ export function DSTableToolbar({
   return (
     <div
       data-slot="ds-table-toolbar"
-      className={cn(dsTableToolbarVariants({size}), className)}
+      className={classnames(dsTableToolbarVariants({size}), className)}
     >
       {/* Left Section: Facets + Filters */}
       <div className="flex items-center gap-2 shrink-0">
@@ -755,7 +755,7 @@ export function DSTableToolbar({
                         </span>
                       )}
                       <span
-                        className={cn(
+                        className={classnames(
                           'flex-1 min-w-0 truncate',
                           activeViewId === view.id && 'pl-6',
                         )}

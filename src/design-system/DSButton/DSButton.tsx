@@ -3,13 +3,12 @@
  * Migrated from mercury-web/src/design-system/DSButton/
  *
  * Flattened: DSUnstyledButton + DSButtonBase + DSButton merged.
- * Removed analytics. Uses Icon component instead of FontAwesomeIcon.
- * Simple CSS spinner replaces DSLoadingDots/DSLoadingSpinner.
+ * Removed analytics. Simple CSS spinner replaces DSLoadingDots/DSLoadingSpinner.
  */
-import {Icon} from '@/components/ui/icon'
 import DSText from '@/design-system/DSText/DSText'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
+import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import React from 'react'
 import styles from './DSButton.module.css'
 
@@ -62,7 +61,7 @@ const DSButton = React.forwardRef<HTMLButtonElement, DSButtonProps>(
     const iconOnly = variant.icon?.side === 'center'
     const isDisabled = disabled || loading
 
-    const buttonClassNames = cn(
+    const buttonClassNames = classnames(
       styles.button,
       styles[variant.size],
       styles[variant.style],
@@ -78,22 +77,22 @@ const DSButton = React.forwardRef<HTMLButtonElement, DSButtonProps>(
         ? styles.iconLarge
         : styles.iconSmall
 
-    const renderIcon = () => {
-      if (!variant.icon) {
-        return null
-      }
-      return (
-        <Icon
-          icon={variant.icon.icon}
-          className={cn(
-            styles.icon,
-            iconSizeClass,
-            styles[variant.icon.side],
-            loading && styles.hidden,
-          )}
-        />
-      )
-    }
+     const renderIcon = () => {
+       if (!variant.icon) {
+         return null
+       }
+       return (
+         <FontAwesomeIcon
+           icon={variant.icon.icon}
+           className={classnames(
+             styles.icon,
+             iconSizeClass,
+             styles[variant.icon.side],
+             loading && styles.hidden,
+           )}
+         />
+       )
+     }
 
     return (
       <button
@@ -115,7 +114,7 @@ const DSButton = React.forwardRef<HTMLButtonElement, DSButtonProps>(
           </span>
         )}
         {loading && iconOnly && (
-          <span className={cn(styles.loadingSpinner, styles.buttonLoadingSpinner)}>
+          <span className={classnames(styles.loadingSpinner, styles.buttonLoadingSpinner)}>
             <span className={styles.spinner} />
           </span>
         )}

@@ -1,7 +1,7 @@
 import DSUnstyledButton from '@/design-system/DSButton/Subcomponents/DSUnstyledButton'
 import DSText from '@/design-system/DSText/DSText'
 import {faCaretDown} from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import React from 'react'
 import styles from './DSExpandable.module.css'
@@ -132,7 +132,7 @@ const DSExpandable = ({
 
   return (
     <div
-      className={cn(
+      className={classnames(
         styles.expandable,
         shouldAnimateRef.current && styles.animated,
         isOpen && styles.open,
@@ -142,7 +142,7 @@ const DSExpandable = ({
       )}
     >
       <DSUnstyledButton
-        className={cn(
+        className={classnames(
           styles.labelButton,
           !!extraLabel && styles.hasExtraLabel,
           classNames?.button,
@@ -169,7 +169,7 @@ const DSExpandable = ({
         )}
       </DSUnstyledButton>
       <div
-        className={cn(styles.content, classNames?.content)}
+        className={classnames(styles.content, classNames?.content)}
         data-open={isOpen}
         id={uuid}
         style={Object.assign(

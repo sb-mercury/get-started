@@ -36,11 +36,26 @@ that do not apply here (e.g. `dataTestIds`, internal utility imports).
 Preserve the nested `classNames` object shape when the original component
 uses it, for fidelity with the source.
 
+### Import parity with mercury-web
+
+DS component files should mirror MW imports wherever possible so the
+two codebases stay easy to diff.
+
+- **Class names** — `import classnames from 'classnames'`, not `cn`
+  from `@/lib/utils`. MW uses `classnames` everywhere.
+- **Icons** — `import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'`
+  and render `<FontAwesomeIcon icon={...} />` directly. Do **not** use
+  the `Icon` wrapper (`@/components/ui/icon`) inside DS components — it
+  adds a 24×24 container with padding that distorts sizing in compact
+  contexts. The `Icon` wrapper is for app-level code only.
+- **Icon colors** — Use FontAwesomeIcon's native `color` prop
+  (`color={colorNameToVar('icon-error')}`), not `style={{color: ...}}`.
+
 ### Dependencies
 
 Prefer the same underlying library as the source component (e.g. Ariakit
 for Select) to keep behaviour parity high. Shared dependencies across this
-repo (Radix, FontAwesome, clsx) are fine to use in helpers.
+repo (Radix, FontAwesome, classnames) are fine to use in helpers.
 
 ### Gallery & documentation updates (REQUIRED)
 

@@ -20,7 +20,7 @@ import {
   faSpinner,
   faTag,
 } from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React, {useEffect, useRef, useState} from 'react'
 import {Chip} from './chip'
 import {DSCheckbox} from './ds-checkbox'
@@ -348,7 +348,7 @@ function FilterSidebar({
             key={category.id}
             type="button"
             onClick={() => onCategorySelect(category.id)}
-            className={cn('ds-filter-sidebar-item', isActive && 'active')}
+            className={classnames('ds-filter-sidebar-item', isActive && 'active')}
           >
             {/* Icon */}
             {hasValue ? (
@@ -358,7 +358,7 @@ function FilterSidebar({
             )}
 
             {/* Label */}
-            <span className={cn('ds-filter-sidebar-label', isActive && 'active')}>
+            <span className={classnames('ds-filter-sidebar-label', isActive && 'active')}>
               {category.label}
             </span>
 
@@ -474,7 +474,7 @@ function DateContent({
                     onPresetChange(presetOption.value)
                     setIsPresetOpen(false)
                   }}
-                  className={cn(
+                  className={classnames(
                     'ds-filter-dropdown-item',
                     preset === presetOption.value && 'selected',
                   )}
@@ -497,7 +497,7 @@ function DateContent({
             <button
               type="button"
               onClick={() => setIsSelectingFrom(true)}
-              className={cn(
+              className={classnames(
                 'ds-filter-input',
                 isSelectingFrom && 'ds-filter-input-focused',
               )}
@@ -531,7 +531,7 @@ function DateContent({
             <button
               type="button"
               onClick={() => setIsSelectingFrom(false)}
-              className={cn(
+              className={classnames(
                 'ds-filter-input',
                 !isSelectingFrom && 'ds-filter-input-focused',
               )}
@@ -613,7 +613,7 @@ function DateContent({
                       key={monthName}
                       type="button"
                       onClick={() => handleMonthSelect(monthIndex, year)}
-                      className={cn(
+                      className={classnames(
                         'ds-filter-month-btn',
                         (selection === 'from' || selection === 'to') && 'selected',
                         inRange && 'in-range',
@@ -839,7 +839,7 @@ function AmountContent({
             Specific amount
           </label>
           <div
-            className={cn(
+            className={classnames(
               'ds-filter-amount-input',
               focusedField === 'exact' && 'focused',
             )}
@@ -865,7 +865,7 @@ function AmountContent({
             At least
           </label>
           <div
-            className={cn(
+            className={classnames(
               'ds-filter-amount-input',
               focusedField === 'min' && 'focused',
             )}
@@ -891,7 +891,7 @@ function AmountContent({
             No more than
           </label>
           <div
-            className={cn(
+            className={classnames(
               'ds-filter-amount-input',
               focusedField === 'max' && 'focused',
             )}
@@ -1402,7 +1402,7 @@ export function FilterMenu({
   return (
     <div
       ref={ref}
-      className={cn('ds-filter-menu', className)}
+      className={classnames('ds-filter-menu', className)}
       style={menuStyle ?? undefined}
     >
       {/* Header */}
@@ -1525,7 +1525,7 @@ export function FilterMenuButton({
   const activeFilterCount = getActiveFilterCount()
 
   return (
-    <div ref={setAnchorEl} className={cn('relative', className)}>
+    <div ref={setAnchorEl} className={classnames('relative', className)}>
       <FilterMenuTrigger
         isOpen={isOpen}
         activeFilterCount={activeFilterCount > 0 ? activeFilterCount : undefined}

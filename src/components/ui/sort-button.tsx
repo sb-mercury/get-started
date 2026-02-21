@@ -7,7 +7,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import {DSButton} from '@/components/ui/ds-button'
 import {InlineCombobox, type ComboboxOption} from '@/components/ui/inline-combobox'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 
 // ============================================================================
@@ -154,7 +154,7 @@ export function SortButton({
   return (
     <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
       <DropdownMenuTrigger asChild>
-        <div className={cn('relative', className)} title={tooltip}>
+        <div className={classnames('relative', className)} title={tooltip}>
           <DSButton
             variant="tertiary"
             size="small"
@@ -174,7 +174,7 @@ export function SortButton({
           backgroundColor: 'var(--ds-background-default)',
           border: 'none',
         }}
-        className={cn('px-1 pt-1 pb-2 rounded-md shadow-lg')}
+        className={classnames('px-1 pt-1 pb-2 rounded-md shadow-lg')}
       >
         {/* Sort by label */}
         <div className="px-2 pt-2 pb-0">

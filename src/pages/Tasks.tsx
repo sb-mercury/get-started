@@ -8,7 +8,7 @@ import {
   faPaperPlane,
   faUser,
 } from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import type {Task} from '@/types'
 import {useMemo, useState} from 'react'
 import {Link} from 'react-router-dom'
@@ -245,7 +245,7 @@ export function Tasks() {
                           <div className="flex items-center justify-end min-w-0 whitespace-nowrap">
                             {/* Received date - hidden on hover when action link exists */}
                             <div
-                              className={cn(
+                              className={classnames(
                                 'text-body text-right',
                                 task.actionHref &&
                                   task.actionLabel &&

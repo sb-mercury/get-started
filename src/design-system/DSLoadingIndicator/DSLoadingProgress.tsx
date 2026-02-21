@@ -1,4 +1,4 @@
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import styles from './DSLoadingIndicator.module.css'
 
 export interface IDSLoadingProgressProps {
@@ -28,7 +28,7 @@ const DSLoadingProgress = ({
 
   return (
     <div
-      className={cn(
+      className={classnames(
         styles.loadingStyleDefault,
         onDarkBackground && styles.loadingStyleDarkBackground,
         styles.loadingWrapper,
@@ -48,7 +48,7 @@ const DSLoadingProgress = ({
         aria-hidden="true"
       >
         <circle
-          className={cn(
+          className={classnames(
             styles.loadingTrack,
             styles.loadingTrackProgress,
             classNames?.track,
@@ -61,7 +61,7 @@ const DSLoadingProgress = ({
           strokeWidth={1}
         />
         <circle
-          className={cn(styles.loadingProgress, classNames?.progress)}
+          className={classnames(styles.loadingProgress, classNames?.progress)}
           cx={6}
           cy={6}
           r={radius}

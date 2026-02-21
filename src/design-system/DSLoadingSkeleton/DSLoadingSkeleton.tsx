@@ -5,7 +5,7 @@
  * Renders customizable skeleton placeholders (circle, rectangle, custom).
  * Loading keyframe animation inlined from token mixins.
  */
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import styles from './DSLoadingSkeleton.module.css'
 
 interface IDSLoadingSkeletonBaseProps {
@@ -54,7 +54,7 @@ const DSLoadingSkeleton = ({
 
   return (
     <div
-      className={cn(
+      className={classnames(
         styles.loadingSkeleton,
         type === 'circle' && styles.circleSkeleton,
         type === 'rectangle' && styles.rectangleSkeleton,
