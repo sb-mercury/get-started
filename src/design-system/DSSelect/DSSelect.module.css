@@ -1,3 +1,4 @@
+@import '../../mixins.css';
 @import '../shared/DSInputLabel/mixins.css';
 
 /* ============================================================================
@@ -23,14 +24,7 @@
 /* ---- Label ---- */
 
 .hiddenLabel {
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  height: 1px;
-  overflow: hidden;
-  position: absolute;
-  white-space: nowrap;
-  width: 1px;
-  margin: -1px;
+  @mixin visually-hidden;
 }
 
 /* ---- Trigger ---- */
@@ -65,10 +59,7 @@
 .select:focus,
 .select[data-focus-visible] {
   background: var(--ds-background-input);
-  outline: transparent;
-  box-shadow:
-    0px 0px 0px 1px var(--ds-background-default),
-    0px 0px 0px 3px var(--ds-border-focus-ring);
+  @mixin focus-ring-default-background;
 }
 
 .select[aria-expanded='true'] .caretIcon,
@@ -107,7 +98,7 @@
 
 .selectPopover:focus-visible,
 .selectPopover[data-focus-visible] {
-  outline: transparent;
+  @mixin transparent-outline;
 }
 
 /* ---- Items ---- */
@@ -148,10 +139,7 @@
 .selectItem[data-active-item] .selectItemVisual {
   background: var(--ds-background-default-hovered);
   z-index: var(--active-item-z-index);
-  outline: transparent;
-  box-shadow:
-    0px 0px 0px 1px var(--ds-background-default),
-    0px 0px 0px 3px var(--ds-border-focus-ring);
+  @mixin focus-ring-default-background;
 }
 
 .selectItemIcon {

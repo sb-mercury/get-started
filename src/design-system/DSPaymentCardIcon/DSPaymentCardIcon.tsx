@@ -92,14 +92,14 @@ export default function DSPaymentCardIcon({
   type,
   orgKind = 'business',
 }: DSPaymentCardIconProps) {
-  const iconKey =
+  const iconKeyStr =
     orgKind === 'personal'
-      ? (`personalDebit${upperFirst(realm)}${upperFirst(
-          size,
-        )}` as TPaymentCardIconKey)
-      : (`${type}${upperFirst(realm)}${upperFirst(size)}` as TPaymentCardIconKey)
+      ? `personalDebit${upperFirst(realm)}${upperFirst(size)}`
+      : `${type}${upperFirst(realm)}${upperFirst(size)}`
 
-  const svg = paymentCardIcons[iconKey]
+  const icons: Record<string, string | undefined> =
+    paymentCardIcons
+  const svg = icons[iconKeyStr]
 
   if (!svg) {
     return null

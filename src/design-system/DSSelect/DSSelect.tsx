@@ -123,8 +123,9 @@ const DSSelect = <T extends string>({
     open,
     setOpen,
     setValue: (newValue: string) => {
-      if (options.some(o => o.value === newValue)) {
-        onChange(newValue as T)
+      const match = options.find(o => o.value === newValue)
+      if (match) {
+        onChange(match.value)
       }
     },
     value: value ?? FAKE_VALUE,
