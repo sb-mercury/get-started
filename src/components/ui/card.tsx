@@ -1,15 +1,15 @@
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 
 function Card({className, ...props}: React.ComponentProps<'div'>) {
-  return <div data-slot="card" className={cn('ds-card', className)} {...props} />
+  return <div data-slot="card" className={classnames('ds-card', className)} {...props} />
 }
 
 function CardHeader({className, ...props}: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="card-header"
-      className={cn('ds-card-header', className)}
+      className={classnames('ds-card-header', className)}
       {...props}
     />
   )
@@ -19,7 +19,7 @@ function CardTitle({className, ...props}: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="card-title"
-      className={cn('ds-card-title text-title-secondary', className)}
+      className={classnames('ds-card-title text-title-secondary', className)}
       {...props}
     />
   )
@@ -29,7 +29,7 @@ function CardDescription({className, ...props}: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="card-description"
-      className={cn('ds-card-description text-body-sm', className)}
+      className={classnames('ds-card-description text-body-sm', className)}
       {...props}
     />
   )
@@ -39,7 +39,7 @@ function CardAction({className, ...props}: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="card-action"
-      className={cn('ds-card-action', className)}
+      className={classnames('ds-card-action', className)}
       {...props}
     />
   )
@@ -49,7 +49,7 @@ function CardContent({className, ...props}: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="card-content"
-      className={cn('ds-card-content', className)}
+      className={classnames('ds-card-content', className)}
       {...props}
     />
   )
@@ -59,7 +59,7 @@ function CardFooter({className, ...props}: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="card-footer"
-      className={cn('ds-card-footer', className)}
+      className={classnames('ds-card-footer', className)}
       {...props}
     />
   )

@@ -7,7 +7,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import {Icon} from '@/components/ui/icon'
 import {faChevronDown} from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 
 export interface DSSplitButtonProps {
@@ -32,10 +32,10 @@ function DSSplitButton({
   const hasIcon = !!leadingIcon
 
   return (
-    <div className={cn('ds-split-btn', className)}>
+    <div className={classnames('ds-split-btn', className)}>
       <button
         type="button"
-        className={cn(
+        className={classnames(
           'ds-split-btn-action text-body',
           hasIcon && 'ds-split-btn-action--has-icon',
         )}

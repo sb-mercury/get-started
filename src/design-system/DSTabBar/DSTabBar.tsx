@@ -3,7 +3,7 @@
  * Migrated from mercury-web/src/design-system/DSTabBar/
  */
 import DSText from '@/design-system/DSText/DSText'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import * as M from '@/utils/Map'
 import {safelyOr} from '@/utils/safely'
 import * as S from '@/utils/Set'
@@ -51,7 +51,7 @@ const DSTabBar = <Choice extends string>({
 
   return (
     <div
-      className={cn(
+      className={classnames(
         vertical ? styles.dsTabViewVertical : styles.dsTabView,
         classes?.wrapper,
       )}
@@ -75,7 +75,7 @@ const DSTabBar = <Choice extends string>({
               isDisabled={isDisabled}
               isVertical={vertical}
               onSelect={() => !isDisabled && !isSelected && onSelect?.(choice)}
-              className={cn(
+              className={classnames(
                 classes?.tab,
                 isDisabled && styles.disabled,
                 isSelected && classes?.selected,
@@ -118,7 +118,7 @@ const DSTabBarTab = <Choice extends string>({
           : 'body-default'
         : 'body-secondary'
     }
-    className={cn(className, styles.dsTabViewTab, isSelected && styles.selected)}
+    className={classnames(className, styles.dsTabViewTab, isSelected && styles.selected)}
     aria-disabled={isDisabled}
     onClick={onSelect}
   >

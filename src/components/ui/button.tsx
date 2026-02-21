@@ -1,4 +1,4 @@
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import {Slot} from '@radix-ui/react-slot'
 import React from 'react'
 
@@ -57,7 +57,7 @@ function Button({
       data-slot="button"
       data-variant={variant}
       data-size={size}
-      className={cn(
+      className={classnames(
         baseClasses,
         variantClasses[variant],
         sizeClasses[size],

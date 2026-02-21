@@ -1,4 +1,4 @@
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 
 export interface DSMoneyAmountProps {
   amount: number
@@ -35,7 +35,7 @@ export function DSMoneyAmount({
 
   return (
     <span
-      className={cn('whitespace-nowrap', textTone, className)}
+      className={classnames('whitespace-nowrap', textTone, className)}
       style={{fontVariantNumeric: 'tabular-nums'}}
     >
       {amountText}

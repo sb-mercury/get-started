@@ -1,14 +1,12 @@
 /**
  * Design System — Banner
  * Migrated from mercury-web/src/design-system/DSBanner/
- *
- * Replaced FontAwesomeIcon with Icon component.
  */
-import {Icon} from '@/components/ui/icon'
 import DSText from '@/design-system/DSText/DSText'
 import {faCircleInfo} from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
+import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import React from 'react'
 import styles from './DSBanner.module.css'
 
@@ -48,7 +46,7 @@ const DSBanner = React.forwardRef<HTMLDivElement, TDSBannerProps>(
 
     return (
       <div
-        className={cn(
+        className={classnames(
           styles.bannerDiv,
           type !== 'custom' && styles[type],
           noBorderRadius && styles.noBorderRadius,
@@ -57,16 +55,16 @@ const DSBanner = React.forwardRef<HTMLDivElement, TDSBannerProps>(
         role="alert"
         ref={ref}
       >
-        {icon && (
-          <Icon
-            icon={icon}
-            className={cn(
-              styles.bannerIcon,
-              classNames?.icon ?? styles.infoCircle,
-              type !== 'custom' && styles[`${type}-icon`],
-            )}
-          />
-        )}
+         {icon && (
+           <FontAwesomeIcon
+             icon={icon}
+             className={classnames(
+               styles.bannerIcon,
+               classNames?.icon ?? styles.infoCircle,
+               type !== 'custom' && styles[`${type}-icon`],
+             )}
+           />
+         )}
 
         {contentIsString ? (
           <DSText size="body-secondary" color="text-default">

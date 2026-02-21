@@ -1,6 +1,6 @@
 'use client'
 
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import {DSButton} from './ds-button'
 
 // ============================================================================
@@ -133,7 +133,7 @@ export function MonthlySummary({
   return (
     <div
       data-slot="monthly-summary"
-      className={cn(
+      className={classnames(
         'flex items-center justify-between py-4 px-4 bg-background border-b border-border',
         className,
       )}

@@ -4,7 +4,7 @@
  *
  * Simple grid wrapper for grouping buttons horizontally or vertically.
  */
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 import styles from './DSButtonGroup.module.css'
 
@@ -18,7 +18,7 @@ const DSButtonGroup = ({direction, ...divProps}: IButtonGroupProps) => {
   return (
     <div
       {...divProps}
-      className={cn(
+      className={classnames(
         divProps.className,
         styles.buttonGroup,
         styles[direction ?? 'horizontal'],

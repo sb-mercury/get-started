@@ -6,7 +6,7 @@
  * This is a thin wrapper that applies typography + colour classes and
  * forwards all remaining props to the underlying HTML element.
  */
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 import styles from './DSText.module.css'
 
@@ -188,7 +188,7 @@ const DSText = React.forwardRef<HTMLElement, DSTextProps>(
     return React.createElement(tag, {
       ...elementProps,
       ref,
-      className: cn(
+      className: classnames(
         size && styles[size],
         underline && styles.underline,
         bold && styles['force-demi'],

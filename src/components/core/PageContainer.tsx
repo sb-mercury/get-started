@@ -1,4 +1,4 @@
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import type {ReactNode} from 'react'
 
 interface PageContainerProps {
@@ -16,5 +16,5 @@ export function PageContainer({
     return <div className={className}>{children}</div>
   }
 
-  return <div className={cn('max-w-4xl mx-auto px-4', className)}>{children}</div>
+  return <div className={classnames('max-w-4xl mx-auto px-4', className)}>{children}</div>
 }

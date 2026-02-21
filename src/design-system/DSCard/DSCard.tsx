@@ -5,7 +5,7 @@
  * Removed analytics, router Link, and borderRadius token imports.
  * Link variant replaced with anchor tag.
  */
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 import styles from './DSCard.module.css'
 
@@ -74,7 +74,7 @@ const CardInternal = React.memo<
     id,
   } = props
 
-  const sharedClasses = cn(
+  const sharedClasses = classnames(
     styles[borderRadius],
     noHover && styles.noHover,
     shadow && styles.shadow,
@@ -96,7 +96,7 @@ const CardInternal = React.memo<
     return (
       <button
         ref={refCb}
-        className={cn(styles.buttonCard, sharedClasses)}
+        className={classnames(styles.buttonCard, sharedClasses)}
         style={style}
         id={id}
         type="button"
@@ -111,7 +111,7 @@ const CardInternal = React.memo<
     return (
       <a
         ref={refCb}
-        className={cn(styles.linkCard, sharedClasses)}
+        className={classnames(styles.linkCard, sharedClasses)}
         style={style}
         id={id}
         href={props.href}

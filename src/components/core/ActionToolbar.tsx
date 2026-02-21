@@ -32,7 +32,7 @@ import {
   faUser,
   faXmark,
 } from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import {useEffect, useMemo, useRef, useState} from 'react'
 import {useLocation, useNavigate} from 'react-router-dom'
 
@@ -900,7 +900,7 @@ export function ActionToolbar({bulkActions}: ActionToolbarProps = {}) {
     <>
       {(panelType || isPanelExiting) && (
         <div
-          className={cn(
+          className={classnames(
             'ds-chat-panel-overlay',
             // Large screen modes - use same class for both panel and fullscreen
             isLargeScreen && 'ds-chat-panel-as-sidebar',
@@ -924,12 +924,12 @@ export function ActionToolbar({bulkActions}: ActionToolbarProps = {}) {
           {/* Resize Handle - only visible when not full screen */}
           {!isPanelFullScreen && (
             <div
-              className={cn('ds-chat-panel-resize-handle', isResizing && 'active')}
+              className={classnames('ds-chat-panel-resize-handle', isResizing && 'active')}
               onMouseDown={handleResizeStart}
             />
           )}
           <div
-            className={cn(
+            className={classnames(
               'ds-chat-panel',
               !isPanelFullScreen && 'ds-chat-panel-side',
             )}
@@ -1522,12 +1522,12 @@ export function ActionToolbar({bulkActions}: ActionToolbarProps = {}) {
         </div>
       )}
       <div
-        className={cn('ds-action-container', isCommandPage && 'hidden-on-command')}
+        className={classnames('ds-action-container', isCommandPage && 'hidden-on-command')}
       >
         {!panelType && (
           <div
             ref={toolbarRef}
-            className={cn(
+            className={classnames(
               'ds-action-toolbar',
               isFocused && 'focused',
               isExiting && 'exiting',
@@ -1591,7 +1591,7 @@ export function ActionToolbar({bulkActions}: ActionToolbarProps = {}) {
                     >
                       <DropdownMenuTrigger asChild>
                         <button
-                          className={cn(
+                          className={classnames(
                             'bulk-action-bar-overflow-btn',
                             bulkOverflowOpen && 'open',
                           )}
@@ -1659,7 +1659,7 @@ export function ActionToolbar({bulkActions}: ActionToolbarProps = {}) {
                   filteredSuggestions.map((suggestion, index) => (
                     <div
                       key={`${suggestion.type}-${suggestion.label}-${suggestion.recipientId || suggestion.cardId || suggestion.transactionId || ''}`}
-                      className={cn(
+                      className={classnames(
                         'ds-action-result-item',
                         index === selectedIndex && 'selected',
                         suggestion.type === 'action' && 'action-item',
@@ -1750,7 +1750,7 @@ export function ActionToolbar({bulkActions}: ActionToolbarProps = {}) {
 
             {/* Composer Input - Hidden in bulk mode unless focused */}
             {(!hasBulkActions || isFocused) && (
-              <div className={cn('ds-action-composer', isFocused && 'focused')}>
+              <div className={classnames('ds-action-composer', isFocused && 'focused')}>
                 {/* Search Icon - Fades in when focused */}
                 <div className="ds-action-search-icon">
                   <Icon
@@ -1818,7 +1818,7 @@ export function ActionToolbar({bulkActions}: ActionToolbarProps = {}) {
                           recentRecipients.map((recipient, index) => (
                             <div
                               key={recipient.id}
-                              className={cn(
+                              className={classnames(
                                 'send-hover-menu-item',
                                 hoveredRecipientIndex === index && 'hovered',
                               )}

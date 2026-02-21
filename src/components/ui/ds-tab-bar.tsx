@@ -1,4 +1,4 @@
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 
 export type DSTabBarTab<T extends string = string> =
@@ -43,7 +43,7 @@ export function DSTabBar<T extends string = string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className={cn('ds-tab-bar', className)}
+      className={classnames('ds-tab-bar', className)}
     >
       {tabs.map(tab => {
         const {value: tabValue, label, icon, badge} = getTabDetails(tab)
@@ -57,7 +57,7 @@ export function DSTabBar<T extends string = string>({
             aria-controls={`panel-${tabValue}`}
             id={`tab-${tabValue}`}
             onClick={() => onChange(tabValue)}
-            className={cn('ds-tab-bar__tab', isActive && 'ds-tab-bar__tab--active')}
+            className={classnames('ds-tab-bar__tab', isActive && 'ds-tab-bar__tab--active')}
           >
             <span className="ds-tab-bar__tab-content">
               {icon && <span className="ds-tab-bar__tab-icon">{icon}</span>}

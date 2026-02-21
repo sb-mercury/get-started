@@ -4,7 +4,7 @@ import {DSButton} from '@/components/ui/ds-button'
 import {DSCombobox, type ComboboxOption} from '@/components/ui/ds-combobox'
 import {Icon} from '@/components/ui/icon'
 import {faCircleCheck, faFile, faLink} from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import type {Transaction} from '@/types'
 import React from 'react'
 import {OverlayPanel} from './OverlayPanel'
@@ -70,7 +70,7 @@ function MoneyAmountHeadline({amount, className}: MoneyAmountHeadlineProps) {
 
   return (
     <span
-      className={cn(
+      className={classnames(
         'text-title-main font-display tabular-nums whitespace-nowrap',
         className,
       )}

@@ -1,4 +1,4 @@
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import {Slot} from '@radix-ui/react-slot'
 import React from 'react'
 
@@ -84,7 +84,7 @@ function DSButton({
       data-variant={variant}
       data-size={size}
       disabled={isDisabled}
-      className={cn(
+      className={classnames(
         'ds-button',
         variantClass,
         sizeClass,
@@ -100,7 +100,7 @@ function DSButton({
         <>
           {leadingIcon && (
             <span
-              className={cn(
+              className={classnames(
                 'flex items-center justify-center shrink-0',
                 variant === 'destructive' && 'ds-button-icon',
               )}
@@ -111,7 +111,7 @@ function DSButton({
           {!iconOnly && children}
           {iconOnly && !leadingIcon && !trailingIcon && children && (
             <span
-              className={cn(
+              className={classnames(
                 'flex items-center justify-center shrink-0',
                 variant === 'destructive' && 'ds-button-icon',
               )}
@@ -121,7 +121,7 @@ function DSButton({
           )}
           {trailingIcon && (
             <span
-              className={cn(
+              className={classnames(
                 'flex items-center justify-center shrink-0',
                 variant === 'destructive' && 'ds-button-icon',
               )}
@@ -155,15 +155,15 @@ function LoadingDots({
   return (
     <span className="flex items-center gap-1">
       <span
-        className={cn('ds-button-loading-dot', dotColorClass)}
+        className={classnames('ds-button-loading-dot', dotColorClass)}
         style={{width: dotSize, height: dotSize}}
       />
       <span
-        className={cn('ds-button-loading-dot', dotColorClass)}
+        className={classnames('ds-button-loading-dot', dotColorClass)}
         style={{width: dotSize, height: dotSize, animationDelay: '150ms'}}
       />
       <span
-        className={cn('ds-button-loading-dot', dotColorClass)}
+        className={classnames('ds-button-loading-dot', dotColorClass)}
         style={{width: dotSize, height: dotSize, animationDelay: '300ms'}}
       />
     </span>

@@ -6,7 +6,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 
 // ============================================================================
@@ -200,18 +200,18 @@ function DSCombobox({
 
   return (
     <div
-      className={cn(
+      className={classnames(
         'flex flex-col gap-1 w-full',
         currentState === 'disabled' && 'opacity-60 pointer-events-none',
         containerClassName,
       )}
     >
-      {label && <label className={cn('text-label', labelStateClass)}>{label}</label>}
+      {label && <label className={classnames('text-label', labelStateClass)}>{label}</label>}
       <DropdownMenu open={open} onOpenChange={disabled ? undefined : setOpen}>
         <DropdownMenuTrigger asChild disabled={disabled}>
           <button
             type="button"
-            className={cn(triggerBaseClass, triggerStateClass, triggerClassName)}
+            className={classnames(triggerBaseClass, triggerStateClass, triggerClassName)}
             onMouseEnter={() => !disabled && setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
             aria-expanded={open}
@@ -219,7 +219,7 @@ function DSCombobox({
             disabled={disabled}
           >
             <span
-              className={cn(
+              className={classnames(
                 'text-body truncate flex-1 text-left',
                 !hasValue && 'ds-combobox-placeholder',
               )}
@@ -233,7 +233,7 @@ function DSCombobox({
                 </span>
               ) : (
                 <ChevronDownIcon
-                  className={cn(
+                  className={classnames(
                     'ds-combobox-chevron shrink-0 transition-transform duration-200',
                     open && 'rotate-180',
                   )}
@@ -252,7 +252,7 @@ function DSCombobox({
               key={option.value}
               onClick={() => handleSelect(option.value)}
               disabled={option.disabled}
-              className={cn(
+              className={classnames(
                 'ds-combobox-item',
                 option.value === value && 'selected',
                 option.disabled && 'disabled',
@@ -265,7 +265,7 @@ function DSCombobox({
       </DropdownMenu>
       {(helpText || errorMessage) && (
         <span
-          className={cn(
+          className={classnames(
             'ds-combobox-help text-tiny flex items-center gap-1',
             hasError ? 'ds-combobox-help-error' : 'ds-combobox-help-default',
           )}

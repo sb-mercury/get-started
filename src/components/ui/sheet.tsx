@@ -2,7 +2,7 @@
 
 import {Icon} from '@/components/ui/icon'
 import {faXmark} from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import * as SheetPrimitive from '@radix-ui/react-dialog'
 import React from 'react'
 
@@ -33,7 +33,7 @@ function SheetOverlay({
   return (
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
-      className={cn('ds-sheet-overlay', className)}
+      className={classnames('ds-sheet-overlay', className)}
       {...props}
     />
   )
@@ -59,7 +59,7 @@ function SheetContent({
       <SheetPrimitive.Content
         data-slot="sheet-content"
         data-side={side}
-        className={cn('ds-sheet-content', className)}
+        className={classnames('ds-sheet-content', className)}
         {...props}
       >
         {showCloseButton && (
@@ -78,7 +78,7 @@ function SheetHeader({className, ...props}: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="sheet-header"
-      className={cn('ds-sheet-header', className)}
+      className={classnames('ds-sheet-header', className)}
       {...props}
     />
   )
@@ -88,7 +88,7 @@ function SheetFooter({className, ...props}: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="sheet-footer"
-      className={cn('ds-sheet-footer', className)}
+      className={classnames('ds-sheet-footer', className)}
       {...props}
     />
   )
@@ -101,7 +101,7 @@ function SheetTitle({
   return (
     <SheetPrimitive.Title
       data-slot="sheet-title"
-      className={cn('ds-sheet-title text-title-secondary', className)}
+      className={classnames('ds-sheet-title text-title-secondary', className)}
       {...props}
     />
   )
@@ -114,7 +114,7 @@ function SheetDescription({
   return (
     <SheetPrimitive.Description
       data-slot="sheet-description"
-      className={cn('ds-sheet-description text-body-sm', className)}
+      className={classnames('ds-sheet-description text-body-sm', className)}
       {...props}
     />
   )
@@ -124,7 +124,7 @@ function SheetBody({className, ...props}: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="sheet-body"
-      className={cn('flex-1 overflow-y-auto px-6', className)}
+      className={classnames('flex-1 overflow-y-auto px-6', className)}
       {...props}
     />
   )

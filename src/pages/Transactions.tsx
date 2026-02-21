@@ -50,7 +50,7 @@ import {
   TransactionAvatar,
 } from '@/features/transactions'
 import {useTransactions} from '@/hooks'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import type {Transaction} from '@/types'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {useSearchParams} from 'react-router-dom'
@@ -639,7 +639,7 @@ export function Transactions() {
 
     return (
       <span
-        className={cn('text-title-main font-display tabular-nums whitespace-nowrap')}
+        className={classnames('text-title-main font-display tabular-nums whitespace-nowrap')}
         style={{
           color: isPositive ? 'var(--ds-green-magic-600)' : 'var(--ds-text-title)',
         }}

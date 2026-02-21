@@ -1,6 +1,6 @@
 'use client'
 
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 
 // ============================================================================
@@ -77,7 +77,7 @@ const DSCheckbox = React.forwardRef<HTMLInputElement, DSCheckboxProps>(
           id={checkboxId}
           checked={checked}
           disabled={disabled}
-          className={cn(
+          className={classnames(
             'ds-checkbox-input',
             disabled ? 'cursor-not-allowed' : 'cursor-pointer',
           )}
@@ -85,7 +85,7 @@ const DSCheckbox = React.forwardRef<HTMLInputElement, DSCheckboxProps>(
         />
         {/* Visual checkbox (behind the input) */}
         <div
-          className={cn(
+          className={classnames(
             'ds-checkbox-visual',
             (checked || indeterminate) && 'ds-checkbox-visual--checked',
             disabled && 'ds-checkbox-visual--disabled',
@@ -93,7 +93,7 @@ const DSCheckbox = React.forwardRef<HTMLInputElement, DSCheckboxProps>(
         >
           {/* Checkmark icon - only show when checked */}
           <svg
-            className={cn(
+            className={classnames(
               'ds-checkbox-icon',
               checked && !indeterminate
                 ? 'ds-checkbox-icon--visible'
@@ -106,7 +106,7 @@ const DSCheckbox = React.forwardRef<HTMLInputElement, DSCheckboxProps>(
           </svg>
           {/* Indeterminate icon (minus) */}
           <svg
-            className={cn(
+            className={classnames(
               'ds-checkbox-icon ds-checkbox-icon--absolute',
               indeterminate
                 ? 'ds-checkbox-icon--visible'
@@ -124,7 +124,7 @@ const DSCheckbox = React.forwardRef<HTMLInputElement, DSCheckboxProps>(
     // Label style: None - just the checkbox
     if (labelStyle === 'none') {
       return (
-        <div className={cn('inline-flex items-center', className)}>
+        <div className={classnames('inline-flex items-center', className)}>
           {checkboxBox}
         </div>
       )
@@ -135,7 +135,7 @@ const DSCheckbox = React.forwardRef<HTMLInputElement, DSCheckboxProps>(
       return (
         <label
           htmlFor={checkboxId}
-          className={cn(
+          className={classnames(
             'ds-checkbox-label',
             disabled ? 'cursor-not-allowed' : 'cursor-pointer',
             hugContents ? 'w-auto' : 'w-full',
@@ -144,7 +144,7 @@ const DSCheckbox = React.forwardRef<HTMLInputElement, DSCheckboxProps>(
         >
           {checkboxBox}
           <span
-            className={cn(
+            className={classnames(
               'ds-checkbox-label-text',
               disabled && 'ds-checkbox-label-text--disabled',
             )}
@@ -160,7 +160,7 @@ const DSCheckbox = React.forwardRef<HTMLInputElement, DSCheckboxProps>(
       return (
         <label
           htmlFor={checkboxId}
-          className={cn(
+          className={classnames(
             'ds-checkbox-label ds-checkbox-label--sublabel',
             disabled ? 'cursor-not-allowed' : 'cursor-pointer',
             hugContents ? 'w-auto' : 'w-full',
@@ -171,7 +171,7 @@ const DSCheckbox = React.forwardRef<HTMLInputElement, DSCheckboxProps>(
           <div className="pt-0.5">{checkboxBox}</div>
           <div className="flex flex-col">
             <span
-              className={cn(
+              className={classnames(
                 'ds-checkbox-label-text',
                 disabled && 'ds-checkbox-label-text--disabled',
               )}
@@ -180,7 +180,7 @@ const DSCheckbox = React.forwardRef<HTMLInputElement, DSCheckboxProps>(
             </span>
             {sublabel && (
               <span
-                className={cn(
+                className={classnames(
                   'ds-checkbox-sublabel-text',
                   disabled && 'ds-checkbox-sublabel-text--disabled',
                 )}

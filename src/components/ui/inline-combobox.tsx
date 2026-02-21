@@ -8,7 +8,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import {Icon} from '@/components/ui/icon'
 import {faCaretDown} from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 
 // ============================================================================
@@ -80,7 +80,7 @@ export function InlineCombobox({
       <DropdownMenuTrigger asChild disabled={disabled}>
         <button
           type="button"
-          className={cn(
+          className={classnames(
             'ds-inline-combobox-trigger text-body select-none',
             stateClass,
             fullWidth ? 'w-full' : '',
@@ -91,7 +91,7 @@ export function InlineCombobox({
           disabled={disabled}
           {...triggerProps}
         >
-          <span className={cn('truncate', !hasValue && 'ds-combobox-placeholder')}>
+          <span className={classnames('truncate', !hasValue && 'ds-combobox-placeholder')}>
             {displayValue}
           </span>
           <Icon
@@ -111,7 +111,7 @@ export function InlineCombobox({
             key={option.value}
             onClick={() => handleSelect(option.value)}
             disabled={option.disabled}
-            className={cn(
+            className={classnames(
               'ds-combobox-item',
               option.value === value && 'selected',
               option.disabled && 'disabled',

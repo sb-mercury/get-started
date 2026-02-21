@@ -5,7 +5,7 @@
  * Removed analytics, type-zoo OmitStrict, generateUniqueId.
  */
 import DSText from '@/design-system/DSText/DSText'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 import styles from './DSToggleSwitch.module.css'
 
@@ -40,7 +40,7 @@ const DSToggleSwitch = ({
 
   return (
     <div
-      className={cn(
+      className={classnames(
         styles.dsToggleSwitchWrapper,
         checked && styles.checked,
         leftLabel && styles.leftLabel,
@@ -53,7 +53,7 @@ const DSToggleSwitch = ({
         size="body-default"
         tag="label"
         htmlFor={uniqueId}
-        className={cn(styles.label, hideLabel && styles.hidden)}
+        className={classnames(styles.label, hideLabel && styles.hidden)}
       >
         {label}
       </DSText>

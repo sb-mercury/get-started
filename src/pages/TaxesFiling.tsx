@@ -24,7 +24,7 @@ import {
   faPlus,
   faRotateRight,
 } from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import {useMemo, useState} from 'react'
 
 const TAX_YEAR = 2026
@@ -174,7 +174,7 @@ function TaxDocumentsTab() {
                 setSelectedDocs(new Set())
               }
             }}
-            className={cn(
+            className={classnames(
               'ds-tax-docs-sidebar-item',
               activeCategory === cat.value && 'ds-tax-docs-sidebar-item--active',
             )}

@@ -2,7 +2,7 @@
 
 import {Icon} from '@/components/ui/icon'
 import {faCheck, faChevronRight, faCircle} from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu'
 import React from 'react'
 
@@ -36,7 +36,7 @@ function DropdownMenuContent({
       <DropdownMenuPrimitive.Content
         data-slot="dropdown-menu-content"
         sideOffset={sideOffset}
-        className={cn('ds-dropdown-content', className)}
+        className={classnames('ds-dropdown-content', className)}
         {...props}
       />
     </DropdownMenuPrimitive.Portal>
@@ -63,7 +63,7 @@ function DropdownMenuItem({
       data-slot="dropdown-menu-item"
       data-inset={inset}
       data-variant={variant}
-      className={cn('ds-dropdown-item', className)}
+      className={classnames('ds-dropdown-item', className)}
       {...props}
     />
   )
@@ -78,7 +78,7 @@ function DropdownMenuCheckboxItem({
   return (
     <DropdownMenuPrimitive.CheckboxItem
       data-slot="dropdown-menu-checkbox-item"
-      className={cn('ds-dropdown-checkbox-item', className)}
+      className={classnames('ds-dropdown-checkbox-item', className)}
       checked={checked}
       {...props}
     >
@@ -114,7 +114,7 @@ function DropdownMenuRadioItem({
   return (
     <DropdownMenuPrimitive.RadioItem
       data-slot="dropdown-menu-radio-item"
-      className={cn('ds-dropdown-radio-item', className)}
+      className={classnames('ds-dropdown-radio-item', className)}
       {...props}
     >
       <span
@@ -141,7 +141,7 @@ function DropdownMenuLabel({
     <DropdownMenuPrimitive.Label
       data-slot="dropdown-menu-label"
       data-inset={inset}
-      className={cn('ds-dropdown-label', className)}
+      className={classnames('ds-dropdown-label', className)}
       {...props}
     />
   )
@@ -154,7 +154,7 @@ function DropdownMenuSeparator({
   return (
     <DropdownMenuPrimitive.Separator
       data-slot="dropdown-menu-separator"
-      className={cn('ds-dropdown-separator', className)}
+      className={classnames('ds-dropdown-separator', className)}
       {...props}
     />
   )
@@ -164,7 +164,7 @@ function DropdownMenuShortcut({className, ...props}: React.ComponentProps<'span'
   return (
     <span
       data-slot="dropdown-menu-shortcut"
-      className={cn('ds-dropdown-shortcut', className)}
+      className={classnames('ds-dropdown-shortcut', className)}
       {...props}
     />
   )
@@ -188,7 +188,7 @@ function DropdownMenuSubTrigger({
     <DropdownMenuPrimitive.SubTrigger
       data-slot="dropdown-menu-sub-trigger"
       data-inset={inset}
-      className={cn('ds-dropdown-sub-trigger', className)}
+      className={classnames('ds-dropdown-sub-trigger', className)}
       {...props}
     >
       {children}
@@ -204,7 +204,7 @@ function DropdownMenuSubContent({
   return (
     <DropdownMenuPrimitive.SubContent
       data-slot="dropdown-menu-sub-content"
-      className={cn('ds-dropdown-sub-content', className)}
+      className={classnames('ds-dropdown-sub-content', className)}
       {...props}
     />
   )

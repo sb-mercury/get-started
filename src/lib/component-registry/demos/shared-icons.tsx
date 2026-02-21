@@ -1,9 +1,9 @@
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 
 export function CircleIcon({className}: {className?: string}) {
   return (
     <svg
-      className={cn('w-3 h-3', className)}
+      className={classnames('w-3 h-3', className)}
       viewBox="0 0 12 12"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -23,7 +23,7 @@ export function CircleIcon({className}: {className?: string}) {
 export function EllipsisIcon({className}: {className?: string}) {
   return (
     <svg
-      className={cn('w-3 h-3', className)}
+      className={classnames('w-3 h-3', className)}
       viewBox="0 0 12 12"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

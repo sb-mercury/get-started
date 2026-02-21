@@ -1,5 +1,5 @@
-import {Icon} from '@/components/ui/icon'
 import {faImageSlash} from '@/icons'
+import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import {useState} from 'react'
 
 export interface IDSImageWithFallbackProps {
@@ -9,10 +9,10 @@ export interface IDSImageWithFallbackProps {
 }
 
 const DefaultFallback = () => (
-  <Icon
+  <FontAwesomeIcon
     icon={faImageSlash}
     aria-label="Image did not load"
-    style={{color: 'var(--ds-icon-tertiary)'}}
+    color="var(--ds-icon-tertiary)"
   />
 )
 

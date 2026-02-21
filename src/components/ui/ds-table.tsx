@@ -1,6 +1,6 @@
 'use client'
 
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 import {DSCheckbox} from './ds-checkbox'
 import {DSMoneyAmount} from './ds-money-amount'
@@ -20,7 +20,7 @@ function dsTableVariants({
   size?: DSTableSize | null
   variant?: DSTableVariant | null
 } = {}) {
-  return cn(
+  return classnames(
     'w-full caption-bottom table-fixed border-collapse',
     size === 'sm' && 'text-tiny',
     size === 'md' && 'text-body',
@@ -44,7 +44,7 @@ function dsTableHeaderVariants({
   isLast?: boolean | null
   isFirstCentered?: boolean | null
 } = {}) {
-  return cn(
+  return classnames(
     'ds-table-header-cell',
     size === 'sm' && 'h-10 py-2',
     size === 'md' && 'h-11 py-2.5',
@@ -65,7 +65,7 @@ function dsTableRowVariants({
   selected?: boolean | null
   extendedHover?: boolean | null
 } = {}) {
-  return cn(
+  return classnames(
     'group border-b border-border transition-colors bg-background cursor-pointer relative',
     selected && 'ds-table-row-selected',
     extendedHover ? 'ds-table-row-extended-hover' : 'ds-table-row-hover',
@@ -87,7 +87,7 @@ function dsTableCellVariants({
   isLast?: boolean | null
   isFirstCentered?: boolean | null
 } = {}) {
-  return cn(
+  return classnames(
     // Body row height: 64px (border is on <tr>, so not included here)
     'ds-table-body-cell',
     // Row height is controlled via `.ds-table-body-cell { height: 50px; }` in CSS.
@@ -109,7 +109,7 @@ function dsTableCellVariants({
 function ArrowUpIcon({className}: {className?: string}) {
   return (
     <svg
-      className={cn('ds-table-sort-icon', className)}
+      className={classnames('ds-table-sort-icon', className)}
       viewBox="0 0 384 512"
       fill="currentColor"
     >
@@ -121,7 +121,7 @@ function ArrowUpIcon({className}: {className?: string}) {
 function ArrowDownIcon({className}: {className?: string}) {
   return (
     <svg
-      className={cn('ds-table-sort-icon', className)}
+      className={classnames('ds-table-sort-icon', className)}
       viewBox="0 0 384 512"
       fill="currentColor"
     >
@@ -133,7 +133,7 @@ function ArrowDownIcon({className}: {className?: string}) {
 function ArrowUpDownIcon({className}: {className?: string}) {
   return (
     <svg
-      className={cn('ds-table-sort-icon', className)}
+      className={classnames('ds-table-sort-icon', className)}
       viewBox="0 0 576 512"
       fill="currentColor"
     >
@@ -165,7 +165,7 @@ function ColumnLabel({
 
   // Container uses negative margin to allow hover bg to extend beyond text alignment
   // Padding matches Figma: left-aligned 6px/2px, right-aligned 2px/6px
-  const containerClasses = cn(
+  const containerClasses = classnames(
     'group inline-flex items-center overflow-clip rounded-sm transition-colors',
     sortable && 'cursor-pointer ds-column-label-sortable',
   )
@@ -649,7 +649,7 @@ function DSTableComponent<T>(
 
   const isCentered = variant === 'centered'
 
-  const containerClasses = cn(
+  const containerClasses = classnames(
     'relative',
     isCentered ? 'ds-table-centered-container' : 'w-full',
     className,
@@ -666,11 +666,11 @@ function DSTableComponent<T>(
         <table
           ref={ref}
           data-slot="ds-table"
-          className={cn(dsTableVariants({size, variant}), tableClassName)}
+          className={classnames(dsTableVariants({size, variant}), tableClassName)}
         >
           <thead
             data-slot="ds-table-header"
-            className={cn(
+            className={classnames(
               'border-b border-border',
               stickyHeader && 'sticky top-0 z-10 bg-background',
             )}
@@ -678,7 +678,7 @@ function DSTableComponent<T>(
             <tr>
               {selectable && (
                 <th
-                  className={cn(
+                  className={classnames(
                     dsTableHeaderVariants({
                       size,
                       sortable: false,
@@ -702,7 +702,7 @@ function DSTableComponent<T>(
                 return (
                   <th
                     key={column.id}
-                    className={cn(
+                    className={classnames(
                       dsTableHeaderVariants({
                         size,
                         sortable: false,
@@ -717,7 +717,7 @@ function DSTableComponent<T>(
                   >
                     {align === 'right' || align === 'center' ? (
                       <div
-                        className={cn(
+                        className={classnames(
                           'flex w-full',
                           align === 'center' && 'justify-center',
                           align === 'right' && 'justify-end',
@@ -751,7 +751,7 @@ function DSTableComponent<T>(
               >
                 {selectable && (
                   <td
-                    className={cn(
+                    className={classnames(
                       dsTableCellVariants({
                         size,
                         align: 'left',
@@ -775,7 +775,7 @@ function DSTableComponent<T>(
                   return (
                     <td
                       key={column.id}
-                      className={cn(
+                      className={classnames(
                         dsTableCellVariants({
                           size,
                           align,
@@ -786,7 +786,7 @@ function DSTableComponent<T>(
                       )}
                     >
                       <div
-                        className={cn(
+                        className={classnames(
                           'h-5 ds-table-skeleton-bg rounded-md animate-pulse',
                           align === 'right' && 'ml-auto w-3/4',
                           align === 'center' && 'mx-auto w-1/2',
@@ -814,11 +814,11 @@ function DSTableComponent<T>(
         <table
           ref={ref}
           data-slot="ds-table"
-          className={cn(dsTableVariants({size, variant}), tableClassName)}
+          className={classnames(dsTableVariants({size, variant}), tableClassName)}
         >
           <thead
             data-slot="ds-table-header"
-            className={cn(
+            className={classnames(
               'border-b border-border',
               stickyHeader && 'sticky top-0 z-10 bg-background',
             )}
@@ -826,7 +826,7 @@ function DSTableComponent<T>(
             <tr>
               {selectable && (
                 <th
-                  className={cn(
+                  className={classnames(
                     dsTableHeaderVariants({
                       size,
                       sortable: false,
@@ -849,7 +849,7 @@ function DSTableComponent<T>(
                 return (
                   <th
                     key={column.id}
-                    className={cn(
+                    className={classnames(
                       dsTableHeaderVariants({
                         size,
                         sortable: false,
@@ -864,7 +864,7 @@ function DSTableComponent<T>(
                   >
                     {align === 'right' || align === 'center' ? (
                       <div
-                        className={cn(
+                        className={classnames(
                           'flex w-full',
                           align === 'center' && 'justify-center',
                           align === 'right' && 'justify-end',
@@ -903,18 +903,18 @@ function DSTableComponent<T>(
   return (
     <div
       data-slot="ds-table-container"
-      className={cn(containerClasses, 'relative')}
+      className={classnames(containerClasses, 'relative')}
       data-all-selected={selectable && allSelected ? 'true' : undefined}
       style={{['--ds-table-detail-panel-duration' as never]: '200ms'}}
     >
       <table
         ref={ref}
         data-slot="ds-table"
-        className={cn(dsTableVariants({size, variant}), tableClassName)}
+        className={classnames(dsTableVariants({size, variant}), tableClassName)}
       >
         <thead
           data-slot="ds-table-header"
-          className={cn(
+          className={classnames(
             'border-b border-border',
             stickyHeader && 'sticky top-0 z-10 bg-background',
           )}
@@ -922,7 +922,7 @@ function DSTableComponent<T>(
           <tr>
             {selectable && (
               <th
-                className={cn(
+                className={classnames(
                   dsTableHeaderVariants({
                     size,
                     sortable: false,
@@ -960,7 +960,7 @@ function DSTableComponent<T>(
               return (
                 <th
                   key={column.id}
-                  className={cn(
+                  className={classnames(
                     dsTableHeaderVariants({
                       size,
                       sortable: false, // Remove default sortable styling, handled by ColumnLabel
@@ -982,7 +982,7 @@ function DSTableComponent<T>(
                 >
                   {align === 'right' || align === 'center' ? (
                     <div
-                      className={cn(
+                      className={classnames(
                         'flex w-full',
                         align === 'center' && 'justify-center',
                         align === 'right' && 'justify-end',
@@ -1032,7 +1032,7 @@ function DSTableComponent<T>(
               (detailPanelOpenRow ? getRowKey(detailPanelOpenRow) === rowKey : false)
 
             const isInteractive = !!onRowClick || selectable || !!detailPanelRenderer
-            const finalClassName = cn(
+            const finalClassName = classnames(
               dsTableRowVariants({
                 interactive: isInteractive,
                 selected: !isCentered && isSelected,
@@ -1052,7 +1052,7 @@ function DSTableComponent<T>(
                 {selectable && (
                   <td
                     data-slot="ds-table-cell"
-                    className={cn(
+                    className={classnames(
                       dsTableCellVariants({
                         size,
                         align: 'left',
@@ -1066,7 +1066,7 @@ function DSTableComponent<T>(
                     onClick={e => e.stopPropagation()}
                   >
                     <span
-                      className={cn(
+                      className={classnames(
                         'ds-table-checkbox-content',
                         isCentered ? 'ds-table-cell-content' : 'relative z-10',
                       )}
@@ -1111,7 +1111,7 @@ function DSTableComponent<T>(
                     <td
                       key={column.id}
                       data-slot="ds-table-cell"
-                      className={cn(
+                      className={classnames(
                         dsTableCellVariants({
                           size,
                           align,
@@ -1123,7 +1123,7 @@ function DSTableComponent<T>(
                       )}
                     >
                       <span
-                        className={cn(
+                        className={classnames(
                           'block truncate',
                           isCentered && 'ds-table-cell-content',
                         )}
@@ -1173,7 +1173,7 @@ export function DSTableContainer({
   return (
     <div
       data-slot="ds-table-container"
-      className={cn('relative w-full overflow-x-auto', className)}
+      className={classnames('relative w-full overflow-x-auto', className)}
       {...props}
     >
       {children}
@@ -1190,7 +1190,7 @@ export function DSTableRoot({className, size, variant, ...props}: DSTableRootPro
   return (
     <table
       data-slot="ds-table"
-      className={cn(dsTableVariants({size, variant}), className)}
+      className={classnames(dsTableVariants({size, variant}), className)}
       {...props}
     />
   )
@@ -1204,7 +1204,7 @@ export function DSTableHeader({className, sticky, ...props}: DSTableHeaderProps)
   return (
     <thead
       data-slot="ds-table-header"
-      className={cn(
+      className={classnames(
         'ds-table-header-bg border-b border-border',
         sticky && 'sticky top-0 z-10',
         className,
@@ -1236,7 +1236,7 @@ export function DSTableRow({
   return (
     <tr
       data-slot="ds-table-row"
-      className={cn(dsTableRowVariants({interactive, selected}), className)}
+      className={classnames(dsTableRowVariants({interactive, selected}), className)}
       style={style}
       data-state={selected ? 'selected' : undefined}
       {...props}
@@ -1258,7 +1258,7 @@ export function DSTableHead({
   return (
     <th
       data-slot="ds-table-head"
-      className={cn(dsTableHeaderVariants({size, sortable}), className)}
+      className={classnames(dsTableHeaderVariants({size, sortable}), className)}
       {...props}
     />
   )
@@ -1276,7 +1276,7 @@ export function DSTableCell({className, size, align, ...props}: DSTableCellProps
   return (
     <td
       data-slot="ds-table-cell"
-      className={cn(dsTableCellVariants({size, align}), className)}
+      className={classnames(dsTableCellVariants({size, align}), className)}
       {...props}
     />
   )
@@ -1289,7 +1289,7 @@ export function DSTableFooter({
   return (
     <tfoot
       data-slot="ds-table-footer"
-      className={cn(
+      className={classnames(
         'ds-table-footer-bg border-t border-border font-medium',
         className,
       )}

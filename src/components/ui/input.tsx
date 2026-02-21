@@ -1,4 +1,4 @@
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 
 function Input({className, type, ...props}: React.ComponentProps<'input'>) {
@@ -6,7 +6,7 @@ function Input({className, type, ...props}: React.ComponentProps<'input'>) {
     <input
       type={type}
       data-slot="input"
-      className={cn('ds-input', className)}
+      className={classnames('ds-input', className)}
       {...props}
     />
   )

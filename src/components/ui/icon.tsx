@@ -1,4 +1,4 @@
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import React from 'react'
@@ -66,7 +66,7 @@ export function Icon({
 
   return (
     <div
-      className={cn('ds-icon', `ds-icon-${size}`, className)}
+      className={classnames('ds-icon', `ds-icon-${size}`, className)}
       style={mergedStyle}
       {...props}
     >

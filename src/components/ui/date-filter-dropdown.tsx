@@ -1,6 +1,6 @@
 'use client'
 
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React, {useEffect, useRef, useState} from 'react'
 import {Chip} from './chip'
 
@@ -646,7 +646,7 @@ export function DateFilter({
   const hasValue = !!displayValue
 
   return (
-    <div ref={setContainerEl} className={cn('relative', className)}>
+    <div ref={setContainerEl} className={classnames('relative', className)}>
       <Chip
         label={displayValue || 'Date'}
         variant={hasValue ? 'selected' : 'default'}

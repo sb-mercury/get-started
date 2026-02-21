@@ -33,7 +33,7 @@ import {
   faUser,
   faXmark,
 } from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import {useEffect, useMemo, useRef, useState} from 'react'
 import {useLocation, useNavigate} from 'react-router-dom'
 
@@ -510,6 +510,31 @@ export function ActionToolbarV2({bulkActions}: ActionToolbarV2Props = {}) {
     setSelectedIndex(0)
   }, [filteredSuggestions.length])
 
+  const handleUnfocus = () => {
+    setIsFocused(false)
+    if (inputRef.current) {
+      inputRef.current.blur()
+    }
+  }
+
+  // Close panel and reset toolbar to default state
+  const handleClosePanel = () => {
+    setIsPanelExiting(true)
+    setTimeout(() => {
+      setPanelType(null)
+      setIsFocused(false)
+      setInputValue('')
+      setIsPanelFullScreen(false)
+      setPanelWidth(400)
+      setChatInput('')
+      setIsPanelExiting(false)
+      setIsInitialPanelOpen(false)
+      if (inputRef.current) {
+        inputRef.current.blur()
+      }
+    }, 300)
+  }
+
   // Handle clicking outside to blur
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -757,13 +782,6 @@ export function ActionToolbarV2({bulkActions}: ActionToolbarV2Props = {}) {
     setIsFocused(true)
   }
 
-  const handleUnfocus = () => {
-    setIsFocused(false)
-    if (inputRef.current) {
-      inputRef.current.blur()
-    }
-  }
-
   const handleClose = () => {
     setIsExiting(true)
     setTimeout(() => {
@@ -832,24 +850,6 @@ export function ActionToolbarV2({bulkActions}: ActionToolbarV2Props = {}) {
       // Clear initial open state after animation completes
       setTimeout(() => setIsInitialPanelOpen(false), 350)
     }, 125)
-  }
-
-  // Close panel and reset toolbar to default state
-  const handleClosePanel = () => {
-    setIsPanelExiting(true)
-    setTimeout(() => {
-      setPanelType(null)
-      setIsFocused(false)
-      setInputValue('')
-      setIsPanelFullScreen(false)
-      setPanelWidth(400)
-      setChatInput('')
-      setIsPanelExiting(false)
-      setIsInitialPanelOpen(false)
-      if (inputRef.current) {
-        inputRef.current.blur()
-      }
-    }, 300)
   }
 
   // Handle keyboard navigation
@@ -946,7 +946,7 @@ export function ActionToolbarV2({bulkActions}: ActionToolbarV2Props = {}) {
     <>
       {showPanel && (
         <div
-          className={cn(
+          className={classnames(
             'ds-chat-panel-overlay',
             // Large screen modes - use same class for both panel and fullscreen
             isLargeScreen && 'ds-chat-panel-as-sidebar',
@@ -970,12 +970,15 @@ export function ActionToolbarV2({bulkActions}: ActionToolbarV2Props = {}) {
           {/* Resize Handle - only visible when not full screen */}
           {!isPanelFullScreen && (
             <div
-              className={cn('ds-chat-panel-resize-handle', isResizing && 'active')}
+              className={classnames(
+                'ds-chat-panel-resize-handle',
+                isResizing && 'active',
+              )}
               onMouseDown={handleResizeStart}
             />
           )}
           <div
-            className={cn(
+            className={classnames(
               'ds-chat-panel',
               !isPanelFullScreen && 'ds-chat-panel-side',
             )}
@@ -1611,12 +1614,15 @@ export function ActionToolbarV2({bulkActions}: ActionToolbarV2Props = {}) {
         </div>
       )}
       <div
-        className={cn('ds-action-container', isCommandPage && 'hidden-on-command')}
+        className={classnames(
+          'ds-action-container',
+          isCommandPage && 'hidden-on-command',
+        )}
       >
         {!panelType && (
           <div
             ref={toolbarRef}
-            className={cn(
+            className={classnames(
               'ds-action-toolbar',
               isFocused && 'focused',
               isExiting && 'exiting',
@@ -1680,7 +1686,7 @@ export function ActionToolbarV2({bulkActions}: ActionToolbarV2Props = {}) {
                     >
                       <DropdownMenuTrigger asChild>
                         <button
-                          className={cn(
+                          className={classnames(
                             'bulk-action-bar-overflow-btn',
                             bulkOverflowOpen && 'open',
                           )}
@@ -1748,7 +1754,7 @@ export function ActionToolbarV2({bulkActions}: ActionToolbarV2Props = {}) {
                   filteredSuggestions.map((suggestion, index) => (
                     <div
                       key={`${suggestion.type}-${suggestion.label}-${suggestion.recipientId || suggestion.cardId || suggestion.transactionId || ''}`}
-                      className={cn(
+                      className={classnames(
                         'ds-action-result-item',
                         index === selectedIndex && 'selected',
                         suggestion.type === 'action' && 'action-item',
@@ -1839,7 +1845,9 @@ export function ActionToolbarV2({bulkActions}: ActionToolbarV2Props = {}) {
 
             {/* Composer Input - Hidden in bulk mode unless focused */}
             {(!hasBulkActions || isFocused) && (
-              <div className={cn('ds-action-composer', isFocused && 'focused')}>
+              <div
+                className={classnames('ds-action-composer', isFocused && 'focused')}
+              >
                 {/* Search Icon - Fades in when focused */}
                 <div className="ds-action-search-icon">
                   <Icon
@@ -1907,7 +1915,7 @@ export function ActionToolbarV2({bulkActions}: ActionToolbarV2Props = {}) {
                           recentRecipients.map((recipient, index) => (
                             <div
                               key={recipient.id}
-                              className={cn(
+                              className={classnames(
                                 'send-hover-menu-item',
                                 hoveredRecipientIndex === index && 'hovered',
                               )}

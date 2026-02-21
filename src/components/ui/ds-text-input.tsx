@@ -1,6 +1,6 @@
 'use client'
 
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 
 // ============================================================================
@@ -36,7 +36,7 @@ export interface DSTextInputProps extends Omit<
 function WarningIcon({className}: {className?: string}) {
   return (
     <svg
-      className={cn('shrink-0', className)}
+      className={classnames('shrink-0', className)}
       style={{width: 11, height: 11}}
       viewBox="0 0 11 11"
       fill="currentColor"
@@ -86,7 +86,7 @@ const DSTextInput = React.forwardRef<HTMLInputElement, DSTextInputProps>(
 
     return (
       <div
-        className={cn(
+        className={classnames(
           'ds-text-input-container',
           disabled && 'disabled',
           containerClassName,
@@ -94,7 +94,7 @@ const DSTextInput = React.forwardRef<HTMLInputElement, DSTextInputProps>(
       >
         {label && (
           <label
-            className={cn(
+            className={classnames(
               'ds-text-input-label',
               isFocused && !hasError && 'focused',
               hasError && 'error',
@@ -105,7 +105,7 @@ const DSTextInput = React.forwardRef<HTMLInputElement, DSTextInputProps>(
           </label>
         )}
         <div
-          className={cn(
+          className={classnames(
             'ds-text-input-wrapper',
             isFocused && !hasError && 'focused',
             hasError && 'error',
@@ -117,7 +117,7 @@ const DSTextInput = React.forwardRef<HTMLInputElement, DSTextInputProps>(
           <input
             ref={ref}
             disabled={disabled}
-            className={cn('ds-text-input-field', className)}
+            className={classnames('ds-text-input-field', className)}
             onFocus={handleFocus}
             onBlur={handleBlur}
             {...props}
@@ -125,7 +125,7 @@ const DSTextInput = React.forwardRef<HTMLInputElement, DSTextInputProps>(
           {suffix && <span className="ds-text-input-affix">{suffix}</span>}
         </div>
         {(helpText || errorMessage) && (
-          <span className={cn('ds-text-input-help', hasError && 'error')}>
+          <span className={classnames('ds-text-input-help', hasError && 'error')}>
             {hasError && <WarningIcon />}
             {errorMessage || helpText}
           </span>

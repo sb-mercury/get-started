@@ -36,7 +36,7 @@ Create demo wrappers for interactive variants (e.g., `MyComponentDefaultDemo`).
 - Props interface extends `React.ComponentProps<"element">`
 - Use `data-slot="ds-component-name"` attribute
 - Use `data-variant` and `data-size` for debugging
-- Use `cn()` for className composition
+- Use `classnames()` for className composition
 - Spread `...props` to allow standard HTML attributes
 - Named exports only
 

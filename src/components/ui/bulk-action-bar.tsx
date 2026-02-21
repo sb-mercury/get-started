@@ -10,7 +10,7 @@ import {DSButton} from '@/components/ui/ds-button'
 import {DSCombobox, type ComboboxOption} from '@/components/ui/ds-combobox'
 import {Icon} from '@/components/ui/icon'
 import {faEllipsisVertical, faXmark} from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 
 // ============================================================================
@@ -62,7 +62,7 @@ export function BulkActionBar({
 
   return (
     <div
-      className={cn('bulk-action-bar-container', className)}
+      className={classnames('bulk-action-bar-container', className)}
       role="toolbar"
       aria-label={`${selectedCount} item${selectedCount === 1 ? '' : 's'} selected`}
     >
@@ -94,7 +94,7 @@ export function BulkActionBar({
           <DropdownMenu open={overflowOpen} onOpenChange={setOverflowOpen}>
             <DropdownMenuTrigger asChild>
               <button
-                className={cn(
+                className={classnames(
                   'bulk-action-bar-overflow-btn',
                   overflowOpen && 'open',
                 )}

@@ -12,7 +12,7 @@ import {
   faSlashForward,
   faWindows,
 } from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import styles from './DSKeyboardKey.module.css'
@@ -173,7 +173,7 @@ const DSKeyboardKey = ({
   onInvertedBackground = false,
 }: DSKeyboardKeyProps) => (
   <div
-    className={cn(
+    className={classnames(
       styles.wrapper,
       onInvertedBackground && styles.onInvertedBackground,
       keyType === 'text' && styles.textKey,

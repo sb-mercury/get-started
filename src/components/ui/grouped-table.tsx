@@ -1,7 +1,7 @@
 'use client'
 
 import {faChevronDown, faChevronUp} from '@/icons'
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import React from 'react'
 import {DSMoneyAmount} from './ds-money-amount'
 import {Icon} from './icon'
@@ -66,7 +66,7 @@ export function GroupedTable<T>({
 }: GroupedTableProps<T>) {
   if (loading) {
     return (
-      <div className={cn('w-full', className)}>
+      <div className={classnames('w-full', className)}>
         {/* Loading skeleton */}
         {Array.from({length: 5}).map((_, idx) => (
           <div key={idx} className="flex border-b border-border">
@@ -113,7 +113,7 @@ export function GroupedTable<T>({
   if (groups.length === 0) {
     return (
       <div
-        className={cn('w-full flex items-center justify-center py-12', className)}
+        className={classnames('w-full flex items-center justify-center py-12', className)}
       >
         <p className="text-body text-muted-foreground">No groups to display</p>
       </div>
@@ -121,7 +121,7 @@ export function GroupedTable<T>({
   }
 
   return (
-    <div className={cn('w-full bg-background overflow-hidden', className)}>
+    <div className={classnames('w-full bg-background overflow-hidden', className)}>
       {groups.map(group => {
         const isExpanded = expandedGroups.has(group.groupKey)
         const transactionCount = group.items.length
