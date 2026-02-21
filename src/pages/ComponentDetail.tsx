@@ -9,6 +9,7 @@ import {
   dsComboboxVariantComponents,
   dsDefaultInputErrorVariantComponents,
   dsInputLabelVariantComponents,
+  dsLoadingIndicatorVariantComponents,
   dsRadioGroupVariantComponents,
   dsSelectVariantComponents,
   dsTableDetailPanelVariantComponents,
@@ -141,6 +142,9 @@ export function ComponentDetail() {
             } else if (info.name === 'DSDefaultInputError') {
               VariantComponent =
                 dsDefaultInputErrorVariantComponents[variant.name] || Component
+            } else if (info.name === 'DSLoadingIndicator') {
+              VariantComponent =
+                dsLoadingIndicatorVariantComponents[variant.name] || Component
             }
 
             return (
@@ -174,7 +178,8 @@ export function ComponentDetail() {
                     info.name === 'DSSelect' ||
                     info.name === 'DSText' ||
                     info.name === 'DSInputLabel' ||
-                    info.name === 'DSDefaultInputError' ? (
+                    info.name === 'DSDefaultInputError' ||
+                    info.name === 'DSLoadingIndicator' ? (
                     <VariantComponent />
                   ) : (
                     <Component {...variant.props} />

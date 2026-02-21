@@ -49,5 +49,20 @@ export * from './avatar-demos'
 // Link demos
 export * from './link-demos'
 
+// DS Banner demos
+export * from './ds-banner-demos'
+
+// DS ButtonGroup demos
+export * from './ds-button-group-demos'
+
+// DS LoadingIndicator demos
+export * from './ds-loading-indicator-demos'
+
+// DS LoadingSkeleton demos
+export * from './ds-loading-skeleton-demos'
+
+// DS MercuryLogo demos
+export * from './ds-mercury-logo-demos'
+
 // Re-exports from misc
 export {TopNav} from './misc-demos'

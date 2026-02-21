@@ -7,7 +7,7 @@
 
 | | Done | Remaining | Skipped | Total |
 |---|---|---|---|---|
-| Components | 9 | 44 | — | 53 |
+| Components | 14 | 39 | — | 53 |
 | Shared helpers | 7 | — | 2 | 9 |
 | Token sets | 7 | — | — | 7 |
 | Utils | 2 | — | — | 2 |
@@ -16,9 +16,11 @@
 
 ## Already Migrated
 
-### Components (9)
+### Components (14)
 
-DSAvatar, DSBadge, DSButton, DSCheckbox, DSLink, DSMoneyAmount,
+DSAvatar, DSBadge, DSBanner, DSButton, DSButtonGroup, DSCheckbox,
+DSLink, DSLoadingIndicator (DSLoadingDots, DSLoadingSpinner,
+DSLoadingProgress), DSLoadingSkeleton, DSMercuryLogo, DSMoneyAmount,
 DSPaymentCardIcon, DSSelect, DSText
 
 ### Shared Helpers (7)
@@ -97,26 +99,26 @@ All tokens, shared helpers, and utils have been migrated. See
 
 ---
 
-### Phase 1 — Low Complexity, High Usage
+### Phase 1 — Low Complexity, High Usage (5 of 13 done)
 
 Small components (<750 LOC), minimal DS dependencies, heavily imported
 across mercury-web. Best effort-to-value ratio.
 
-| # | Component | LOC | Files | Imports | DS Deps |
-|---|-----------|-----|-------|---------|---------|
-| 1 | DSBanner | 297 | 5 | 401 | DSText |
-| 2 | DSCard | 542 | 5 | 309 | DSText, tokens |
-| 3 | DSButtonGroup | 121 | 3 | 86 | _(none)_ |
-| 4 | DSLoadingIndicator | 497 | 10 | 168 | DSText |
-| 5 | DSLoadingSkeleton | 210 | 4 | 150 | DSText |
-| 6 | DSExpandable | 687 | 5 | 62 | DSButton, DSText |
-| 7 | DSTag | 680 | 5 | 59 | DSText |
-| 8 | DSMercuryLogo | 145 | 4 | 56 | _(none)_ |
-| 9 | DSToggleSwitch | 669 | 7 | 55 | DSText |
-| 10 | DSTabBar | 709 | 5 | 48 | DSText |
-| 11 | DSIconList | 290 | 6 | 40 | DSText, tokens |
-| 12 | DSToast | 718 | 6 | 33 | DSText |
-| 13 | DSKeyboardKey | 470 | 6 | 11 | DSText |
+| # | Component | LOC | Files | Imports | DS Deps | Status |
+|---|-----------|-----|-------|---------|---------|--------|
+| 1 | DSBanner | 297 | 5 | 401 | DSText | **Done** |
+| 2 | DSCard | 542 | 5 | 309 | DSText, tokens | |
+| 3 | DSButtonGroup | 121 | 3 | 86 | _(none)_ | **Done** |
+| 4 | DSLoadingIndicator | 497 | 10 | 168 | DSText | **Done** |
+| 5 | DSLoadingSkeleton | 210 | 4 | 150 | DSText | **Done** |
+| 6 | DSExpandable | 687 | 5 | 62 | DSButton, DSText | |
+| 7 | DSTag | 680 | 5 | 59 | DSText | |
+| 8 | DSMercuryLogo | 145 | 4 | 56 | _(none)_ | **Done** |
+| 9 | DSToggleSwitch | 669 | 7 | 55 | DSText | |
+| 10 | DSTabBar | 709 | 5 | 48 | DSText | |
+| 11 | DSIconList | 290 | 6 | 40 | DSText, tokens | |
+| 12 | DSToast | 718 | 6 | 33 | DSText | |
+| 13 | DSKeyboardKey | 470 | 6 | 11 | DSText | |
 
 ---
 

@@ -1,0 +1,28 @@
+@keyframes loadingPulseAnimation {
+  0% {
+    background-color: var(--ds-background-secondary);
+  }
+
+  100% {
+    background-color: var(--ds-background-secondary-high-contrast);
+  }
+}
+
+.loadingSkeleton {
+  background-color: var(--ds-background-secondary);
+}
+
+.circleSkeleton {
+  border-radius: 50%;
+}
+
+.rectangleSkeleton {
+  border-radius: 4px;
+}
+
+.animateLoadingPulse {
+  animation-name: loadingPulseAnimation;
+  animation-direction: alternate;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+}

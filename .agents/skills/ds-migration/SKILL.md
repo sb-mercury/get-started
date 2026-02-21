@@ -9,6 +9,48 @@ Migrate a component from `mercury-web/src/design-system/` into `mercury-vibe-des
 
 The goal is **visual and behavioural fidelity** with the production design system, minus app-level integrations that don't exist in this sandbox.
 
+### When in doubt, check mercury-web
+
+If you are unsure how a pattern works, how a utility is used, how a mixin is applied, or what the correct approach is — **read the mercury-web source first**. The source repo at `../mercury-web/` (sibling directory) is always available. Read the actual files. Don't guess, don't invent alternatives, don't simplify away patterns you don't understand. The mercury-web implementation is the source of truth for how things should work. Adapt it for this repo's constraints, but start from what actually exists.
+
+### Learned Rules (from Phase 1 migration + quality sweep)
+
+These rules were established through actual migration work and should be followed for all future migrations.
+
+#### Component patterns
+
+- **Use `DSUnstyledButton` instead of raw `<button>`** — any clickable non-link element in a DS component should use `@/design-system/DSButton/Subcomponents/DSUnstyledButton`. It handles `type ?? 'button'`, preventDefault, and forwardRef.
+- **Use `createPortal` for overlay components** — DSToast uses `ToastContainerProvider` context + `createPortal`. The provider creates a container div on `document.body`, the component portals into it with inline fallback. Follow this pattern for any component that renders outside its DOM parent.
+- **Use ramda for null checks** — `import {isNil} from 'ramda'` over `!= null` checks. It's installed as a real dependency with `@types/ramda`.
+- **Use Map/Set module namespaces** — `import * as M from '@/utils/Map'`, `import * as S from '@/utils/Set'`, `import {safelyOr} from '@/utils/safely'`. These match mercury-web's functional collection style and eliminate inline helpers and `Object.entries` casts.
+
+#### TypeScript
+
+- **No `as` type assertions in design-system code** — every assertion encountered during Phase 1 was removable with proper typing. Techniques used:
+  - `Partial<Record<WiderKeyType, V>>` instead of casting a lookup key
+  - `ReadonlySet<string>.has()` instead of `(array as string[]).includes()`
+  - Callback ref pattern (`setRef` helper + `useCallback`) instead of casting `Ref<Union>` to `Ref<SpecificElement>`
+  - `.find(o => o.value === v)` then use `match.value` (already typed) instead of `v as T`
+  - `Object.assign({standardProps}, {customProps})` instead of `{...props} as React.CSSProperties`
+  - `for..in` loop instead of `Object.entries() as [K, V][]`
+- **Safe `as` in low-level utils only** — `Set<unknown>` widening in `Set.has()` and `NonNullable<T>` in `safely()` are acceptable. These are read-only widenings in utility code, not in component code.
+- **React 19 refs are writable** — `RefObject.current` is writable. No need for `MutableRefObject` casts. Use `'current' in ref` to narrow `Ref<T>` to `RefObject` in the else branch after a `typeof ref === 'function'` check.
+- **`RefObject` is invariant** — `Ref<HTMLElement>` is NOT assignable to `Ref<HTMLButtonElement>` because `RefObject.current` is writable. When forwarding a union ref to specific element types, use a callback ref pattern.
+
+#### CSS
+
+- **Use PostCSS `@define-mixin` / `@mixin` syntax** — this repo has `postcss-import`, `postcss-mixins`, and `postcss-nesting` configured. Mixins are defined in `src/mixins.css` and imported in CSS modules via `@import '../../mixins.css'`.
+- **Available mixins**: `@mixin visually-hidden`, `@mixin focus-ring-default-background`, `@mixin transparent-outline`. Use these instead of inlining the CSS.
+- **Don't mixin custom variants** — if a focus ring uses a non-standard inner color (e.g. `--ds-background-error` instead of `--ds-background-default`), leave it inlined. Only use the mixin when it matches exactly.
+- **CSS custom properties in React** — use `Object.assign({animationDuration: '...'}, {'--my-var': '...'})` for the `style` prop instead of `{...} as React.CSSProperties`.
+
+#### Process
+
+- **Gallery registration is not optional** — every migrated component needs a demo file, registry entry, and gallery visibility. It's part of the migration, not a follow-up.
+- **All colour values use `var(--ds-*)` tokens** — never hardcode hex/rgb. Use `--ds-background-*` (not `--ds-bg-*`).
+- **Treat all lint warnings as errors** — resolve warnings in files you touch, note pre-existing ones you didn't touch.
+- **Build + lint + stylelint must all pass before done** — `npm run build`, `npm run lint`, `npm run lint:css`. No exceptions.
+
 ---
 
 ## 0. Prerequisites Check
@@ -22,6 +64,7 @@ Before touching any code, verify that every DS dependency the source component i
 
 Already-migrated shared helpers available for use:
 - `DSText` — `@/design-system/DSText/DSText`
+- `DSUnstyledButton` — `@/design-system/DSButton/Subcomponents/DSUnstyledButton` (use instead of raw `<button>`)
 - `DSDefaultInputError` — `@/design-system/shared/DSDefaultInputError/DSDefaultInputError`
 - `DSInputLabel` — `@/design-system/shared/DSInputLabel/DSInputLabel`
 - `DSInputHelpText` — `@/design-system/shared/DSInputHelpText/DSInputHelpText`
@@ -31,6 +74,10 @@ Already-migrated shared helpers available for use:
 - `highlightText` — `@/design-system/shared/utils/highlightText`
 - `DSImageWithFallback` — `@/design-system/utils/DSImageWithFallback`
 - `ScrollIntoView` — `@/design-system/utils/ScrollIntoView`
+- `ToastContainerProvider` — `@/utils/ToastContainerProvider` (context + provider for portal-based overlays)
+- `Map` utils — `@/utils/Map` (functional Map helpers: `fromRecord`, `mapEntries`, `entries`, etc.)
+- `Set` utils — `@/utils/Set` (functional Set helpers: `create`, `has`, `intersection`, `union`, etc.)
+- `safely` / `safelyOr` — `@/utils/safely` (null-safe function application)
 
 All token sets (colors, fonts, spacing, shadows, borderRadius, mediaQueries, loading) are migrated.
 
@@ -54,7 +101,7 @@ mercury-web/src/design-system/DSComponentName/
 
 Note:
 - **Component hierarchy**: Some components split into Base + concrete variants (e.g. `DSButtonBase` + `DSButton` + `DSButtonLink`). Flatten into a single file when the sub-variants aren't needed here.
-- **CSS mixins**: mercury-web uses `@define-mixin` / `@mixin` via `postcss-mixins`. These must be inlined or converted to standard CSS nesting. Do NOT use `@mixin` syntax in mercury-vibe-design CSS Modules.
+- **CSS mixins**: mercury-web uses `@define-mixin` / `@mixin` via `postcss-mixins`. This repo has `postcss-mixins` configured — use `@import '../../mixins.css'` and `@mixin name;` syntax directly in CSS Modules.
 - **Import aliases**: mercury-web uses `~/...` path aliases. This repo uses `@/...`.
 
 ---
@@ -99,7 +146,7 @@ Note:
 | `import styles from './styles.module.css'` | `import styles from './DSComponentName.module.css'` | Rename file to match component name |
 | `import {something} from '~/design-system/tokens/...'` | Check if token exists in `src/index.css` as a CSS variable | Most tokens are CSS vars, not TS imports |
 | `@import '~/design-system/tokens/shadows/mixins.css'` + `@mixin shadow-L1` | Use `box-shadow: var(--ds-shadow-L1)` directly | Shadow tokens are CSS vars in this repo |
-| `@import '~/styles/mixins.css'` + `@mixin focus-ring-*` / `@mixin visually-hidden` / `@mixin transparent-outline` | Inline the CSS. See existing components for patterns | No global mixin imports |
+| `@import '~/styles/mixins.css'` + `@mixin focus-ring-*` / `@mixin visually-hidden` / `@mixin transparent-outline` | `@import '../../mixins.css';` then `@mixin focus-ring-default-background;` etc. | PostCSS mixins are configured — use them directly |
 | Third-party UI libraries (Ariakit, Radix, etc.) | Keep the same library | Behaviour parity. Install if not already a dependency |
 
 ---
@@ -140,11 +187,9 @@ export default DSComponentName
 ### CSS Module conventions
 
 - **Copy the source `styles.module.css` as closely as possible.** Rename to `DSComponentName.module.css`.
-- Inline any `@mixin` usages — don't import mixin files.
+- **Use `@mixin` syntax** — add `@import '../../mixins.css';` at the top, then use `@mixin visually-hidden;`, `@mixin focus-ring-default-background;`, `@mixin transparent-outline;` inline. Available mixins are defined in `src/mixins.css`.
 - Replace `@mixin shadow-L1` → `box-shadow: var(--ds-shadow-L1)`.
-- Replace `@mixin focus-ring-default-background` → inline the focus ring CSS from existing migrated components.
-- Replace `@mixin visually-hidden` → inline the visually-hidden CSS.
-- Replace `@mixin transparent-outline` → `outline: 2px solid transparent`.
+- Only use a mixin when it matches exactly — if the source uses a custom variant (e.g. focus ring with `--ds-background-error` inner color), keep it inlined.
 - All colour values must use `var(--ds-*)` tokens. Never hardcode hex/rgb.
 - Use `--ds-background-*` (not `--ds-bg-*`).
 
@@ -277,7 +322,7 @@ Diff the CSS Module against mercury-web source. All visual properties must match
 
 | Pitfall | Fix |
 |---------|-----|
-| Using `@mixin` in CSS Modules | Inline the mixin content. Vite CSS Modules don't support PostCSS mixins without config |
+| Inlining focus-ring / visually-hidden CSS | Use `@import '../../mixins.css'` + `@mixin focus-ring-default-background;` etc. PostCSS mixins are configured |
 | Importing from `@/components/ui/ds-*` in demos | Always import from `@/design-system/DS*/DS*.tsx` for migrated components |
 | Using `--ds-bg-*` token names | Use `--ds-background-*` — the `bg` aliases were removed |
 | Hardcoding `font-weight: 400` or `font-weight: bold` | Mercury uses non-standard weights (360, 380, 400, 480). Use exact values from `DSText/mixins.css` |
@@ -286,4 +331,10 @@ Diff the CSS Module against mercury-web source. All visual properties must match
 | Forgetting `React.forwardRef` | If the source uses it, keep it. Many consumers rely on ref forwarding |
 | Using Tailwind classes for states | Define `:hover`, `:focus-visible`, `:disabled` in the CSS Module, never as Tailwind prefixes |
 | `as any` or `@ts-ignore` | Never. Fix the type properly |
+| `as` type assertions in DS code | Remove. Use `Partial<Record>`, callback refs, `.find().value`, `ReadonlySet<string>`, `Object.assign` for CSS custom props |
+| Using raw `<button>` elements | Use `DSUnstyledButton` from `@/design-system/DSButton/Subcomponents/DSUnstyledButton` |
+| Using `!= null` for null checks | Use `isNil` from ramda: `import {isNil} from 'ramda'` |
+| Inline Map/Set helpers | Use `import * as M from '@/utils/Map'`, `import * as S from '@/utils/Set'`, `import {safelyOr} from '@/utils/safely'` |
+| `Object.entries(obj) as [K, V][]` | Use `M.fromRecord(obj)` or a `for..in` loop |
+| `{...cssCustomProps} as React.CSSProperties` | Use `Object.assign({standardProps}, {'--custom-var': val})` |
 | Leaving `dataTestId` prop | Remove entirely — no test infrastructure here |
