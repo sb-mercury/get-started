@@ -327,7 +327,6 @@ npm run dev
 - [Designer Guide](docs/DESIGNER_GUIDE.md) - Complete guide for non-technical users
 - [Typography System](docs/TYPOGRAPHY.md) - Complete typography documentation
 - [Utilities Reference](docs/UTILITIES.md) - Complete styling utilities reference
-- [Font Setup](FONT_SETUP.md) - Technical details of Arcadia font integration
 - [shadcn/ui docs](https://ui.shadcn.com/) - Component library documentation
 - [Vite](https://vitejs.dev/) - Build tool documentation
 
