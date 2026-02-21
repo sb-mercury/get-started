@@ -8,7 +8,7 @@
 import {Icon} from '@/components/ui/icon'
 import {cn} from '@/lib/utils'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
-import * as React from 'react'
+import React from 'react'
 import styles from './DSLink.module.css'
 
 export type TLinkUnderline = 'never' | 'always' | 'onHover' | boolean

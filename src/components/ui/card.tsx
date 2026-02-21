@@ -1,5 +1,5 @@
 import {cn} from '@/lib/utils'
-import * as React from 'react'
+import React from 'react'
 
 function Card({className, ...props}: React.ComponentProps<'div'>) {
   return <div data-slot="card" className={cn('ds-card', className)} {...props} />

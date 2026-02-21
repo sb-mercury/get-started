@@ -1,7 +1,7 @@
 import {cn} from '@/lib/utils'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
-import * as React from 'react'
+import React from 'react'
 
 /**
  * Icon Component - Design System Icon

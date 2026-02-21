@@ -1,6 +1,6 @@
 import {cn} from '@/lib/utils'
 import {Slot} from '@radix-ui/react-slot'
-import * as React from 'react'
+import React from 'react'
 
 // Icon colors by badge type
 const iconColors: Record<string, {default: string; hover: string}> = {

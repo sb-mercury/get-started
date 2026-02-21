@@ -11,7 +11,7 @@ import {
   faHome,
   faUser,
 } from '@/icons'
-import * as React from 'react'
+import React from 'react'
 
 // Default variant demo - shows default size icons (24x24px container, 13px icon)
 export function IconDefaultDemo() {

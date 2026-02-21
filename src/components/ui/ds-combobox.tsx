@@ -7,7 +7,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import {cn} from '@/lib/utils'
-import * as React from 'react'
+import React from 'react'
 
 // ============================================================================
 // DSCombobox Types

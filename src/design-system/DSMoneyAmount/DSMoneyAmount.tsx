@@ -8,7 +8,7 @@
 import DSText from '@/design-system/DSText/DSText'
 import type {DSTextColorName, DSTextSize} from '@/design-system/DSText/DSText'
 import {cn} from '@/lib/utils'
-import * as React from 'react'
+import React from 'react'
 import styles from './DSMoneyAmount.module.css'
 
 export type TDisplaySignAs = 'positive' | 'negative' | 'initial'

@@ -5,7 +5,7 @@ import {DSButton} from '@/components/ui/ds-button'
 import {DSCombobox, type ComboboxOption} from '@/components/ui/ds-combobox'
 import {Icon} from '@/components/ui/icon'
 import {faCircleCheck, faFile, faLink} from '@/icons'
-import * as React from 'react'
+import React from 'react'
 
 // ============================================================================
 // Types

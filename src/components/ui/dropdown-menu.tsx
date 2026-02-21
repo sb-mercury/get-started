@@ -4,7 +4,7 @@ import {Icon} from '@/components/ui/icon'
 import {faCheck, faChevronRight, faCircle} from '@/icons'
 import {cn} from '@/lib/utils'
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu'
-import * as React from 'react'
+import React from 'react'
 
 function DropdownMenu({
   ...props

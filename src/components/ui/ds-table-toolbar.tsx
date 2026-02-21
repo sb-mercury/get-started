@@ -13,8 +13,7 @@ import {
   faXmark,
 } from '@/icons'
 import {cn} from '@/lib/utils'
-import * as React from 'react'
-import {useEffect, useMemo, useRef, useState} from 'react'
+import React, {useEffect, useMemo, useRef, useState} from 'react'
 import {AmountFilter, type AmountFilterValues} from './amount-filter-dropdown'
 import {Chip} from './chip'
 import {DateFilter, type DatePreset, type DateRange} from './date-filter-dropdown'

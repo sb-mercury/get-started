@@ -13,7 +13,7 @@ import {
 import {InlineCombobox, type ComboboxOption} from '@/components/ui/inline-combobox'
 import {ToggleSwitch} from '@/components/ui/toggle-switch'
 import {cn} from '@/lib/utils'
-import * as React from 'react'
+import React from 'react'
 
 // ============================================================================
 // Icons

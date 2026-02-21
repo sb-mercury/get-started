@@ -7,7 +7,7 @@
  * forwards all remaining props to the underlying HTML element.
  */
 import {cn} from '@/lib/utils'
-import * as React from 'react'
+import React from 'react'
 import styles from './DSText.module.css'
 
 // ---------------------------------------------------------------------------

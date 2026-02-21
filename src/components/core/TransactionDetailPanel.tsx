@@ -6,7 +6,7 @@ import {Icon} from '@/components/ui/icon'
 import {faCircleCheck, faFile, faLink} from '@/icons'
 import {cn} from '@/lib/utils'
 import type {Transaction} from '@/types'
-import * as React from 'react'
+import React from 'react'
 import {OverlayPanel} from './OverlayPanel'
 
 // ============================================================================

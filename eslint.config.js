@@ -47,6 +47,16 @@ export default defineConfig([
       // Warn on Tailwind patterns during migration, can be changed to 'error' after migration complete
       'no-tailwind/no-tailwind-patterns': 'warn',
 
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            "ImportDeclaration[source.value='react'] > ImportNamespaceSpecifier",
+          message:
+            "Use `import React from 'react'` instead of `import * as React from 'react'`.",
+        },
+      ],
+
       curly: 'warn',
       eqeqeq: ['error', 'always', {null: 'ignore'}],
       'no-debugger': 'error',

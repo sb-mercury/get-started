@@ -2,7 +2,7 @@
 
 import {faChevronDown, faChevronUp} from '@/icons'
 import {cn} from '@/lib/utils'
-import * as React from 'react'
+import React from 'react'
 import {DSMoneyAmount} from './ds-money-amount'
 import {Icon} from './icon'
 

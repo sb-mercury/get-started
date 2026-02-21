@@ -1,6 +1,6 @@
 import DSText from '@/design-system/DSText/DSText'
 import {cn} from '@/lib/utils'
-import * as React from 'react'
+import React from 'react'
 import styles from './DSInputLabel.module.css'
 
 export interface DSInputLabelProps {

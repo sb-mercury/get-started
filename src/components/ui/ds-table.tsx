@@ -1,7 +1,7 @@
 'use client'
 
 import {cn} from '@/lib/utils'
-import * as React from 'react'
+import React from 'react'
 import {DSCheckbox} from './ds-checkbox'
 import {DSMoneyAmount} from './ds-money-amount'
 import {DSTableDetailPanel, type DetailPanelField} from './ds-table-detail-panel'
