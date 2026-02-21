@@ -19,10 +19,10 @@ git clone <your-repo-url>
 cd mercury-prototype
 
 # Install dependencies
-npm install
+yarn install
 
 # Start development server
-npm run dev
+yarn dev
 ```
 
 The app will be available at [http://localhost:5173](http://localhost:5173)
@@ -145,26 +145,26 @@ Changes to JSON files automatically update the UI via React hooks.
 
 ```bash
 # Development
-npm run dev          # Start dev server (localhost:5173)
-npm run build        # Build for production
-npm run preview      # Preview production build
+yarn dev          # Start dev server (localhost:5173)
+yarn build        # Build for production
+yarn preview      # Preview production build
 
 # Code quality
-npm run fix          # Fix everything (format + lint + stylelint)
-npm run format       # Format all files with Prettier
-npm run format:check # Check formatting without writing
-npm run lint         # Run ESLint
-npm run lint:fix     # Run ESLint with auto-fix
-npm run lint:css     # Run Stylelint on CSS files
+yarn fix          # Fix everything (format + lint + stylelint)
+yarn format       # Format all files with Prettier
+yarn format:check # Check formatting without writing
+yarn lint         # Run ESLint
+yarn lint:fix     # Run ESLint with auto-fix
+yarn lint:css     # Run Stylelint on CSS files
 
 # Component Tracking
-npm run track-usage  # Update component usage data (requires ripgrep)
+yarn track-usage  # Update component usage data (requires ripgrep)
 
 # Visual Testing
-npm run test:visual         # Run visual regression tests
-npm run test:visual:update  # Update baseline screenshots
-npm run test:visual:ui      # Open interactive test UI
-npm run test:visual:report  # View test report
+yarn test:visual         # Run visual regression tests
+yarn test:visual:update  # Update baseline screenshots
+yarn test:visual:ui      # Open interactive test UI
+yarn test:visual:report  # View test report
 ```
 
 ## 🧪 Visual Testing
@@ -182,13 +182,13 @@ This project uses **Playwright** for visual regression testing to catch unintend
 
 ```bash
 # First time: Create baseline screenshots
-npm run test:visual:update
+yarn test:visual:update
 
 # After making changes: Run tests to compare
-npm run test:visual
+yarn test:visual
 
 # If test fails and the change is intentional:
-npm run test:visual:update
+yarn test:visual:update
 ```
 
 ### Test Route
@@ -206,7 +206,7 @@ Visit `/test-components` to see all available test components.
 For the best experience reviewing visual diffs:
 
 ```bash
-npm run test:visual:ui
+yarn test:visual:ui
 ```
 
 This opens an interactive UI where you can:
@@ -264,7 +264,7 @@ This project is optimized for **Vercel** deployment:
 The `component-registry.json` tracks where each component is used. To update:
 
 ```bash
-npm run track-usage
+yarn track-usage
 ```
 
 This script uses `ripgrep` to scan the codebase and update usage information.
@@ -274,7 +274,7 @@ This script uses `ripgrep` to scan the codebase and update usage information.
 1. Create component in `src/components/core/`
 2. Add variants to `ComponentGallery.tsx`
 3. Update `component-registry.json` with metadata
-4. Run `npm run track-usage` to update usage data
+4. Run `yarn track-usage` to update usage data
 5. Document in Designer Guide if needed
 
 ## 🐛 Troubleshooting
@@ -301,9 +301,9 @@ Download the latest LTS from [nodejs.org](https://nodejs.org)
 
 ```bash
 # Clear node modules and reinstall
-rm -rf node_modules package-lock.json
-npm install
-npm run dev
+rm -rf node_modules yarn.lock
+yarn install
+yarn dev
 ```
 
 ### Changes Not Appearing

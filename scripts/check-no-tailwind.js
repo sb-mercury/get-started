@@ -8,7 +8,7 @@
  *
  * Usage:
  *   node scripts/check-no-tailwind.js
- *   npm run check:tailwind
+ *   yarn run check:tailwind
  *
  * Exit codes:
  *   0 - No Tailwind patterns found
