@@ -15,11 +15,14 @@ import {DSMercuryLogoDefaultDemo} from './demos/ds-mercury-logo-demos'
 import {DSMoneyAmountAllDemo} from './demos/ds-money-amount-demos'
 import {DSPaymentCardIconAllDemo} from './demos/ds-payment-card-icon-demos'
 import {DSSelectDefaultDemo} from './demos/ds-select-demos'
+import {DSTabBarDefaultDemo} from './demos/ds-tab-bar-demos'
+import {DSTagDefaultDemo} from './demos/ds-tag-demos'
 import {
   DSDefaultInputErrorDefaultDemo,
   DSInputLabelDefaultDemo,
   DSTextDefaultDemo,
 } from './demos/ds-text-demos'
+import {DSToastDefaultDemo} from './demos/ds-toast-demos'
 import {DSToggleSwitchDefaultDemo} from './demos/ds-toggle-switch-demos'
 import {FilterMenuDefaultDemo, InlineComboboxDefaultDemo} from './demos/filter-demos'
 import {
@@ -999,5 +1002,76 @@ export const componentRegistry: ComponentInfo[] = [
       },
     ],
     component: DSKeyboardKeyDefaultDemo,
+  },
+  {
+    name: 'DSTag',
+    category: 'ui',
+    description:
+      'Inline tag/chip for labelling items. Supports clickable, removable, disabled, and truncated text states.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description:
+          'All tag states: default, clickable, removable, disabled, truncated',
+        props: {},
+      },
+    ],
+    component: DSTagDefaultDemo,
+  },
+  {
+    name: 'DSTabBar',
+    category: 'ui',
+    description:
+      'Horizontal or vertical tab bar for switching between views. Supports sequential mode, disabled tabs, and hidden tabs.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Horizontal tab bar',
+        props: {},
+      },
+      {
+        name: 'Vertical',
+        description: 'Vertical tab bar with left indicator',
+        props: {},
+      },
+      {
+        name: 'Sequential',
+        description: 'Vertical tabs where future steps are disabled',
+        props: {},
+      },
+      {
+        name: 'Disabled Tabs',
+        description: 'Tab bar with specific tabs disabled',
+        props: {},
+      },
+    ],
+    component: DSTabBarDefaultDemo,
+  },
+  {
+    name: 'DSToast',
+    category: 'ui',
+    description:
+      'Notification toast with fade-in/out animation. Supports success, error, and loading icons plus an optional action button.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Basic toast triggered by button',
+        props: {},
+      },
+      {
+        name: 'With Icons',
+        description: 'Toasts with success, error, and loading icons',
+        props: {},
+      },
+      {
+        name: 'With Action',
+        description: 'Toast with an action button (Undo)',
+        props: {},
+      },
+    ],
+    component: DSToastDefaultDemo,
   },
 ]

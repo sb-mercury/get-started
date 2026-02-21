@@ -1,0 +1,9 @@
+.inlineToast {
+  position: relative;
+  bottom: auto;
+  right: auto;
+  left: auto;
+  z-index: auto;
+  animation-name: none;
+  opacity: 1;
+}
