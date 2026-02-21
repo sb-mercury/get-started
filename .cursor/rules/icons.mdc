@@ -38,6 +38,8 @@ import { faCircle, faCheck, faChevronDown } from "@/icons"
 
 **Solid (fas):** faInbox, faList, faArrowRightArrowLeft, faChartLine, faRotateRight, faBookOpen, faChevronDown, faChevronUp, faChevronLeft, faChevronRight, faLayerGroup, faPalette, faFont, faMagnifyingGlass, faXmark, faGlobe, faBuildingColumns, faUserCircle, faArrowTrendUp, faArrowTrendDown, faRightLeft, faPlus, faEllipsis, faEllipsisVertical, faSnowflake, faPencil, faCopy, faLink, faCircleCheck, faGreaterThanEqual, faDollarSign, faSpinner, faGavel, faPaperclip, faEquals, faLessThanEqual, faArrowUp, faArrowUpRight, faArrowDownRight, faSort, faSliders, faFilter, faBars, faBarsFilter, faDownload, faCaretDown, faCheck, faTerminal, faWindowMaximize, faArrowUpFromLine, faUpRightAndDownLeftFromCenter, faDownLeftAndUpRightToCenter, faMicrophone, faArrowTurnDownLeft, faCircleInfo, faEye, faEyeSlash, faArrowLeft, faArrowRight, faChartColumn, faArrowLeftToLine, faArrowsLeftRight, faTrashCan, faPenToSquare, faArrowDown, faShareNodes, faLock, faUnlock, faShield, faStar, faHeart, faCircleExclamation, faTriangleExclamation, faCircleXmark, faPrint, faReceipt, faMoneyBill, faWallet, faHandHoldingDollar, faLandmark, faPiggyBank, faMoneyBillTransfer, faClockRotateLeft, faFileInvoiceDollar, faUsers, faUserPlus, faUserMinus, faUserGear, faAddressBook, faGrip, faTableCells, faChartPie, faArrowDownArrowUp, faBolt, faWandMagicSparkles, faCode, faDatabase, faServer, faCloud, faPlug, faKey, faThumbtack, faFlag, faLocationDot, faPhone, faImage, faCamera, faVideo, faMusic, faVolumeHigh, faWifi, faBatteryFull, faThumbsUp, faThumbsDown, faUniversity
 
+**Brands (fab):** faWindows
+
 ---
 
 ## Icon Sizes

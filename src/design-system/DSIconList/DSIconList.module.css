@@ -1,0 +1,27 @@
+.listItem {
+  display: flex;
+  align-items: flex-start;
+
+  &:not(:last-of-type) {
+    margin-block-end: 12px;
+  }
+}
+
+.listItemIcon {
+  width: 24px;
+  max-height: 24px;
+}
+
+.iconWrapper {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-inline-end: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.marginTop {
+  margin-top: 4px;
+}

@@ -5,6 +5,10 @@ import {ChipDefaultDemo} from './demos/chip-demos'
 import {DSBadgeAllTypesDemo} from './demos/ds-badge-demos'
 import {DSBannerDefaultDemo} from './demos/ds-banner-demos'
 import {DSButtonGroupDefaultDemo} from './demos/ds-button-group-demos'
+import {DSCardDefaultDemo} from './demos/ds-card-demos'
+import {DSExpandableDefaultDemo} from './demos/ds-expandable-demos'
+import {DSIconListDefaultDemo} from './demos/ds-icon-list-demos'
+import {DSKeyboardKeyDefaultDemo} from './demos/ds-keyboard-key-demos'
 import {DSLoadingIndicatorDefaultDemo} from './demos/ds-loading-indicator-demos'
 import {DSLoadingSkeletonDefaultDemo} from './demos/ds-loading-skeleton-demos'
 import {DSMercuryLogoDefaultDemo} from './demos/ds-mercury-logo-demos'
@@ -16,6 +20,7 @@ import {
   DSInputLabelDefaultDemo,
   DSTextDefaultDemo,
 } from './demos/ds-text-demos'
+import {DSToggleSwitchDefaultDemo} from './demos/ds-toggle-switch-demos'
 import {FilterMenuDefaultDemo, InlineComboboxDefaultDemo} from './demos/filter-demos'
 import {
   DSCheckboxDefaultDemo,
@@ -909,5 +914,90 @@ export const componentRegistry: ComponentInfo[] = [
       },
     ],
     component: DSMercuryLogoDefaultDemo,
+  },
+  {
+    name: 'DSCard',
+    category: 'ui',
+    description:
+      'Elevated surface for grouping related content. Supports shadow, border, transparent background, and renders as div, button, or anchor depending on props.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Card style variants',
+        props: {},
+      },
+    ],
+    component: DSCardDefaultDemo,
+  },
+  {
+    name: 'DSIconList',
+    category: 'ui',
+    description:
+      'Vertical list of items, each with a colored icon and text label. Supports small and large sizes.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Small and large icon list',
+        props: {},
+      },
+    ],
+    component: DSIconListDefaultDemo,
+  },
+  {
+    name: 'DSToggleSwitch',
+    category: 'ui',
+    description:
+      'On/off toggle switch with label, label positioning, hidden label for accessibility, and disabled states.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Toggle switch states and configurations',
+        props: {},
+      },
+    ],
+    component: DSToggleSwitchDefaultDemo,
+  },
+  {
+    name: 'DSExpandable',
+    category: 'ui',
+    description:
+      'Disclosure widget that collapses/expands content with animation. Supports extra labels, icon placement, and disabled state.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Expandable variants',
+        props: {},
+      },
+    ],
+    component: DSExpandableDefaultDemo,
+  },
+  {
+    name: 'DSKeyboardKey',
+    category: 'ui',
+    description:
+      'Renders a keyboard key visual for text keys (Escape, Enter, etc.) and icon keys (arrows, command, option, etc.). Supports inverted backgrounds.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Text Keys',
+        description: 'Standard text keyboard keys',
+        props: {},
+      },
+      {
+        name: 'Icon Keys',
+        description: 'Icon-based keyboard keys (arrows, modifiers)',
+        props: {},
+      },
+      {
+        name: 'Inverted',
+        description: 'Keys on dark/inverted background',
+        props: {},
+      },
+    ],
+    component: DSKeyboardKeyDefaultDemo,
   },
 ]

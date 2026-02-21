@@ -64,5 +64,20 @@ export * from './ds-loading-skeleton-demos'
 // DS MercuryLogo demos
 export * from './ds-mercury-logo-demos'
 
+// DS Card demos
+export * from './ds-card-demos'
+
+// DS IconList demos
+export * from './ds-icon-list-demos'
+
+// DS ToggleSwitch demos
+export * from './ds-toggle-switch-demos'
+
+// DS Expandable demos
+export * from './ds-expandable-demos'
+
+// DS KeyboardKey demos
+export * from './ds-keyboard-key-demos'
+
 // Re-exports from misc
 export {TopNav} from './misc-demos'

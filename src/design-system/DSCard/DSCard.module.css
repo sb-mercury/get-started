@@ -1,0 +1,58 @@
+@import '../../mixins.css';
+
+.large {
+  border-radius: var(--ds-border-radius-large);
+}
+
+.medium {
+  border-radius: var(--ds-border-radius-medium);
+}
+
+.buttonCard {
+  text-align: start;
+  width: 100%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+
+  &:focus-visible,
+  &:focus {
+    @mixin focus-ring-default-background;
+  }
+}
+
+.linkCard {
+  display: inline-block;
+  text-decoration: none;
+  color: inherit;
+
+  &:focus-visible,
+  &:focus {
+    @mixin focus-ring-default-background;
+  }
+}
+
+.shadow {
+  box-shadow: var(--ds-shadow-L1);
+
+  &:not(.noHover) {
+    &:hover {
+      box-shadow: var(--ds-shadow-L2);
+    }
+  }
+}
+
+.border {
+  border: 1px solid var(--ds-border-default);
+
+  &:not(.noHover) {
+    &:hover {
+      border: 1px solid var(--ds-border-emphasized);
+    }
+  }
+}
+
+.raisedBackground {
+  background-color: var(--ds-background-surface-raised);
+}
