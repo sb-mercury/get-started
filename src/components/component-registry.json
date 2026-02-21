@@ -101,7 +101,7 @@
     "uiComponents": 0
   },
   "notes": {
-    "usage-tracking": "This file tracks where components are used. To automate updates, run: npm run track-usage (script to be created)",
+    "usage-tracking": "This file tracks where components are used. To automate updates, run: yarn run track-usage (script to be created)",
     "adding-components": "When adding new components, update this registry with usage information",
     "automation": "Future: Create a script to grep the codebase and auto-populate usedIn arrays"
   }

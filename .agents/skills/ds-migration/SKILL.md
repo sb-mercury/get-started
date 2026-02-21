@@ -49,7 +49,7 @@ These rules were established through actual migration work and should be followe
 - **Gallery registration is not optional** — every migrated component needs a demo file, registry entry, and gallery visibility. It's part of the migration, not a follow-up.
 - **All colour values use `var(--ds-*)` tokens** — never hardcode hex/rgb. Use `--ds-background-*` (not `--ds-bg-*`).
 - **Treat all lint warnings as errors** — resolve warnings in files you touch, note pre-existing ones you didn't touch.
-- **Build + lint + stylelint must all pass before done** — `npm run build`, `npm run lint`, `npm run lint:css`. No exceptions.
+- **Build + lint + stylelint must all pass before done** — `yarn run build`, `yarn run lint`, `yarn run lint:css`. No exceptions.
 
 ---
 
@@ -297,9 +297,9 @@ Run these before considering the migration complete:
 ### Build & lint
 
 ```bash
-npm run build          # Must pass with no new errors
-npm run lint           # No new warnings in migrated files
-npm run lint:css       # Must pass clean (Stylelint)
+yarn run build          # Must pass with no new errors
+yarn run lint           # No new warnings in migrated files
+yarn run lint:css       # Must pass clean (Stylelint)
 ```
 
 ### File diagnostics
@@ -308,7 +308,7 @@ Run LSP diagnostics on all new/changed `.tsx` and `.css` files. Zero errors.
 
 ### Visual check
 
-1. Start the gallery: `npm run dev` → navigate to `http://localhost:5173/components/dscomponentname`
+1. Start the gallery: `yarn run dev` → navigate to `http://localhost:5173/components/dscomponentname`
 2. Confirm all variants render correctly
 3. If mercury-web storybook is running (port 6006), visually compare side-by-side
 

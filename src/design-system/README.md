@@ -95,4 +95,4 @@ Before considering a migration complete, confirm:
 - [ ] The component or token is visible in the relevant `/components`,
       `/colors`, `/typography`, or `/border-radius` gallery page.
 - [ ] All variants render correctly in the gallery preview.
-- [ ] `npm run build` passes with no new errors or warnings.
+- [ ] `yarn build` passes with no new errors or warnings.

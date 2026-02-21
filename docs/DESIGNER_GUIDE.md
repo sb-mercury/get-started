@@ -14,6 +14,15 @@ This guide will help you set up and use the Mercury Design Prototype. No prior c
 
 ---
 
+> **⚠️ Migrated from npm to yarn**
+>
+> This project now uses **yarn** instead of **npm** to match
+> `mercury-web`. If you had a working setup before this change, see
+> [Migrating from npm to yarn](#migrating-from-npm-to-yarn) in the
+> Troubleshooting section to get back up and running.
+
+---
+
 ## One-Time Setup
 
 ### Step 1: Install Node.js
@@ -49,7 +58,7 @@ Download from [git-scm.com](https://git-scm.com/download/win)
 ### Step 4: Install Dependencies
 
 ```bash
-npm install
+yarn install
 ```
 
 This only needs to be done once, or when someone adds new dependencies.
@@ -71,7 +80,7 @@ This only needs to be done once, or when someone adds new dependencies.
    ```
 4. Start the development server:
    ```bash
-   npm run dev
+   yarn dev
    ```
 5. Open [http://localhost:5173](http://localhost:5173) in your browser
 
@@ -173,7 +182,7 @@ The prototype includes interactive galleries where you can view all design syste
 
 ### Component Gallery
 
-1. Start the dev server (`npm run dev`)
+1. Start the dev server (`yarn dev`)
 2. Click **Components** in the navigation header
 3. Or navigate to [http://localhost:5173/components](http://localhost:5173/components)
 
@@ -186,7 +195,7 @@ The prototype includes interactive galleries where you can view all design syste
 
 ### Typography Gallery
 
-1. Start the dev server (`npm run dev`)
+1. Start the dev server (`yarn dev`)
 2. Click **Typography** in the navigation header
 3. Or navigate to [http://localhost:5173/typography](http://localhost:5173/typography)
 
@@ -318,17 +327,51 @@ Edit files in `src/components/core/`. For example, to change the AccountCard:
 
 ## Troubleshooting
 
-### "npm: command not found"
+### Migrating from npm to yarn
 
-Node.js isn't installed. Go back to [One-Time Setup](#one-time-setup).
+If you previously had this project working with `npm` and now
+something is broken, follow these steps to switch over:
+
+```bash
+# 1. Delete the old npm artifacts
+rm -rf node_modules package-lock.json
+
+# 2. Install dependencies with yarn
+yarn install
+
+# 3. Start the dev server
+yarn dev
+```
+
+That's it. Every command you used to run with `npm run <name>` is now
+just `yarn <name>` (e.g. `yarn dev`, `yarn build`, `yarn lint`).
+
+If `yarn` is not found, make sure Corepack is enabled:
+
+```bash
+corepack enable
+```
+
+Then try `yarn install` again.
+
+### "yarn: command not found"
+
+Yarn is bundled with Node.js via Corepack. Enable it:
+
+```bash
+corepack enable
+```
+
+If that doesn't work, Node.js may not be installed. Go back to
+[One-Time Setup](#one-time-setup).
 
 ### "Cannot find module..."
 
-Run `npm install` to reinstall dependencies.
+Run `yarn install` to reinstall dependencies.
 
 ### The page won't load
 
-1. Make sure the dev server is running (`npm run dev`)
+1. Make sure the dev server is running (`yarn dev`)
 2. Check the terminal for error messages
 3. Try refreshing the browser
 
@@ -336,7 +379,7 @@ Run `npm install` to reinstall dependencies.
 
 1. Make sure you saved the file
 2. Check if the terminal shows any errors
-3. Try stopping and restarting the server (`Ctrl+C`, then `npm run dev`)
+3. Try stopping and restarting the server (`Ctrl+C`, then `yarn dev`)
 
 ### I broke something!
 
@@ -385,5 +428,5 @@ Then start your changes again.
 | **Commit** | A saved snapshot of your changes |
 | **Pull Request (PR)** | A request to merge your changes into the main project |
 | **Merge** | Combining your changes with the main project |
-| **npm** | Node Package Manager - installs project dependencies |
+| **yarn** | Package manager - installs project dependencies (replaces npm) |
 

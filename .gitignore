@@ -44,5 +44,9 @@ test-results/
 .scratch/
 tmp/
 
+# Yarn
+.yarn
+package-lock.json
+
 # Misc
 *.tsbuildinfo
