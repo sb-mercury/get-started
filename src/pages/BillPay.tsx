@@ -134,7 +134,7 @@ function SummaryCard({count, label, amount, highlight = false}: SummaryCardProps
       className="flex flex-col gap-1 p-4 rounded-lg"
       style={{
         border: '1px solid var(--ds-border-default)',
-        backgroundColor: 'var(--ds-bg-default)',
+        backgroundColor: 'var(--ds-background-default)',
       }}
     >
       <span
@@ -172,7 +172,7 @@ function RecipientCell({recipient, type}: RecipientCellProps) {
     <div className="flex items-center gap-3">
       <div
         className="flex items-center justify-center w-8 h-8 rounded-full"
-        style={{backgroundColor: 'var(--ds-bg-secondary)'}}
+        style={{backgroundColor: 'var(--ds-background-secondary)'}}
       >
         <Icon
           icon={type === 'email' ? faEnvelope : faCircleUp}

@@ -290,7 +290,7 @@ export function Cards() {
           right: 16,
           width: 400,
           zIndex: 60,
-          backgroundColor: 'var(--ds-bg-default)',
+          backgroundColor: 'var(--ds-background-default)',
           transform: transformValue,
           ...shadowStyle,
         }}
@@ -385,7 +385,7 @@ export function Cards() {
                   className="rounded-lg border p-6"
                   style={{
                     borderColor: 'var(--ds-border-default)',
-                    backgroundColor: 'var(--ds-bg-default)',
+                    backgroundColor: 'var(--ds-background-default)',
                     aspectRatio: '1.586',
                   }}
                 >

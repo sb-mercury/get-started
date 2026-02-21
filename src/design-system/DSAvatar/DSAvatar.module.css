@@ -67,12 +67,12 @@
 }
 
 :where(.iconAvatar) {
-  background-color: var(--ds-bg-secondary);
+  background-color: var(--ds-background-secondary);
 }
 
 :where(.iconAvatar:hover:not(.noHover)),
 :where(.iconAvatar.forceHover) {
-  background-color: var(--ds-bg-default-hovered);
+  background-color: var(--ds-background-default-hovered);
 }
 
 .avatarImg {

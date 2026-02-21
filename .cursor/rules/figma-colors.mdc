@@ -19,32 +19,32 @@ When implementing designs from Figma MCP, use these tables to translate Figma co
 
 | Figma Name | CSS Variable |
 |---|---|
-| `Background/Default` | `var(--ds-bg-default)` |
-| `Background/Default › Hovered` | `var(--ds-bg-default-hovered)` |
-| `Background/Sidebar` | `var(--ds-bg-sidebar)` |
-| `Background/Secondary` | `var(--ds-bg-secondary)` |
-| `Background/Secondary › Hovered` | `var(--ds-bg-secondary-hovered)` |
-| `Background/Secondary › High Contrast` | `var(--ds-bg-secondary-high-contrast)` |
-| `Background/Emphasized` | `var(--ds-bg-emphasized)` |
-| `Background/Emphasized › Hovered` | `var(--ds-bg-emphasized-hovered)` |
-| `Background/Inverted` | `var(--ds-bg-inverted)` |
-| `Background/Primary` | `var(--ds-bg-primary)` |
-| `Background/Primary › Hovered` | `var(--ds-bg-primary-hovered)` |
-| `Background/Highlight` | `var(--ds-bg-highlight)` |
-| `Background/Success` | `var(--ds-bg-success)` |
-| `Background/Error` | `var(--ds-bg-error)` |
-| `Background/Warning` | `var(--ds-bg-warning)` |
-| `Background/Destructive` | `var(--ds-bg-destructive)` |
-| `Background/Destructive › Hovered` | `var(--ds-bg-destructive-hovered)` |
-| `Background/Input/Default` | `var(--ds-bg-input-default)` |
-| `Background/Input › Hovered` | `var(--ds-bg-input-hovered)` |
-| `Background/Input › Focused` | `var(--ds-bg-input-focused)` |
-| `Background/Input › Disabled` | `var(--ds-bg-input-disabled)` |
-| `Background/Input › Checked` | `var(--ds-bg-input-checked)` |
-| `Background/Role/Admin` | `var(--ds-bg-role-admin)` |
-| `Background/Role/Custom` | `var(--ds-bg-role-custom)` |
-| `Background/Role/Bookkeeper` | `var(--ds-bg-role-bookkeeper)` |
-| `Background/Role/Card Only` | `var(--ds-bg-role-card-only)` |
+| `Background/Default` | `var(--ds-background-default)` |
+| `Background/Default › Hovered` | `var(--ds-background-default-hovered)` |
+| `Background/Sidebar` | `var(--ds-background-sidebar)` |
+| `Background/Secondary` | `var(--ds-background-secondary)` |
+| `Background/Secondary › Hovered` | `var(--ds-background-secondary-hovered)` |
+| `Background/Secondary › High Contrast` | `var(--ds-background-secondary-high-contrast)` |
+| `Background/Emphasized` | `var(--ds-background-emphasized)` |
+| `Background/Emphasized › Hovered` | `var(--ds-background-emphasized-hovered)` |
+| `Background/Inverted` | `var(--ds-background-inverted)` |
+| `Background/Primary` | `var(--ds-background-primary)` |
+| `Background/Primary › Hovered` | `var(--ds-background-primary-hovered)` |
+| `Background/Highlight` | `var(--ds-background-highlight)` |
+| `Background/Success` | `var(--ds-background-success)` |
+| `Background/Error` | `var(--ds-background-error)` |
+| `Background/Warning` | `var(--ds-background-warning)` |
+| `Background/Destructive` | `var(--ds-background-destructive)` |
+| `Background/Destructive › Hovered` | `var(--ds-background-destructive-hovered)` |
+| `Background/Input/Default` | `var(--ds-background-input)` |
+| `Background/Input › Hovered` | `var(--ds-background-input-hovered)` |
+| `Background/Input › Focused` | `var(--ds-background-input-focused)` |
+| `Background/Input › Disabled` | `var(--ds-background-input-disabled)` |
+| `Background/Input › Checked` | `var(--ds-background-input-checked)` |
+| `Background/Role/Admin` | `var(--ds-background-role-admin)` |
+| `Background/Role/Custom` | `var(--ds-background-role-custom)` |
+| `Background/Role/Bookkeeper` | `var(--ds-background-role-bookkeeper)` |
+| `Background/Role/Card Only` | `var(--ds-background-role-card-only)` |
 
 ---
 

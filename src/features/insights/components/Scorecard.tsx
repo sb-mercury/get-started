@@ -115,7 +115,7 @@ const InsightFeedbackMenu: React.FC<InsightFeedbackMenuProps> = ({
           border: 'none',
           background:
             hoveredButton === 'thumbsUp'
-              ? 'var(--ds-bg-default-hovered)'
+              ? 'var(--ds-background-default-hovered)'
               : 'transparent',
           borderRadius: '4px',
           cursor: 'pointer',
@@ -143,7 +143,7 @@ const InsightFeedbackMenu: React.FC<InsightFeedbackMenuProps> = ({
           border: 'none',
           background:
             hoveredButton === 'thumbsDown'
-              ? 'var(--ds-bg-default-hovered)'
+              ? 'var(--ds-background-default-hovered)'
               : 'transparent',
           borderRadius: '4px',
           cursor: 'pointer',
@@ -176,7 +176,7 @@ const InsightFeedbackMenu: React.FC<InsightFeedbackMenuProps> = ({
           border: 'none',
           background:
             hoveredButton === 'copy'
-              ? 'var(--ds-bg-default-hovered)'
+              ? 'var(--ds-background-default-hovered)'
               : 'transparent',
           borderRadius: '4px',
           cursor: 'pointer',

@@ -61,7 +61,7 @@ export function Payments() {
             style={{
               padding: '20px 24px',
               border: '1px solid var(--ds-border-default)',
-              backgroundColor: 'var(--ds-bg-default)',
+              backgroundColor: 'var(--ds-background-default)',
             }}
           >
             <span

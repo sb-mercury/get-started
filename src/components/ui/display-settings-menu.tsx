@@ -365,7 +365,11 @@ export function DisplaySettingsMenu({
       <DropdownMenuContent
         align="end"
         sideOffset={4}
-        style={{width: 280, backgroundColor: 'var(--ds-bg-default)', border: 'none'}}
+        style={{
+          width: 280,
+          backgroundColor: 'var(--ds-background-default)',
+          border: 'none',
+        }}
         className={cn('p-1 rounded-md shadow-lg', className)}
       >
         {/* Group by section */}

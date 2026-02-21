@@ -70,7 +70,7 @@ export function GroupedTableDefaultDemo() {
           <div
             style={{
               paddingLeft: 48,
-              backgroundColor: 'var(--ds-bg-default-hovered)',
+              backgroundColor: 'var(--ds-background-default-hovered)',
             }}
           >
             {items.map((item, idx) => {

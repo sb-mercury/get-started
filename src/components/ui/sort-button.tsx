@@ -169,7 +169,11 @@ export function SortButton({
       <DropdownMenuContent
         align="end"
         sideOffset={4}
-        style={{width: 288, backgroundColor: 'var(--ds-bg-default)', border: 'none'}}
+        style={{
+          width: 288,
+          backgroundColor: 'var(--ds-background-default)',
+          border: 'none',
+        }}
         className={cn('px-1 pt-1 pb-2 rounded-md shadow-lg')}
       >
         {/* Sort by label */}

@@ -175,7 +175,7 @@ export function DSAvatar({
             style={{
               width: '100%',
               height: '100%',
-              backgroundColor: 'var(--ds-bg-secondary)',
+              backgroundColor: 'var(--ds-background-secondary)',
             }}
           />
         )}
@@ -190,7 +190,7 @@ export function DSAvatar({
         className={cn('ds-avatar', className)}
         style={{
           ...baseStyles,
-          backgroundColor: 'var(--ds-bg-secondary)',
+          backgroundColor: 'var(--ds-background-secondary)',
         }}
       >
         <span style={{fontSize: iconSize, color: 'var(--ds-icon-secondary)'}}>
@@ -207,7 +207,7 @@ export function DSAvatar({
         className={cn('ds-avatar', className)}
         style={{
           ...baseStyles,
-          backgroundColor: 'var(--ds-bg-inverted)',
+          backgroundColor: 'var(--ds-background-inverted)',
         }}
       >
         <svg
@@ -236,7 +236,7 @@ export function DSAvatar({
         className={cn('ds-avatar', className)}
         style={{
           ...baseStyles,
-          backgroundColor: 'var(--ds-bg-secondary)',
+          backgroundColor: 'var(--ds-background-secondary)',
         }}
       >
         <svg

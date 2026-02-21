@@ -118,7 +118,7 @@ export function DSButtonSmallDemo() {
       {/* Floating - Small (shown on dark background) */}
       <div
         className="flex flex-col gap-3 p-4 rounded-md -mx-2"
-        style={{backgroundColor: 'var(--ds-bg-inverted)'}}
+        style={{backgroundColor: 'var(--ds-background-inverted)'}}
       >
         <h3 className="text-label-demi" style={{color: 'var(--ds-text-title)'}}>
           Floating (on dark background)
@@ -265,7 +265,7 @@ export function DSButtonLargeDemo() {
       {/* Floating - Large (shown on dark background) */}
       <div
         className="flex flex-col gap-3 p-4 rounded-md -mx-2"
-        style={{backgroundColor: 'var(--ds-bg-inverted)'}}
+        style={{backgroundColor: 'var(--ds-background-inverted)'}}
       >
         <h3 className="text-label-demi" style={{color: 'var(--ds-text-title)'}}>
           Floating (on dark background)

@@ -68,8 +68,8 @@ export function Tasks() {
             style={{
               backgroundColor:
                 tab === 'incomplete'
-                  ? 'var(--ds-bg-emphasized)'
-                  : 'var(--ds-bg-input-default)',
+                  ? 'var(--ds-background-emphasized)'
+                  : 'var(--ds-background-input)',
               borderColor:
                 tab === 'incomplete' ? 'transparent' : 'var(--ds-border-emphasized)',
               color:
@@ -88,8 +88,8 @@ export function Tasks() {
             style={{
               backgroundColor:
                 tab === 'completed'
-                  ? 'var(--ds-bg-emphasized)'
-                  : 'var(--ds-bg-input-default)',
+                  ? 'var(--ds-background-emphasized)'
+                  : 'var(--ds-background-input)',
               borderColor:
                 tab === 'completed' ? 'transparent' : 'var(--ds-border-emphasized)',
               color:

@@ -39,7 +39,7 @@ export function Command() {
             style={{
               height: 80,
               background:
-                'linear-gradient(to top, var(--ds-bg-default) 0%, transparent 100%)',
+                'linear-gradient(to top, var(--ds-background-default) 0%, transparent 100%)',
             }}
           />
           {/* Top fade overlay */}
@@ -48,7 +48,7 @@ export function Command() {
             style={{
               height: 120,
               background:
-                'linear-gradient(to bottom, var(--ds-bg-default) 0%, transparent 100%)',
+                'linear-gradient(to bottom, var(--ds-background-default) 0%, transparent 100%)',
             }}
           />
         </div>

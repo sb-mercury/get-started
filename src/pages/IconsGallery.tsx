@@ -244,7 +244,7 @@ export function IconsGallery() {
           <code
             className="text-body-sm-demi"
             style={{
-              backgroundColor: 'var(--ds-bg-secondary)',
+              backgroundColor: 'var(--ds-background-secondary)',
               padding: '2px 6px',
               borderRadius: 4,
             }}
@@ -335,7 +335,7 @@ export function IconsGallery() {
       )}
 
       {/* Usage Guidelines */}
-      <Card style={{backgroundColor: 'var(--ds-bg-secondary)'}}>
+      <Card style={{backgroundColor: 'var(--ds-background-secondary)'}}>
         <CardHeader>
           <CardTitle className="text-title-secondary">Usage</CardTitle>
         </CardHeader>
