@@ -27,7 +27,24 @@
 .bannerIcon {
   &.infoCircle {
     margin-right: 12px;
+    color: var(--ds-icon-default);
     height: 19px;
     width: 13px;
+  }
+
+  &.default-icon {
+    color: var(--ds-icon-default);
+  }
+
+  &.important-icon {
+    color: var(--ds-icon-primary);
+  }
+
+  &.warning-icon {
+    color: var(--ds-icon-warning);
+  }
+
+  &.alert-icon {
+    color: var(--ds-icon-error);
   }
 }

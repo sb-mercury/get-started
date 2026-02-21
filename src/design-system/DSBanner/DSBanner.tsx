@@ -33,13 +33,6 @@ export type TDSBannerProps = {
   noBorderRadius?: boolean
 }
 
-const iconColorByType: Record<string, string> = {
-  default: 'var(--ds-icon-default)',
-  important: 'var(--ds-icon-primary)',
-  warning: 'var(--ds-icon-warning)',
-  alert: 'var(--ds-icon-error)',
-}
-
 const DSBanner = React.forwardRef<HTMLDivElement, TDSBannerProps>(
   (
     {
@@ -67,8 +60,11 @@ const DSBanner = React.forwardRef<HTMLDivElement, TDSBannerProps>(
         {icon && (
           <Icon
             icon={icon}
-            color={iconColorByType[type]}
-            className={cn(styles.bannerIcon, classNames?.icon ?? styles.infoCircle)}
+            className={cn(
+              styles.bannerIcon,
+              classNames?.icon ?? styles.infoCircle,
+              type !== 'custom' && styles[`${type}-icon`],
+            )}
           />
         )}
 
