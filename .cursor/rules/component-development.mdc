@@ -1,25 +1,16 @@
 ---
-description: Guidelines and patterns for creating components in the Mercury design system
+description: Guidelines for creating components in the Mercury design system
 globs: ["src/components/**/*.tsx"]
 alwaysApply: false
 ---
 
-# Component Development Guidelines
+# Component Development
 
-## Directory Structure
-
-- `src/components/ui/` - Base UI primitives (buttons, inputs, badges)
-- `src/components/core/` - Business components (AccountCard, TransactionRow)
-
-## Required Steps for New Components
-
-1. Create component in appropriate directory
-2. Export from index file (`src/components/core/index.ts` for core)
-3. **MUST** add to component registry: `src/lib/component-registry.tsx`
+General component structure, directory layout, and styling requirements are defined in `CLAUDE.md` under "Component Development". Read and follow those rules.
 
 ## Component Registry Entry
 
-Add to `componentRegistry` array with:
+When adding to `src/lib/component-registry.tsx`, include:
 - `name`: Component name (appears in sidebar)
 - `category`: `'core'` or `'ui'`
 - `description`: Brief description
@@ -29,28 +20,6 @@ Add to `componentRegistry` array with:
 
 Create demo wrappers for interactive variants (e.g., `MyComponentDefaultDemo`).
 
-## Component Structure Requirements
-
-**Reference:** `src/components/ui/ds-button.tsx` for canonical example
-
-- Props interface extends `React.ComponentProps<"element">`
-- Use `data-slot="ds-component-name"` attribute
-- Use `data-variant` and `data-size` for debugging
-- Use `classnames()` for className composition
-- Spread `...props` to allow standard HTML attributes
-- Named exports only
-
-## Styling Requirements
-
-**All styles in `src/components.css`, NOT inline.**
-
-Reference existing `.ds-*` classes for patterns.
-
-- Use CSS variables for colors (`--ds-background-*`, `--ds-text-*`, `--color-*`)
-- Use `var(--ds-border-radius-medium)` for border radius
-- Handle states in CSS: `:hover`, `:focus-visible`, `:disabled`, `[data-state]`
-- Include transitions: `transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease`
-
 ## Reference Components
 
 Study these for patterns:
@@ -58,14 +27,3 @@ Study these for patterns:
 - **Input:** `src/components/ui/ds-text-input.tsx`
 - **Chip:** `src/components/ui/chip.tsx`
 - **Table:** `src/components/ui/ds-table.tsx`
-
-## Checklist
-
-- [ ] Props interface extends appropriate HTML element props
-- [ ] Uses `data-slot` attribute
-- [ ] Uses `cn()` for className composition
-- [ ] All styles in `components.css`, not inline
-- [ ] Colors use CSS variables (`--ds-*`, `--color-*`)
-- [ ] States handled in CSS (`:hover`, `:focus-visible`, `:disabled`, `[data-state]`)
-- [ ] Added to component registry with demos
-- [ ] Follows existing naming conventions (`ds-*` prefix)
