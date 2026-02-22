@@ -1,14 +1,14 @@
-import classnames from 'classnames'
 import {Slot} from '@radix-ui/react-slot'
+import classnames from 'classnames'
 import React from 'react'
 
 /**
  * @deprecated This is a generic shadcn/ui Button component.
- * For the Mercury Design System, prefer using `DSButton` from '@/components/ui/ds-button'
+ * For the Mercury Design System, prefer using `DSButton` from '@/design-system/DSButton/DSButton'
  * which implements the official Mercury button specifications with:
- * - 5 variants: primary, secondary, tertiary, destructive, floating
+ * - 5 variant styles: primary, secondary, tertiary, destructive, floating
  * - 2 sizes: small (32px), large (40px)
- * - Support for leading/trailing icons, icon-only mode, and loading state
+ * - Support for icon (left/right/center), loading state, and forwardRef
  *
  * This component is kept for backwards compatibility and edge cases where
  * shadcn/ui patterns are required.

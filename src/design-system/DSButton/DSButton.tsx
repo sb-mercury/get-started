@@ -6,9 +6,9 @@
  * Removed analytics. Simple CSS spinner replaces DSLoadingDots/DSLoadingSpinner.
  */
 import DSText from '@/design-system/DSText/DSText'
-import classnames from 'classnames'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
+import classnames from 'classnames'
 import React from 'react'
 import styles from './DSButton.module.css'
 
@@ -77,22 +77,22 @@ const DSButton = React.forwardRef<HTMLButtonElement, DSButtonProps>(
         ? styles.iconLarge
         : styles.iconSmall
 
-     const renderIcon = () => {
-       if (!variant.icon) {
-         return null
-       }
-       return (
-         <FontAwesomeIcon
-           icon={variant.icon.icon}
-           className={classnames(
-             styles.icon,
-             iconSizeClass,
-             styles[variant.icon.side],
-             loading && styles.hidden,
-           )}
-         />
-       )
-     }
+    const renderIcon = () => {
+      if (!variant.icon) {
+        return null
+      }
+      return (
+        <FontAwesomeIcon
+          icon={variant.icon.icon}
+          className={classnames(
+            styles.icon,
+            iconSizeClass,
+            styles[variant.icon.side],
+            loading && styles.hidden,
+          )}
+        />
+      )
+    }
 
     return (
       <button
@@ -114,7 +114,12 @@ const DSButton = React.forwardRef<HTMLButtonElement, DSButtonProps>(
           </span>
         )}
         {loading && iconOnly && (
-          <span className={classnames(styles.loadingSpinner, styles.buttonLoadingSpinner)}>
+          <span
+            className={classnames(
+              styles.loadingSpinner,
+              styles.buttonLoadingSpinner,
+            )}
+          >
             <span className={styles.spinner} />
           </span>
         )}

@@ -1,12 +1,5 @@
-import {Badge} from '@/components/ui/badge'
-import {Card, CardContent} from '@/components/ui/card'
 import {DropdownMenuItem} from '@/components/ui/dropdown-menu'
-import {DSButton} from '@/components/ui/ds-button'
-import {DSCheckbox} from '@/components/ui/ds-checkbox'
-import {DSLink} from '@/components/ui/ds-link'
-import {DSMoneyAmount} from '@/components/ui/ds-money-amount'
 import {DSSplitButton} from '@/components/ui/ds-split-button'
-import {DSTabBar} from '@/components/ui/ds-tab-bar'
 import {
   DSTable,
   type DSTableColumn,
@@ -15,6 +8,13 @@ import {
 import {Icon} from '@/components/ui/icon'
 import {MercuryProBadge} from '@/components/ui/mercury-pro-badge'
 import {taxRecipients, type TaxRecipient, type W9Status} from '@/data/tax-recipients'
+import DSBadge from '@/design-system/DSBadge/DSBadge'
+import DSButton from '@/design-system/DSButton/DSButton'
+import DSCard from '@/design-system/DSCard/DSCard'
+import DSCheckbox from '@/design-system/DSCheckbox/DSCheckbox'
+import DSLink from '@/design-system/DSLink/DSLink'
+import DSMoneyAmount from '@/design-system/DSMoneyAmount/DSMoneyAmount'
+import DSTabBar from '@/design-system/DSTabBar/DSTabBar'
 import {
   faBell,
   faFile,
@@ -198,8 +198,9 @@ function TaxDocumentsTab() {
             <div className="ds-tax-doc-list">
               <div className="ds-tax-doc-list-header">
                 <DSCheckbox
-                  checked={allSelected}
-                  indeterminate={someSelected && !allSelected}
+                  checked={
+                    someSelected && !allSelected ? 'indeterminate' : allSelected
+                  }
                   onChange={handleSelectAll}
                 />
                 <span
@@ -290,7 +291,9 @@ export function TaxesFiling() {
       sortable: true,
       cell: value => {
         const status = value as W9Status
-        return <Badge type={W9_BADGE_TYPE[status]}>{W9_LABELS[status]}</Badge>
+        return (
+          <DSBadge badgeType={W9_BADGE_TYPE[status]} label={W9_LABELS[status]} />
+        )
       },
     },
     {
@@ -300,9 +303,9 @@ export function TaxesFiling() {
       align: 'right',
       cell: (value, row) => {
         if (row.necStatus === 'no_payments')
-          return <Badge type="error">No payments</Badge>
+          return <DSBadge badgeType="error" label="No payments" />
         if (row.necStatus === 'unassigned')
-          return <Badge type="pearl">Unassigned</Badge>
+          return <DSBadge badgeType="pearl" label="Unassigned" />
         const amount = value as number | null
         if (amount == null)
           return (
@@ -310,7 +313,7 @@ export function TaxesFiling() {
               —
             </span>
           )
-        return <DSMoneyAmount amount={amount} />
+        return <DSMoneyAmount dollars={amount} />
       },
     },
     {
@@ -320,9 +323,9 @@ export function TaxesFiling() {
       align: 'right',
       cell: (value, row) => {
         if (row.miscStatus === 'no_payments')
-          return <Badge type="error">No payments</Badge>
+          return <DSBadge badgeType="error" label="No payments" />
         if (row.miscStatus === 'unassigned')
-          return <Badge type="pearl">Unassigned</Badge>
+          return <DSBadge badgeType="pearl" label="Unassigned" />
         const amount = value as number | null
         if (amount == null)
           return (
@@ -330,7 +333,7 @@ export function TaxesFiling() {
               —
             </span>
           )
-        return <DSMoneyAmount amount={amount} />
+        return <DSMoneyAmount dollars={amount} />
       },
     },
   ]
@@ -345,15 +348,16 @@ export function TaxesFiling() {
           </div>
         </div>
 
-        <DSTabBar
-          tabs={[
-            {value: '1099', label: '1099 Filing'},
-            {value: 'documents', label: 'Tax Documents'},
-          ]}
-          value={activeTab}
-          onChange={v => setActiveTab(v)}
-          aria-label="Tax filing sections"
-        />
+        <div style={{marginBottom: 16}}>
+          <DSTabBar
+            orderedHumanChoices={{
+              '1099': '1099 Filing',
+              documents: 'Tax Documents',
+            }}
+            selected={activeTab}
+            onSelect={v => setActiveTab(v)}
+          />
+        </div>
 
         {activeTab === '1099' ? (
           <>
@@ -388,39 +392,35 @@ export function TaxesFiling() {
                 </DSSplitButton>
               </div>
               <DSButton
-                variant="tertiary"
-                size="small"
-                leadingIcon={
-                  <Icon
-                    icon={faRotateRight}
-                    size="small"
-                    style={{color: 'var(--ds-icon-secondary)'}}
-                  />
-                }
+                variant={{
+                  style: 'tertiary',
+                  size: 'small',
+                  icon: {icon: faRotateRight, side: 'left'},
+                }}
               >
                 Refresh
               </DSButton>
               <div className="flex items-center gap-2" style={{marginLeft: 'auto'}}>
-                <Badge
-                  type="highlight"
-                  hasIcon
-                  icon={<Icon icon={faBell} size="small" />}
-                >
-                  IRS Deadline {IRS_DEADLINE}
-                </Badge>
-                <Badge
-                  type="highlight"
-                  hasIcon
-                  icon={<Icon icon={faMessage} size="small" />}
-                >
-                  Feedback
-                </Badge>
+                <DSBadge
+                  badgeType="highlight"
+                  label={`IRS Deadline ${IRS_DEADLINE}`}
+                  icon={{definition: faBell}}
+                />
+                <DSBadge
+                  badgeType="highlight"
+                  label="Feedback"
+                  icon={{definition: faMessage}}
+                />
               </div>
             </div>
 
             <div style={{marginBottom: 24}}>
-              <Card>
-                <CardContent className="flex flex-col gap-4" style={{padding: 20}}>
+              <DSCard className="ds-card" noHover>
+                <div
+                  data-slot="card-content"
+                  className="ds-card-content flex flex-col gap-4"
+                  style={{padding: 20}}
+                >
                   <h3 className="text-title-minor m-0">Filing updates and tasks</h3>
                   <div className="ds-filing-updates-list">
                     {filingUpdates.map(item => (
@@ -434,13 +434,15 @@ export function TaxesFiling() {
                           {item.message}
                         </span>
                         {item.action && (
-                          <DSLink href="#" variant="primary" label={item.action} />
+                          <DSLink href="#" variant="primary">
+                            {item.action}
+                          </DSLink>
                         )}
                       </div>
                     ))}
                   </div>
-                </CardContent>
-              </Card>
+                </div>
+              </DSCard>
             </div>
 
             <div className="flex-1 overflow-auto">

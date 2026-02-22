@@ -1,4 +1,4 @@
-import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card'
+import DSCard from '@/design-system/DSCard/DSCard'
 import aura from '@/design-system/tokens/colors/aura'
 import type {TDSAuraColorName} from '@/design-system/tokens/colors/aura'
 import {useEffect, useMemo, useState} from 'react'
@@ -209,18 +209,18 @@ function ColorFamilySection({
   const colorEntries = Object.entries(familyColors)
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-title-secondary">
+    <DSCard className="ds-card" noHover>
+      <div data-slot="card-header" className="ds-card-header">
+        <div data-slot="card-title" className="ds-card-title text-title-secondary">
           {familyName} {seriesName}
-        </CardTitle>
+        </div>
         <p className="text-body-sm text-[var(--ds-neutral-base-600)] mt-1">
           {series === 'magic'
             ? 'Curated variations for interactive elements and accents'
             : 'Comprehensive gradient from light to dark'}
         </p>
-      </CardHeader>
-      <CardContent>
+      </div>
+      <div data-slot="card-content" className="ds-card-content">
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
           {colorEntries.map(([shade, color]) => (
             <ColorSwatch
@@ -233,8 +233,8 @@ function ColorFamilySection({
             />
           ))}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </DSCard>
   )
 }
 
@@ -475,13 +475,21 @@ function SemanticColorsSection() {
       category: 'General Backgrounds',
       description: 'Core background tokens for surfaces',
       colors: [
-        {name: 'Default', cssVar: '--ds-background-default', value: 'var(--ds-background-default)'},
+        {
+          name: 'Default',
+          cssVar: '--ds-background-default',
+          value: 'var(--ds-background-default)',
+        },
         {
           name: 'Default Hovered',
           cssVar: '--ds-background-default-hovered',
           value: 'var(--ds-background-default-hovered)',
         },
-        {name: 'Sidebar', cssVar: '--ds-background-sidebar', value: 'var(--ds-background-sidebar)'},
+        {
+          name: 'Sidebar',
+          cssVar: '--ds-background-sidebar',
+          value: 'var(--ds-background-sidebar)',
+        },
         {
           name: 'Secondary',
           cssVar: '--ds-background-secondary',
@@ -543,8 +551,16 @@ function SemanticColorsSection() {
           cssVar: '--ds-background-modal-scrim',
           value: 'var(--ds-background-modal-scrim)',
         },
-        {name: 'Canvas', cssVar: '--ds-background-canvas', value: 'var(--ds-background-canvas)'},
-        {name: 'Foyer', cssVar: '--ds-background-foyer', value: 'var(--ds-background-foyer)'},
+        {
+          name: 'Canvas',
+          cssVar: '--ds-background-canvas',
+          value: 'var(--ds-background-canvas)',
+        },
+        {
+          name: 'Foyer',
+          cssVar: '--ds-background-foyer',
+          value: 'var(--ds-background-foyer)',
+        },
         {
           name: 'Guest Portal',
           cssVar: '--ds-background-guest-portal',
@@ -556,7 +572,11 @@ function SemanticColorsSection() {
       category: 'Action Backgrounds',
       description: 'Button and interactive element backgrounds',
       colors: [
-        {name: 'Primary', cssVar: '--ds-background-primary', value: 'var(--ds-background-primary)'},
+        {
+          name: 'Primary',
+          cssVar: '--ds-background-primary',
+          value: 'var(--ds-background-primary)',
+        },
         {
           name: 'Primary Hovered',
           cssVar: '--ds-background-primary-hovered',
@@ -583,9 +603,21 @@ function SemanticColorsSection() {
           cssVar: '--ds-background-highlight',
           value: 'var(--ds-background-highlight)',
         },
-        {name: 'Success', cssVar: '--ds-background-success', value: 'var(--ds-background-success)'},
-        {name: 'Error', cssVar: '--ds-background-error', value: 'var(--ds-background-error)'},
-        {name: 'Warning', cssVar: '--ds-background-warning', value: 'var(--ds-background-warning)'},
+        {
+          name: 'Success',
+          cssVar: '--ds-background-success',
+          value: 'var(--ds-background-success)',
+        },
+        {
+          name: 'Error',
+          cssVar: '--ds-background-error',
+          value: 'var(--ds-background-error)',
+        },
+        {
+          name: 'Warning',
+          cssVar: '--ds-background-warning',
+          value: 'var(--ds-background-warning)',
+        },
         {
           name: 'Warning Hovered',
           cssVar: '--ds-background-warning-hovered',
@@ -935,16 +967,19 @@ function SemanticColorsSection() {
   return (
     <div className="ds-page-stack-tight">
       {semanticColors.map(section => (
-        <Card key={section.category}>
-          <CardHeader>
-            <CardTitle className="text-title-secondary">
+        <DSCard key={section.category} className="ds-card" noHover>
+          <div data-slot="card-header" className="ds-card-header">
+            <div
+              data-slot="card-title"
+              className="ds-card-title text-title-secondary"
+            >
               {section.category}
-            </CardTitle>
+            </div>
             <p className="text-body-sm text-[var(--ds-neutral-base-600)] mt-1">
               {section.description}
             </p>
-          </CardHeader>
-          <CardContent>
+          </div>
+          <div data-slot="card-content" className="ds-card-content">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
               {section.colors.map(color => (
                 <SemanticColorSwatch
@@ -955,8 +990,8 @@ function SemanticColorsSection() {
                 />
               ))}
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </DSCard>
       ))}
     </div>
   )
@@ -993,11 +1028,16 @@ export function ColorsGallery() {
       </section>
 
       {/* Usage Guidelines */}
-      <Card className="bg-[var(--ds-neutral-base-100)]">
-        <CardHeader>
-          <CardTitle className="text-title-secondary">Usage Guidelines</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4 text-body">
+      <DSCard className="ds-card bg-[var(--ds-neutral-base-100)]" noHover>
+        <div data-slot="card-header" className="ds-card-header">
+          <div data-slot="card-title" className="ds-card-title text-title-secondary">
+            Usage Guidelines
+          </div>
+        </div>
+        <div
+          data-slot="card-content"
+          className="ds-card-content space-y-4 text-body"
+        >
           <div>
             <h3 className="text-label-demi mb-2">Base Series</h3>
             <p className="text-[var(--ds-neutral-base-600)]">
@@ -1023,8 +1063,8 @@ export function ColorsGallery() {
               ) for consistent theming.
             </p>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </DSCard>
     </div>
   )
 }

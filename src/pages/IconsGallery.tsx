@@ -1,5 +1,5 @@
-import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card'
 import {Icon} from '@/components/ui/icon'
+import DSCard from '@/design-system/DSCard/DSCard'
 import {
   // Solid (fas)
   faArrowDown,
@@ -335,11 +335,20 @@ export function IconsGallery() {
       )}
 
       {/* Usage Guidelines */}
-      <Card style={{backgroundColor: 'var(--ds-background-secondary)'}}>
-        <CardHeader>
-          <CardTitle className="text-title-secondary">Usage</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4 text-body">
+      <DSCard
+        className="ds-card"
+        style={{backgroundColor: 'var(--ds-background-secondary)'}}
+        noHover
+      >
+        <div data-slot="card-header" className="ds-card-header">
+          <div data-slot="card-title" className="ds-card-title text-title-secondary">
+            Usage
+          </div>
+        </div>
+        <div
+          data-slot="card-content"
+          className="ds-card-content space-y-4 text-body"
+        >
           <div>
             <h3 className="text-label-demi mb-2">Import & Render</h3>
             <pre className="ds-icon-gallery-code text-body-sm">
@@ -366,8 +375,8 @@ import { faHome } from '@/icons';
               for filled icons.
             </p>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </DSCard>
     </div>
   )
 }

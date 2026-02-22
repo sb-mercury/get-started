@@ -5,32 +5,11 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import {DSButton} from '@/components/ui/ds-button'
 import {InlineCombobox, type ComboboxOption} from '@/components/ui/inline-combobox'
+import DSButton from '@/design-system/DSButton/DSButton'
+import {faLayerGroup} from '@/icons'
 import classnames from 'classnames'
 import React from 'react'
-
-// ============================================================================
-// Icons
-// ============================================================================
-
-function GridDividersIcon({className}: {className?: string}) {
-  return (
-    <svg
-      style={{
-        width: '11px',
-        height: '11px',
-        flexShrink: 0,
-        color: 'var(--ds-icon-default)',
-      }}
-      className={className}
-      viewBox="0 0 640 512"
-      fill="currentColor"
-    >
-      <path d="M64 96l512 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L64 32C46.3 32 32 46.3 32 64s14.3 32 32 32zM41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L128 237.3 128 448c0 17.7 14.3 32 32 32s32-14.3 32-32l0-210.7 41.4 41.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0l-96 96zm320 45.3c12.5 12.5 32.8 12.5 45.3 0L448 237.3 448 448c0 17.7 14.3 32 32 32s32-14.3 32-32l0-210.7 41.4 41.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3z" />
-    </svg>
-  )
-}
 
 // ============================================================================
 // Types
@@ -94,13 +73,16 @@ export function GroupByButton({
       <DropdownMenuTrigger asChild>
         <div className={classnames('relative', className)} title={tooltip}>
           <DSButton
-            variant="tertiary"
-            size="small"
-            iconOnly
+            variant={{
+              style: 'tertiary',
+              size: 'small',
+              icon: {icon: faLayerGroup, side: 'center'},
+            }}
             data-state={isOpen ? 'open' : 'closed'}
             className="ds-menu-trigger"
+            aria-label="Group by"
           >
-            <GridDividersIcon />
+            Group by
           </DSButton>
           {/* Indicator dot when grouping is active */}
           {hasGrouping && (

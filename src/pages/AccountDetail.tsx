@@ -1,9 +1,9 @@
 import {DropdownMenuItem} from '@/components/ui/dropdown-menu'
-import {DSAvatar} from '@/components/ui/ds-avatar'
 import {DSSplitButton} from '@/components/ui/ds-split-button'
 import {DSTable, type DSTableColumn} from '@/components/ui/ds-table'
 import {Icon} from '@/components/ui/icon'
 import {formatBalanceParts, useDataSettings} from '@/context/DataContext'
+import DSAvatar from '@/design-system/DSAvatar/DSAvatar'
 import {useTransactions} from '@/hooks'
 import {
   faArrowLeft,
@@ -216,7 +216,7 @@ export function AccountDetail() {
       accessor: row => row.merchant,
       cell: (_, row) => (
         <div className="flex items-center gap-3">
-          <DSAvatar type="trx" name={row.merchant} size="small" />
+          <DSAvatar name={row.merchant} size="small" />
           <span className="text-body" style={{color: 'var(--ds-text-default)'}}>
             {row.merchant}
           </span>

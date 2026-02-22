@@ -1,5 +1,5 @@
-import classnames from 'classnames'
 import * as AvatarPrimitive from '@radix-ui/react-avatar'
+import classnames from 'classnames'
 import React from 'react'
 
 function Avatar({

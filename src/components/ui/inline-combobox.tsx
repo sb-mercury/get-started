@@ -91,7 +91,12 @@ export function InlineCombobox({
           disabled={disabled}
           {...triggerProps}
         >
-          <span className={classnames('truncate', !hasValue && 'ds-combobox-placeholder')}>
+          <span
+            className={classnames(
+              'truncate',
+              !hasValue && 'ds-combobox-placeholder',
+            )}
+          >
             {displayValue}
           </span>
           <Icon

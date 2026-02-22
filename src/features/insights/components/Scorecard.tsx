@@ -1,6 +1,6 @@
-import {DSButton} from '@/components/ui/ds-button'
 import {Icon} from '@/components/ui/icon'
 import {useUI} from '@/context/UIContext'
+import DSButton from '@/design-system/DSButton/DSButton'
 import {
   faArrowDownRight,
   faArrowUpRight,
@@ -492,9 +492,11 @@ const Scorecard: React.FC<ScorecardProps> = ({
               >
                 <div className="scorecard-insight-toolbar">
                   <DSButton
-                    variant="tertiary"
-                    size="small"
-                    iconOnly
+                    variant={{
+                      style: 'tertiary',
+                      size: 'small',
+                      icon: {icon: faMessage, side: 'center'},
+                    }}
                     aria-label="Open chat"
                     onClick={e => {
                       e.stopPropagation()
@@ -506,20 +508,22 @@ const Scorecard: React.FC<ScorecardProps> = ({
                       })
                     }}
                   >
-                    <Icon icon={faMessage} size="small" />
+                    Open chat
                   </DSButton>
                   <DSButton
                     ref={getMenuButtonRef(insight.id)}
-                    variant="tertiary"
-                    size="small"
-                    iconOnly
+                    variant={{
+                      style: 'tertiary',
+                      size: 'small',
+                      icon: {icon: faEllipsisVertical, side: 'center'},
+                    }}
                     aria-label="More options"
                     onClick={e => {
                       e.stopPropagation()
                       setOpenMenuId(openMenuId === insight.id ? null : insight.id)
                     }}
                   >
-                    <Icon icon={faEllipsisVertical} size="small" />
+                    More options
                   </DSButton>
                   <InsightFeedbackMenu
                     isOpen={openMenuId === insight.id}
@@ -603,16 +607,14 @@ const Scorecard: React.FC<ScorecardProps> = ({
             }}
           >
             <DSButton
-              variant="floating"
-              size="small"
-              iconOnly
+              variant={{
+                style: 'floating',
+                size: 'small',
+                icon: {icon: faChevronDown, side: 'center'},
+              }}
               onClick={handleScrollDown}
             >
-              <Icon
-                icon={faChevronDown}
-                size="small"
-                style={{color: 'var(--ds-icon-default)'}}
-              />
+              Scroll down
             </DSButton>
           </div>
         )}

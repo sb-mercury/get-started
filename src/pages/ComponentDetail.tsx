@@ -1,6 +1,6 @@
-import {Badge} from '@/components/ui/badge'
-import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card'
 import {Separator} from '@/components/ui/separator'
+import DSBadge from '@/design-system/DSBadge/DSBadge'
+import DSCard from '@/design-system/DSCard/DSCard'
 import {
   chipVariantComponents,
   componentRegistry,
@@ -75,13 +75,18 @@ export function ComponentDetail() {
     const Component = info.component
 
     return (
-      <Card key={info.name} className="overflow-hidden">
-        <CardHeader className="bg-muted/50 border-b">
+      <DSCard key={info.name} className="ds-card overflow-hidden" noHover>
+        <div data-slot="card-header" className="ds-card-header bg-muted/50 border-b">
           <div className="flex items-start justify-between">
             <div className="flex-1">
               <div className="flex items-center gap-2 mb-2">
-                <CardTitle className="text-title-secondary">{info.name}</CardTitle>
-                <Badge type="pearl">{info.category}</Badge>
+                <div
+                  data-slot="card-title"
+                  className="ds-card-title text-title-secondary"
+                >
+                  {info.name}
+                </div>
+                <DSBadge badgeType="pearl" label={info.category} />
               </div>
               <p className="text-body-sm text-muted-foreground">
                 {info.description}
@@ -91,14 +96,12 @@ export function ComponentDetail() {
           <div className="flex items-center gap-2 mt-3 text-tiny text-muted-foreground">
             <span className="text-tiny-demi">Used in:</span>
             {info.usedIn.map((file, idx) => (
-              <Badge key={idx} type="neutral">
-                {file}
-              </Badge>
+              <DSBadge key={idx} badgeType="neutral" label={file} />
             ))}
           </div>
-        </CardHeader>
+        </div>
 
-        <CardContent className="p-6 ds-page-stack">
+        <div data-slot="card-content" className="ds-card-content p-6 ds-page-stack">
           {info.variants.map((variant, idx) => {
             // For components with stateful demos, use the variant-specific demo component
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -203,8 +206,8 @@ export function ComponentDetail() {
               </div>
             )
           })}
-        </CardContent>
-      </Card>
+        </div>
+      </DSCard>
     )
   }
 

@@ -138,7 +138,9 @@ function SimpleRadioOption<T extends string>({
   onSelect,
 }: RadioOptionInternalProps<T>) {
   return (
-    <label className={classnames('ds-radio-option-simple', isDisabled && 'disabled')}>
+    <label
+      className={classnames('ds-radio-option-simple', isDisabled && 'disabled')}
+    >
       {/* Hidden input for accessibility */}
       <input
         type="radio"

@@ -1,7 +1,7 @@
 import {Icon} from '@/components/ui/icon'
 import {faXmark} from '@/icons'
-import classnames from 'classnames'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
+import classnames from 'classnames'
 import React from 'react'
 
 function Dialog({...props}: React.ComponentProps<typeof DialogPrimitive.Root>) {

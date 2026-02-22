@@ -2,8 +2,8 @@
 
 import {Icon} from '@/components/ui/icon'
 import {faXmark} from '@/icons'
-import classnames from 'classnames'
 import * as SheetPrimitive from '@radix-ui/react-dialog'
+import classnames from 'classnames'
 import React from 'react'
 
 function Sheet({...props}: React.ComponentProps<typeof SheetPrimitive.Root>) {

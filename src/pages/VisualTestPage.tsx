@@ -1,4 +1,4 @@
-import {Badge} from '@/components/ui/badge'
+import DSBadge from '@/design-system/DSBadge/DSBadge'
 // Import individual demo components for direct access
 import {
   DSButtonLargeDemo,
@@ -96,27 +96,17 @@ const demoComponentMap: Record<string, Record<string, React.ComponentType>> = {
   badge: {
     all: () => (
       <div className="flex flex-wrap gap-2">
-        <Badge type="neutral">Neutral</Badge>
-        <Badge type="pearl">Pearl</Badge>
-        <Badge type="highlight">Highlight</Badge>
-        <Badge type="success">Success</Badge>
-        <Badge type="warning">Warning</Badge>
-        <Badge type="error">Error</Badge>
-        <Badge type="neutral" hasIcon>
-          With Icon
-        </Badge>
-        <Badge type="highlight" hasIcon>
-          With Icon
-        </Badge>
-        <Badge type="success" hasIcon>
-          With Icon
-        </Badge>
-        <Badge type="warning" hasIcon>
-          With Icon
-        </Badge>
-        <Badge type="error" hasIcon>
-          With Icon
-        </Badge>
+        <DSBadge badgeType="neutral" label="Neutral" />
+        <DSBadge badgeType="pearl" label="Pearl" />
+        <DSBadge badgeType="highlight" label="Highlight" />
+        <DSBadge badgeType="success" label="Success" />
+        <DSBadge badgeType="warning" label="Warning" />
+        <DSBadge badgeType="error" label="Error" />
+        <DSBadge badgeType="neutral" label="With Icon" />
+        <DSBadge badgeType="highlight" label="With Icon" />
+        <DSBadge badgeType="success" label="With Icon" />
+        <DSBadge badgeType="warning" label="With Icon" />
+        <DSBadge badgeType="error" label="With Icon" />
       </div>
     ),
   },

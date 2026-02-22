@@ -1,116 +1,18 @@
 @import '../../mixins.css';
 @import '../DSText/mixins.css';
 
-/* Shared checkbox + input sizing */
+/*
+ * This file merges mercury-web's two CSS modules:
+ *   1. styles.module.css (imported first in MW → bundled first)
+ *   2. shared.module.css (imported second in MW → bundled second)
+ *
+ * Order matters: at equal specificity, later rules win. The base checked
+ * rule must come AFTER the hover rule so checked background beats hover.
+ */
 
-.checkbox,
-.input {
-  border-radius: var(--checkbox-radius);
-  box-sizing: border-box;
-  height: var(--checkbox-size);
-  min-width: var(--checkbox-size);
-  width: var(--checkbox-size);
-}
-
-.checkbox {
-  background: var(--ds-background-input);
-  border: 1px solid var(--ds-border-input-emphasized);
-  color: var(--ds-icon-default);
-  pointer-events: none;
-  position: relative;
-
-  &::after {
-    border-radius: var(--checkbox-radius);
-    color: var(--ds-icon-default);
-    content: '';
-    inset: 0;
-    position: absolute;
-  }
-}
-
-.input {
-  cursor: pointer;
-  position: absolute;
-  opacity: 0;
-
-  &:focus,
-  &:active {
-    outline: transparent;
-  }
-}
-
-.checkboxWrapper {
-  --checkbox-size: 18px;
-  --checkbox-expanded-click-target-size: 40px;
-  --checkbox-radius: 4px;
-
-  cursor: pointer;
-  position: relative;
-
-  & .input:checked + .checkbox,
-  & .input:indeterminate + .checkbox {
-    background: var(--ds-background-input-checked);
-    border: none;
-  }
-
-  & .input:checked + .checkbox::after {
-    background: url('/icons/checkbox/check.svg') center center no-repeat;
-  }
-
-  & .input:indeterminate + .checkbox::after {
-    background: url('/icons/checkbox/indeterminate.svg') center center / 8px 2px
-      no-repeat;
-  }
-
-  &.disabled {
-    cursor: default;
-
-    & .checkbox {
-      opacity: 0.5;
-    }
-
-    & .input {
-      cursor: default;
-    }
-
-    & .input:checked + .checkbox,
-    & .input:indeterminate + .checkbox {
-      background: var(--ds-background-input-checked-disabled);
-      opacity: 1;
-    }
-  }
-}
-
-/* In-table expanded click target */
-
-.checkboxWrapper.inTable {
-  min-height: var(--checkbox-expanded-click-target-size);
-  min-width: var(--checkbox-expanded-click-target-size);
-
-  & .input {
-    height: var(--checkbox-expanded-click-target-size);
-    width: var(--checkbox-expanded-click-target-size);
-  }
-
-  & .checkbox {
-    margin: calc(
-      (var(--checkbox-expanded-click-target-size) - var(--checkbox-size)) / 2
-    );
-  }
-
-  &:not(.disabled):hover .checkbox::before,
-  &:not(.disabled) .input:focus-visible + .checkbox::before {
-    background-color: var(--ds-background-default-hovered);
-    border-radius: 50%;
-    content: '';
-    position: absolute;
-    z-index: -1;
-    height: var(--checkbox-expanded-click-target-size);
-    width: var(--checkbox-expanded-click-target-size);
-    left: calc(50% - var(--checkbox-expanded-click-target-size) / 2);
-    top: calc(50% - var(--checkbox-expanded-click-target-size) / 2);
-  }
-}
+/* ========================================================================
+ * styles.module.css — label text, wrapper variants, hover/focus states
+ * ======================================================================== */
 
 /* Label text styles */
 
@@ -232,6 +134,10 @@
         background: var(--ds-background-input-hovered);
         box-shadow: var(--ds-box-shadow-input-hovered);
 
+        /* NOTE: Dead code — these are <div> elements that never match :checked.
+         * The checked background wins via cascade order: the base checked rule
+         * (shared section below) comes after this hover rule at equal specificity.
+         * Kept verbatim from mercury-web for sync fidelity. */
         &:is(:checked, :indeterminate) {
           background: var(--ds-background-input-checked);
         }
@@ -269,5 +175,121 @@
 
   &.fillContainer {
     justify-content: space-between;
+  }
+}
+
+/* ========================================================================
+ * shared.module.css — base checkbox, input, wrapper, in-table styles
+ * ======================================================================== */
+
+/* Shared checkbox + input sizing */
+
+.checkbox,
+.input {
+  border-radius: var(--checkbox-radius);
+  box-sizing: border-box;
+  height: var(--checkbox-size);
+  min-width: var(--checkbox-size);
+  width: var(--checkbox-size);
+}
+
+.checkbox {
+  background: var(--ds-background-input);
+  border: 1px solid var(--ds-border-input-emphasized);
+  color: var(--ds-icon-default);
+  pointer-events: none;
+  position: relative;
+
+  &::after {
+    border-radius: var(--checkbox-radius);
+    color: var(--ds-icon-default);
+    content: '';
+    inset: 0;
+    position: absolute;
+  }
+}
+
+.input {
+  cursor: pointer;
+  position: absolute;
+  opacity: 0;
+
+  &.focus,
+  &:focus,
+  &:active {
+    @mixin transparent-outline;
+  }
+}
+
+.checkboxWrapper {
+  --checkbox-size: 18px;
+  --checkbox-expanded-click-target-size: 40px;
+  --checkbox-radius: 4px;
+
+  cursor: pointer;
+  position: relative;
+
+  & .input:checked + .checkbox,
+  & .input:indeterminate + .checkbox {
+    background: var(--ds-background-input-checked);
+    border: none;
+  }
+
+  & .input:checked + .checkbox::after {
+    background: url('/icons/checkbox/check.svg') center center no-repeat;
+  }
+
+  & .input:indeterminate + .checkbox::after {
+    background: url('/icons/checkbox/indeterminate.svg') center center / 8px 2px
+      no-repeat;
+  }
+
+  &.disabled {
+    cursor: default;
+
+    & .checkbox {
+      opacity: 0.5;
+    }
+
+    & .input {
+      cursor: default;
+    }
+
+    & .input:checked + .checkbox,
+    & .input:indeterminate + .checkbox {
+      background: var(--ds-background-input-checked-disabled);
+      opacity: 1;
+    }
+  }
+}
+
+/* In-table expanded click target */
+
+.checkboxWrapper.inTable {
+  min-height: var(--checkbox-expanded-click-target-size);
+  min-width: var(--checkbox-expanded-click-target-size);
+
+  & .input {
+    height: var(--checkbox-expanded-click-target-size);
+    width: var(--checkbox-expanded-click-target-size);
+  }
+
+  & .checkbox {
+    margin: calc(
+      (var(--checkbox-expanded-click-target-size) - var(--checkbox-size)) / 2
+    );
+  }
+
+  &:not(.disabled):hover .checkbox::before,
+  &:not(.disabled) .input:focus-visible + .checkbox::before {
+    background-color: var(--ds-background-default-hovered);
+    border-radius: 50%;
+    content: '';
+    position: absolute;
+    z-index: -1;
+    height: var(--checkbox-expanded-click-target-size);
+    width: var(--checkbox-expanded-click-target-size);
+    left: calc(50% - var(--checkbox-expanded-click-target-size) / 2);
+    top: calc(50% - var(--checkbox-expanded-click-target-size) / 2);
   }
 }

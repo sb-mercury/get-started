@@ -1,9 +1,9 @@
 'use client'
 
+import DSCheckbox from '@/design-system/DSCheckbox/DSCheckbox'
+import DSMoneyAmount from '@/design-system/DSMoneyAmount/DSMoneyAmount'
 import classnames from 'classnames'
 import React from 'react'
-import {DSCheckbox} from './ds-checkbox'
-import {DSMoneyAmount} from './ds-money-amount'
 import {DSTableDetailPanel, type DetailPanelField} from './ds-table-detail-panel'
 
 // ============================================================================
@@ -582,7 +582,7 @@ function DSTableComponent<T>(
       // normalize it to the DS money display.
       if (treatAsAmount) {
         const coerced = coerceMoneyValue(rendered)
-        if (coerced !== null) return <DSMoneyAmount amount={coerced} />
+        if (coerced !== null) return <DSMoneyAmount dollars={coerced} />
       }
 
       return rendered
@@ -590,7 +590,7 @@ function DSTableComponent<T>(
 
     if (treatAsAmount) {
       const coerced = coerceMoneyValue(value)
-      if (coerced !== null) return <DSMoneyAmount amount={coerced} />
+      if (coerced !== null) return <DSMoneyAmount dollars={coerced} />
     }
 
     return value as React.ReactNode
@@ -688,7 +688,7 @@ function DSTableComponent<T>(
                     'ds-table-checkbox-col',
                   )}
                 >
-                  <DSCheckbox labelStyle="none" disabled />
+                  <DSCheckbox disabled />
                 </th>
               )}
               {columns.map((column, colIdx) => {
@@ -836,7 +836,7 @@ function DSTableComponent<T>(
                     'ds-table-checkbox-col',
                   )}
                 >
-                  <DSCheckbox labelStyle="none" disabled />
+                  <DSCheckbox disabled />
                 </th>
               )}
               {columns.map((column, colIdx) => {
@@ -933,9 +933,7 @@ function DSTableComponent<T>(
                 )}
               >
                 <DSCheckbox
-                  labelStyle="none"
-                  checked={allSelected}
-                  indeterminate={indeterminate}
+                  checked={indeterminate ? 'indeterminate' : allSelected}
                   onChange={handleSelectAll}
                   aria-label="Select all rows"
                 />
@@ -1072,7 +1070,6 @@ function DSTableComponent<T>(
                       )}
                     >
                       <DSCheckbox
-                        labelStyle="none"
                         checked={selectedRowKeys.has(rowKey)}
                         onChange={() => handleSelectRow(rowKey)}
                         aria-label={`Select row ${rowKey}`}

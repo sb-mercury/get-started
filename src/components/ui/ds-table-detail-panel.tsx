@@ -1,9 +1,9 @@
 'use client'
 
 import {OverlayPanel} from '@/components/core/OverlayPanel'
-import {DSButton} from '@/components/ui/ds-button'
 import {DSCombobox, type ComboboxOption} from '@/components/ui/ds-combobox'
 import {Icon} from '@/components/ui/icon'
+import DSButton from '@/design-system/DSButton/DSButton'
 import {faCircleCheck, faFile, faLink} from '@/icons'
 import React from 'react'
 
@@ -400,8 +400,15 @@ export function DSTableDetailPanel<T = unknown>({
       {/* Copy Link */}
       {showCopyLink && (
         <>
-          <DSButton variant="tertiary" size="small" iconOnly aria-label="Copy link">
-            <Icon icon={faLink} style={{color: 'var(--ds-icon-secondary)'}} />
+          <DSButton
+            variant={{
+              style: 'tertiary',
+              size: 'small',
+              icon: {icon: faLink, side: 'center'},
+            }}
+            aria-label="Copy link"
+          >
+            Copy link
           </DSButton>
 
           {/* Divider */}

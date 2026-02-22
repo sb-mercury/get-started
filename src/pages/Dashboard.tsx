@@ -1,10 +1,10 @@
 import {OverlayPanel} from '@/components/core'
-import {Badge} from '@/components/ui/badge'
 import {Chip} from '@/components/ui/chip'
-import {DSAvatar} from '@/components/ui/ds-avatar'
-import {DSButton} from '@/components/ui/ds-button'
 import {Icon} from '@/components/ui/icon'
 import {useDataSettings} from '@/context/DataContext'
+import DSAvatar from '@/design-system/DSAvatar/DSAvatar'
+import DSBadge from '@/design-system/DSBadge/DSBadge'
+import DSButton from '@/design-system/DSButton/DSButton'
 import {useTransactions, useUser} from '@/hooks'
 import {
   faArrowDownRight,
@@ -1855,12 +1855,15 @@ function InsightPanel({
 
   // Header actions for the panel
   const headerActions = (
-    <DSButton variant="tertiary" size="small" iconOnly aria-label="History">
-      <Icon
-        icon={faClock}
-        size="small"
-        style={{color: 'var(--ds-icon-secondary)'}}
-      />
+    <DSButton
+      variant={{
+        style: 'tertiary',
+        size: 'small',
+        icon: {icon: faClock, side: 'center'},
+      }}
+      aria-label="History"
+    >
+      History
     </DSButton>
   )
 
@@ -1877,24 +1880,26 @@ function InsightPanel({
         />
       </div>
       <div className="ds-chat-composer-actions">
-        <DSButton variant="tertiary" size="large" iconOnly aria-label="Upload">
-          <Icon
-            icon={faArrowUpFromLine}
-            style={{color: 'var(--ds-icon-secondary)'}}
-          />
+        <DSButton
+          variant={{
+            style: 'tertiary',
+            size: 'large',
+            icon: {icon: faArrowUpFromLine, side: 'center'},
+          }}
+          aria-label="Upload"
+        >
+          Upload
         </DSButton>
         <DSButton
-          variant="primary"
-          size="small"
-          iconOnly
+          variant={{
+            style: 'primary',
+            size: 'small',
+            icon: {icon: faArrowUp, side: 'center'},
+          }}
           aria-label="Send"
           disabled={!chatInput.trim()}
         >
-          <Icon
-            icon={faArrowUp}
-            size="small"
-            style={{color: 'var(--ds-icon-on-primary)'}}
-          />
+          Send
         </DSButton>
       </div>
     </div>
@@ -2167,19 +2172,25 @@ function DashboardCards() {
               </div>
               {/* Action Buttons using DSButton */}
               <div className="flex items-center gap-2">
-                <DSButton variant="secondary" size="small" iconOnly>
-                  <Icon
-                    icon={faArrowRightArrowLeft}
-                    size="small"
-                    style={{color: 'var(--ds-icon-secondary)'}}
-                  />
+                <DSButton
+                  variant={{
+                    style: 'secondary',
+                    size: 'small',
+                    icon: {icon: faArrowRightArrowLeft, side: 'center'},
+                  }}
+                  aria-label="Transfer"
+                >
+                  Transfer
                 </DSButton>
-                <DSButton variant="secondary" size="small" iconOnly>
-                  <Icon
-                    icon={faPlus}
-                    size="small"
-                    style={{color: 'var(--ds-icon-secondary)'}}
-                  />
+                <DSButton
+                  variant={{
+                    style: 'secondary',
+                    size: 'small',
+                    icon: {icon: faPlus, side: 'center'},
+                  }}
+                  aria-label="Add account"
+                >
+                  Add account
                 </DSButton>
               </div>
             </div>
@@ -2273,12 +2284,15 @@ function DashboardCards() {
                 </span>
               </div>
               {/* Action Button using DSButton */}
-              <DSButton variant="secondary" size="small" iconOnly>
-                <Icon
-                  icon={faArrowRightArrowLeft}
-                  size="small"
-                  style={{color: 'var(--ds-icon-secondary)'}}
-                />
+              <DSButton
+                variant={{
+                  style: 'secondary',
+                  size: 'small',
+                  icon: {icon: faArrowRightArrowLeft, side: 'center'},
+                }}
+                aria-label="Transfer"
+              >
+                Transfer
               </DSButton>
             </div>
 
@@ -2367,7 +2381,7 @@ function DashboardCards() {
                     className="flex items-center gap-3 flex-1"
                     style={{minWidth: 0, overflow: 'hidden'}}
                   >
-                    <DSAvatar type="trx" name={txn.merchant} size="small" />
+                    <DSAvatar name={txn.merchant} size="small" />
                     <span
                       className="text-body"
                       style={{
@@ -2514,7 +2528,7 @@ function TimeSensitiveSection() {
                 >
                   Receipts required
                 </span>
-                <Badge type="warning" label="Due in 2 days" />
+                <DSBadge badgeType="warning" label="Due in 2 days" />
               </div>
 
               {/* Transaction Grid - 2 columns */}
@@ -2535,7 +2549,7 @@ function TimeSensitiveSection() {
                   >
                     {/* Merchant Info */}
                     <div className="flex items-center gap-2 flex-1 min-w-0">
-                      <DSAvatar type="trx" name={item.merchant} size="small" />
+                      <DSAvatar name={item.merchant} size="small" />
                       <span
                         className="text-body flex-1 overflow-hidden text-ellipsis whitespace-nowrap"
                         style={{color: 'var(--ds-text-default)'}}

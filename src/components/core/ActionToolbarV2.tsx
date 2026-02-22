@@ -4,11 +4,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import {DSAvatar} from '@/components/ui/ds-avatar'
-import {DSButton} from '@/components/ui/ds-button'
 import {DSCombobox, type ComboboxOption} from '@/components/ui/ds-combobox'
 import {Icon} from '@/components/ui/icon'
 import {useUI} from '@/context/UIContext'
+import DSAvatar from '@/design-system/DSAvatar/DSAvatar'
+import DSButton from '@/design-system/DSButton/DSButton'
 import {useRecipients, useTransactions} from '@/hooks'
 import {
   faArrowRightArrowLeft,
@@ -1002,21 +1002,24 @@ export function ActionToolbarV2({bulkActions}: ActionToolbarV2Props = {}) {
               </button>
               <div className="flex items-center gap-2">
                 <DSButton
-                  variant="tertiary"
-                  size="small"
-                  iconOnly
+                  variant={{
+                    style: 'tertiary',
+                    size: 'small',
+                    icon: {icon: faPlus, side: 'center'},
+                  }}
                   aria-label="New conversation"
-                >
-                  <Icon
-                    icon={faPlus}
-                    size="small"
-                    style={{color: 'var(--ds-icon-secondary)'}}
-                  />
-                </DSButton>
+                />
                 <DSButton
-                  variant="tertiary"
-                  size="small"
-                  iconOnly
+                  variant={{
+                    style: 'tertiary',
+                    size: 'small',
+                    icon: {
+                      icon: isPanelFullScreen
+                        ? faDownLeftAndUpRightToCenter
+                        : faUpRightAndDownLeftFromCenter,
+                      side: 'center',
+                    },
+                  }}
                   aria-label={
                     isPanelFullScreen ? 'Minimize to panel' : 'Expand to full screen'
                   }
@@ -1029,30 +1032,16 @@ export function ActionToolbarV2({bulkActions}: ActionToolbarV2Props = {}) {
                     }
                     setTimeout(() => setIsToggleAnimating(false), 300)
                   }}
-                >
-                  <Icon
-                    icon={
-                      isPanelFullScreen
-                        ? faDownLeftAndUpRightToCenter
-                        : faUpRightAndDownLeftFromCenter
-                    }
-                    size="small"
-                    style={{color: 'var(--ds-icon-secondary)'}}
-                  />
-                </DSButton>
+                />
                 <DSButton
-                  variant="tertiary"
-                  size="small"
-                  iconOnly
+                  variant={{
+                    style: 'tertiary',
+                    size: 'small',
+                    icon: {icon: faXmark, side: 'center'},
+                  }}
                   aria-label="Close panel"
                   onClick={handleClosePanelUnified}
-                >
-                  <Icon
-                    icon={faXmark}
-                    size="small"
-                    style={{color: 'var(--ds-icon-secondary)'}}
-                  />
-                </DSButton>
+                />
               </div>
             </div>
 
@@ -1583,29 +1572,22 @@ export function ActionToolbarV2({bulkActions}: ActionToolbarV2Props = {}) {
                   </div>
                   <div className="ds-chat-composer-actions">
                     <DSButton
-                      variant="tertiary"
-                      size="large"
-                      iconOnly
+                      variant={{
+                        style: 'tertiary',
+                        size: 'large',
+                        icon: {icon: faArrowUpFromLine, side: 'center'},
+                      }}
                       aria-label="Upload"
-                    >
-                      <Icon
-                        icon={faArrowUpFromLine}
-                        style={{color: 'var(--ds-icon-secondary)'}}
-                      />
-                    </DSButton>
+                    />
                     <DSButton
-                      variant="primary"
-                      size="small"
-                      iconOnly
+                      variant={{
+                        style: 'primary',
+                        size: 'small',
+                        icon: {icon: faArrowUp, side: 'center'},
+                      }}
                       aria-label="Send"
                       disabled={!chatInput.trim()}
-                    >
-                      <Icon
-                        icon={faArrowUp}
-                        size="small"
-                        style={{color: 'var(--ds-icon-on-primary)'}}
-                      />
-                    </DSButton>
+                    />
                   </div>
                 </div>
               </div>
@@ -1638,18 +1620,14 @@ export function ActionToolbarV2({bulkActions}: ActionToolbarV2Props = {}) {
               <>
                 {/* Search/Ask Button on the left */}
                 <DSButton
-                  variant="secondary"
-                  size="large"
-                  iconOnly
+                  variant={{
+                    style: 'secondary',
+                    size: 'large',
+                    icon: {icon: faMagnifyingGlass, side: 'center'},
+                  }}
                   onClick={handleFocus}
                   aria-label="Search or ask anything"
-                >
-                  <Icon
-                    icon={faMagnifyingGlass}
-                    size="small"
-                    style={{color: 'var(--ds-icon-secondary)'}}
-                  />
-                </DSButton>
+                />
 
                 {/* Divider */}
                 <div className="bulk-action-bar-divider" />
@@ -1732,18 +1710,14 @@ export function ActionToolbarV2({bulkActions}: ActionToolbarV2Props = {}) {
 
                 {/* Dismiss button */}
                 <DSButton
-                  variant="secondary"
-                  size="large"
-                  iconOnly
+                  variant={{
+                    style: 'secondary',
+                    size: 'large',
+                    icon: {icon: faXmark, side: 'center'},
+                  }}
                   onClick={bulkActions.onDismiss}
                   aria-label="Dismiss selection"
-                >
-                  <Icon
-                    icon={faXmark}
-                    size="small"
-                    style={{color: 'var(--ds-text-default)'}}
-                  />
-                </DSButton>
+                />
               </>
             )}
 
@@ -1781,11 +1755,7 @@ export function ActionToolbarV2({bulkActions}: ActionToolbarV2Props = {}) {
                     >
                       <div className="flex items-center gap-2">
                         {suggestion.type === 'recipient' ? (
-                          <DSAvatar
-                            type="trx"
-                            name={suggestion.label}
-                            size="small"
-                          />
+                          <DSAvatar name={suggestion.label} size="small" />
                         ) : (
                           <div className="ds-action-result-icon">
                             <Icon
@@ -1870,13 +1840,13 @@ export function ActionToolbarV2({bulkActions}: ActionToolbarV2Props = {}) {
 
                 {/* Right side buttons when focused - Fade in */}
                 <div className="ds-action-focused-buttons">
-                  <DSButton variant="tertiary" size="small" iconOnly>
-                    <Icon
-                      icon={faClock}
-                      size="small"
-                      style={{color: 'var(--ds-icon-secondary)'}}
-                    />
-                  </DSButton>
+                  <DSButton
+                    variant={{
+                      style: 'tertiary',
+                      size: 'small',
+                      icon: {icon: faClock, side: 'center'},
+                    }}
+                  />
                   <button className="ds-action-close-btn" onClick={handleClose}>
                     <Icon
                       icon={faXmark}
@@ -1923,11 +1893,7 @@ export function ActionToolbarV2({bulkActions}: ActionToolbarV2Props = {}) {
                               onMouseLeave={() => setHoveredRecipientIndex(null)}
                             >
                               <div className="flex items-center gap-2">
-                                <DSAvatar
-                                  type="trx"
-                                  name={recipient.name}
-                                  size="small"
-                                />
+                                <DSAvatar name={recipient.name} size="small" />
                                 <span
                                   className="text-body"
                                   style={{
@@ -1966,44 +1932,41 @@ export function ActionToolbarV2({bulkActions}: ActionToolbarV2Props = {}) {
                       </div>
                     )}
 
-                    <DSButton variant={ctaConfig.variant} size="large">
+                    <DSButton variant={{style: ctaConfig.variant, size: 'large'}}>
                       {ctaConfig.label}
                     </DSButton>
                   </div>
                 ) : (
                   <DSButton
-                    variant={ctaConfig.variant}
-                    size="large"
-                    leadingIcon={
-                      ctaConfig.showPlusIcon ? (
-                        <Icon
-                          icon={faPlus}
-                          size="small"
-                          style={{color: 'var(--ds-icon-secondary)'}}
-                        />
-                      ) : undefined
-                    }
+                    variant={{
+                      style: ctaConfig.variant,
+                      size: 'large',
+                      ...(ctaConfig.showPlusIcon
+                        ? {icon: {icon: faPlus, side: 'left' as const}}
+                        : {}),
+                    }}
                   >
                     {ctaConfig.label}
                   </DSButton>
                 )}
 
                 {/* Transfer Button */}
-                <DSButton variant="secondary" size="large" iconOnly>
-                  <Icon
-                    icon={faArrowRightArrowLeft}
-                    size="small"
-                    style={{color: 'var(--ds-icon-secondary)'}}
-                  />
-                </DSButton>
+                <DSButton
+                  variant={{
+                    style: 'secondary',
+                    size: 'large',
+                    icon: {icon: faArrowRightArrowLeft, side: 'center'},
+                  }}
+                />
 
                 {/* More Options Button */}
-                <DSButton variant="secondary" size="large" iconOnly>
-                  <Icon
-                    icon={faEllipsis}
-                    style={{color: 'var(--ds-icon-secondary)'}}
-                  />
-                </DSButton>
+                <DSButton
+                  variant={{
+                    style: 'secondary',
+                    size: 'large',
+                    icon: {icon: faEllipsis, side: 'center'},
+                  }}
+                />
               </div>
             )}
           </div>

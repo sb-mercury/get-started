@@ -1,5 +1,5 @@
-import classnames from 'classnames'
 import * as SeparatorPrimitive from '@radix-ui/react-separator'
+import classnames from 'classnames'
 import React from 'react'
 
 function Separator({

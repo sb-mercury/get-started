@@ -97,8 +97,7 @@ export default function DSPaymentCardIcon({
       ? `personalDebit${upperFirst(realm)}${upperFirst(size)}`
       : `${type}${upperFirst(realm)}${upperFirst(size)}`
 
-  const icons: Record<string, string | undefined> =
-    paymentCardIcons
+  const icons: Record<string, string | undefined> = paymentCardIcons
   const svg = icons[iconKeyStr]
 
   if (!svg) {
@@ -107,7 +106,11 @@ export default function DSPaymentCardIcon({
 
   return (
     <span
-      className={classnames(styles.wrapper, type === 'debit' && styles.debitCard, className)}
+      className={classnames(
+        styles.wrapper,
+        type === 'debit' && styles.debitCard,
+        className,
+      )}
       role="img"
       aria-label={`${type} ${realm} card`}
       dangerouslySetInnerHTML={{__html: svg}}

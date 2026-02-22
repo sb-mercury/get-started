@@ -7,8 +7,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import {DSButton} from '@/components/ui/ds-button'
 import {Icon} from '@/components/ui/icon'
+import DSButton from '@/design-system/DSButton/DSButton'
 import {useUser} from '@/hooks'
 import {
   faArrowLeftToLine,
@@ -707,16 +707,15 @@ export function TopNav() {
                   />
                 </div>
                 <DSButton
-                  variant="tertiary"
-                  size="small"
-                  iconOnly
+                  variant={{
+                    style: 'tertiary',
+                    size: 'small',
+                    icon: {icon: faXmark, side: 'center'},
+                  }}
+                  aria-label="Close search"
                   onClick={() => closeSearch()}
                 >
-                  <Icon
-                    icon={faXmark}
-                    size="default"
-                    style={{color: 'var(--ds-neutral-base-500)'}}
-                  />
+                  Close search
                 </DSButton>
                 {/* Focus indicator line */}
                 <div
@@ -901,15 +900,11 @@ export function TopNav() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <DSButton
-                variant="primary"
-                size="large"
-                trailingIcon={
-                  <Icon
-                    icon={faChevronDown}
-                    size="default"
-                    style={{color: 'var(--ds-icon-on-primary)'}}
-                  />
-                }
+                variant={{
+                  style: 'primary',
+                  size: 'large',
+                  icon: {icon: faChevronDown, side: 'right'},
+                }}
                 className="move-money-trigger"
               >
                 Move Money

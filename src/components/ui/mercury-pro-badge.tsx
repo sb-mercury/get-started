@@ -1,6 +1,6 @@
-import {Badge} from '@/components/ui/badge'
-import {DSButton} from '@/components/ui/ds-button'
 import {Icon} from '@/components/ui/icon'
+import DSBadge from '@/design-system/DSBadge/DSBadge'
+import DSButton from '@/design-system/DSButton/DSButton'
 import {faCheck, faGear} from '@/icons'
 import {useEffect, useRef, useState} from 'react'
 
@@ -33,19 +33,7 @@ export function MercuryProBadge() {
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
     >
-      <Badge
-        type="pro"
-        hasIcon
-        icon={
-          <Icon
-            icon={faGear}
-            size="small"
-            style={{color: 'var(--ds-icon-primary)'}}
-          />
-        }
-      >
-        Mercury Pro
-      </Badge>
+      <DSBadge badgeType="pearl" label="Mercury Pro" icon={{definition: faGear}} />
 
       {open && (
         <div className="mercury-pro-popover">
@@ -74,10 +62,10 @@ export function MercuryProBadge() {
             ))}
           </ul>
           <div className="flex items-center gap-3" style={{marginTop: 20}}>
-            <DSButton variant="secondary" size="small">
+            <DSButton variant={{style: 'secondary', size: 'small'}}>
               View plans
             </DSButton>
-            <DSButton variant="primary" size="small">
+            <DSButton variant={{style: 'primary', size: 'small'}}>
               View all features
             </DSButton>
           </div>

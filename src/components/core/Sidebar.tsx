@@ -1,4 +1,3 @@
-import {Badge} from '@/components/ui/badge'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,6 +8,7 @@ import {
 import {Icon} from '@/components/ui/icon'
 import {useDataSettings} from '@/context/DataContext'
 import {useUI} from '@/context/UIContext'
+import DSBadge from '@/design-system/DSBadge/DSBadge'
 import {
   faArrowRightArrowLeft,
   faBookOpen,
@@ -323,14 +323,18 @@ export function Sidebar() {
                 <span className="ds-sidebar-btn-label">{item.label}</span>
               </div>
               {item.badge != null && (
-                <Badge type="pearl" className="ds-sidebar-btn-badge">
-                  {item.badge}
-                </Badge>
+                <DSBadge
+                  badgeType="pearl"
+                  label={String(item.badge)}
+                  className="ds-sidebar-btn-badge"
+                />
               )}
               {item.badgeLabel && (
-                <Badge type="neutral" className="ds-sidebar-btn-badge">
-                  {item.badgeLabel}
-                </Badge>
+                <DSBadge
+                  badgeType="neutral"
+                  label={item.badgeLabel}
+                  className="ds-sidebar-btn-badge"
+                />
               )}
             </button>
           </Link>
@@ -376,9 +380,11 @@ export function Sidebar() {
                   >
                     <span className="ds-sidebar-btn-label">{item.label}</span>
                     {item.badge && (
-                      <Badge type="pearl" className="ds-sidebar-btn-badge">
-                        {item.badge}
-                      </Badge>
+                      <DSBadge
+                        badgeType="pearl"
+                        label={String(item.badge)}
+                        className="ds-sidebar-btn-badge"
+                      />
                     )}
                   </button>
                 </Link>

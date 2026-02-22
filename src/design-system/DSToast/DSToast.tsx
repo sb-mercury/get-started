@@ -8,9 +8,9 @@
 import DSUnstyledButton from '@/design-system/DSButton/Subcomponents/DSUnstyledButton'
 import DSText from '@/design-system/DSText/DSText'
 import {faCircleCheck, faSpinnerThird, faTriangleExclamation} from '@/icons'
-import classnames from 'classnames'
 import {ToastContainerContext} from '@/utils/ToastContainerProvider/containerContext'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
+import classnames from 'classnames'
 import React from 'react'
 import {createPortal} from 'react-dom'
 import styles from './DSToast.module.css'
@@ -143,7 +143,10 @@ const DSToast = ({
 
   const toast = (
     <div
-      className={classnames(styles.toastContainer, className ? className : styles.default)}
+      className={classnames(
+        styles.toastContainer,
+        className ? className : styles.default,
+      )}
       style={{
         animationName: getAnimationCssName(),
         animationDuration: `${getAnimationDurationMs()}ms`,

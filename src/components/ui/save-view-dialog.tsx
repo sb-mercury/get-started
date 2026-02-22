@@ -8,7 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
-import {DSButton} from '@/components/ui/ds-button'
+import DSButton from '@/design-system/DSButton/DSButton'
 import classnames from 'classnames'
 import {useEffect, useState} from 'react'
 
@@ -128,15 +128,13 @@ export function SaveViewDialog({
 
         <DialogFooter>
           <DSButton
-            variant="secondary"
-            size="small"
+            variant={{style: 'secondary', size: 'small'}}
             onClick={() => handleOpenChange(false)}
           >
             Cancel
           </DSButton>
           <DSButton
-            variant="primary"
-            size="small"
+            variant={{style: 'primary', size: 'small'}}
             onClick={handleSave}
             disabled={!name.trim()}
           >

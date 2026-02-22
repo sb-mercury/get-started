@@ -1,6 +1,4 @@
 import {Chip} from '@/components/ui/chip'
-import {DSButton} from '@/components/ui/ds-button'
-import {DSMoneyAmount} from '@/components/ui/ds-money-amount'
 import {
   DSTable,
   type DSTableColumn,
@@ -8,6 +6,8 @@ import {
 } from '@/components/ui/ds-table'
 import {Icon} from '@/components/ui/icon'
 import {MercuryProBadge} from '@/components/ui/mercury-pro-badge'
+import DSButton from '@/design-system/DSButton/DSButton'
+import DSMoneyAmount from '@/design-system/DSMoneyAmount/DSMoneyAmount'
 import {faCircleInfo, faDownload, faFilter, faPlus, faWifi} from '@/icons'
 import {useMemo, useState} from 'react'
 
@@ -234,7 +234,7 @@ export function Invoicing() {
       sortable: true,
       align: 'right',
       width: '100px',
-      cell: value => <DSMoneyAmount amount={value as number} />,
+      cell: value => <DSMoneyAmount dollars={value as number} />,
     },
     {
       id: 'invoiceNo',
@@ -299,28 +299,20 @@ export function Invoicing() {
           </div>
           <div className="flex items-center gap-2">
             <DSButton
-              variant="secondary"
-              size="small"
-              leadingIcon={
-                <Icon
-                  icon={faWifi}
-                  size="small"
-                  style={{color: 'var(--ds-icon-secondary)'}}
-                />
-              }
+              variant={{
+                style: 'secondary',
+                size: 'small',
+                icon: {icon: faWifi, side: 'left'},
+              }}
             >
               Invoice settings
             </DSButton>
             <DSButton
-              variant="primary"
-              size="small"
-              leadingIcon={
-                <Icon
-                  icon={faPlus}
-                  size="small"
-                  style={{color: 'var(--ds-icon-on-primary)'}}
-                />
-              }
+              variant={{
+                style: 'primary',
+                size: 'small',
+                icon: {icon: faPlus, side: 'left'},
+              }}
             >
               Request money
             </DSButton>
@@ -431,15 +423,11 @@ export function Invoicing() {
             <Chip label="Type" trailingAction="dropdown" onClick={() => {}} />
           </div>
           <DSButton
-            variant="tertiary"
-            size="small"
-            leadingIcon={
-              <Icon
-                icon={faDownload}
-                size="small"
-                style={{color: 'var(--ds-icon-secondary)'}}
-              />
-            }
+            variant={{
+              style: 'tertiary',
+              size: 'small',
+              icon: {icon: faDownload, side: 'left'},
+            }}
           >
             Export all
           </DSButton>

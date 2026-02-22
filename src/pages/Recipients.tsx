@@ -1,9 +1,5 @@
-import {Badge} from '@/components/ui/badge'
 import {Chip} from '@/components/ui/chip'
 import {DropdownMenuItem} from '@/components/ui/dropdown-menu'
-import {DSAvatar} from '@/components/ui/ds-avatar'
-import {DSButton} from '@/components/ui/ds-button'
-import {DSMoneyAmount} from '@/components/ui/ds-money-amount'
 import {DSSplitButton} from '@/components/ui/ds-split-button'
 import {
   DSTable,
@@ -11,6 +7,10 @@ import {
   type SortDirection,
 } from '@/components/ui/ds-table'
 import {Icon} from '@/components/ui/icon'
+import DSAvatar from '@/design-system/DSAvatar/DSAvatar'
+import DSBadge from '@/design-system/DSBadge/DSBadge'
+import DSButton from '@/design-system/DSButton/DSButton'
+import DSMoneyAmount from '@/design-system/DSMoneyAmount/DSMoneyAmount'
 import {
   faBarsFilter,
   faClock,
@@ -162,8 +162,15 @@ function TaxDocIcon({status}: {status: TaxDocStatus}) {
     return <Icon icon={faClock} style={{color: 'var(--ds-icon-secondary)'}} />
   }
   return (
-    <DSButton variant="secondary" size="small" iconOnly>
-      <Icon icon={faPlus} size="small" />
+    <DSButton
+      variant={{
+        style: 'secondary',
+        size: 'small',
+        icon: {icon: faPlus, side: 'center'},
+      }}
+      aria-label="Add tax doc"
+    >
+      Add tax doc
     </DSButton>
   )
 }
@@ -212,7 +219,7 @@ export function Recipients() {
       accessor: 'name',
       cell: (value, row) => (
         <div className="flex items-center gap-3">
-          <DSAvatar type="trx" name={row.name} size="small" />
+          <DSAvatar name={row.name} size="small" />
           <span className="text-body">{value as string}</span>
         </div>
       ),
@@ -223,7 +230,7 @@ export function Recipients() {
       accessor: 'totalPaid',
       align: 'right',
       width: '140px',
-      cell: value => <DSMoneyAmount amount={value as number} />,
+      cell: value => <DSMoneyAmount dollars={value as number} />,
     },
     {
       id: 'lastPaid',
@@ -244,9 +251,7 @@ export function Recipients() {
         if (!value) return null
         return (
           <div className="flex items-center" style={{height: '100%'}}>
-            <Badge type="highlight" hasIcon>
-              Pending details
-            </Badge>
+            <DSBadge badgeType="highlight" label="Pending details" />
           </div>
         )
       },
@@ -270,19 +275,25 @@ export function Recipients() {
       width: '90px',
       cell: () => (
         <div className="flex items-center gap-1">
-          <DSButton variant="tertiary" size="small" iconOnly>
-            <Icon
-              icon={faList}
-              size="small"
-              style={{color: 'var(--ds-icon-secondary)'}}
-            />
+          <DSButton
+            variant={{
+              style: 'tertiary',
+              size: 'small',
+              icon: {icon: faList, side: 'center'},
+            }}
+            aria-label="Transactions"
+          >
+            Transactions
           </DSButton>
-          <DSButton variant="tertiary" size="small" iconOnly>
-            <Icon
-              icon={faPaperPlane}
-              size="small"
-              style={{color: 'var(--ds-icon-secondary)'}}
-            />
+          <DSButton
+            variant={{
+              style: 'tertiary',
+              size: 'small',
+              icon: {icon: faPaperPlane, side: 'center'},
+            }}
+            aria-label="Send"
+          >
+            Send
           </DSButton>
         </div>
       ),
@@ -350,15 +361,11 @@ export function Recipients() {
 
           <div style={{marginLeft: 'auto'}}>
             <DSButton
-              variant="tertiary"
-              size="small"
-              leadingIcon={
-                <Icon
-                  icon={faDownload}
-                  size="small"
-                  style={{color: 'var(--ds-icon-secondary)'}}
-                />
-              }
+              variant={{
+                style: 'tertiary',
+                size: 'small',
+                icon: {icon: faDownload, side: 'left'},
+              }}
             >
               Export all
             </DSButton>

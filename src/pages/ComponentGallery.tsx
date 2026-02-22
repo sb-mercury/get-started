@@ -1,6 +1,6 @@
-import {Badge} from '@/components/ui/badge'
 import {Button} from '@/components/ui/button'
-import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card'
+import DSBadge from '@/design-system/DSBadge/DSBadge'
+import DSCard from '@/design-system/DSCard/DSCard'
 import {componentRegistry, getComponentId} from '@/lib/component-registry'
 import {useState} from 'react'
 import {Link} from 'react-router-dom'
@@ -23,11 +23,14 @@ export function ComponentGallery() {
             <h1 className="text-title-main">Component Gallery</h1>
           </div>
           <div className="flex items-center gap-2">
-            <Badge type="highlight">{filteredComponents.length} Components</Badge>
-            <Badge type="highlight">
-              {filteredComponents.reduce((acc, c) => acc + c.variants.length, 0)}{' '}
-              Variants
-            </Badge>
+            <DSBadge
+              badgeType="highlight"
+              label={`${filteredComponents.length} Components`}
+            />
+            <DSBadge
+              badgeType="highlight"
+              label={`${filteredComponents.reduce((acc, c) => acc + c.variants.length, 0)} Variants`}
+            />
           </div>
         </div>
 
@@ -47,34 +50,40 @@ export function ComponentGallery() {
 
       {/* Component List */}
       {filteredComponents.length === 0 ? (
-        <Card className="p-12 text-center">
+        <DSCard className="ds-card p-12 text-center" noHover>
           <p className="text-body text-muted-foreground">
             No components found matching "{searchTerm}"
           </p>
-        </Card>
+        </DSCard>
       ) : (
         <div className="grid grid-cols-3 gap-6">
           {filteredComponents.map(component => {
             const componentId = getComponentId(component.name)
             return (
               <Link key={component.name} to={`/components/${componentId}`}>
-                <Card className="h-full hover:border-primary transition-colors cursor-pointer">
-                  <CardHeader>
+                <DSCard
+                  className="ds-card h-full hover:border-primary transition-colors cursor-pointer"
+                  noHover
+                >
+                  <div data-slot="card-header" className="ds-card-header">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-2">
-                          <CardTitle className="text-title-secondary">
+                          <div
+                            data-slot="card-title"
+                            className="ds-card-title text-title-secondary"
+                          >
                             {component.name}
-                          </CardTitle>
-                          <Badge type="pearl">{component.category}</Badge>
+                          </div>
+                          <DSBadge badgeType="pearl" label={component.category} />
                         </div>
                         <p className="text-body-sm text-muted-foreground line-clamp-2">
                           {component.description}
                         </p>
                       </div>
                     </div>
-                  </CardHeader>
-                  <CardContent>
+                  </div>
+                  <div data-slot="card-content" className="ds-card-content">
                     <div className="flex items-center gap-2 text-tiny text-muted-foreground">
                       <span className="text-tiny-demi">
                         {component.variants.length} variant
@@ -90,8 +99,8 @@ export function ComponentGallery() {
                         </>
                       )}
                     </div>
-                  </CardContent>
-                </Card>
+                  </div>
+                </DSCard>
               </Link>
             )
           })}
@@ -99,11 +108,13 @@ export function ComponentGallery() {
       )}
 
       {/* Quick Stats */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-label-demi">Component Statistics</CardTitle>
-        </CardHeader>
-        <CardContent>
+      <DSCard className="ds-card" noHover>
+        <div data-slot="card-header" className="ds-card-header">
+          <div data-slot="card-title" className="ds-card-title text-label-demi">
+            Component Statistics
+          </div>
+        </div>
+        <div data-slot="card-content" className="ds-card-content">
           <div className="grid grid-cols-3 gap-4 text-center">
             <div>
               <div className="text-title-main">{componentRegistry.length}</div>
@@ -122,8 +133,8 @@ export function ComponentGallery() {
               <div className="text-tiny text-muted-foreground">Core Components</div>
             </div>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </DSCard>
     </div>
   )
 }

@@ -1,11 +1,12 @@
 'use client'
 
+import DSButton from '@/design-system/DSButton/DSButton'
 import {
-  faArrowUp,
   faBarsFilter,
   faBookmark,
   faCheck,
   faDownload,
+  faLayerGroup,
   faPencil,
   faPlus,
   faSliders,
@@ -29,7 +30,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from './dropdown-menu'
-import {DSButton} from './ds-button'
 import {FilterMenuButton, type FilterValues} from './filter-menu'
 import {GroupByButton, type GroupByOption} from './group-by-button'
 import {Icon} from './icon'
@@ -61,22 +61,6 @@ function BookmarkIcon() {
 
 function FilterIcon() {
   return <Icon icon={faBarsFilter} size="small" style={{color: 'inherit'}} />
-}
-
-function ArrowsUpToLineIcon() {
-  return <Icon icon={faArrowUp} size="small" style={{color: 'inherit'}} />
-}
-
-function SortIcon() {
-  return <Icon icon={faSort} size="small" style={{color: 'inherit'}} />
-}
-
-function SlidersIcon() {
-  return <Icon icon={faSliders} size="small" style={{color: 'inherit'}} />
-}
-
-function DownloadIcon() {
-  return <Icon icon={faDownload} size="small" style={{color: 'inherit'}} />
 }
 
 // ============================================================================
@@ -986,22 +970,27 @@ export function DSTableToolbar({
             {/* Reset and + Create View when any filter is active */}
             {hasActiveFilters && (
               <>
-                <DSButton variant="tertiary" size="small" onClick={handleReset}>
+                <DSButton
+                  variant={{
+                    style: 'tertiary',
+                    size: 'small',
+                  }}
+                  onClick={handleReset}
+                >
                   Reset
                 </DSButton>
                 {onCreateView && (
                   <>
                     <ToolbarDivider />
                     <DSButton
-                      variant="primary"
-                      size="small"
-                      leadingIcon={
-                        <Icon
-                          icon={faPlus}
-                          size="small"
-                          style={{width: 14, height: 14}}
-                        />
-                      }
+                      variant={{
+                        style: 'primary',
+                        size: 'small',
+                        icon: {
+                          icon: faPlus,
+                          side: 'left',
+                        },
+                      }}
                       onClick={onCreateView}
                     >
                       + Create View
@@ -1019,8 +1008,18 @@ export function DSTableToolbar({
                   <GroupByButton value={groupByValue} onChange={onGroupByChange} />
                 ) : (
                   <div className="relative">
-                    <DSButton variant="tertiary" size="small" iconOnly>
-                      <ArrowsUpToLineIcon />
+                    <DSButton
+                      variant={{
+                        style: 'tertiary',
+                        size: 'small',
+                        icon: {
+                          icon: faLayerGroup,
+                          side: 'center',
+                        },
+                      }}
+                      aria-label="Group by"
+                    >
+                      Group by
                     </DSButton>
                     {groupByValue && groupByValue !== 'none' && (
                       <div
@@ -1041,8 +1040,18 @@ export function DSTableToolbar({
                 (onSortValueChange ? (
                   <SortButton value={sortValue} onChange={onSortValueChange} />
                 ) : (
-                  <DSButton variant="tertiary" size="small" iconOnly>
-                    <SortIcon />
+                  <DSButton
+                    variant={{
+                      style: 'tertiary',
+                      size: 'small',
+                      icon: {
+                        icon: faSort,
+                        side: 'center',
+                      },
+                    }}
+                    aria-label="Sort"
+                  >
+                    Sort
                   </DSButton>
                 ))}
 
@@ -1055,21 +1064,32 @@ export function DSTableToolbar({
                   />
                 ) : displayButtonType === 'button' ? (
                   <DSButton
-                    variant="tertiary"
-                    size="small"
-                    leadingIcon={<SlidersIcon />}
+                    variant={{
+                      style: 'tertiary',
+                      size: 'small',
+                      icon: {
+                        icon: faSliders,
+                        side: 'left',
+                      },
+                    }}
                     onClick={onDisplayClick}
                   >
                     Display
                   </DSButton>
                 ) : (
                   <DSButton
-                    variant="tertiary"
-                    size="small"
-                    iconOnly
+                    variant={{
+                      style: 'tertiary',
+                      size: 'small',
+                      icon: {
+                        icon: faSliders,
+                        side: 'center',
+                      },
+                    }}
                     onClick={onDisplayClick}
+                    aria-label="Display settings"
                   >
-                    <SlidersIcon />
+                    Display settings
                   </DSButton>
                 ))}
             </div>
@@ -1077,9 +1097,14 @@ export function DSTableToolbar({
             {/* Export Button */}
             {showExportButton && (
               <DSButton
-                variant="tertiary"
-                size="small"
-                leadingIcon={<DownloadIcon />}
+                variant={{
+                  style: 'tertiary',
+                  size: 'small',
+                  icon: {
+                    icon: faDownload,
+                    side: 'left',
+                  },
+                }}
                 onClick={onExportClick}
               >
                 Export

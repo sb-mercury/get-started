@@ -1,9 +1,9 @@
 'use client'
 
+import DSMoneyAmount from '@/design-system/DSMoneyAmount/DSMoneyAmount'
 import {faChevronDown, faChevronUp} from '@/icons'
 import classnames from 'classnames'
 import React from 'react'
-import {DSMoneyAmount} from './ds-money-amount'
 import {Icon} from './icon'
 
 // ============================================================================
@@ -113,7 +113,10 @@ export function GroupedTable<T>({
   if (groups.length === 0) {
     return (
       <div
-        className={classnames('w-full flex items-center justify-center py-12', className)}
+        className={classnames(
+          'w-full flex items-center justify-center py-12',
+          className,
+        )}
       >
         <p className="text-body text-muted-foreground">No groups to display</p>
       </div>
@@ -216,7 +219,7 @@ export function GroupedTable<T>({
                   height: GROUPED_TABLE_ROW_HEIGHT,
                 }}
               >
-                <DSMoneyAmount amount={group.moneyIn} tone="auto" />
+                <DSMoneyAmount dollars={group.moneyIn} makePositiveGreen />
               </div>
 
               {/* Money Out Column */}
@@ -229,7 +232,10 @@ export function GroupedTable<T>({
                   paddingRight: 24,
                 }}
               >
-                <DSMoneyAmount amount={-Math.abs(group.moneyOut)} tone="auto" />
+                <DSMoneyAmount
+                  dollars={-Math.abs(group.moneyOut)}
+                  makePositiveGreen
+                />
               </div>
             </div>
 

@@ -3,11 +3,11 @@
  * Migrated from mercury-web/src/design-system/DSTabBar/
  */
 import DSText from '@/design-system/DSText/DSText'
-import classnames from 'classnames'
 import * as M from '@/utils/Map'
 import {safelyOr} from '@/utils/safely'
 import * as S from '@/utils/Set'
 import type {SetCreationParameter} from '@/utils/Set'
+import classnames from 'classnames'
 import React from 'react'
 import styles from './DSTabBar.module.css'
 
@@ -118,7 +118,11 @@ const DSTabBarTab = <Choice extends string>({
           : 'body-default'
         : 'body-secondary'
     }
-    className={classnames(className, styles.dsTabViewTab, isSelected && styles.selected)}
+    className={classnames(
+      className,
+      styles.dsTabViewTab,
+      isSelected && styles.selected,
+    )}
     aria-disabled={isDisabled}
     onClick={onSelect}
   >

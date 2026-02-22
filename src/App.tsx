@@ -1,6 +1,6 @@
 import {Layout, PageContainer} from '@/components/core'
-import {ToastProvider} from '@/components/ui/toast'
 import {DataProvider} from '@/context/DataContext'
+import {ToastProvider} from '@/context/ToastContext'
 import {UIProvider} from '@/context/UIContext'
 import {
   AccountDetail,

@@ -6,7 +6,11 @@ import React from 'react'
 function Table({className, ...props}: React.ComponentProps<'table'>) {
   return (
     <div data-slot="table-container" className="ds-table-wrapper">
-      <table data-slot="table" className={classnames('ds-table', className)} {...props} />
+      <table
+        data-slot="table"
+        className={classnames('ds-table', className)}
+        {...props}
+      />
     </div>
   )
 }
@@ -43,7 +47,11 @@ function TableFooter({className, ...props}: React.ComponentProps<'tfoot'>) {
 
 function TableRow({className, ...props}: React.ComponentProps<'tr'>) {
   return (
-    <tr data-slot="table-row" className={classnames('ds-table-row', className)} {...props} />
+    <tr
+      data-slot="table-row"
+      className={classnames('ds-table-row', className)}
+      {...props}
+    />
   )
 }
 
