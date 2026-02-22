@@ -167,6 +167,14 @@ function App() {
                   }
                 />
                 <Route
+                  path="/accounts"
+                  element={
+                    <PageContainer fullWidth={false} className="py-8">
+                      <PlaceholderPage title="Accounts" />
+                    </PageContainer>
+                  }
+                />
+                <Route
                   path="/accounts/:accountId"
                   element={
                     <PageContainer fullWidth={false} className="py-8">
@@ -283,7 +291,7 @@ function App() {
               </Route>
             </Routes>
           </BrowserRouter>
-          {showAgentation && <Agentation />}
+          {showAgentation && <Agentation endpoint="http://localhost:4747" />}
         </ToastProvider>
       </UIProvider>
     </DataProvider>
