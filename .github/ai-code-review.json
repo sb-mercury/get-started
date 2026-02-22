@@ -1,0 +1,8 @@
+{
+  "comment": "Add GitHub usernames to opt out of automatic AI code reviews",
+  "optOutAll": [],
+  "claudeCodeReview": {
+    "comment": "Users listed here will not receive a Claude Code Review automatically.",
+    "optOut": []
+  }
+}
