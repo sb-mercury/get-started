@@ -5,7 +5,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
-import {DSButton} from '@/components/ui/ds-button'
 import {DSCombobox} from '@/components/ui/ds-combobox'
 import {
   DSTable,
@@ -36,7 +35,8 @@ import {
 } from '@/components/ui/grouped-table'
 import {MonthlySummary} from '@/components/ui/monthly-summary'
 import {SaveViewDialog} from '@/components/ui/save-view-dialog'
-import {useToast} from '@/components/ui/toast'
+import {useToast} from '@/context/ToastContext'
+import DSButton from '@/design-system/DSButton/DSButton'
 // Import from features module
 import {
   AttachmentButton,
@@ -50,8 +50,8 @@ import {
   TransactionAvatar,
 } from '@/features/transactions'
 import {useTransactions} from '@/hooks'
-import classnames from 'classnames'
 import type {Transaction} from '@/types'
+import classnames from 'classnames'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {useSearchParams} from 'react-router-dom'
 
@@ -639,7 +639,9 @@ export function Transactions() {
 
     return (
       <span
-        className={classnames('text-title-main font-display tabular-nums whitespace-nowrap')}
+        className={classnames(
+          'text-title-main font-display tabular-nums whitespace-nowrap',
+        )}
         style={{
           color: isPositive ? 'var(--ds-green-magic-600)' : 'var(--ds-text-title)',
         }}
@@ -869,8 +871,7 @@ export function Transactions() {
           </div>
           <DialogFooter>
             <DSButton
-              variant="secondary"
-              size="small"
+              variant={{style: 'secondary', size: 'small'}}
               onClick={() => {
                 setRenameViewId(null)
                 setRenameViewName('')
@@ -879,8 +880,7 @@ export function Transactions() {
               Cancel
             </DSButton>
             <DSButton
-              variant="primary"
-              size="small"
+              variant={{style: 'primary', size: 'small'}}
               disabled={!renameViewName.trim()}
               onClick={() => {
                 if (renameViewId) {

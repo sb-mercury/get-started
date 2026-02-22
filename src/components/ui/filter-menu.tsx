@@ -1,5 +1,6 @@
 'use client'
 
+import DSCheckbox from '@/design-system/DSCheckbox/DSCheckbox'
 import {
   faBarsFilter,
   faBuildingColumns,
@@ -23,7 +24,6 @@ import {
 import classnames from 'classnames'
 import React, {useEffect, useRef, useState} from 'react'
 import {Chip} from './chip'
-import {DSCheckbox} from './ds-checkbox'
 import {DSRadioGroup, type RadioOption} from './ds-radio-group'
 import {Icon} from './icon'
 
@@ -358,7 +358,9 @@ function FilterSidebar({
             )}
 
             {/* Label */}
-            <span className={classnames('ds-filter-sidebar-label', isActive && 'active')}>
+            <span
+              className={classnames('ds-filter-sidebar-label', isActive && 'active')}
+            >
               {category.label}
             </span>
 
@@ -731,8 +733,7 @@ function KeywordsContent({
           {filteredKeywords.map(keyword => (
             <DSCheckbox
               key={keyword.value}
-              labelStyle="simple"
-              label={keyword.label}
+              label={{content: keyword.label}}
               checked={keywords.includes(keyword.value)}
               onChange={() => handleKeywordToggle(keyword.value)}
             />
@@ -1077,8 +1078,7 @@ function CategoriesContent({
           {filteredCategories.map(category => (
             <DSCheckbox
               key={category}
-              labelStyle="simple"
-              label={category}
+              label={{content: category}}
               checked={selectedCategories.includes(category)}
               onChange={() => handleCategoryToggle(category)}
               className="py-0.5"

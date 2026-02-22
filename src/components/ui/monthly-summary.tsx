@@ -1,37 +1,8 @@
 'use client'
 
+import DSButton from '@/design-system/DSButton/DSButton'
+import {faChevronDown, faChevronUp} from '@/icons'
 import classnames from 'classnames'
-import {DSButton} from './ds-button'
-
-// ============================================================================
-// Icons
-// ============================================================================
-
-function ChevronDownIcon({className}: {className?: string}) {
-  return (
-    <svg
-      style={{width: 11, height: 11, flexShrink: 0}}
-      className={className}
-      viewBox="0 0 512 512"
-      fill="currentColor"
-    >
-      <path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z" />
-    </svg>
-  )
-}
-
-function ChevronUpIcon({className}: {className?: string}) {
-  return (
-    <svg
-      style={{width: 11, height: 11, flexShrink: 0}}
-      className={className}
-      viewBox="0 0 512 512"
-      fill="currentColor"
-    >
-      <path d="M233.4 105.4c12.5-12.5 32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L256 173.3 86.6 342.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l192-192z" />
-    </svg>
-  )
-}
 
 // ============================================================================
 // Types
@@ -152,13 +123,18 @@ export function MonthlySummary({
       {/* Expand/Collapse Button */}
       {onToggle && (
         <DSButton
-          variant="tertiary"
-          size="small"
-          iconOnly
+          variant={{
+            style: 'tertiary',
+            size: 'small',
+            icon: {
+              icon: expanded ? faChevronUp : faChevronDown,
+              side: 'center',
+            },
+          }}
           onClick={onToggle}
           aria-label={expanded ? 'Collapse' : 'Expand'}
         >
-          {expanded ? <ChevronUpIcon /> : <ChevronDownIcon />}
+          {expanded ? 'Collapse' : 'Expand'}
         </DSButton>
       )}
     </div>

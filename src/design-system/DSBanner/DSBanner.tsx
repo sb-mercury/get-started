@@ -4,9 +4,9 @@
  */
 import DSText from '@/design-system/DSText/DSText'
 import {faCircleInfo} from '@/icons'
-import classnames from 'classnames'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
+import classnames from 'classnames'
 import React from 'react'
 import styles from './DSBanner.module.css'
 
@@ -55,16 +55,16 @@ const DSBanner = React.forwardRef<HTMLDivElement, TDSBannerProps>(
         role="alert"
         ref={ref}
       >
-         {icon && (
-           <FontAwesomeIcon
-             icon={icon}
-             className={classnames(
-               styles.bannerIcon,
-               classNames?.icon ?? styles.infoCircle,
-               type !== 'custom' && styles[`${type}-icon`],
-             )}
-           />
-         )}
+        {icon && (
+          <FontAwesomeIcon
+            icon={icon}
+            className={classnames(
+              styles.bannerIcon,
+              classNames?.icon ?? styles.infoCircle,
+              type !== 'custom' && styles[`${type}-icon`],
+            )}
+          />
+        )}
 
         {contentIsString ? (
           <DSText size="body-secondary" color="text-default">

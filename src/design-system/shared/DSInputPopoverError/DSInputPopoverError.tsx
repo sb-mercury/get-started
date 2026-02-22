@@ -1,7 +1,6 @@
 import DSText from '@/design-system/DSText/DSText'
 import {colorNameToVar} from '@/design-system/tokens/colors/utils'
 import {faTriangleExclamation} from '@/icons'
-import classnames from 'classnames'
 import {
   Popover,
   PopoverAnchor,
@@ -11,6 +10,7 @@ import {
   usePopoverStore,
 } from '@ariakit/react'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
+import classnames from 'classnames'
 import React, {useState} from 'react'
 import styles from './DSInputPopoverError.module.css'
 
@@ -43,13 +43,13 @@ const DSInputPopoverError = ({
 
   return (
     <div className={classnames(styles.popoverErrorWrapper, classNames?.wrapper)}>
-       <PopoverAnchor store={popoverStore}>
-         <FontAwesomeIcon
-           icon={faTriangleExclamation}
-           className={classnames(styles.popoverErrorIcon, classNames?.errorIcon)}
-           color={colorNameToVar('icon-error')}
-         />
-       </PopoverAnchor>
+      <PopoverAnchor store={popoverStore}>
+        <FontAwesomeIcon
+          icon={faTriangleExclamation}
+          className={classnames(styles.popoverErrorIcon, classNames?.errorIcon)}
+          color={colorNameToVar('icon-error')}
+        />
+      </PopoverAnchor>
       <Popover
         className={classnames(styles.popoverErrorBubble, classNames?.popoverBubble)}
         store={popoverStore}

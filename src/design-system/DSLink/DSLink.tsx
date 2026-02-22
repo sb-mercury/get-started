@@ -5,9 +5,9 @@
  * Simplified: renders plain <a> tags instead of react-router Link.
  * Removes analytics, lazy route preloading, and color token imports.
  */
-import classnames from 'classnames'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
+import classnames from 'classnames'
 import React from 'react'
 import styles from './DSLink.module.css'
 
@@ -70,17 +70,17 @@ const DSLink = React.forwardRef<HTMLAnchorElement, DSLinkProps>(
   ) => {
     const usesFigmaVariant = variant !== 'custom'
 
-     const linkContent = (
-       <>
-         {icon?.position === 'left' && (
-           <FontAwesomeIcon icon={icon.definition} className={styles.iconLeft} />
-         )}
-         {children}
-         {icon?.position === 'right' && (
-           <FontAwesomeIcon icon={icon.definition} className={styles.iconRight} />
-         )}
-       </>
-     )
+    const linkContent = (
+      <>
+        {icon?.position === 'left' && (
+          <FontAwesomeIcon icon={icon.definition} className={styles.iconLeft} />
+        )}
+        {children}
+        {icon?.position === 'right' && (
+          <FontAwesomeIcon icon={icon.definition} className={styles.iconRight} />
+        )}
+      </>
+    )
 
     const computedRel = newTab ? (rel ? 'noopener ' + rel : 'noopener') : rel
 

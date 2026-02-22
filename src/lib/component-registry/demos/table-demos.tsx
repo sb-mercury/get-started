@@ -7,8 +7,8 @@ import {
   DSTableDetailPanel,
   type DetailPanelField,
 } from '@/components/ui/ds-table-detail-panel'
-import classnames from 'classnames'
 import type {Transaction} from '@/types'
+import classnames from 'classnames'
 import {useState} from 'react'
 import {
   getAccountType,
@@ -194,7 +194,9 @@ export function DSTableFullWidthWithPanelDemo() {
 
     return (
       <span
-        className={classnames('text-title-main font-display tabular-nums whitespace-nowrap')}
+        className={classnames(
+          'text-title-main font-display tabular-nums whitespace-nowrap',
+        )}
         style={{
           color: isPositive ? 'var(--ds-green-magic-600)' : 'var(--ds-text-title)',
         }}
@@ -340,7 +342,9 @@ export function DSTableCenteredWithPanelDemo() {
 
     return (
       <span
-        className={classnames('text-title-main font-display tabular-nums whitespace-nowrap')}
+        className={classnames(
+          'text-title-main font-display tabular-nums whitespace-nowrap',
+        )}
         style={{
           color: isPositive ? 'var(--ds-green-magic-600)' : 'var(--ds-text-title)',
         }}
@@ -463,7 +467,9 @@ function MoneyAmountHeadline({amount}: {amount: number}) {
 
   return (
     <span
-      className={classnames('text-title-main font-display tabular-nums whitespace-nowrap')}
+      className={classnames(
+        'text-title-main font-display tabular-nums whitespace-nowrap',
+      )}
       style={{
         color: isPositive ? 'var(--ds-green-magic-600)' : 'var(--ds-text-title)',
       }}

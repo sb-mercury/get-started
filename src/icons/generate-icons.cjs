@@ -90,6 +90,7 @@ const iconMapping = {
   'download': ['faDownload', 'solid'],
   'caret-down': ['faCaretDown', 'solid'],
   'check': ['faCheck', 'solid'],
+  'minus': ['faMinus', 'solid'],
   'terminal': ['faTerminal', 'solid'],
   'window-maximize': ['faWindowMaximize', 'solid'],
   'arrow-up-from-line': ['faArrowUpFromLine', 'solid'],

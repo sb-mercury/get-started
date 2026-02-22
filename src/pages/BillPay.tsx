@@ -1,13 +1,13 @@
-import {Badge} from '@/components/ui/badge'
 import {Chip} from '@/components/ui/chip'
-import {DSButton} from '@/components/ui/ds-button'
-import {DSTabBar} from '@/components/ui/ds-tab-bar'
 import {
   DSTable,
   type DSTableColumn,
   type SortDirection,
 } from '@/components/ui/ds-table'
 import {Icon} from '@/components/ui/icon'
+import DSBadge from '@/design-system/DSBadge/DSBadge'
+import DSButton from '@/design-system/DSButton/DSButton'
+import DSTabBar from '@/design-system/DSTabBar/DSTabBar'
 import {
   faArrowUpFromBracket,
   faCircleUp,
@@ -313,15 +313,15 @@ export function BillPay() {
       cell: value => {
         const status = value as Bill['status']
         if (status === 'overdue') {
-          return <Badge type="warning">Overdue</Badge>
+          return <DSBadge badgeType="warning" label="Overdue" />
         }
         if (status === 'pending') {
-          return <Badge type="neutral">Pending</Badge>
+          return <DSBadge badgeType="neutral" label="Pending" />
         }
         if (status === 'scheduled') {
-          return <Badge type="highlight">Scheduled</Badge>
+          return <DSBadge badgeType="highlight" label="Scheduled" />
         }
-        return <Badge type="success">Paid</Badge>
+        return <DSBadge badgeType="success" label="Paid" />
       },
     },
     {
@@ -374,43 +374,31 @@ export function BillPay() {
           <div className="flex items-center gap-3">
             <h1 className="text-title-main m-0">Bill Pay</h1>
             <DSButton
-              variant="secondary"
-              size="small"
-              leadingIcon={
-                <Icon
-                  icon={faMessage}
-                  size="small"
-                  style={{color: 'var(--ds-icon-secondary)'}}
-                />
-              }
+              variant={{
+                style: 'secondary',
+                size: 'small',
+                icon: {icon: faMessage, side: 'left'},
+              }}
             >
               Feedback
             </DSButton>
           </div>
           <div className="flex items-center gap-3">
             <DSButton
-              variant="tertiary"
-              size="small"
-              leadingIcon={
-                <Icon
-                  icon={faPaperPlane}
-                  size="small"
-                  style={{color: 'var(--ds-icon-default)'}}
-                />
-              }
+              variant={{
+                style: 'tertiary',
+                size: 'small',
+                icon: {icon: faPaperPlane, side: 'left'},
+              }}
             >
               Send Money
             </DSButton>
             <DSButton
-              variant="secondary"
-              size="small"
-              leadingIcon={
-                <Icon
-                  icon={faArrowUpFromBracket}
-                  size="small"
-                  style={{color: 'var(--ds-icon-default)'}}
-                />
-              }
+              variant={{
+                style: 'secondary',
+                size: 'small',
+                icon: {icon: faArrowUpFromBracket, side: 'left'},
+              }}
             >
               Upload Bill
             </DSButton>
@@ -440,16 +428,19 @@ export function BillPay() {
         </div>
 
         {/* Tabs and Email */}
-        <div className="px-6 flex items-center justify-between">
+        <div
+          className="px-6 flex items-center justify-between"
+          style={{marginBottom: 16}}
+        >
           <DSTabBar
-            tabs={tabsConfig.map(t => ({
-              value: t.value,
-              label: t.label,
-              ...(t.count !== undefined && {badge: t.count}),
-            }))}
-            value={activeTab}
-            onChange={setActiveTab}
-            aria-label="Bill pay sections"
+            orderedHumanChoices={
+              Object.fromEntries(tabsConfig.map(t => [t.value, t.label])) as Record<
+                typeof activeTab,
+                string
+              >
+            }
+            selected={activeTab}
+            onSelect={setActiveTab}
           />
           <div className="flex items-center gap-3 pb-3">
             <div className="flex items-center gap-2">

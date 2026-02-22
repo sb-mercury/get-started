@@ -1,6 +1,6 @@
-import {Badge} from '@/components/ui/badge'
 import type {ComboboxOption} from '@/components/ui/ds-combobox'
 import type {DSTableColumn} from '@/components/ui/ds-table'
+import DSBadge from '@/design-system/DSBadge/DSBadge'
 import type {Transaction} from '@/types'
 
 // Sample data for DSTable demos
@@ -65,17 +65,16 @@ export const personColumns: DSTableColumn<Person>[] = [
     header: 'Status',
     accessor: 'status',
     cell: value => (
-      <Badge
-        type={
+      <DSBadge
+        badgeType={
           value === 'active'
             ? 'success'
             : value === 'pending'
               ? 'warning'
               : 'neutral'
         }
-      >
-        {String(value)}
-      </Badge>
+        label={String(value)}
+      />
     ),
   },
   {

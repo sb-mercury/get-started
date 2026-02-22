@@ -174,7 +174,11 @@ const DSMoneyAmount = ({
       tag="div"
       size={size}
       color={color}
-      className={classnames(styles.dollarDisplay, isGreen && styles.green, className)}
+      className={classnames(
+        styles.dollarDisplay,
+        isGreen && styles.green,
+        className,
+      )}
       {...divProps}
     >
       {isNegative ? MINUS_SIGN : null}

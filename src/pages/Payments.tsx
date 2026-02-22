@@ -1,5 +1,5 @@
-import {DSButton} from '@/components/ui/ds-button'
 import {Icon} from '@/components/ui/icon'
+import DSButton from '@/design-system/DSButton/DSButton'
 import {faArrowUpFromLine, faCircleInfo, faPaperPlane} from '@/icons'
 
 interface StatCard {
@@ -37,16 +37,20 @@ export function Payments() {
         <h1 className="text-title-main">Payments</h1>
         <div className="flex items-center gap-3">
           <DSButton
-            variant="tertiary"
-            size="small"
-            leadingIcon={<Icon icon={faPaperPlane} size="small" />}
+            variant={{
+              style: 'tertiary',
+              size: 'small',
+              icon: {icon: faPaperPlane, side: 'left'},
+            }}
           >
             Send money
           </DSButton>
           <DSButton
-            variant="secondary"
-            size="small"
-            leadingIcon={<Icon icon={faArrowUpFromLine} size="small" />}
+            variant={{
+              style: 'secondary',
+              size: 'small',
+              icon: {icon: faArrowUpFromLine, side: 'left'},
+            }}
           >
             Upload bill
           </DSButton>

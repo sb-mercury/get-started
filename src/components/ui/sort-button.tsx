@@ -5,32 +5,11 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import {DSButton} from '@/components/ui/ds-button'
 import {InlineCombobox, type ComboboxOption} from '@/components/ui/inline-combobox'
+import DSButton from '@/design-system/DSButton/DSButton'
+import {faArrowDownArrowUp} from '@/icons'
 import classnames from 'classnames'
 import React from 'react'
-
-// ============================================================================
-// Icons
-// ============================================================================
-
-function ArrowDownArrowUpIcon({className}: {className?: string}) {
-  return (
-    <svg
-      style={{
-        width: '11px',
-        height: '11px',
-        flexShrink: 0,
-        color: 'var(--ds-icon-default)',
-      }}
-      className={className}
-      viewBox="0 0 576 512"
-      fill="currentColor"
-    >
-      <path d="M151.6 42.4C145.5 35.8 136 32 126.1 32s-19.4 3.8-25.5 10.4l-88 96c-11.9 13-11.1 33.3 2 45.2s33.3 11.1 45.2-2L96 142.3V448c0 17.7 14.3 32 32 32s32-14.3 32-32V142.3l36.2 39.4c11.9 13 32.2 13.9 45.2 2s13.9-32.2 2-45.2l-92.8-96zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32h32c17.7 0 32-14.3 32-32s-14.3-32-32-32H320zm0 128c-17.7 0-32 14.3-32 32s14.3 32 32 32h96c17.7 0 32-14.3 32-32s-14.3-32-32-32H320zm0 128c-17.7 0-32 14.3-32 32s14.3 32 32 32H480c17.7 0 32-14.3 32-32s-14.3-32-32-32H320zm0 128c-17.7 0-32 14.3-32 32s14.3 32 32 32H544c17.7 0 32-14.3 32-32s-14.3-32-32-32H320z" />
-    </svg>
-  )
-}
 
 // ============================================================================
 // Types
@@ -156,13 +135,16 @@ export function SortButton({
       <DropdownMenuTrigger asChild>
         <div className={classnames('relative', className)} title={tooltip}>
           <DSButton
-            variant="tertiary"
-            size="small"
-            iconOnly
+            variant={{
+              style: 'tertiary',
+              size: 'small',
+              icon: {icon: faArrowDownArrowUp, side: 'center'},
+            }}
             data-state={isOpen ? 'open' : 'closed'}
             className="ds-menu-trigger"
+            aria-label="Sort"
           >
-            <ArrowDownArrowUpIcon />
+            Sort
           </DSButton>
         </div>
       </DropdownMenuTrigger>

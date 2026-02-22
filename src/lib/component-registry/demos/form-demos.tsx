@@ -1,7 +1,7 @@
-import {DSCheckbox} from '@/components/ui/ds-checkbox'
 import {DSCombobox} from '@/components/ui/ds-combobox'
 import {DSRadioGroup} from '@/components/ui/ds-radio-group'
 import {DSTextInput} from '@/components/ui/ds-text-input'
+import DSCheckbox from '@/design-system/DSCheckbox/DSCheckbox'
 import {useState} from 'react'
 import {
   categoryDemoOptions,
@@ -265,8 +265,8 @@ export function DSCheckboxDefaultDemo() {
           Checkbox Only
         </h3>
         <div className="flex items-center gap-8">
-          <DSCheckbox labelStyle="none" />
-          <DSCheckbox labelStyle="none" checked />
+          <DSCheckbox />
+          <DSCheckbox checked />
         </div>
       </div>
 
@@ -276,8 +276,8 @@ export function DSCheckboxDefaultDemo() {
           With Simple Label
         </h3>
         <div className="flex items-center gap-8">
-          <DSCheckbox labelStyle="simple" label="Label" />
-          <DSCheckbox labelStyle="simple" label="Label" checked />
+          <DSCheckbox label={{content: 'Label'}} />
+          <DSCheckbox label={{content: 'Label'}} checked />
         </div>
       </div>
 
@@ -287,8 +287,19 @@ export function DSCheckboxDefaultDemo() {
           With Sublabel
         </h3>
         <div className="flex items-center gap-8">
-          <DSCheckbox labelStyle="sublabel" label="Label" sublabel="Label" />
-          <DSCheckbox labelStyle="sublabel" label="Label" sublabel="Label" checked />
+          <DSCheckbox
+            label={{
+              content: 'Label',
+              subLabel: {content: 'Label', placement: 'bottom'},
+            }}
+          />
+          <DSCheckbox
+            label={{
+              content: 'Label',
+              subLabel: {content: 'Label', placement: 'bottom'},
+            }}
+            checked
+          />
         </div>
       </div>
     </div>
@@ -302,11 +313,7 @@ export function DSCheckboxCheckboxOnlyDemo() {
       className="flex items-center gap-8 p-4 bg-white rounded-md border"
       style={{borderColor: 'var(--ds-border-default)'}}
     >
-      <DSCheckbox
-        labelStyle="none"
-        checked={checked}
-        onChange={e => setChecked(e.target.checked)}
-      />
+      <DSCheckbox checked={checked} onChange={e => setChecked(e.target.checked)} />
       <span className="text-body-sm">
         Click the checkbox: {checked ? 'Checked' : 'Unchecked'}
       </span>
@@ -320,7 +327,7 @@ export function DSCheckboxCheckboxOnlyCheckedDemo() {
       className="flex items-center gap-8 p-4 bg-white rounded-md border"
       style={{borderColor: 'var(--ds-border-default)'}}
     >
-      <DSCheckbox labelStyle="none" checked />
+      <DSCheckbox checked />
       <span className="text-body-sm">Static checked state</span>
     </div>
   )
@@ -334,8 +341,7 @@ export function DSCheckboxSimpleLabelDemo() {
       style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSCheckbox
-        labelStyle="simple"
-        label="Remember my preferences"
+        label={{content: 'Remember my preferences'}}
         checked={checked}
         onChange={e => setChecked(e.target.checked)}
       />
@@ -349,7 +355,7 @@ export function DSCheckboxSimpleLabelCheckedDemo() {
       className="p-4 bg-white rounded-md border"
       style={{borderColor: 'var(--ds-border-default)'}}
     >
-      <DSCheckbox labelStyle="simple" label="Notifications enabled" checked />
+      <DSCheckbox label={{content: 'Notifications enabled'}} checked />
     </div>
   )
 }
@@ -362,9 +368,13 @@ export function DSCheckboxSublabelDemo() {
       style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSCheckbox
-        labelStyle="sublabel"
-        label="Email notifications"
-        sublabel="Receive updates about your account activity"
+        label={{
+          content: 'Email notifications',
+          subLabel: {
+            content: 'Receive updates about your account activity',
+            placement: 'bottom',
+          },
+        }}
         checked={checked}
         onChange={e => setChecked(e.target.checked)}
       />
@@ -379,9 +389,13 @@ export function DSCheckboxSublabelCheckedDemo() {
       style={{borderColor: 'var(--ds-border-default)'}}
     >
       <DSCheckbox
-        labelStyle="sublabel"
-        label="Marketing communications"
-        sublabel="Get tips, product updates, and inspiration"
+        label={{
+          content: 'Marketing communications',
+          subLabel: {
+            content: 'Get tips, product updates, and inspiration',
+            placement: 'bottom',
+          },
+        }}
         checked
       />
     </div>
@@ -395,13 +409,13 @@ export function DSCheckboxIndeterminateDemo() {
       style={{borderColor: 'var(--ds-border-default)'}}
     >
       <div className="flex items-center gap-4">
-        <DSCheckbox labelStyle="simple" label="Select all" indeterminate />
+        <DSCheckbox label={{content: 'Select all'}} checked="indeterminate" />
         <span className="text-body-sm">(Some items selected)</span>
       </div>
       <div className="ml-6 flex flex-col gap-2">
-        <DSCheckbox labelStyle="simple" label="Item 1" checked />
-        <DSCheckbox labelStyle="simple" label="Item 2" checked />
-        <DSCheckbox labelStyle="simple" label="Item 3" />
+        <DSCheckbox label={{content: 'Item 1'}} checked />
+        <DSCheckbox label={{content: 'Item 2'}} checked />
+        <DSCheckbox label={{content: 'Item 3'}} />
       </div>
     </div>
   )
@@ -414,17 +428,18 @@ export function DSCheckboxDisabledDemo() {
       style={{borderColor: 'var(--ds-border-default)'}}
     >
       <div className="flex items-center gap-8">
-        <DSCheckbox labelStyle="none" disabled />
-        <DSCheckbox labelStyle="none" checked disabled />
+        <DSCheckbox disabled />
+        <DSCheckbox checked disabled />
       </div>
       <div className="flex items-center gap-8">
-        <DSCheckbox labelStyle="simple" label="Disabled unchecked" disabled />
-        <DSCheckbox labelStyle="simple" label="Disabled checked" checked disabled />
+        <DSCheckbox label={{content: 'Disabled unchecked'}} disabled />
+        <DSCheckbox label={{content: 'Disabled checked'}} checked disabled />
       </div>
       <DSCheckbox
-        labelStyle="sublabel"
-        label="Disabled with sublabel"
-        sublabel="This option is not available"
+        label={{
+          content: 'Disabled with sublabel',
+          subLabel: {content: 'This option is not available', placement: 'bottom'},
+        }}
         disabled
       />
     </div>

@@ -8,8 +8,8 @@ import {
   faPaperPlane,
   faUser,
 } from '@/icons'
-import classnames from 'classnames'
 import type {Task} from '@/types'
+import classnames from 'classnames'
 import {useMemo, useState} from 'react'
 import {Link} from 'react-router-dom'
 

@@ -6,9 +6,9 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import {DSButton} from '@/components/ui/ds-button'
 import {DSCombobox, type ComboboxOption} from '@/components/ui/ds-combobox'
 import {Icon} from '@/components/ui/icon'
+import DSButton from '@/design-system/DSButton/DSButton'
 import {faEllipsisVertical, faXmark} from '@/icons'
 import classnames from 'classnames'
 import React from 'react'
@@ -140,17 +140,15 @@ export function BulkActionBar({
 
         {/* Dismiss button */}
         <DSButton
-          variant="secondary"
-          size="small"
-          iconOnly
+          variant={{
+            style: 'secondary',
+            size: 'small',
+            icon: {icon: faXmark, side: 'center'},
+          }}
           onClick={onDismiss}
           aria-label="Dismiss selection"
         >
-          <Icon
-            icon={faXmark}
-            size="small"
-            style={{color: 'var(--ds-text-default)'}}
-          />
+          Dismiss selection
         </DSButton>
       </div>
     </div>

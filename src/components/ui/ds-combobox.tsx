@@ -206,12 +206,18 @@ function DSCombobox({
         containerClassName,
       )}
     >
-      {label && <label className={classnames('text-label', labelStateClass)}>{label}</label>}
+      {label && (
+        <label className={classnames('text-label', labelStateClass)}>{label}</label>
+      )}
       <DropdownMenu open={open} onOpenChange={disabled ? undefined : setOpen}>
         <DropdownMenuTrigger asChild disabled={disabled}>
           <button
             type="button"
-            className={classnames(triggerBaseClass, triggerStateClass, triggerClassName)}
+            className={classnames(
+              triggerBaseClass,
+              triggerStateClass,
+              triggerClassName,
+            )}
             onMouseEnter={() => !disabled && setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
             aria-expanded={open}

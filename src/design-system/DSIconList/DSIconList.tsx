@@ -1,7 +1,7 @@
 import DSText from '@/design-system/DSText/DSText'
-import classnames from 'classnames'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
+import classnames from 'classnames'
 import styles from './DSIconList.module.css'
 
 export type TDSIconListItemProps = {
@@ -25,7 +25,10 @@ const DSIconList = ({listItems, size = 'small', classNames}: IDSIconListProps) =
   return (
     <ul className={classNames?.list}>
       {listItems.map(listItem => (
-        <li className={classnames(styles.listItem, classNames?.listItem)} key={listItem.id}>
+        <li
+          className={classnames(styles.listItem, classNames?.listItem)}
+          key={listItem.id}
+        >
           <div className={styles.iconWrapper}>
             <FontAwesomeIcon
               icon={listItem.icon}

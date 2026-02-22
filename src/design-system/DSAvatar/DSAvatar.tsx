@@ -146,7 +146,10 @@ const DSAvatar = ({
         <img
           src={avatarSrc}
           alt=""
-          className={classnames(styles.avatarImg, !orgStyle ? styles.circle : styles.square)}
+          className={classnames(
+            styles.avatarImg,
+            !orgStyle ? styles.circle : styles.square,
+          )}
           onError={() => setImgError(true)}
         />
       ) : imgError && fallback ? (
@@ -162,7 +165,9 @@ const DSAvatar = ({
             {firstLetter}
           </span>
           {secondLetter && (
-            <span className={classnames(styles['last-letter'], styles.offsetUpwards)}>
+            <span
+              className={classnames(styles['last-letter'], styles.offsetUpwards)}
+            >
               {secondLetter}
             </span>
           )}

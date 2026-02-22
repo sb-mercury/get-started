@@ -1,5 +1,5 @@
-import {Badge} from '@/components/ui/badge'
-import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card'
+import DSBadge from '@/design-system/DSBadge/DSBadge'
+import DSCard from '@/design-system/DSCard/DSCard'
 import type {Account} from '@/types'
 
 interface AccountCardProps {
@@ -16,16 +16,23 @@ export function AccountCard({account, onClick}: AccountCardProps) {
   }
 
   return (
-    <Card className="ds-account-card" onClick={onClick}>
-      <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-label-demi text-muted-foreground">
+    <DSCard className="ds-account-card" onClick={onClick}>
+      <div
+        data-slot="card-header"
+        className="ds-card-header flex flex-row items-center justify-between pb-2"
+      >
+        <div
+          data-slot="card-title"
+          className="ds-card-title text-label-demi text-muted-foreground"
+        >
           {account.name}
-        </CardTitle>
-        <Badge type={account.type === 'treasury' ? 'highlight' : 'pearl'}>
-          {account.type}
-        </Badge>
-      </CardHeader>
-      <CardContent>
+        </div>
+        <DSBadge
+          badgeType={account.type === 'treasury' ? 'highlight' : 'pearl'}
+          label={account.type}
+        />
+      </div>
+      <div data-slot="card-content" className="ds-card-content">
         <div className="text-title-main">{formatCurrency(account.balance)}</div>
         <p className="text-tiny text-muted-foreground mt-1">
           {account.accountNumber}
@@ -35,7 +42,7 @@ export function AccountCard({account, onClick}: AccountCardProps) {
             {account.apy}% APY
           </p>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </DSCard>
   )
 }

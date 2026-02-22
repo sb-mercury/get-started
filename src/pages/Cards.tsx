@@ -1,13 +1,13 @@
 import {Chip} from '@/components/ui/chip'
-import {DSButton} from '@/components/ui/ds-button'
-import {DSLink} from '@/components/ui/ds-link'
-import {DSTabBar} from '@/components/ui/ds-tab-bar'
 import {
   DSTable,
   type DSTableColumn,
   type DSTableDetailPanelRenderContext,
 } from '@/components/ui/ds-table'
 import {Icon} from '@/components/ui/icon'
+import DSButton from '@/design-system/DSButton/DSButton'
+import DSLink from '@/design-system/DSLink/DSLink'
+import DSTabBar from '@/design-system/DSTabBar/DSTabBar'
 import {
   faBarsFilter,
   faChevronDown,
@@ -297,23 +297,25 @@ export function Cards() {
       >
         {displayRow && (
           <>
-            {/* Close button */}
-            <div className="absolute top-4 right-4 z-10">
+            {/* Close button row */}
+            <div className="flex justify-end" style={{padding: '8px 8px 0'}}>
               <DSButton
-                variant="tertiary"
-                size="small"
-                iconOnly
+                variant={{
+                  style: 'tertiary',
+                  size: 'small',
+                  icon: {icon: faXmark, side: 'center'},
+                }}
                 onClick={close}
                 aria-label="Close panel"
               >
-                <Icon icon={faXmark} style={{color: 'var(--ds-icon-secondary)'}} />
+                Close panel
               </DSButton>
             </div>
 
             {/* Scrollable content */}
             <div className="flex-1 overflow-y-auto">
               {/* Header section */}
-              <div className="p-6 pb-4">
+              <div style={{padding: '0 24px 16px'}}>
                 {/* Card name and amount row */}
                 <div className="flex items-start justify-between mb-1">
                   <span
@@ -348,13 +350,14 @@ export function Cards() {
 
                 {/* Progress bar */}
                 <div
-                  className="w-full rounded-full mb-2"
-                  style={{height: 6, backgroundColor: 'var(--ds-neutral-base-200)'}}
+                  className="w-full rounded-sm mb-2 overflow-hidden"
+                  style={{height: 12, backgroundColor: 'var(--ds-neutral-base-200)'}}
                 >
                   <div
-                    className="rounded-full"
+                    className="rounded-sm"
                     style={{
                       width: `${Math.min(spendPercentage, 100)}%`,
+                      minWidth: spendPercentage > 0 ? 6 : 0,
                       height: '100%',
                       backgroundColor: 'var(--ds-icon-primary)',
                     }}
@@ -365,10 +368,10 @@ export function Cards() {
                 <div className="flex items-center justify-between">
                   <DSLink
                     variant="secondary"
-                    icon={faChevronRight}
-                    iconPosition="left"
-                    label="Show details"
-                  />
+                    icon={{definition: faChevronRight, position: 'left'}}
+                  >
+                    Show details
+                  </DSLink>
                   <span
                     className="text-body"
                     style={{color: 'var(--ds-text-secondary)'}}
@@ -471,29 +474,32 @@ export function Cards() {
               {/* Action buttons */}
               <div className="px-6 pb-4">
                 <div className="flex items-center gap-2">
-                  <DSButton variant="secondary" size="small">
-                    <Icon
-                      icon={faSnowflake}
-                      size="small"
-                      style={{color: 'var(--ds-icon-secondary)'}}
-                    />
-                    <span>Freeze</span>
+                  <DSButton
+                    variant={{
+                      style: 'secondary',
+                      size: 'small',
+                      icon: {icon: faSnowflake, side: 'left'},
+                    }}
+                  >
+                    Freeze
                   </DSButton>
-                  <DSButton variant="secondary" size="small">
-                    <Icon
-                      icon={faList}
-                      size="small"
-                      style={{color: 'var(--ds-icon-secondary)'}}
-                    />
-                    <span>Transactions</span>
+                  <DSButton
+                    variant={{
+                      style: 'secondary',
+                      size: 'small',
+                      icon: {icon: faList, side: 'left'},
+                    }}
+                  >
+                    Transactions
                   </DSButton>
-                  <DSButton variant="secondary" size="small">
-                    <span>More</span>
-                    <Icon
-                      icon={faChevronDown}
-                      size="small"
-                      style={{color: 'var(--ds-icon-secondary)'}}
-                    />
+                  <DSButton
+                    variant={{
+                      style: 'secondary',
+                      size: 'small',
+                      icon: {icon: faChevronDown, side: 'right'},
+                    }}
+                  >
+                    More
                   </DSButton>
                 </div>
               </div>
@@ -625,24 +631,25 @@ export function Cards() {
             Cards
           </h1>
           <DSButton
-            variant="secondary"
-            size="small"
-            leadingIcon={<Icon icon={faPlus} size="small" />}
+            variant={{
+              style: 'secondary',
+              size: 'small',
+              icon: {icon: faPlus, side: 'left'},
+            }}
           >
             Create card
           </DSButton>
         </div>
 
         {/* Tabs */}
-        <div>
+        <div style={{marginBottom: 16}}>
           <DSTabBar
-            tabs={[
-              {value: 'manage' as const, label: 'Manage'},
-              {value: 'subscriptions' as const, label: 'Subscriptions'},
-            ]}
-            value={activeTab}
-            onChange={setActiveTab}
-            aria-label="Card sections"
+            orderedHumanChoices={{
+              manage: 'Manage',
+              subscriptions: 'Subscriptions',
+            }}
+            selected={activeTab}
+            onSelect={setActiveTab}
           />
         </div>
 

@@ -88,11 +88,8 @@ DSToggleSwitch
   DSModal is migrated, add a `DSModalContext` provider so the popover
   can switch to `--ds-z-index-tooltip` when rendered inside a modal.
 
-- **Missing icons for future phases**: The following FA Pro icons are
-  needed by components not yet migrated. Add them to
-  `src/icons/generate-icons.cjs` and regenerate when those components
-  are in scope:
-  - `faFileUpload` (light) — DSFileUpload
+- ~~**Missing icons for future phases**~~: `faFileUploadLight` already
+  added to `src/icons/index.ts`. No remaining icon gaps.
 
 ---
 
@@ -190,43 +187,28 @@ across mercury-web. Best effort-to-value ratio.
 
 ---
 
-### Step 1 — Replace Old Prototype Components with Migrated DS
+### ~~Step 1 — Replace Old Prototype Components with Migrated DS~~ COMPLETE
 
 These `src/components/ui/` files already have DS equivalents in
 `src/design-system/`. No new migration needed — swap imports across
 pages and core files, update props, delete the old file.
 
-#### Step 1a — Replace `badge` → `DSBadge` (~1 session)
+#### Step 1a — ~~Replace `badge` → `DSBadge`~~ ✅ DONE
 
-Swap imports in 10 files (13 total import sites). The old component is
-an independent implementation with hardcoded hex colors; the DS version
-uses tokens.
+Completed: Swapped 13 consumer files from old `Badge` to `DSBadge`,
+deleted `src/components/ui/badge.tsx`. Key prop changes: `type` →
+`badgeType`, children → `label` (required string), `hasIcon`/`icon`
+ReactNode → `icon={{definition}}`, `type="pro"` → `badgeType="pearl"`.
 
-| File | Old import |
-|------|-----------|
-| `src/components/core/TransactionRow.tsx` | badge |
-| `src/components/core/Sidebar.tsx` | badge |
-| `src/pages/BillPay.tsx` | badge |
-| `src/pages/Cards.tsx` | badge |
-| `src/pages/ComponentDetail.tsx` | badge |
-| `src/pages/ComponentGallery.tsx` | badge |
-| `src/pages/Dashboard.tsx` | badge |
-| `src/pages/DesignSystemOverview.tsx` | badge |
-| `src/pages/Recipients.tsx` | badge |
-| `src/pages/TaxesFiling.tsx` | badge |
-| `src/pages/VisualTestPage.tsx` | badge |
+#### Step 1b — ~~Replace `ds-button` → `DSButton`~~ ✅ DONE
 
-Delete `src/components/ui/badge.tsx` when done.
-- **Doc update**: Remove old badge from registry + demos. Update
-  `figma.mdc` "Available DS Components" to list DSBadge.
-
-#### Step 1b — Replace `ds-button` → `DSButton` (~1 session)
-
-25 imports across ~15 files. API is similar (both have `variant`,
-`size`, `leadingIcon`, `trailingIcon`). Old: 173 LOC. New: 443 LOC
-(richer API with `loading`, `iconOnly`, `asChild`).
-
-Delete `src/components/ui/ds-button.tsx` when done.
+Completed: Swapped ~22 consumer files from old `DSButton`
+(flat props: `variant`, `size`, `leadingIcon`, `trailingIcon`,
+`iconOnly`, `asChild`) to new DS `DSButton` (nested `variant`
+object: `{style, size, icon?: {icon, side}}`). Custom SVG icons
+in several files replaced with FontAwesome equivalents (faSliders,
+faLayerGroup, faArrowDownArrowUp, faCircle, faEllipsis, faReceipt,
+faPaperclip). Deleted `src/components/ui/ds-button.tsx`.
 - **Doc update (AI)**: In `component-development.mdc`, replace
   "canonical example" from `src/components/ui/ds-button.tsx` →
   `src/design-system/DSButton/DSButton.tsx`. Same for "Reference
@@ -234,33 +216,38 @@ Delete `src/components/ui/ds-button.tsx` when done.
 - **Doc update (human)**: Update button demos in registry. If
   DESIGNER_GUIDE.md references old button patterns, update.
 
-#### Step 1c — Replace `card` → `DSCard` (~1 session)
+#### Step 1c — ~~Replace `card` → `DSCard`~~ ✅ DONE
 
-8 imports across 6 files (mostly gallery pages: ColorsGallery,
-BorderRadiusGallery, IconsGallery, ComponentDetail, ComponentGallery,
-DesignSystemOverview). Also used in `AccountCard.tsx`.
+Completed: All consumers already migrated to DSCard in prior session.
+Deleted `src/components/ui/card.tsx`.
 
-Delete `src/components/ui/card.tsx` when done.
-- **Doc update**: Update gallery pages (Colors, BorderRadius, Icons,
-  Components) that used shadcn Card imports → DSCard. Update registry.
+#### Step 1d — ~~Replace remaining low-count components~~ ✅ DONE
 
-#### Step 1d — Replace remaining low-count components (~1 session)
+Completed: Swapped all 7 old files to DS equivalents:
+- `ds-avatar.tsx` (6 consumers) → `DSAvatar`: dropped `type` prop,
+  `src` → `avatarSrc`, `DSAvatarSize` → `AvatarSize`
+- `ds-tab-bar.tsx` (3 consumers) → `DSTabBar`: `tabs` array →
+  `orderedHumanChoices` Record, `value` → `selected`,
+  `onChange` → `onSelect`, badge support dropped
+- `ds-money-amount.tsx` (4+ consumers) → `DSMoneyAmount`: `amount` →
+  `dollars`, `tone="auto"` → `makePositiveGreen`
+- `ds-checkbox.tsx` (2+ consumers) → `DSCheckbox`: `labelStyle` removed,
+  `label` string → `label={{content}}` object, `indeterminate` →
+  `checked="indeterminate"`, `sublabel` → `label.subLabel`
+- `ds-link.tsx` (2 consumers) → `DSLink`: `label` → children,
+  `icon`/`iconPosition` → `icon={{definition, position}}`
+- `toggle-switch.tsx` (1 consumer) → `DSToggleSwitch`: `ToggleSwitch` →
+  `DSToggleSwitch`, added required `label` + `hideLabel`
+- `toast.tsx` (2 consumers) → `DSToast` + new `ToastContext`:
+  created `src/context/ToastContext.tsx` wrapping `ToastContainerProvider`
+  with context-based state (replaces Redux pattern from mercury-web).
+  `ToastProvider`/`useToast` re-exported from context.
 
-| Old file | Imports | DS Replacement |
-|----------|---------|---------------|
-| `ds-avatar.tsx` | 6 | DSAvatar |
-| `ds-tab-bar.tsx` | 3 | DSTabBar |
-| `ds-money-amount.tsx` | 4 | DSMoneyAmount |
-| `ds-checkbox.tsx` | 2 | DSCheckbox |
-| `ds-link.tsx` | 2 | DSLink |
-| `toggle-switch.tsx` | 1 | DSToggleSwitch |
-| `toast.tsx` | 2 | DSToast |
+Also updated old table components (ds-table, filter-menu, grouped-table)
+that imported deleted checkbox/money-amount files. Deleted all 8 old
+files (7 components + card.tsx).
 
-Delete all 7 old files when done.
-- **Doc update**: Remove old registry entries for all 7. Update demos.
-  Update `figma.mdc` available components list with DS names.
-
-**Step 1 total: ~4 sessions, 0 new migrations, 10 old files deleted.**
+**Step 1 total: ~4 sessions, 0 new migrations, 11 old files deleted.** ✅ COMPLETE
 
 ---
 
@@ -486,24 +473,24 @@ These `src/components/ui/` files are independent implementations
 | Old file | LOC | Imports | Replacement | Blocked by |
 |----------|-----|---------|-------------|-----------|
 | `icon.tsx` | — | 41 | _(keep — app-level wrapper)_ | — |
-| `ds-button.tsx` | 173 | 25 | DSButton | Step 1b |
+| ~~`ds-button.tsx`~~ | 173 | 25 | DSButton | ~~Step 1b~~ ✅ |
 | `dropdown-menu.tsx` | 229 | 15 | DSDropdown | Step 3b |
-| `badge.tsx` | ~100 | 13 | DSBadge | Step 1a |
+| ~~`badge.tsx`~~ | ~100 | 13 | DSBadge | ~~Step 1a~~ ✅ |
 | `ds-table.tsx` | 1,311 | 9 | DSTable | Step 7a |
 | `ds-combobox.tsx` | 285 | 8 | DSCombobox | Step 5c |
-| `card.tsx` | ~100 | 8 | DSCard | Step 1c |
+| ~~`card.tsx`~~ | ~100 | 8 | DSCard | ~~Step 1c~~ ✅ |
 | `chip.tsx` | ~200 | 7 | DSChip | Step 2c |
-| `ds-avatar.tsx` | 352 | 6 | DSAvatar | Step 1d |
+| ~~`ds-avatar.tsx`~~ | 352 | 6 | DSAvatar | ~~Step 1d~~ ✅ |
 | `ds-split-button.tsx` | ~150 | 4 | DSSplitButton | Step 6 #2 |
-| `ds-money-amount.tsx` | ~100 | 4 | DSMoneyAmount | Step 1d |
+| ~~`ds-money-amount.tsx`~~ | ~100 | 4 | DSMoneyAmount | ~~Step 1d~~ ✅ |
 | `inline-combobox.tsx` | ~100 | 4 | DSTable sub | Step 7a |
-| `ds-tab-bar.tsx` | ~100 | 3 | DSTabBar | Step 1d |
-| `toast.tsx` | ~50 | 2 | DSToast | Step 1d |
+| ~~`ds-tab-bar.tsx`~~ | ~100 | 3 | DSTabBar | ~~Step 1d~~ ✅ |
+| ~~`toast.tsx`~~ | ~50 | 2 | DSToast | ~~Step 1d~~ ✅ |
 | `ds-radio-group.tsx` | 234 | 2 | DSRadioGroup | Step 3a |
-| `ds-checkbox.tsx` | 202 | 2 | DSCheckbox | Step 1d |
-| `ds-link.tsx` | ~50 | 2 | DSLink | Step 1d |
+| ~~`ds-checkbox.tsx`~~ | 202 | 2 | DSCheckbox | ~~Step 1d~~ ✅ |
+| ~~`ds-link.tsx`~~ | ~50 | 2 | DSLink | ~~Step 1d~~ ✅ |
 | `ds-text-input.tsx` | ~100 | 1 | DSTextInput | Step 3c |
-| `toggle-switch.tsx` | ~80 | 1 | DSToggleSwitch | Step 1d |
+| ~~`toggle-switch.tsx`~~ | ~80 | 1 | DSToggleSwitch | ~~Step 1d~~ ✅ |
 | `dialog.tsx` | ~80 | 2 | DSModal | Step 4a |
 | `filter-menu.tsx` | 1,544 | 2 | DSTable sub | Step 7a |
 | `ds-table-toolbar.tsx` | 1,117 | 2 | DSTable sub | Step 7a |

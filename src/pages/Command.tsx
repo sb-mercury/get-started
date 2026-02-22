@@ -1,5 +1,4 @@
-import {DSButton} from '@/components/ui/ds-button'
-import {Icon} from '@/components/ui/icon'
+import DSButton from '@/design-system/DSButton/DSButton'
 import {faArrowUp, faMicrophone, faPlus} from '@/icons'
 import {useRef, useState} from 'react'
 
@@ -77,29 +76,39 @@ export function Command() {
             <div className="command-composer-actions">
               {/* Left side - attachment and microphone icons */}
               <div className="flex items-center gap-1">
-                <DSButton variant="tertiary" size="large" iconOnly>
-                  <Icon icon={faPlus} style={{color: 'var(--ds-icon-secondary)'}} />
+                <DSButton
+                  variant={{
+                    style: 'tertiary',
+                    size: 'large',
+                    icon: {icon: faPlus, side: 'center'},
+                  }}
+                  aria-label="Attach"
+                >
+                  Attach
                 </DSButton>
-                <DSButton variant="tertiary" size="large" iconOnly>
-                  <Icon
-                    icon={faMicrophone}
-                    style={{color: 'var(--ds-icon-secondary)'}}
-                  />
+                <DSButton
+                  variant={{
+                    style: 'tertiary',
+                    size: 'large',
+                    icon: {icon: faMicrophone, side: 'center'},
+                  }}
+                  aria-label="Microphone"
+                >
+                  Microphone
                 </DSButton>
               </div>
 
               {/* Right side - send button */}
               <DSButton
-                variant="primary"
-                size="small"
-                iconOnly
+                variant={{
+                  style: 'primary',
+                  size: 'small',
+                  icon: {icon: faArrowUp, side: 'center'},
+                }}
                 disabled={!inputValue.trim()}
+                aria-label="Send"
               >
-                <Icon
-                  icon={faArrowUp}
-                  size="small"
-                  style={{color: 'var(--ds-icon-on-primary)'}}
-                />
+                Send
               </DSButton>
             </div>
           </div>

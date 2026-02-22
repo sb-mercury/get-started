@@ -1,11 +1,11 @@
 'use client'
 
-import {DSButton} from '@/components/ui/ds-button'
 import {DSCombobox, type ComboboxOption} from '@/components/ui/ds-combobox'
 import {Icon} from '@/components/ui/icon'
+import DSButton from '@/design-system/DSButton/DSButton'
 import {faCircleCheck, faFile, faLink} from '@/icons'
-import classnames from 'classnames'
 import type {Transaction} from '@/types'
+import classnames from 'classnames'
 import React from 'react'
 import {OverlayPanel} from './OverlayPanel'
 
@@ -335,8 +335,15 @@ export function TransactionDetailPanel({
   const headerActions = (
     <>
       {/* Copy Link */}
-      <DSButton variant="tertiary" size="small" iconOnly aria-label="Copy link">
-        <Icon icon={faLink} style={{color: 'var(--ds-icon-secondary)'}} />
+      <DSButton
+        variant={{
+          style: 'tertiary',
+          size: 'small',
+          icon: {icon: faLink, side: 'center'},
+        }}
+        aria-label="Copy link"
+      >
+        Copy link
       </DSButton>
 
       {/* Divider */}

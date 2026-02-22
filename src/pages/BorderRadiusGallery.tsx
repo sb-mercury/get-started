@@ -1,4 +1,4 @@
-import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card'
+import DSCard from '@/design-system/DSCard/DSCard'
 
 interface RadiusSampleProps {
   name: string
@@ -68,11 +68,11 @@ function UtilityClassReference() {
   ]
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-title-secondary">
+    <DSCard className="ds-card" noHover>
+      <div data-slot="card-header" className="ds-card-header">
+        <div data-slot="card-title" className="ds-card-title text-title-secondary">
           Utility Class Reference
-        </CardTitle>
+        </div>
         <p className="text-body-sm text-[var(--ds-text-secondary)] mt-1">
           Use these classes from{' '}
           <code className="bg-[var(--color-bg-tertiary)] px-1 rounded">
@@ -80,8 +80,8 @@ function UtilityClassReference() {
           </code>{' '}
           for border radius
         </p>
-      </CardHeader>
-      <CardContent>
+      </div>
+      <div data-slot="card-content" className="ds-card-content">
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
@@ -119,8 +119,8 @@ function UtilityClassReference() {
             </tbody>
           </table>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </DSCard>
   )
 }
 
@@ -187,11 +187,13 @@ export function BorderRadiusGallery() {
       </section>
 
       {/* Usage Guidelines */}
-      <Card className="bg-[var(--ds-neutral-base-100)]">
-        <CardHeader>
-          <CardTitle className="text-title-secondary">Usage Guidelines</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-6">
+      <DSCard className="ds-card bg-[var(--ds-neutral-base-100)]" noHover>
+        <div data-slot="card-header" className="ds-card-header">
+          <div data-slot="card-title" className="ds-card-title text-title-secondary">
+            Usage Guidelines
+          </div>
+        </div>
+        <div data-slot="card-content" className="ds-card-content space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Do's */}
             <div>
@@ -301,8 +303,8 @@ export function BorderRadiusGallery() {
 --radius: 8px;`}
             </pre>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </DSCard>
     </div>
   )
 }

@@ -1,5 +1,5 @@
-import {DSButton} from '@/components/ui/ds-button'
-import {CircleIcon, EllipsisIcon} from './shared-icons'
+import DSButton from '@/design-system/DSButton/DSButton'
+import {faCircle, faEllipsis} from '@/icons'
 
 export function DSButtonSmallDemo() {
   return (
@@ -13,22 +13,39 @@ export function DSButtonSmallDemo() {
           Primary
         </h3>
         <div className="flex items-center gap-3 flex-wrap">
-          <DSButton variant="primary" size="small">
+          <DSButton variant={{style: 'primary', size: 'small'}}>Label</DSButton>
+          <DSButton
+            variant={{
+              style: 'primary',
+              size: 'small',
+              icon: {icon: faCircle, side: 'left'},
+            }}
+          >
             Label
           </DSButton>
-          <DSButton variant="primary" size="small" leadingIcon={<CircleIcon />}>
+          <DSButton
+            variant={{
+              style: 'primary',
+              size: 'small',
+              icon: {icon: faCircle, side: 'right'},
+            }}
+          >
             Label
           </DSButton>
-          <DSButton variant="primary" size="small" trailingIcon={<CircleIcon />}>
+          <DSButton
+            variant={{
+              style: 'primary',
+              size: 'small',
+              icon: {icon: faEllipsis, side: 'center'},
+            }}
+            aria-label="More options"
+          >
+            More options
+          </DSButton>
+          <DSButton variant={{style: 'primary', size: 'small'}} loading>
             Label
           </DSButton>
-          <DSButton variant="primary" size="small" iconOnly>
-            <EllipsisIcon />
-          </DSButton>
-          <DSButton variant="primary" size="small" loading>
-            Label
-          </DSButton>
-          <DSButton variant="primary" size="small" disabled>
+          <DSButton variant={{style: 'primary', size: 'small'}} disabled>
             Label
           </DSButton>
         </div>
@@ -40,22 +57,39 @@ export function DSButtonSmallDemo() {
           Secondary
         </h3>
         <div className="flex items-center gap-3 flex-wrap">
-          <DSButton variant="secondary" size="small">
+          <DSButton variant={{style: 'secondary', size: 'small'}}>Label</DSButton>
+          <DSButton
+            variant={{
+              style: 'secondary',
+              size: 'small',
+              icon: {icon: faCircle, side: 'left'},
+            }}
+          >
             Label
           </DSButton>
-          <DSButton variant="secondary" size="small" leadingIcon={<CircleIcon />}>
+          <DSButton
+            variant={{
+              style: 'secondary',
+              size: 'small',
+              icon: {icon: faCircle, side: 'right'},
+            }}
+          >
             Label
           </DSButton>
-          <DSButton variant="secondary" size="small" trailingIcon={<CircleIcon />}>
+          <DSButton
+            variant={{
+              style: 'secondary',
+              size: 'small',
+              icon: {icon: faEllipsis, side: 'center'},
+            }}
+            aria-label="More options"
+          >
+            More options
+          </DSButton>
+          <DSButton variant={{style: 'secondary', size: 'small'}} loading>
             Label
           </DSButton>
-          <DSButton variant="secondary" size="small" iconOnly>
-            <EllipsisIcon />
-          </DSButton>
-          <DSButton variant="secondary" size="small" loading>
-            Label
-          </DSButton>
-          <DSButton variant="secondary" size="small" disabled>
+          <DSButton variant={{style: 'secondary', size: 'small'}} disabled>
             Label
           </DSButton>
         </div>
@@ -67,22 +101,39 @@ export function DSButtonSmallDemo() {
           Tertiary
         </h3>
         <div className="flex items-center gap-3 flex-wrap">
-          <DSButton variant="tertiary" size="small">
+          <DSButton variant={{style: 'tertiary', size: 'small'}}>Label</DSButton>
+          <DSButton
+            variant={{
+              style: 'tertiary',
+              size: 'small',
+              icon: {icon: faCircle, side: 'left'},
+            }}
+          >
             Label
           </DSButton>
-          <DSButton variant="tertiary" size="small" leadingIcon={<CircleIcon />}>
+          <DSButton
+            variant={{
+              style: 'tertiary',
+              size: 'small',
+              icon: {icon: faCircle, side: 'right'},
+            }}
+          >
             Label
           </DSButton>
-          <DSButton variant="tertiary" size="small" trailingIcon={<CircleIcon />}>
+          <DSButton
+            variant={{
+              style: 'tertiary',
+              size: 'small',
+              icon: {icon: faEllipsis, side: 'center'},
+            }}
+            aria-label="More options"
+          >
+            More options
+          </DSButton>
+          <DSButton variant={{style: 'tertiary', size: 'small'}} loading>
             Label
           </DSButton>
-          <DSButton variant="tertiary" size="small" iconOnly>
-            <EllipsisIcon />
-          </DSButton>
-          <DSButton variant="tertiary" size="small" loading>
-            Label
-          </DSButton>
-          <DSButton variant="tertiary" size="small" disabled>
+          <DSButton variant={{style: 'tertiary', size: 'small'}} disabled>
             Label
           </DSButton>
         </div>
@@ -94,22 +145,39 @@ export function DSButtonSmallDemo() {
           Destructive
         </h3>
         <div className="flex items-center gap-3 flex-wrap">
-          <DSButton variant="destructive" size="small">
+          <DSButton variant={{style: 'destructive', size: 'small'}}>Label</DSButton>
+          <DSButton
+            variant={{
+              style: 'destructive',
+              size: 'small',
+              icon: {icon: faCircle, side: 'left'},
+            }}
+          >
             Label
           </DSButton>
-          <DSButton variant="destructive" size="small" leadingIcon={<CircleIcon />}>
+          <DSButton
+            variant={{
+              style: 'destructive',
+              size: 'small',
+              icon: {icon: faCircle, side: 'right'},
+            }}
+          >
             Label
           </DSButton>
-          <DSButton variant="destructive" size="small" trailingIcon={<CircleIcon />}>
+          <DSButton
+            variant={{
+              style: 'destructive',
+              size: 'small',
+              icon: {icon: faEllipsis, side: 'center'},
+            }}
+            aria-label="More options"
+          >
+            More options
+          </DSButton>
+          <DSButton variant={{style: 'destructive', size: 'small'}} loading>
             Label
           </DSButton>
-          <DSButton variant="destructive" size="small" iconOnly>
-            <EllipsisIcon />
-          </DSButton>
-          <DSButton variant="destructive" size="small" loading>
-            Label
-          </DSButton>
-          <DSButton variant="destructive" size="small" disabled>
+          <DSButton variant={{style: 'destructive', size: 'small'}} disabled>
             Label
           </DSButton>
         </div>
@@ -124,22 +192,39 @@ export function DSButtonSmallDemo() {
           Floating (on dark background)
         </h3>
         <div className="flex items-center gap-3 flex-wrap">
-          <DSButton variant="floating" size="small">
+          <DSButton variant={{style: 'floating', size: 'small'}}>Label</DSButton>
+          <DSButton
+            variant={{
+              style: 'floating',
+              size: 'small',
+              icon: {icon: faCircle, side: 'left'},
+            }}
+          >
             Label
           </DSButton>
-          <DSButton variant="floating" size="small" leadingIcon={<CircleIcon />}>
+          <DSButton
+            variant={{
+              style: 'floating',
+              size: 'small',
+              icon: {icon: faCircle, side: 'right'},
+            }}
+          >
             Label
           </DSButton>
-          <DSButton variant="floating" size="small" trailingIcon={<CircleIcon />}>
+          <DSButton
+            variant={{
+              style: 'floating',
+              size: 'small',
+              icon: {icon: faEllipsis, side: 'center'},
+            }}
+            aria-label="More options"
+          >
+            More options
+          </DSButton>
+          <DSButton variant={{style: 'floating', size: 'small'}} loading>
             Label
           </DSButton>
-          <DSButton variant="floating" size="small" iconOnly>
-            <EllipsisIcon />
-          </DSButton>
-          <DSButton variant="floating" size="small" loading>
-            Label
-          </DSButton>
-          <DSButton variant="floating" size="small" disabled>
+          <DSButton variant={{style: 'floating', size: 'small'}} disabled>
             Label
           </DSButton>
         </div>
@@ -160,22 +245,39 @@ export function DSButtonLargeDemo() {
           Primary
         </h3>
         <div className="flex items-center gap-3 flex-wrap">
-          <DSButton variant="primary" size="large">
+          <DSButton variant={{style: 'primary', size: 'large'}}>Label</DSButton>
+          <DSButton
+            variant={{
+              style: 'primary',
+              size: 'large',
+              icon: {icon: faCircle, side: 'left'},
+            }}
+          >
             Label
           </DSButton>
-          <DSButton variant="primary" size="large" leadingIcon={<CircleIcon />}>
+          <DSButton
+            variant={{
+              style: 'primary',
+              size: 'large',
+              icon: {icon: faCircle, side: 'right'},
+            }}
+          >
             Label
           </DSButton>
-          <DSButton variant="primary" size="large" trailingIcon={<CircleIcon />}>
+          <DSButton
+            variant={{
+              style: 'primary',
+              size: 'large',
+              icon: {icon: faEllipsis, side: 'center'},
+            }}
+            aria-label="More options"
+          >
+            More options
+          </DSButton>
+          <DSButton variant={{style: 'primary', size: 'large'}} loading>
             Label
           </DSButton>
-          <DSButton variant="primary" size="large" iconOnly>
-            <EllipsisIcon />
-          </DSButton>
-          <DSButton variant="primary" size="large" loading>
-            Label
-          </DSButton>
-          <DSButton variant="primary" size="large" disabled>
+          <DSButton variant={{style: 'primary', size: 'large'}} disabled>
             Label
           </DSButton>
         </div>
@@ -187,22 +289,39 @@ export function DSButtonLargeDemo() {
           Secondary
         </h3>
         <div className="flex items-center gap-3 flex-wrap">
-          <DSButton variant="secondary" size="large">
+          <DSButton variant={{style: 'secondary', size: 'large'}}>Label</DSButton>
+          <DSButton
+            variant={{
+              style: 'secondary',
+              size: 'large',
+              icon: {icon: faCircle, side: 'left'},
+            }}
+          >
             Label
           </DSButton>
-          <DSButton variant="secondary" size="large" leadingIcon={<CircleIcon />}>
+          <DSButton
+            variant={{
+              style: 'secondary',
+              size: 'large',
+              icon: {icon: faCircle, side: 'right'},
+            }}
+          >
             Label
           </DSButton>
-          <DSButton variant="secondary" size="large" trailingIcon={<CircleIcon />}>
+          <DSButton
+            variant={{
+              style: 'secondary',
+              size: 'large',
+              icon: {icon: faEllipsis, side: 'center'},
+            }}
+            aria-label="More options"
+          >
+            More options
+          </DSButton>
+          <DSButton variant={{style: 'secondary', size: 'large'}} loading>
             Label
           </DSButton>
-          <DSButton variant="secondary" size="large" iconOnly>
-            <EllipsisIcon />
-          </DSButton>
-          <DSButton variant="secondary" size="large" loading>
-            Label
-          </DSButton>
-          <DSButton variant="secondary" size="large" disabled>
+          <DSButton variant={{style: 'secondary', size: 'large'}} disabled>
             Label
           </DSButton>
         </div>
@@ -214,22 +333,39 @@ export function DSButtonLargeDemo() {
           Tertiary
         </h3>
         <div className="flex items-center gap-3 flex-wrap">
-          <DSButton variant="tertiary" size="large">
+          <DSButton variant={{style: 'tertiary', size: 'large'}}>Label</DSButton>
+          <DSButton
+            variant={{
+              style: 'tertiary',
+              size: 'large',
+              icon: {icon: faCircle, side: 'left'},
+            }}
+          >
             Label
           </DSButton>
-          <DSButton variant="tertiary" size="large" leadingIcon={<CircleIcon />}>
+          <DSButton
+            variant={{
+              style: 'tertiary',
+              size: 'large',
+              icon: {icon: faCircle, side: 'right'},
+            }}
+          >
             Label
           </DSButton>
-          <DSButton variant="tertiary" size="large" trailingIcon={<CircleIcon />}>
+          <DSButton
+            variant={{
+              style: 'tertiary',
+              size: 'large',
+              icon: {icon: faEllipsis, side: 'center'},
+            }}
+            aria-label="More options"
+          >
+            More options
+          </DSButton>
+          <DSButton variant={{style: 'tertiary', size: 'large'}} loading>
             Label
           </DSButton>
-          <DSButton variant="tertiary" size="large" iconOnly>
-            <EllipsisIcon />
-          </DSButton>
-          <DSButton variant="tertiary" size="large" loading>
-            Label
-          </DSButton>
-          <DSButton variant="tertiary" size="large" disabled>
+          <DSButton variant={{style: 'tertiary', size: 'large'}} disabled>
             Label
           </DSButton>
         </div>
@@ -241,22 +377,39 @@ export function DSButtonLargeDemo() {
           Destructive
         </h3>
         <div className="flex items-center gap-3 flex-wrap">
-          <DSButton variant="destructive" size="large">
+          <DSButton variant={{style: 'destructive', size: 'large'}}>Label</DSButton>
+          <DSButton
+            variant={{
+              style: 'destructive',
+              size: 'large',
+              icon: {icon: faCircle, side: 'left'},
+            }}
+          >
             Label
           </DSButton>
-          <DSButton variant="destructive" size="large" leadingIcon={<CircleIcon />}>
+          <DSButton
+            variant={{
+              style: 'destructive',
+              size: 'large',
+              icon: {icon: faCircle, side: 'right'},
+            }}
+          >
             Label
           </DSButton>
-          <DSButton variant="destructive" size="large" trailingIcon={<CircleIcon />}>
+          <DSButton
+            variant={{
+              style: 'destructive',
+              size: 'large',
+              icon: {icon: faEllipsis, side: 'center'},
+            }}
+            aria-label="More options"
+          >
+            More options
+          </DSButton>
+          <DSButton variant={{style: 'destructive', size: 'large'}} loading>
             Label
           </DSButton>
-          <DSButton variant="destructive" size="large" iconOnly>
-            <EllipsisIcon />
-          </DSButton>
-          <DSButton variant="destructive" size="large" loading>
-            Label
-          </DSButton>
-          <DSButton variant="destructive" size="large" disabled>
+          <DSButton variant={{style: 'destructive', size: 'large'}} disabled>
             Label
           </DSButton>
         </div>
@@ -271,22 +424,39 @@ export function DSButtonLargeDemo() {
           Floating (on dark background)
         </h3>
         <div className="flex items-center gap-3 flex-wrap">
-          <DSButton variant="floating" size="large">
+          <DSButton variant={{style: 'floating', size: 'large'}}>Label</DSButton>
+          <DSButton
+            variant={{
+              style: 'floating',
+              size: 'large',
+              icon: {icon: faCircle, side: 'left'},
+            }}
+          >
             Label
           </DSButton>
-          <DSButton variant="floating" size="large" leadingIcon={<CircleIcon />}>
+          <DSButton
+            variant={{
+              style: 'floating',
+              size: 'large',
+              icon: {icon: faCircle, side: 'right'},
+            }}
+          >
             Label
           </DSButton>
-          <DSButton variant="floating" size="large" trailingIcon={<CircleIcon />}>
+          <DSButton
+            variant={{
+              style: 'floating',
+              size: 'large',
+              icon: {icon: faEllipsis, side: 'center'},
+            }}
+            aria-label="More options"
+          >
+            More options
+          </DSButton>
+          <DSButton variant={{style: 'floating', size: 'large'}} loading>
             Label
           </DSButton>
-          <DSButton variant="floating" size="large" iconOnly>
-            <EllipsisIcon />
-          </DSButton>
-          <DSButton variant="floating" size="large" loading>
-            Label
-          </DSButton>
-          <DSButton variant="floating" size="large" disabled>
+          <DSButton variant={{style: 'floating', size: 'large'}} disabled>
             Label
           </DSButton>
         </div>

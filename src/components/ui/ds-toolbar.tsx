@@ -1,13 +1,14 @@
 'use client'
 
 import {Icon} from '@/components/ui/icon'
+import DSButton from '@/design-system/DSButton/DSButton'
 import {
-  faArrowUp,
   faBookmark,
   faChevronDown,
   faChevronUp,
   faDownload,
   faFilter,
+  faLayerGroup,
   faSliders,
   faSort,
   faXmark,
@@ -22,7 +23,6 @@ import {
   DisplaySettingsMenu,
   type DisplaySettings,
 } from './display-settings-menu'
-import {DSButton} from './ds-button'
 import {FilterMenuButton, type FilterValues} from './filter-menu'
 import {GroupByButton, type GroupByOption} from './group-by-button'
 import {KeywordFilter, type KeywordOption} from './keyword-filter-dropdown'
@@ -38,22 +38,6 @@ function BookmarkIcon({className}: {className?: string}) {
 
 function FilterIcon({className}: {className?: string}) {
   return <Icon icon={faFilter} size="small" className={className} />
-}
-
-function ArrowsUpToLineIcon({className}: {className?: string}) {
-  return <Icon icon={faArrowUp} size="small" className={className} />
-}
-
-function SortIcon({className}: {className?: string}) {
-  return <Icon icon={faSort} size="small" className={className} />
-}
-
-function SlidersIcon({className}: {className?: string}) {
-  return <Icon icon={faSliders} size="small" className={className} />
-}
-
-function DownloadIcon({className}: {className?: string}) {
-  return <Icon icon={faDownload} size="small" className={className} />
 }
 
 function ChevronDownIcon({className}: {className?: string}) {
@@ -103,7 +87,12 @@ function IconButton({icon, label, onClick, active, className}: IconButtonProps) 
         className,
       )}
     >
-      <span className={classnames('flex items-center justify-center', label ? '' : 'w-5')}>
+      <span
+        className={classnames(
+          'flex items-center justify-center',
+          label ? '' : 'w-5',
+        )}
+      >
         {icon}
       </span>
       {label && (
@@ -362,7 +351,10 @@ export function DSToolbar({
   // Use provided display settings or default
   const currentDisplaySettings = displaySettings || defaultDisplaySettings
   return (
-    <div data-slot="ds-toolbar" className={classnames(dsToolbarVariants({size}), className)}>
+    <div
+      data-slot="ds-toolbar"
+      className={classnames(dsToolbarVariants({size}), className)}
+    >
       {/* Left Section: Facets + Filters */}
       <div className="flex items-center gap-2 shrink-0">
         {leftContent ? (
@@ -539,7 +531,13 @@ export function DSToolbar({
               if ((hasGrouping && onGroupByChange) || hasAnyFilter) {
                 return (
                   <>
-                    <DSButton variant="tertiary" size="small" onClick={handleReset}>
+                    <DSButton
+                      variant={{
+                        style: 'tertiary',
+                        size: 'small',
+                      }}
+                      onClick={handleReset}
+                    >
                       Reset
                     </DSButton>
                     <ToolbarDivider />
@@ -557,12 +555,18 @@ export function DSToolbar({
                 ) : (
                   <div className="relative">
                     <DSButton
-                      variant="tertiary"
-                      size="small"
-                      iconOnly
+                      variant={{
+                        style: 'tertiary',
+                        size: 'small',
+                        icon: {
+                          icon: faLayerGroup,
+                          side: 'center',
+                        },
+                      }}
                       onClick={onGroupClick}
+                      aria-label="Group by"
                     >
-                      <ArrowsUpToLineIcon />
+                      Group by
                     </DSButton>
                     {groupingActive && (
                       <div
@@ -584,12 +588,18 @@ export function DSToolbar({
                   <SortButton value={sortValue} onChange={onSortValueChange} />
                 ) : (
                   <DSButton
-                    variant="tertiary"
-                    size="small"
-                    iconOnly
+                    variant={{
+                      style: 'tertiary',
+                      size: 'small',
+                      icon: {
+                        icon: faSort,
+                        side: 'center',
+                      },
+                    }}
                     onClick={onSortClick}
+                    aria-label="Sort"
                   >
-                    <SortIcon />
+                    Sort
                   </DSButton>
                 ))}
 
@@ -602,21 +612,32 @@ export function DSToolbar({
                   />
                 ) : displayButtonType === 'button' ? (
                   <DSButton
-                    variant="tertiary"
-                    size="small"
-                    leadingIcon={<SlidersIcon />}
+                    variant={{
+                      style: 'tertiary',
+                      size: 'small',
+                      icon: {
+                        icon: faSliders,
+                        side: 'left',
+                      },
+                    }}
                     onClick={onDisplayClick}
                   >
                     Display
                   </DSButton>
                 ) : (
                   <DSButton
-                    variant="tertiary"
-                    size="small"
-                    iconOnly
+                    variant={{
+                      style: 'tertiary',
+                      size: 'small',
+                      icon: {
+                        icon: faSliders,
+                        side: 'center',
+                      },
+                    }}
                     onClick={onDisplayClick}
+                    aria-label="Display settings"
                   >
-                    <SlidersIcon />
+                    Display settings
                   </DSButton>
                 ))}
             </div>
@@ -624,9 +645,14 @@ export function DSToolbar({
             {/* Export Button */}
             {showExportButton && (
               <DSButton
-                variant="tertiary"
-                size="small"
-                leadingIcon={<DownloadIcon />}
+                variant={{
+                  style: 'tertiary',
+                  size: 'small',
+                  icon: {
+                    icon: faDownload,
+                    side: 'left',
+                  },
+                }}
                 onClick={onExportClick}
               >
                 Export

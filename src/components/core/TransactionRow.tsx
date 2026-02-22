@@ -1,4 +1,4 @@
-import {Badge} from '@/components/ui/badge'
+import DSBadge from '@/design-system/DSBadge/DSBadge'
 import type {Transaction} from '@/types'
 
 interface TransactionRowProps {
@@ -35,7 +35,7 @@ export function TransactionRow({transaction}: TransactionRowProps) {
         </div>
       </div>
       <div className="flex items-center gap-3">
-        <Badge type="neutral">{transaction.category}</Badge>
+        <DSBadge badgeType="neutral" label={transaction.category} />
         <div className="text-right">
           <p
             className="text-label-demi"

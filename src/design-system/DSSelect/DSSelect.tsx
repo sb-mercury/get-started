@@ -3,7 +3,6 @@ import DSDefaultInputError from '@/design-system/shared/DSDefaultInputError/DSDe
 import DSInputHelpText from '@/design-system/shared/DSInputHelpText/DSInputHelpText'
 import DSInputLabel from '@/design-system/shared/DSInputLabel/DSInputLabel'
 import {faCaretDown, faCheck} from '@/icons'
-import classnames from 'classnames'
 import type {SelectPopoverProps} from '@ariakit/react'
 import {
   Select,
@@ -14,6 +13,7 @@ import {
   useSelectStore,
 } from '@ariakit/react'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
+import classnames from 'classnames'
 import React from 'react'
 import styles from './DSSelect.module.css'
 

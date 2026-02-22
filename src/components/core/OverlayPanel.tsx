@@ -1,5 +1,4 @@
-import {DSButton} from '@/components/ui/ds-button'
-import {Icon} from '@/components/ui/icon'
+import DSButton from '@/design-system/DSButton/DSButton'
 import {
   faDownLeftAndUpRightToCenter,
   faUpRightAndDownLeftFromCenter,
@@ -272,12 +271,18 @@ export function OverlayPanel({
       {/* Resize Handle - only visible when not full screen */}
       {!isPanelFullScreen && (
         <div
-          className={classnames('ds-chat-panel-resize-handle', isResizing && 'active')}
+          className={classnames(
+            'ds-chat-panel-resize-handle',
+            isResizing && 'active',
+          )}
           onMouseDown={handleResizeStart}
         />
       )}
       <div
-        className={classnames('ds-chat-panel', !isPanelFullScreen && 'ds-chat-panel-side')}
+        className={classnames(
+          'ds-chat-panel',
+          !isPanelFullScreen && 'ds-chat-panel-side',
+        )}
       >
         <div className="ds-chat-panel-header">
           <button className="ds-chat-panel-back-btn" onClick={handleClosePanel}>
@@ -294,38 +299,35 @@ export function OverlayPanel({
 
             {/* Expand/Collapse button */}
             <DSButton
-              variant="tertiary"
-              size="small"
-              iconOnly
+              variant={{
+                style: 'tertiary',
+                size: 'small',
+                icon: {
+                  icon: isPanelFullScreen
+                    ? faDownLeftAndUpRightToCenter
+                    : faUpRightAndDownLeftFromCenter,
+                  side: 'center',
+                },
+              }}
               aria-label={
                 isPanelFullScreen ? 'Minimize to panel' : 'Expand to full screen'
               }
               onClick={handleToggleFullscreen}
             >
-              <Icon
-                icon={
-                  isPanelFullScreen
-                    ? faDownLeftAndUpRightToCenter
-                    : faUpRightAndDownLeftFromCenter
-                }
-                size="small"
-                style={{color: 'var(--ds-icon-secondary)'}}
-              />
+              {isPanelFullScreen ? 'Minimize to panel' : 'Expand to full screen'}
             </DSButton>
 
             {/* Close button */}
             <DSButton
-              variant="tertiary"
-              size="small"
-              iconOnly
+              variant={{
+                style: 'tertiary',
+                size: 'small',
+                icon: {icon: faXmark, side: 'center'},
+              }}
               aria-label="Close panel"
               onClick={handleClosePanel}
             >
-              <Icon
-                icon={faXmark}
-                size="small"
-                style={{color: 'var(--ds-icon-secondary)'}}
-              />
+              Close panel
             </DSButton>
           </div>
         </div>

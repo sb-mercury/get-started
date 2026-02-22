@@ -5,44 +5,16 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import {DSButton} from '@/components/ui/ds-button'
 import {
   groupByOptions as groupByOptionsFromButton,
   type GroupByOption,
 } from '@/components/ui/group-by-button'
 import {InlineCombobox, type ComboboxOption} from '@/components/ui/inline-combobox'
-import {ToggleSwitch} from '@/components/ui/toggle-switch'
+import DSButton from '@/design-system/DSButton/DSButton'
+import DSToggleSwitch from '@/design-system/DSToggleSwitch/DSToggleSwitch'
+import {faSliders} from '@/icons'
 import classnames from 'classnames'
 import React from 'react'
-
-// ============================================================================
-// Icons
-// ============================================================================
-
-function SlidersIcon({
-  className,
-  style,
-}: {
-  className?: string
-  style?: React.CSSProperties
-}) {
-  return (
-    <svg
-      style={{
-        width: '11px',
-        height: '11px',
-        flexShrink: 0,
-        color: 'var(--ds-icon-default)',
-        ...(style ?? {}),
-      }}
-      className={className}
-      viewBox="0 0 512 512"
-      fill="currentColor"
-    >
-      <path d="M0 416c0 17.7 14.3 32 32 32l54.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 448c17.7 0 32-14.3 32-32s-14.3-32-32-32l-246.7 0c-12.3-28.3-40.5-48-73.3-48s-61 19.7-73.3 48L32 384c-17.7 0-32 14.3-32 32zm128 0a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zM320 256a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm32-80c-32.8 0-61 19.7-73.3 48L32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l246.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48l54.7 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-54.7 0c-12.3-28.3-40.5-48-73.3-48zM192 128a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm73.3-64C253 35.7 224.8 16 192 16s-61 19.7-73.3 48L32 64C14.3 64 0 78.3 0 96s14.3 32 32 32l86.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 128c17.7 0 32-14.3 32-32s-14.3-32-32-32L265.3 64z" />
-    </svg>
-  )
-}
 
 function LineChartIcon({
   className,
@@ -341,21 +313,26 @@ export function DisplaySettingsMenu({
   const defaultTrigger =
     buttonVariant === 'button' ? (
       <DSButton
-        variant="tertiary"
-        size="small"
-        leadingIcon={<SlidersIcon />}
+        variant={{
+          style: 'tertiary',
+          size: 'small',
+          icon: {icon: faSliders, side: 'left'},
+        }}
         data-state={isOpen ? 'open' : 'closed'}
       >
         Display
       </DSButton>
     ) : (
       <DSButton
-        variant="tertiary"
-        size="small"
-        iconOnly
+        variant={{
+          style: 'tertiary',
+          size: 'small',
+          icon: {icon: faSliders, side: 'center'},
+        }}
         data-state={isOpen ? 'open' : 'closed'}
+        aria-label="Display settings"
       >
-        <SlidersIcon />
+        Display settings
       </DSButton>
     )
 
@@ -411,10 +388,11 @@ export function DisplaySettingsMenu({
           icon={<LineChartIcon />}
           label="Show graph"
           rightContent={
-            <ToggleSwitch
+            <DSToggleSwitch
               checked={settings.showGraph}
-              onChange={handleShowGraphChange}
-              aria-label="Show graph"
+              onChange={() => handleShowGraphChange(!settings.showGraph)}
+              label="Show graph"
+              hideLabel
             />
           }
         />

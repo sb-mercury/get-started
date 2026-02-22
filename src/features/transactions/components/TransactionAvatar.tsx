@@ -1,8 +1,9 @@
-import {DSAvatar, type DSAvatarSize} from '@/components/ui/ds-avatar'
+import type {AvatarSize} from '@/design-system/DSAvatar/DSAvatar'
+import DSAvatar from '@/design-system/DSAvatar/DSAvatar'
 
 interface TransactionAvatarProps {
   merchant: string
-  size?: DSAvatarSize
+  size?: AvatarSize
 }
 
 /**
@@ -15,5 +16,5 @@ export function TransactionAvatar({
   merchant,
   size = 'small',
 }: TransactionAvatarProps) {
-  return <DSAvatar type="trx" name={merchant} size={size} />
+  return <DSAvatar name={merchant} size={size} />
 }
