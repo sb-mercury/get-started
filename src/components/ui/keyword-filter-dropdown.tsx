@@ -1,8 +1,8 @@
 'use client'
 
+import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
 import classnames from 'classnames'
 import React, {useEffect, useRef, useState} from 'react'
-import {Chip} from './chip'
 
 // ============================================================================
 // Types
@@ -427,13 +427,12 @@ export function KeywordFilter({
 
   return (
     <div ref={setAnchorEl} className={classnames('relative', className)}>
-      <Chip
+      <DSDropdownChip
         label={displayValue || 'Keyword'}
-        variant={hasValue ? 'selected' : 'default'}
-        trailingAction={hasValue ? 'clear' : 'dropdown'}
-        isOpen={isOpen}
+        active={hasValue}
+        open={isOpen}
         onClick={() => setIsOpen(!isOpen)}
-        onClear={handleClear}
+        onRemove={hasValue ? handleClear : undefined}
       />
       <KeywordFilterDropdown
         open={isOpen}

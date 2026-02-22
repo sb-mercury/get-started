@@ -1,9 +1,9 @@
 'use client'
 
 import {DSRadioGroup, type RadioOption} from '@/components/ui/ds-radio-group'
+import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
 import classnames from 'classnames'
 import React, {useEffect, useRef, useState} from 'react'
-import {Chip} from './chip'
 
 function EqualsIcon() {
   return (
@@ -370,13 +370,12 @@ export function AmountFilter({
 
   return (
     <div ref={setContainerEl} className={classnames('relative', className)}>
-      <Chip
+      <DSDropdownChip
         label={displayValue || 'Amount'}
-        variant={hasValue ? 'selected' : 'default'}
-        trailingAction={hasValue ? 'clear' : 'dropdown'}
-        isOpen={isOpen && !hasValue}
+        active={hasValue}
+        open={isOpen}
         onClick={hasValue ? undefined : () => setIsOpen(!isOpen)}
-        onClear={handleClear}
+        onRemove={hasValue ? handleClear : undefined}
       />
       <AmountFilterDropdown
         open={isOpen}

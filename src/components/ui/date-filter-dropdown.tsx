@@ -1,8 +1,8 @@
 'use client'
 
+import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
 import classnames from 'classnames'
 import React, {useEffect, useRef, useState} from 'react'
-import {Chip} from './chip'
 
 // ============================================================================
 // Icons
@@ -647,13 +647,12 @@ export function DateFilter({
 
   return (
     <div ref={setContainerEl} className={classnames('relative', className)}>
-      <Chip
+      <DSDropdownChip
         label={displayValue || 'Date'}
-        variant={hasValue ? 'selected' : 'default'}
-        trailingAction={hasValue ? 'clear' : 'dropdown'}
-        isOpen={isOpen}
+        active={hasValue}
+        open={isOpen}
         onClick={() => setIsOpen(!isOpen)}
-        onClear={handleClear}
+        onRemove={hasValue ? handleClear : undefined}
       />
       <DateFilterDropdown
         open={isOpen}

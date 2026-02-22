@@ -141,8 +141,10 @@ Before building anything custom, check if a component already exists:
 - `DSCombobox` - Dropdown select with label and states
 - `DSCheckbox` - Checkbox with label variants
 - `DSRadioGroup` - Radio buttons (simple and block variants)
+- `DSTextArea` - Multiline text input with auto-resize, progress bar, error/help text
+- `DSSegmentedControl` - 2-4 option segment buttons with selected state
+- `DSChip` / `DSBooleanChip` / `DSDropdownChip` - Compact chips with active/inactive states
 - `DSTable` - Data tables with sorting, selection, loading states
-- `Chip` - Filter chips with dropdown/clear actions
 - `Badge` - Status badges (neutral, pearl, highlight, success, warning, error)
 - `Icon` - Standardized icon wrapper
 - `FilterMenu` - Multi-category filter popover

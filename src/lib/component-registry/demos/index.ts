@@ -19,9 +19,6 @@ export * from './form-demos'
 // Grouped table demos
 export * from './grouped-table-demos'
 
-// Chip demos
-export * from './chip-demos'
-
 // Icon demos
 export * from './icon-demos'
 
@@ -84,6 +81,15 @@ export * from './ds-tag-demos'
 
 // DS TabBar demos
 export * from './ds-tab-bar-demos'
+
+// DS TextArea demos
+export * from './ds-textarea-demos'
+
+// DS Segmented Control demos
+export * from './ds-segmented-control-demos'
+
+// DS Chip demos (design system)
+export * from './ds-chip-demos'
 
 // DS Toast demos
 export * from './ds-toast-demos'

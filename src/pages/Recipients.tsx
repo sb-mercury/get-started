@@ -1,4 +1,3 @@
-import {Chip} from '@/components/ui/chip'
 import {DropdownMenuItem} from '@/components/ui/dropdown-menu'
 import {DSSplitButton} from '@/components/ui/ds-split-button'
 import {
@@ -10,6 +9,7 @@ import {Icon} from '@/components/ui/icon'
 import DSAvatar from '@/design-system/DSAvatar/DSAvatar'
 import DSBadge from '@/design-system/DSBadge/DSBadge'
 import DSButton from '@/design-system/DSButton/DSButton'
+import {DSBooleanChip} from '@/design-system/DSChip/Variants/DSBooleanChip/DSBooleanChip'
 import DSMoneyAmount from '@/design-system/DSMoneyAmount/DSMoneyAmount'
 import {
   faBarsFilter,
@@ -329,22 +329,19 @@ export function Recipients() {
         </div>
 
         <div className="flex items-center gap-2" style={{marginBottom: 16}}>
-          <Chip
+          <DSBooleanChip
             label="All"
-            variant={activeFilter === 'all' ? 'selected' : 'default'}
-            trailingAction="none"
+            active={activeFilter === 'all'}
             onClick={() => setActiveFilter('all')}
           />
-          <Chip
+          <DSBooleanChip
             label="Has Tax Docs"
-            variant={activeFilter === 'has_tax_docs' ? 'selected' : 'default'}
-            trailingAction="none"
+            active={activeFilter === 'has_tax_docs'}
             onClick={() => setActiveFilter('has_tax_docs')}
           />
-          <Chip
+          <DSBooleanChip
             label="Needs Tax Docs"
-            variant={activeFilter === 'needs_tax_docs' ? 'selected' : 'default'}
-            trailingAction="none"
+            active={activeFilter === 'needs_tax_docs'}
             onClick={() => setActiveFilter('needs_tax_docs')}
           />
           <button

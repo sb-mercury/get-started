@@ -1,6 +1,7 @@
 'use client'
 
 import DSCheckbox from '@/design-system/DSCheckbox/DSCheckbox'
+import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
 import {
   faBarsFilter,
   faBuildingColumns,
@@ -23,7 +24,6 @@ import {
 } from '@/icons'
 import classnames from 'classnames'
 import React, {useEffect, useRef, useState} from 'react'
-import {Chip} from './chip'
 import {DSRadioGroup, type RadioOption} from './ds-radio-group'
 import {Icon} from './icon'
 
@@ -55,10 +55,6 @@ function ChevronDownIcon({className}: {className?: string}) {
 // function CircleCheckIcon({ className }: { className?: string }) {
 //   return <Icon icon={faCircleCheck} size="small" className={className} />
 // }
-
-function FilterBarsIcon() {
-  return <Icon icon={faBarsFilter} size="small" style={{color: 'inherit'}} />
-}
 
 // ============================================================================
 // Types
@@ -1450,13 +1446,12 @@ export function FilterMenuTrigger({
   className,
 }: FilterMenuTriggerProps) {
   return (
-    <Chip
-      leadingIcon={<FilterBarsIcon />}
+    <DSDropdownChip
+      decorativeIcon={faBarsFilter}
       label={activeFilterCount ? `Filters (${activeFilterCount})` : 'Filters'}
-      trailingAction="dropdown"
-      isOpen={isOpen}
+      open={isOpen}
       onClick={onClick}
-      className={className}
+      classNames={{wrapper: className}}
     />
   )
 }

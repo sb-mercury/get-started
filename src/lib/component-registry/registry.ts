@@ -1,11 +1,11 @@
 import {TopNav} from '@/components/core'
 import {DSAvatarAllStatesDemo} from './demos/avatar-demos'
 import {DSButtonSmallDemo} from './demos/button-demos'
-import {ChipDefaultDemo} from './demos/chip-demos'
 import {DSBadgeAllTypesDemo} from './demos/ds-badge-demos'
 import {DSBannerDefaultDemo} from './demos/ds-banner-demos'
 import {DSButtonGroupDefaultDemo} from './demos/ds-button-group-demos'
 import {DSCardDefaultDemo} from './demos/ds-card-demos'
+import {DSChipDefaultDemo} from './demos/ds-chip-demos'
 import {DSExpandableDefaultDemo} from './demos/ds-expandable-demos'
 import {DSIconListDefaultDemo} from './demos/ds-icon-list-demos'
 import {DSKeyboardKeyDefaultDemo} from './demos/ds-keyboard-key-demos'
@@ -14,6 +14,7 @@ import {DSLoadingSkeletonDefaultDemo} from './demos/ds-loading-skeleton-demos'
 import {DSMercuryLogoDefaultDemo} from './demos/ds-mercury-logo-demos'
 import {DSMoneyAmountAllDemo} from './demos/ds-money-amount-demos'
 import {DSPaymentCardIconAllDemo} from './demos/ds-payment-card-icon-demos'
+import {DSSegmentedControlDefaultDemo} from './demos/ds-segmented-control-demos'
 import {DSSelectDefaultDemo} from './demos/ds-select-demos'
 import {DSTabBarDefaultDemo} from './demos/ds-tab-bar-demos'
 import {DSTagDefaultDemo} from './demos/ds-tag-demos'
@@ -22,6 +23,7 @@ import {
   DSInputLabelDefaultDemo,
   DSTextDefaultDemo,
 } from './demos/ds-text-demos'
+import {DSTextAreaDefaultDemo} from './demos/ds-textarea-demos'
 import {DSToastDefaultDemo} from './demos/ds-toast-demos'
 import {DSToggleSwitchDefaultDemo} from './demos/ds-toggle-switch-demos'
 import {FilterMenuDefaultDemo, InlineComboboxDefaultDemo} from './demos/filter-demos'
@@ -148,43 +150,6 @@ export const componentRegistry: ComponentInfo[] = [
       },
     ],
     component: DSPaymentCardIconAllDemo,
-  },
-  {
-    name: 'Chip',
-    category: 'ui',
-    description:
-      'Chip component for filters, tags, and dropdowns with variants, icons, and actions.',
-    usedIn: ['ds-table-toolbar.tsx', 'ds-toolbar.tsx'],
-    variants: [
-      {
-        name: 'Default',
-        description:
-          'Default chip variants with dropdown triggers, icons, and open states',
-        props: {variant: 'default'},
-      },
-      {
-        name: 'Selected',
-        description:
-          'Selected chip variants with light purple background, with and without circular icon',
-        props: {variant: 'selected'},
-      },
-      {
-        name: 'Clear',
-        description: 'Chips with clear buttons for active filters',
-        props: {variant: 'clear'},
-      },
-      {
-        name: 'Interactive',
-        description: 'Interactive demo showing chip state transitions',
-        props: {variant: 'interactive'},
-      },
-      {
-        name: 'All States',
-        description: 'Overview of all chip variants and states for design review',
-        props: {variant: 'all-states'},
-      },
-    ],
-    component: ChipDefaultDemo,
   },
   {
     name: 'Icon',
@@ -708,6 +673,116 @@ export const componentRegistry: ComponentInfo[] = [
       },
     ],
     component: DSSelectDefaultDemo,
+  },
+  {
+    name: 'DSSegmentedControl',
+    category: 'ui',
+    description:
+      'Linear set of 2-4 segment buttons with selected state, dividers, clip-path borders, and two sizes. Supports text and icon content.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Three-option segmented control with label',
+        props: {},
+      },
+      {
+        name: 'Small',
+        description: 'Small size (32px height)',
+        props: {variant: 'small'},
+      },
+      {
+        name: 'Hidden Label',
+        description: 'Visually hidden label for accessibility',
+        props: {variant: 'hiddenLabel'},
+      },
+      {
+        name: 'Disabled',
+        description: 'Disabled state',
+        props: {variant: 'disabled'},
+      },
+    ],
+    component: DSSegmentedControlDefaultDemo,
+  },
+  {
+    name: 'DSChip',
+    category: 'ui',
+    description:
+      'Compact chip component with active/inactive states, decorative and control icons. Includes DSBooleanChip (toggle) and DSDropdownChip (menu trigger with chevron/remove) variants.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Static chips with various configurations',
+        props: {},
+      },
+      {
+        name: 'Boolean',
+        description: 'Interactive toggle chips',
+        props: {variant: 'boolean'},
+      },
+      {
+        name: 'Dropdown',
+        description: 'Menu trigger chips with chevron and remove',
+        props: {variant: 'dropdown'},
+      },
+      {
+        name: 'Disabled',
+        description: 'Disabled state across all variants',
+        props: {variant: 'disabled'},
+      },
+    ],
+    component: DSChipDefaultDemo,
+  },
+  {
+    name: 'DSTextArea',
+    category: 'ui',
+    description:
+      'Multiline text input with auto-resize, row-based or fill-height sizing, character limit progress bar, error/help text, and accessible labelling.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Empty textarea with label and placeholder',
+        props: {},
+      },
+      {
+        name: 'With Value',
+        description: 'Textarea with pre-filled text showing auto-resize',
+        props: {variant: 'withValue'},
+      },
+      {
+        name: 'Error State',
+        description: 'Textarea with error message below',
+        props: {variant: 'error'},
+      },
+      {
+        name: 'Disabled',
+        description: 'Textarea in disabled state',
+        props: {variant: 'disabled'},
+      },
+      {
+        name: 'With Help Text',
+        description: 'Textarea with helper text below',
+        props: {variant: 'helpText'},
+      },
+      {
+        name: 'Progress Bar',
+        description: 'Textarea with character limit progress bar (interactive)',
+        props: {variant: 'progressBar'},
+      },
+      {
+        name: 'Fill Height',
+        description: 'Textarea that fills its parent container height',
+        props: {variant: 'fillHeight'},
+      },
+      {
+        name: 'Custom Rows',
+        description: 'Textarea with custom min/max row configuration',
+        props: {variant: 'customRows'},
+      },
+    ],
+    component: DSTextAreaDefaultDemo,
   },
   {
     name: 'DSText',

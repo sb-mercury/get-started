@@ -2,21 +2,23 @@ import {Separator} from '@/components/ui/separator'
 import DSBadge from '@/design-system/DSBadge/DSBadge'
 import DSCard from '@/design-system/DSCard/DSCard'
 import {
-  chipVariantComponents,
   componentRegistry,
   dsButtonVariantComponents,
   dsCheckboxVariantComponents,
+  dsChipDSVariantComponents,
   dsComboboxVariantComponents,
   dsDefaultInputErrorVariantComponents,
   dsInputLabelVariantComponents,
   dsKeyboardKeyVariantComponents,
   dsLoadingIndicatorVariantComponents,
   dsRadioGroupVariantComponents,
+  dsSegmentedControlVariantComponents,
   dsSelectVariantComponents,
   dsTabBarVariantComponents,
   dsTableDetailPanelVariantComponents,
   dsTableToolbarVariantComponents,
   dsTableVariantComponents,
+  dsTextAreaVariantComponents,
   dsTextInputVariantComponents,
   dsTextVariantComponents,
   dsToastVariantComponents,
@@ -134,12 +136,18 @@ export function ComponentDetail() {
             } else if (info.name === 'DSRadioGroup') {
               VariantComponent =
                 dsRadioGroupVariantComponents[variant.name] || Component
-            } else if (info.name === 'Chip') {
-              VariantComponent = chipVariantComponents[variant.name] || Component
             } else if (info.name === 'Icon') {
               VariantComponent = iconVariantComponents[variant.name] || Component
             } else if (info.name === 'DSSelect') {
               VariantComponent = dsSelectVariantComponents[variant.name] || Component
+            } else if (info.name === 'DSSegmentedControl') {
+              VariantComponent =
+                dsSegmentedControlVariantComponents[variant.name] || Component
+            } else if (info.name === 'DSChip') {
+              VariantComponent = dsChipDSVariantComponents[variant.name] || Component
+            } else if (info.name === 'DSTextArea') {
+              VariantComponent =
+                dsTextAreaVariantComponents[variant.name] || Component
             } else if (info.name === 'DSText') {
               VariantComponent = dsTextVariantComponents[variant.name] || Component
             } else if (info.name === 'DSInputLabel') {
@@ -186,9 +194,11 @@ export function ComponentDetail() {
                     info.name === 'DSCombobox' ||
                     info.name === 'DSCheckbox' ||
                     info.name === 'DSRadioGroup' ||
-                    info.name === 'Chip' ||
                     info.name === 'Icon' ||
                     info.name === 'DSSelect' ||
+                    info.name === 'DSSegmentedControl' ||
+                    info.name === 'DSChip' ||
+                    info.name === 'DSTextArea' ||
                     info.name === 'DSText' ||
                     info.name === 'DSInputLabel' ||
                     info.name === 'DSDefaultInputError' ||

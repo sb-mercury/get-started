@@ -1,0 +1,118 @@
+@import '../../mixins.css';
+
+.container {
+  &.small {
+    --DSSegmentedControl-height: 32px;
+
+    & .segment {
+      /* vertical padding is 1px smaller to compensate for the border */
+      padding: 3px 12px;
+    }
+  }
+
+  &.large {
+    --DSSegmentedControl-height: 40px;
+
+    & .segment {
+      /* vertical padding is 1px smaller to compensate for the border */
+      padding: 7px 12px;
+    }
+  }
+
+  width: 100%;
+  height: var(--DSSegmentedControl-height);
+  box-sizing: border-box;
+  display: flex;
+  justify-content: stretch;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  border: 1px solid var(--ds-border-emphasized);
+  border-radius: var(--ds-border-radius-medium);
+  background: var(--ds-background-input);
+
+  &:hover {
+    background: var(--ds-background-input-hovered);
+  }
+
+  & .segment {
+    flex-grow: 1;
+    text-align: center;
+    border-radius: var(--ds-border-radius-medium);
+    height: calc(var(--DSSegmentedControl-height) - 2px);
+    color: var(--ds-text-tertiary);
+    box-sizing: border-box;
+    outline: none;
+
+    &:focus-visible {
+      @mixin focus-ring-default-background;
+    }
+  }
+
+  & .selected {
+    border: 1px solid var(--ds-border-input-emphasized);
+    background: var(--ds-background-default);
+    box-shadow: 0px 0px 20px var(--ds-background-secondary);
+    color: var(--ds-text-emphasized);
+
+    /* Overlapping borders: */
+    margin: -1px;
+    height: var(--DSSegmentedControl-height);
+
+    clip-path: inset(0 -50px 0 -50px round 8px);
+  }
+
+  & .first {
+    clip-path: inset(0 -50px 0 0px round 8px);
+  }
+  & .last {
+    clip-path: inset(0 0px 0 -50px round 8px);
+  }
+
+  & .segment {
+    &:focus-visible,
+    &:focus {
+      clip-path: initial;
+      z-index: 10;
+    }
+  }
+
+  & .buttonWithDivider {
+    display: flex;
+    justify-content: stretch;
+    align-items: center;
+    flex-wrap: nowrap;
+    width: 100%;
+    flex-grow: 1;
+    position: relative;
+
+    & .divider {
+      width: 0;
+      height: 12px;
+      border-left: 1px solid var(--ds-border-emphasized);
+      box-sizing: border-box;
+
+      /* Prevents the divider from affecting layout */
+      position: absolute;
+      right: 0;
+    }
+
+    &:focus-within {
+      & .divider {
+        display: none;
+      }
+    }
+  }
+}
+
+.label {
+  margin-bottom: 8px;
+}
+
+.hidden {
+  @mixin visually-hidden;
+}
+
+.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}

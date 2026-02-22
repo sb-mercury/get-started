@@ -1,10 +1,10 @@
 import {OverlayPanel} from '@/components/core'
-import {Chip} from '@/components/ui/chip'
 import {Icon} from '@/components/ui/icon'
 import {useDataSettings} from '@/context/DataContext'
 import DSAvatar from '@/design-system/DSAvatar/DSAvatar'
 import DSBadge from '@/design-system/DSBadge/DSBadge'
 import DSButton from '@/design-system/DSButton/DSButton'
+import {DSBooleanChip} from '@/design-system/DSChip/Variants/DSBooleanChip/DSBooleanChip'
 import {useTransactions, useUser} from '@/hooks'
 import {
   faArrowDownRight,
@@ -2328,11 +2328,10 @@ function DashboardCards() {
           {/* Filter Chips */}
           <div className="flex items-center gap-2">
             {TRANSACTION_FILTERS.map(filter => (
-              <Chip
+              <DSBooleanChip
                 key={filter}
                 label={filter}
-                variant={selectedFilter === filter ? 'selected' : 'default'}
-                trailingAction="none"
+                active={selectedFilter === filter}
                 onClick={() => setSelectedFilter(filter)}
               />
             ))}

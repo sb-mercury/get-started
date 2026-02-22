@@ -106,6 +106,12 @@
    TEXT UTILITIES
    ===================================================================== */
 
+@define-mixin ellipsis-truncation {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /*
  * Single-line text truncation with ellipsis.
  * Equivalent: @mixin ellipsis-truncation
