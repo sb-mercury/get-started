@@ -9,7 +9,7 @@ import DSButton from '@/design-system/DSButton/DSButton'
 import {DSBooleanChip} from '@/design-system/DSChip/Variants/DSBooleanChip/DSBooleanChip'
 import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
 import DSMoneyAmount from '@/design-system/DSMoneyAmount/DSMoneyAmount'
-import {faCircleInfo, faDownload, faFilter, faPlus, faWifi} from '@/icons'
+import {faArrowDownToLine, faBarsFilter, faCircleInfo, faGear, faPlus} from '@/icons'
 import {useMemo, useState} from 'react'
 
 interface InvoiceRow {
@@ -174,6 +174,7 @@ export function Invoicing() {
       header: 'Due date',
       accessor: 'dueDate',
       sortable: true,
+      align: 'left',
       width: '120px',
       cell: value => (
         <div className="flex flex-col">
@@ -300,11 +301,15 @@ export function Invoicing() {
           </div>
           <div className="flex items-center gap-2">
             <DSButton
-              variant={{
-                style: 'secondary',
-                size: 'small',
-                icon: {icon: faWifi, side: 'left'},
-              }}
+              variant="tertiary"
+              size="small"
+              leadingIcon={
+                <Icon
+                  icon={faGear}
+                  size="small"
+                  style={{color: 'var(--ds-icon-secondary)'}}
+                />
+              }
             >
               Invoice settings
             </DSButton>
@@ -328,6 +333,7 @@ export function Invoicing() {
             style={{
               padding: '16px 20px',
               border: '1px solid var(--ds-border-default)',
+              boxShadow: 'var(--ds-shadow-low)',
             }}
           >
             <div
@@ -360,6 +366,7 @@ export function Invoicing() {
             style={{
               padding: '16px 20px',
               border: '1px solid var(--ds-border-default)',
+              boxShadow: 'var(--ds-shadow-low)',
             }}
           >
             <div
@@ -385,6 +392,7 @@ export function Invoicing() {
             style={{
               padding: '16px 20px',
               border: '1px solid var(--ds-border-default)',
+              boxShadow: 'var(--ds-shadow-low)',
             }}
           >
             <div
@@ -409,7 +417,7 @@ export function Invoicing() {
         <div className="flex items-center justify-between" style={{marginBottom: 8}}>
           <div className="flex items-center gap-2">
             <DSBooleanChip
-              decorativeIcon={faFilter}
+              decorativeIcon={faBarsFilter}
               label="Filters"
               onClick={() => {}}
             />
@@ -417,11 +425,15 @@ export function Invoicing() {
             <DSDropdownChip label="Type" onClick={() => {}} />
           </div>
           <DSButton
-            variant={{
-              style: 'tertiary',
-              size: 'small',
-              icon: {icon: faDownload, side: 'left'},
-            }}
+            variant="tertiary"
+            size="small"
+            leadingIcon={
+              <Icon
+                icon={faArrowDownToLine}
+                size="small"
+                style={{color: 'var(--ds-icon-secondary)'}}
+              />
+            }
           >
             Export all
           </DSButton>

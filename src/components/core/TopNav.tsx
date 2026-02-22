@@ -576,16 +576,17 @@ export function TopNav() {
       className="flex w-full items-center justify-between bg-white px-6"
       style={{height: 64, borderBottom: '1px solid rgba(112,115,147,0.1)'}}
     >
-      <div className="flex flex-1 items-start justify-between min-h-px min-w-0">
+      <div className="flex flex-1 items-center justify-between min-h-px min-w-0">
         {/* Omnisearch Bar */}
-        <div className="relative" ref={searchContainerRef}>
+        <div className="relative flex-1 min-w-0" ref={searchContainerRef}>
           {/* Search Trigger (shown when closed) */}
           {!isSearchOpen && (
             <button
               className="relative flex items-center justify-between rounded-md transition-colors"
               style={{
                 height: 40,
-                width: 450,
+                width: '100%',
+                maxWidth: 620,
                 border: '1px solid rgba(112,115,147,0.16)',
                 backgroundColor: 'var(--ds-neutral-base-050)',
                 padding: '0 16px',

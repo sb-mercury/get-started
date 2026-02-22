@@ -1,6 +1,6 @@
 import {Icon} from '@/components/ui/icon'
 import {useUI} from '@/context/UIContext'
-import {faBars, faXmark} from '@/icons'
+import {faBars} from '@/icons'
 import type {ReactNode} from 'react'
 import {Sidebar} from './Sidebar'
 import {TopNav} from './TopNav'
@@ -14,19 +14,17 @@ export function Layout({children}: LayoutProps) {
 
   return (
     <div className="layout-container flex min-h-screen bg-background">
-      {/* Mobile Hamburger Button */}
-      {isMobileViewport && (
+      {isMobileViewport && !isMobileSidebarOpen && (
         <button
           type="button"
           className="mobile-hamburger-btn"
-          onClick={() => setIsMobileSidebarOpen(!isMobileSidebarOpen)}
-          aria-label={isMobileSidebarOpen ? 'Close menu' : 'Open menu'}
+          onClick={() => setIsMobileSidebarOpen(true)}
+          aria-label="Open menu"
         >
-          <Icon icon={isMobileSidebarOpen ? faXmark : faBars} />
+          <Icon icon={faBars} />
         </button>
       )}
 
-      {/* Mobile Sidebar Overlay */}
       {isMobileViewport && isMobileSidebarOpen && (
         <div
           className="mobile-sidebar-overlay"
@@ -35,7 +33,6 @@ export function Layout({children}: LayoutProps) {
         />
       )}
 
-      {/* Sidebar - conditionally rendered based on viewport */}
       <div
         className={`sidebar-wrapper ${isMobileViewport ? 'mobile' : ''} ${isMobileSidebarOpen ? 'open' : ''}`}
       >

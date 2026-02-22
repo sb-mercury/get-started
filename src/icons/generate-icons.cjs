@@ -23,6 +23,8 @@ const iconMapping = {
   'credit-card': ['faCreditCard', 'regular'],
   'building': ['faBuilding', 'regular'],
   'envelope': ['faEnvelope', 'regular'],
+  'envelope-open-text': ['faEnvelopeOpenText', 'regular'],
+  'mailbox-flag-up': ['faMailboxFlagUp', 'regular'],
   'file-lines': ['faFileText', 'regular'],
   'bookmark': ['faBookmark', 'regular'],
   'bell': ['faBell', 'regular'],
@@ -40,6 +42,7 @@ const iconMapping = {
   'circle-up': ['faCircleUp', 'regular'],
   'copy': ['faCopy', 'regular'],
   'tag': ['faTag', 'regular'],
+  'angles-up-down': ['faAnglesUpDown', 'regular'],
 
   // =============================================
   // Solid style icons (fas) — primary style
@@ -50,6 +53,7 @@ const iconMapping = {
   'chart-line': ['faChartLine', 'solid'],
   'rotate-right': ['faRotateRight', 'solid'],
   'book-open': ['faBookOpen', 'solid'],
+  'book-open-cover': ['faBookOpenCover', 'regular'],
   'chevron-down': ['faChevronDown', 'solid'],
   'chevron-up': ['faChevronUp', 'solid'],
   'chevron-left': ['faChevronLeft', 'solid'],
@@ -125,9 +129,9 @@ const iconMapping = {
   'hand-holding-dollar': ['faHandHoldingDollar', 'solid'],
   'landmark': ['faLandmark', 'solid'],
   'piggy-bank': ['faPiggyBank', 'solid'],
-  'money-bill-transfer': ['faMoneyBillTransfer', 'solid'],
+  'money-bill-transfer': ['faMoneyBillTransfer', 'regular'],
   'clock-rotate-left': ['faClockRotateLeft', 'solid'],
-  'file-invoice-dollar': ['faFileInvoiceDollar', 'solid'],
+  'file-invoice-dollar': ['faFileInvoiceDollar', 'regular'],
   'users': ['faUsers', 'solid'],
   'user-plus': ['faUserPlus', 'solid'],
   'user-minus': ['faUserMinus', 'solid'],

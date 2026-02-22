@@ -3,6 +3,9 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import {Icon} from '@/components/ui/icon'
@@ -10,24 +13,28 @@ import {useDataSettings} from '@/context/DataContext'
 import {useUI} from '@/context/UIContext'
 import DSBadge from '@/design-system/DSBadge/DSBadge'
 import {
+  faAnglesUpDown,
+  faArrowLeftToLine,
   faArrowRightArrowLeft,
-  faBookOpen,
-  faBuilding,
+  faBookOpenCover,
+  faBuildingColumnsRegular,
   faChartLine,
+  faCheck,
   faChevronDown,
   faChevronLeft,
   faChevronUp,
   faCreditCard,
-  faEnvelope,
-  faFileText,
+  faEnvelopeOpenText,
+  faFileInvoiceDollar,
   faFont,
+  faGlobe,
   faGrip,
   faHome,
-  faInbox,
   faLayerGroup,
   faList,
+  faMailboxFlagUp,
+  faMoneyBillTransfer,
   faPalette,
-  faRotateRight,
   faSquare,
 } from '@/icons'
 import {componentRegistry, getComponentId} from '@/lib/component-registry'
@@ -45,9 +52,6 @@ export function Sidebar() {
   }
 
   const isActive = (path: string) => location.pathname === path
-  const isPaymentsRoute = location.pathname.startsWith('/payments')
-  const isAccountsRoute = location.pathname.startsWith('/accounts')
-  const isInvoicingRoute = location.pathname.startsWith('/workflows/invoicing')
   const isDesignSystemRoute =
     isActive('/components') ||
     location.pathname.startsWith('/components/') ||
@@ -57,9 +61,24 @@ export function Sidebar() {
     isActive('/icons')
 
   const [componentsExpanded, setComponentsExpanded] = useState(true)
-  const [paymentsExpanded, setPaymentsExpanded] = useState(isPaymentsRoute)
-  const [accountsExpanded, setAccountsExpanded] = useState(isAccountsRoute)
-  const [invoicingExpanded, setInvoicingExpanded] = useState(isInvoicingRoute)
+
+  type ExpandableSection = 'payments' | 'accounts' | 'invoicing'
+  const getSectionForPath = (pathname: string): ExpandableSection | null => {
+    if (pathname.startsWith('/payments')) {
+      return 'payments'
+    }
+    if (pathname.startsWith('/accounts')) {
+      return 'accounts'
+    }
+    if (pathname.startsWith('/workflows/invoicing')) {
+      return 'invoicing'
+    }
+    return null
+  }
+
+  const [expandedSection, setExpandedSection] = useState<ExpandableSection | null>(
+    getSectionForPath(location.pathname),
+  )
 
   useEffect(() => {
     if (
@@ -71,21 +90,13 @@ export function Sidebar() {
   }, [location.pathname])
 
   useEffect(() => {
-    if (isPaymentsRoute) setPaymentsExpanded(true)
-  }, [isPaymentsRoute])
-
-  useEffect(() => {
-    if (isAccountsRoute) setAccountsExpanded(true)
-  }, [isAccountsRoute])
-
-  useEffect(() => {
-    if (isInvoicingRoute) setInvoicingExpanded(true)
-  }, [isInvoicingRoute])
+    setExpandedSection(getSectionForPath(location.pathname))
+  }, [location.pathname])
 
   // Primary nav: Home, Tasks (48), Transactions, Insights (Beta) - no Command
   const primaryNavItems = [
     {path: '/home', label: 'Home', icon: faHome},
-    {path: '/tasks', label: 'Tasks', icon: faInbox, badge: 48},
+    {path: '/tasks', label: 'Tasks', icon: faMailboxFlagUp, badge: 48},
     {path: '/transactions', label: 'Transactions', icon: faList},
     {
       path: '/transactions/insights',
@@ -276,40 +287,144 @@ export function Sidebar() {
   return (
     <aside className="ds-sidebar">
       <div className="ds-sidebar-header" style={{height: '64px'}}>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <button className="ds-company-selector">
-              <div className="ds-company-logo">
-                <img src="/logo.svg" alt="Company" className="ds-company-logo-img" />
-              </div>
-              <span className="ds-company-selector-name">Maker Inc.</span>
-              <Icon
-                icon={faChevronDown}
-                size="small"
-                style={{color: 'var(--ds-icon-secondary)'}}
-              />
+        <div className="ds-sidebar-header-row">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button className="ds-company-selector">
+                <div className="ds-company-logo">
+                  <img
+                    src="/logo.svg"
+                    alt="Company"
+                    className="ds-company-logo-img"
+                  />
+                </div>
+                <span className="ds-company-selector-name">MTS LLC</span>
+                <Icon
+                  icon={faAnglesUpDown}
+                  size="small"
+                  style={{color: 'var(--ds-icon-secondary)'}}
+                />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="ds-company-dropdown">
+              <DropdownMenuItem className="ds-dropdown-menu-item">
+                Settings
+              </DropdownMenuItem>
+              <DropdownMenuItem className="ds-dropdown-menu-item">
+                Users
+              </DropdownMenuItem>
+              <DropdownMenuItem className="ds-dropdown-menu-item">
+                Documents & Data
+              </DropdownMenuItem>
+              <DropdownMenuItem className="ds-dropdown-menu-item">
+                Plan & Billing
+              </DropdownMenuItem>
+              <DropdownMenuItem className="ds-dropdown-menu-item">
+                Referrals
+                <span className="org-referral-badge">
+                  <Icon icon={faGrip} size="small" />
+                  Earn $250
+                </span>
+              </DropdownMenuItem>
+
+              <div className="org-section-label">Switch accounts</div>
+
+              <DropdownMenuItem className="ds-dropdown-menu-item org-account-row">
+                <Icon icon={faGrip} style={{color: 'var(--ds-icon-default)'}} />
+                View All Accounts
+              </DropdownMenuItem>
+
+              <DropdownMenuItem className="ds-dropdown-menu-item org-account-row">
+                <div className="org-avatar" style={{backgroundColor: '#FFD60A'}}>
+                  <img src="/logo.svg" alt="MTS LLC" className="org-avatar-img" />
+                </div>
+                <span className="org-account-name">MTS LLC</span>
+                <Icon
+                  icon={faCheck}
+                  size="small"
+                  style={{
+                    color: 'var(--ds-icon-primary)',
+                    marginLeft: 'auto',
+                  }}
+                />
+              </DropdownMenuItem>
+
+              <DropdownMenuItem className="ds-dropdown-menu-item org-account-row">
+                <div className="org-avatar" style={{backgroundColor: '#E8927C'}}>
+                  <span className="org-avatar-initial">E</span>
+                </div>
+                Eddie
+              </DropdownMenuItem>
+
+              <DropdownMenuItem className="ds-dropdown-menu-item org-account-row">
+                <div className="org-avatar" style={{backgroundColor: '#1E3A5F'}}>
+                  <span className="org-avatar-initial">IS</span>
+                </div>
+                Intimate Scenes
+              </DropdownMenuItem>
+
+              <DropdownMenuItem className="ds-dropdown-menu-item org-account-row">
+                <div
+                  className="org-avatar"
+                  style={{
+                    backgroundColor: 'var(--ds-neutral-base-100)',
+                  }}
+                >
+                  <Icon
+                    icon={faGlobe}
+                    style={{
+                      color: 'var(--ds-icon-secondary)',
+                      fontSize: '18px',
+                    }}
+                  />
+                </div>
+                Mercury
+              </DropdownMenuItem>
+
+              <DropdownMenuItem className="ds-dropdown-menu-item org-account-row">
+                <div className="org-avatar" style={{backgroundColor: '#7C5CFC'}}>
+                  <span className="org-avatar-initial">T</span>
+                </div>
+                Tinker Studio Labs
+              </DropdownMenuItem>
+
+              <DropdownMenuSeparator className="ds-dropdown-separator" />
+              <DropdownMenuItem className="ds-dropdown-menu-item">
+                Apply for a new account
+              </DropdownMenuItem>
+              <DropdownMenuItem className="ds-dropdown-menu-item">
+                Link an existing account
+              </DropdownMenuItem>
+              <DropdownMenuSeparator className="ds-dropdown-separator" />
+              <DropdownMenuSub>
+                <DropdownMenuSubTrigger className="ds-dropdown-menu-item">
+                  Internal Tools
+                </DropdownMenuSubTrigger>
+                <DropdownMenuSubContent>
+                  <DropdownMenuItem className="ds-dropdown-menu-item">
+                    Developer Console
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="ds-dropdown-menu-item">
+                    API Logs
+                  </DropdownMenuItem>
+                </DropdownMenuSubContent>
+              </DropdownMenuSub>
+              <DropdownMenuItem className="ds-dropdown-menu-item">
+                Log out
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          {isMobileViewport && (
+            <button
+              type="button"
+              className="sidebar-close-btn"
+              onClick={() => setIsMobileSidebarOpen(false)}
+              aria-label="Close sidebar"
+            >
+              <Icon icon={faArrowLeftToLine} />
             </button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="ds-company-dropdown">
-            <DropdownMenuItem className="ds-dropdown-menu-item">
-              Settings
-            </DropdownMenuItem>
-            <DropdownMenuItem className="ds-dropdown-menu-item">
-              Docs & Statements
-            </DropdownMenuItem>
-            <DropdownMenuSeparator className="ds-dropdown-separator" />
-            <DropdownMenuItem className="ds-dropdown-menu-item">
-              Apply for a new account
-            </DropdownMenuItem>
-            <DropdownMenuItem className="ds-dropdown-menu-item">
-              Link existing account
-            </DropdownMenuItem>
-            <DropdownMenuSeparator className="ds-dropdown-separator" />
-            <DropdownMenuItem className="ds-dropdown-menu-item">
-              Log Out
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+          )}
+        </div>
       </div>
 
       <nav className="ds-sidebar-nav">
@@ -343,13 +458,13 @@ export function Sidebar() {
         {/* Payments - expandable with navigable parent */}
         <div>
           <div
-            className={`ds-sidebar-btn ds-sidebar-btn-split ${isPaymentsRoute ? 'active' : ''}`}
+            className={`ds-sidebar-btn ds-sidebar-btn-split ${isActive('/payments') ? 'active' : ''}`}
           >
             <Link
               to="/payments"
               onClick={() => {
                 handleNavClick()
-                setPaymentsExpanded(true)
+                setExpandedSection('payments')
               }}
               className="ds-sidebar-btn-link-area"
             >
@@ -362,16 +477,18 @@ export function Sidebar() {
               className="ds-sidebar-chevron-toggle"
               onClick={e => {
                 e.stopPropagation()
-                setPaymentsExpanded(!paymentsExpanded)
+                setExpandedSection(
+                  expandedSection === 'payments' ? null : 'payments',
+                )
               }}
             >
               <Icon
-                icon={paymentsExpanded ? faChevronUp : faChevronDown}
+                icon={expandedSection === 'payments' ? faChevronUp : faChevronDown}
                 size="small"
               />
             </button>
           </div>
-          {paymentsExpanded && (
+          {expandedSection === 'payments' && (
             <div className="ds-sidebar-submenu">
               {paymentsSubmenuItems.map(item => (
                 <Link key={item.path} to={item.path} onClick={handleNavClick}>
@@ -417,22 +534,38 @@ export function Sidebar() {
 
         {/* Accounts - expandable, simple list (no balances) */}
         <div>
-          <button
-            onClick={() => setAccountsExpanded(!accountsExpanded)}
-            className={`ds-sidebar-btn ${location.pathname.startsWith('/accounts') ? 'active' : ''}`}
+          <div
+            className={`ds-sidebar-btn ds-sidebar-btn-split ${isActive('/accounts') ? 'active' : ''}`}
           >
-            <div className="ds-sidebar-btn-content">
-              <Icon icon={faBuilding} size="small" />
-              <span className="ds-sidebar-btn-label">Accounts</span>
-            </div>
-            <span className="ds-sidebar-chevron">
+            <Link
+              to="/accounts"
+              onClick={() => {
+                handleNavClick()
+                setExpandedSection('accounts')
+              }}
+              className="ds-sidebar-btn-link-area"
+            >
+              <div className="ds-sidebar-btn-content">
+                <Icon icon={faBuildingColumnsRegular} size="small" />
+                <span className="ds-sidebar-btn-label">Accounts</span>
+              </div>
+            </Link>
+            <button
+              className="ds-sidebar-chevron-toggle"
+              onClick={e => {
+                e.stopPropagation()
+                setExpandedSection(
+                  expandedSection === 'accounts' ? null : 'accounts',
+                )
+              }}
+            >
               <Icon
-                icon={accountsExpanded ? faChevronUp : faChevronDown}
+                icon={expandedSection === 'accounts' ? faChevronUp : faChevronDown}
                 size="small"
               />
-            </span>
-          </button>
-          {accountsExpanded && (
+            </button>
+          </div>
+          {expandedSection === 'accounts' && (
             <div className="ds-sidebar-submenu" style={{gap: '2px'}}>
               {accountsData.map(account => {
                 const isAccountActive =
@@ -470,7 +603,7 @@ export function Sidebar() {
                 className={`ds-sidebar-btn ${isActive('/workflows/bill-pay') ? 'active' : ''}`}
               >
                 <div className="ds-sidebar-btn-content">
-                  <Icon icon={faEnvelope} size="small" />
+                  <Icon icon={faEnvelopeOpenText} size="small" />
                   <span className="ds-sidebar-btn-label">Bill Pay</span>
                 </div>
               </button>
@@ -485,12 +618,12 @@ export function Sidebar() {
                   to="/workflows/invoicing"
                   onClick={() => {
                     handleNavClick()
-                    setInvoicingExpanded(true)
+                    setExpandedSection('invoicing')
                   }}
                   className="ds-sidebar-btn-link-area"
                 >
                   <div className="ds-sidebar-btn-content">
-                    <Icon icon={faFileText} size="small" />
+                    <Icon icon={faFileInvoiceDollar} size="small" />
                     <span className="ds-sidebar-btn-label">Invoicing</span>
                   </div>
                 </Link>
@@ -498,16 +631,20 @@ export function Sidebar() {
                   className="ds-sidebar-chevron-toggle"
                   onClick={e => {
                     e.stopPropagation()
-                    setInvoicingExpanded(!invoicingExpanded)
+                    setExpandedSection(
+                      expandedSection === 'invoicing' ? null : 'invoicing',
+                    )
                   }}
                 >
                   <Icon
-                    icon={invoicingExpanded ? faChevronUp : faChevronDown}
+                    icon={
+                      expandedSection === 'invoicing' ? faChevronUp : faChevronDown
+                    }
                     size="small"
                   />
                 </button>
               </div>
-              {invoicingExpanded && (
+              {expandedSection === 'invoicing' && (
                 <div className="ds-sidebar-submenu" style={{marginTop: 4}}>
                   {invoicingSubmenuItems.map(item => (
                     <Link key={item.path} to={item.path} onClick={handleNavClick}>
@@ -527,7 +664,7 @@ export function Sidebar() {
                 className={`ds-sidebar-btn ${isActive('/workflows/reimbursements') ? 'active' : ''}`}
               >
                 <div className="ds-sidebar-btn-content">
-                  <Icon icon={faRotateRight} size="small" />
+                  <Icon icon={faMoneyBillTransfer} size="small" />
                   <span className="ds-sidebar-btn-label">Reimbursements</span>
                 </div>
               </button>
@@ -538,7 +675,7 @@ export function Sidebar() {
                 className={`ds-sidebar-btn ${isActive('/workflows/books') ? 'active' : ''}`}
               >
                 <div className="ds-sidebar-btn-content">
-                  <Icon icon={faBookOpen} size="small" />
+                  <Icon icon={faBookOpenCover} size="small" />
                   <span className="ds-sidebar-btn-label">Books</span>
                 </div>
               </button>
@@ -549,7 +686,7 @@ export function Sidebar() {
                 className={`ds-sidebar-btn ${isActive('/workflows/accounting') ? 'active' : ''}`}
               >
                 <div className="ds-sidebar-btn-content">
-                  <Icon icon={faBookOpen} size="small" />
+                  <Icon icon={faBookOpenCover} size="small" />
                   <span className="ds-sidebar-btn-label">Accounting</span>
                 </div>
               </button>
