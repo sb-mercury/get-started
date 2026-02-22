@@ -1,6 +1,5 @@
 'use client'
 
-import {Chip} from '@/components/ui/chip'
 import {
   Dialog,
   DialogContent,
@@ -9,6 +8,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import DSButton from '@/design-system/DSButton/DSButton'
+import {DSChip} from '@/design-system/DSChip/DSChip'
 import classnames from 'classnames'
 import {useEffect, useState} from 'react'
 
@@ -79,14 +79,7 @@ export function SaveViewDialog({
             </span>
             <div className="flex flex-wrap gap-2">
               {appliedFilters.length > 0 ? (
-                appliedFilters.map(label => (
-                  <Chip
-                    key={label}
-                    label={label}
-                    variant="default"
-                    trailingAction="none"
-                  />
-                ))
+                appliedFilters.map(label => <DSChip key={label} label={label} />)
               ) : (
                 <span
                   className="text-body-sm"

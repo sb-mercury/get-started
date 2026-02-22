@@ -1,4 +1,3 @@
-import {Chip} from '@/components/ui/chip'
 import {
   DSTable,
   type DSTableColumn,
@@ -6,6 +5,7 @@ import {
 } from '@/components/ui/ds-table'
 import {Icon} from '@/components/ui/icon'
 import DSButton from '@/design-system/DSButton/DSButton'
+import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
 import DSLink from '@/design-system/DSLink/DSLink'
 import DSTabBar from '@/design-system/DSTabBar/DSTabBar'
 import {
@@ -658,13 +658,7 @@ export function Cards() {
           className="flex items-center gap-3"
           style={{paddingTop: 16, paddingBottom: 16}}
         >
-          <Chip
-            leadingIcon={
-              <Icon icon={faBarsFilter} size="small" style={{color: 'inherit'}} />
-            }
-            label="Add filter"
-            trailingAction="dropdown"
-          />
+          <DSDropdownChip decorativeIcon={faBarsFilter} label="Add filter" />
           <span className="text-body" style={{color: 'var(--ds-text-tertiary)'}}>
             No filters applied
           </span>

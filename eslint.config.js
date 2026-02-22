@@ -26,7 +26,7 @@ export default defineConfig([
     extends: [
       js.configs.recommended,
       tseslint.configs.recommended,
-      reactHooks.configs.flat.recommended,
+      reactHooks.configs['flat/recommended'],
       reactRefresh.configs.vite,
     ],
     plugins: {
@@ -80,12 +80,6 @@ export default defineConfig([
       'react/jsx-boolean-value': 'warn',
       'react/no-array-index-key': 'warn',
       'react-refresh/only-export-components': 'warn',
-
-      // Downgraded for prototype — these fire on animation timers,
-      // ref-based caches, and stable callback patterns that are
-      // intentional in vibe-coded UI code.
-      'react-hooks/set-state-in-effect': 'warn',
-      'react-hooks/refs': 'warn',
     },
   },
 

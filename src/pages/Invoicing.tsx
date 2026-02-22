@@ -1,4 +1,3 @@
-import {Chip} from '@/components/ui/chip'
 import {
   DSTable,
   type DSTableColumn,
@@ -7,6 +6,8 @@ import {
 import {Icon} from '@/components/ui/icon'
 import {MercuryProBadge} from '@/components/ui/mercury-pro-badge'
 import DSButton from '@/design-system/DSButton/DSButton'
+import {DSBooleanChip} from '@/design-system/DSChip/Variants/DSBooleanChip/DSBooleanChip'
+import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
 import DSMoneyAmount from '@/design-system/DSMoneyAmount/DSMoneyAmount'
 import {faCircleInfo, faDownload, faFilter, faPlus, faWifi} from '@/icons'
 import {useMemo, useState} from 'react'
@@ -407,20 +408,13 @@ export function Invoicing() {
         {/* Toolbar */}
         <div className="flex items-center justify-between" style={{marginBottom: 8}}>
           <div className="flex items-center gap-2">
-            <Chip
-              leadingIcon={
-                <Icon
-                  icon={faFilter}
-                  size="small"
-                  style={{color: 'var(--ds-icon-secondary)'}}
-                />
-              }
+            <DSBooleanChip
+              decorativeIcon={faFilter}
               label="Filters"
-              trailingAction="none"
               onClick={() => {}}
             />
-            <Chip label="Status" trailingAction="dropdown" onClick={() => {}} />
-            <Chip label="Type" trailingAction="dropdown" onClick={() => {}} />
+            <DSDropdownChip label="Status" onClick={() => {}} />
+            <DSDropdownChip label="Type" onClick={() => {}} />
           </div>
           <DSButton
             variant={{

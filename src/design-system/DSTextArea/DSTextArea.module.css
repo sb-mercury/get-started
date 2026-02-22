@@ -1,0 +1,185 @@
+@import '../../design-system/DSText/mixins.css';
+@import '../../mixins.css';
+
+.textareaBoundingWrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+
+  &:focus-within {
+    & > .label {
+      @mixin label-demi;
+      letter-spacing: 0.6px;
+    }
+
+    &:not(.error) .label {
+      color: var(--ds-text-focused);
+    }
+
+    & .textareaWrapper {
+      @mixin transparent-outline;
+      border-radius: var(--ds-border-radius-medium) var(--ds-border-radius-medium)
+        2px 2px;
+      border-bottom: none;
+      padding-bottom: 1px;
+      background: var(--ds-background-input-focused);
+
+      &:not(.error) {
+        transition: none;
+        box-shadow: 0px 2px 0px var(--ds-border-input-focused-underline);
+      }
+
+      &.error {
+        transition: none;
+        box-shadow: 0px 2px 0px var(--ds-border-input-error-underline);
+      }
+    }
+
+    & .textareaProgressWrapper .progressBar {
+      opacity: 1;
+    }
+
+    & .textareaProgressWrapper .progressBarTrack {
+      opacity: 0.85;
+    }
+
+    & .textareaWrapperWithProgressBar:not(.error) {
+      /* Hide the box shadow of the input so that the progress bar is visible */
+      box-shadow: none;
+    }
+  }
+
+  &:hover .textareaWrapper {
+    background: var(--ds-background-input-hovered);
+  }
+
+  &.disabled {
+    opacity: 0.5;
+  }
+
+  &.fillHeight {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+
+    & .textareaWrapper {
+      height: 100%;
+    }
+  }
+}
+
+.textareaWrapper {
+  @mixin body-default;
+  overflow-y: auto;
+  /* -- autoresize magic block -- */
+  display: inline-grid;
+  align-items: stretch;
+  vertical-align: top;
+  /* ---------------------------- */
+  width: 100%;
+  position: relative;
+  border: 1px solid var(--ds-border-input);
+  border-radius: var(--ds-border-radius-medium);
+  background: var(--ds-background-input);
+
+  &::after {
+    /* -- autoresize magic block -- */
+    /* Content here must look exactly the same as the textarea */
+    content: attr(data-value) ' ';
+    visibility: hidden;
+    white-space: pre-wrap;
+    padding: 8px 12px;
+    margin: 0;
+    width: 100%;
+    word-break: break-word;
+    @mixin body-default;
+    grid-area: 1 / 1 / 2 / 2;
+    /* ---------------------------- */
+  }
+
+  &.error {
+    border-color: var(--ds-border-error);
+  }
+}
+
+.textareaProgressWrapper {
+  position: relative;
+
+  &.fillHeight {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+.textarea {
+  @mixin body-default;
+
+  /*
+   * Prevent iOS from zooming into the textarea on focus.
+   * Uses max() so the font never shrinks below 16px on mobile.
+   */
+  font-size: max(1em, 16px);
+
+  color: var(--ds-text-default);
+  border: none;
+  background: transparent;
+  resize: none;
+  width: 100%;
+  padding: 8px 12px;
+  margin: 0;
+  overflow: hidden;
+  /* -- autoresize magic block -- */
+  grid-area: 1 / 1 / 2 / 2;
+  /* ---------------------------- */
+
+  &::placeholder {
+    color: var(--ds-text-placeholder);
+  }
+
+  &:focus {
+    @mixin transparent-outline;
+  }
+}
+
+.progressBar,
+.progressBarTrack {
+  width: 0;
+  background-color: transparent;
+  position: absolute;
+  border-bottom-left-radius: var(--ds-border-radius-medium);
+  border-bottom-right-radius: var(--ds-border-radius-medium);
+  border-top-right-radius: var(--ds-border-radius-medium);
+  opacity: 0;
+  transition: 0.3s ease;
+  transition-property: width, background-color;
+  height: 3px;
+  bottom: -2px;
+}
+
+.progressBarTrack {
+  width: 100%;
+  background-color: var(--ds-border-emphasized);
+}
+
+.progressBar.error,
+.progressBarTrack {
+  border-top-right-radius: unset;
+}
+
+.popoverError {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+}
+
+.defaultError {
+  margin: 4px 0;
+}
+
+.helpText {
+  margin-top: 4px;
+}
+
+.visuallyHidden {
+  @mixin visually-hidden;
+}

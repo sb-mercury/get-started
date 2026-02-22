@@ -2,12 +2,13 @@
 
 import {Icon} from '@/components/ui/icon'
 import DSButton from '@/design-system/DSButton/DSButton'
+import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
 import {
+  faBarsFilter,
   faBookmark,
   faChevronDown,
   faChevronUp,
   faDownload,
-  faFilter,
   faLayerGroup,
   faSliders,
   faSort,
@@ -16,7 +17,6 @@ import {
 import classnames from 'classnames'
 import React from 'react'
 import {AmountFilter, type AmountFilterValues} from './amount-filter-dropdown'
-import {Chip} from './chip'
 import {DateFilter, type DatePreset, type DateRange} from './date-filter-dropdown'
 import {
   defaultDisplaySettings,
@@ -31,14 +31,6 @@ import {SortButton, type SortValue} from './sort-button'
 // ============================================================================
 // Icon Components (FontAwesome)
 // ============================================================================
-
-function BookmarkIcon({className}: {className?: string}) {
-  return <Icon icon={faBookmark} size="small" className={className} />
-}
-
-function FilterIcon({className}: {className?: string}) {
-  return <Icon icon={faFilter} size="small" className={className} />
-}
 
 function ChevronDownIcon({className}: {className?: string}) {
   return <Icon icon={faChevronDown} className={className} />
@@ -362,12 +354,9 @@ export function DSToolbar({
         ) : (
           <>
             {/* View Menu */}
-            <Chip
-              leadingIcon={
-                <BookmarkIcon className="text-[color:var(--ds-text-secondary)]" />
-              }
+            <DSDropdownChip
+              decorativeIcon={faBookmark}
               label={viewMenuLabel}
-              trailingAction="dropdown"
               onClick={onViewMenuClick}
             />
 
@@ -382,14 +371,11 @@ export function DSToolbar({
                   viewName={filterViewName}
                 />
               ) : (
-                <Chip
-                  leadingIcon={
-                    <FilterIcon className="text-[color:var(--ds-text-secondary)]" />
-                  }
+                <DSDropdownChip
+                  decorativeIcon={faBarsFilter}
                   label={
                     activeFilterCount ? `Filters (${activeFilterCount})` : 'Filters'
                   }
-                  trailingAction="dropdown"
                   onClick={onFiltersClick}
                 />
               ))}
@@ -439,21 +425,20 @@ export function DSToolbar({
                   // For other filters with active value, show value with clear button
                   if (filter.value) {
                     return (
-                      <Chip
+                      <DSDropdownChip
                         key={filter.id}
                         label={filter.value}
-                        trailingAction="clear"
-                        onClear={filter.onClear}
+                        active
+                        onRemove={filter.onClear}
                       />
                     )
                   }
 
                   // Default chip for inactive filters
                   return (
-                    <Chip
+                    <DSDropdownChip
                       key={filter.id}
                       label={filter.label}
-                      trailingAction="dropdown"
                       onClick={filter.onClick}
                     />
                   )
@@ -670,7 +655,6 @@ export function DSToolbar({
 // ============================================================================
 
 export {dsToolbarVariants, IconButton, ToolbarDivider}
-export {Chip} from './chip'
 export type {DatePreset, DateRange} from './date-filter-dropdown'
 export type {KeywordOption} from './keyword-filter-dropdown'
 export type {AmountFilterValues, AmountDirection} from './amount-filter-dropdown'

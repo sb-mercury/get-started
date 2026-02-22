@@ -1,0 +1,149 @@
+@import '../../mixins.css';
+
+/* ------------------------
+ * CHIP WRAPPER
+ */
+
+.chip {
+  align-items: center;
+  border-radius: var(--ds-border-radius-medium);
+  display: inline-flex;
+  height: 32px;
+  position: relative;
+  white-space: nowrap;
+
+  &.truncateText {
+    & .label {
+      @mixin ellipsis-truncation;
+      max-width: 140px;
+    }
+  }
+
+  /* Show focus ring on wrapper when main element is focused */
+  &:has(.mainElement:focus-visible) {
+    @mixin focus-ring-default-background;
+  }
+}
+
+/* ------------------------
+ * MAIN ELEMENT
+ */
+
+.mainElement {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+
+  &:has(.decorativeIcon) {
+    padding-left: 6px;
+  }
+}
+
+.chip:has(.controlIcon, .externalControl) {
+  & .mainElement {
+    padding-right: 4px;
+  }
+}
+
+.mainElement:focus,
+.mainElement:focus-visible {
+  @mixin transparent-outline;
+}
+
+/* ------------------------
+ * ICONS
+ */
+
+.icon,
+.externalControl {
+  font-size: 13px;
+}
+
+.decorativeIcon,
+.controlIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.controlIcon {
+  border-radius: var(--ds-border-radius-small);
+  padding: 4px;
+  margin-left: 4px;
+}
+
+.externalControl {
+  margin-left: 0;
+  margin-right: 4px;
+}
+
+.externalControl:focus,
+.externalControl:focus-visible {
+  @mixin transparent-outline;
+}
+
+.externalControl:focus-visible {
+  @mixin focus-ring-default-background;
+}
+
+/* ------------------------
+ * DISABLED STATE
+ */
+
+.disabled {
+  opacity: 0.5;
+
+  & .mainElement,
+  & .externalControl {
+    cursor: default;
+  }
+}
+
+/* ------------------------
+ * ACTIVE STATES
+ */
+
+.inactive {
+  background: var(--ds-background-input);
+  border: 1px solid var(--ds-border-input);
+  box-sizing: border-box;
+
+  & .label,
+  & .icon {
+    color: var(--ds-text-secondary);
+  }
+
+  &:not(.disabled) {
+    &:has(.mainElement.interactive:hover),
+    &:has(.mainElement.interactive:focus-visible),
+    & .externalControl:is(:hover, :focus-visible) {
+      background: var(--ds-background-default-hovered);
+    }
+  }
+}
+
+.active {
+  background: var(--ds-background-emphasized);
+  border: 1px solid transparent;
+  box-sizing: border-box;
+
+  & .label,
+  & .icon {
+    color: var(--ds-text-emphasized);
+  }
+
+  &:not(.disabled) {
+    & .externalControl:focus-visible {
+      background: var(--ds-background-emphasized);
+    }
+
+    &:has(.mainElement.interactive:hover),
+    &:has(.mainElement.interactive:focus-visible),
+    & .externalControl:hover {
+      background: var(--ds-background-emphasized-hovered);
+    }
+  }
+}

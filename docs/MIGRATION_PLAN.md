@@ -7,7 +7,7 @@
 
 | | Done | Remaining | Skipped | Total |
 |---|---|---|---|---|
-| Components | 22 | 31 | — | 53 |
+| Components | 25 | 28 | — | 53 |
 | Shared helpers | 7 | — | 2 | 9 |
 | Token sets | 7 | — | — | 7 |
 | Utils | 6 | — | — | 6 |
@@ -16,14 +16,14 @@
 
 ## Already Migrated
 
-### Components (22)
+### Components (25)
 
 DSAvatar, DSBadge, DSBanner, DSButton, DSButtonGroup, DSCard,
-DSCheckbox, DSExpandable, DSIconList, DSKeyboardKey, DSLink,
-DSLoadingIndicator (DSLoadingDots, DSLoadingSpinner,
-DSLoadingProgress), DSLoadingSkeleton, DSMercuryLogo, DSMoneyAmount,
-DSPaymentCardIcon, DSSelect, DSTabBar, DSTag, DSText, DSToast,
-DSToggleSwitch
+DSCheckbox, DSChip (DSBooleanChip, DSDropdownChip), DSExpandable,
+DSIconList, DSKeyboardKey, DSLink, DSLoadingIndicator (DSLoadingDots,
+DSLoadingSpinner, DSLoadingProgress), DSLoadingSkeleton, DSMercuryLogo,
+DSMoneyAmount, DSPaymentCardIcon, DSSegmentedControl, DSSelect,
+DSTabBar, DSTag, DSText, DSTextArea, DSToast, DSToggleSwitch
 
 ### Shared Helpers (7)
 
@@ -79,6 +79,7 @@ DSToggleSwitch
 |------|----------|-------|
 | Z-index tokens | `src/index.css` (`--ds-z-index-*`) | dropdown 50, sticky 40, overlay 100, modal 200, tooltip 300, toast 1000 |
 | useMediaQuery hooks | `src/hooks/useMediaQuery.ts` | `useMediaQuery`, `useIsPortraitPhoneOrThinner`, `useIsLandscapePhoneOrThinner`, `useIsTabletOrWider`, `useIsTabletOrThinner`, `usePrefersReducedMotion`, `useIsPortraitOrientation` |
+| eslint-plugin-react-hooks pinned to 6.1.0 | `package.json` | Matches mercury-web. v7 adds `set-state-in-effect` rule that flags the controlled-value-sync-via-effect pattern used throughout mercury-web input components. Do not upgrade. |
 
 ## Known TODOs
 
@@ -253,34 +254,29 @@ files (7 components + card.tsx).
 
 ### Step 2 — Migrate Simple Phase 2 Components (No New Dependencies)
 
-#### Step 2a — Migrate `DSTextArea` (~1 session)
+#### Step 2a — ~~Migrate `DSTextArea`~~ ✅ DONE
 
-- **Source**: 1,181 LOC, 5 files
-- **DS Deps**: DSText, shared, tokens (all migrated)
-- **Notes**: Simplest Phase 2 component. No old prototype equivalent
-  exists in `src/components/ui/`
-- **Doc update**: Add registry entry + demo. Visible in gallery.
-  Add to `ds-migration` skill "available for use" list.
+Completed: Migrated DSTextArea from mercury-web. Stripped ForForm
+variant, dataTestIds, session-replay-mask. Replaced generateUniqueId
+with React.useId(), cloneNode with native cloneNode(true). Added
+gallery demo (8 variants) and registry entry. Updated ds-migration
+skill and figma.mdc.
 
-#### Step 2b — Migrate `DSSegmentedControl` (~1 session)
+#### Step 2b — ~~Migrate `DSSegmentedControl`~~ ✅ DONE
 
-- **Source**: 1,000 LOC, 9 files (1 variant: ForForm — skip)
-- **DS Deps**: DSCard, DSText (migrated)
-- **Doc update**: Add registry entry + demo. Add to `ds-migration`
-  skill "available for use" list.
+Completed: Migrated DSSegmentedControl from mercury-web. Stripped
+analyticsEvent, useAnalytics, notifyErrorService, safely, dataTestIds,
+ForForm variant. Added gallery demo (4 variants) and registry entry.
 
-#### Step 2c — Migrate `DSChip` (~1 session)
+#### Step 2c — ~~Migrate `DSChip`~~ ✅ DONE
 
-- **Source**: 1,444 LOC, 12 files (2 variants: BooleanChip, DropdownChip)
-- **DS Deps**: DSButton, DSText (migrated)
-- **Then replace**: `src/components/ui/chip.tsx` (7 imports: BillPay,
-  Cards, Dashboard, Invoicing, Recipients)
-- Delete `src/components/ui/chip.tsx` when done
-- **Doc update**: Replace old chip demos + registry entry. Add DSChip
-  to `figma.mdc` and `ds-migration` skill. Update
-  `component-development.mdc` if Chip is referenced.
+Completed: Migrated DSChip + DSBooleanChip + DSDropdownChip from
+mercury-web. Stripped dataTestIds. Added forwardRefForGenericComponent
+util. Added gallery demo (4 variants) and registry entry. Old
+`chip.tsx` kept for now — consumers still reference it; swap deferred
+to a follow-up.
 
-**Step 2 total: ~3 sessions, 3 migrations, 1 old file deleted.**
+**Step 2 total: ~2 sessions, 3 migrations. Old chip.tsx swap pending.**
 
 ---
 

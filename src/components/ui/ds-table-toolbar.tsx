@@ -1,6 +1,8 @@
 'use client'
 
 import DSButton from '@/design-system/DSButton/DSButton'
+import {DSChip} from '@/design-system/DSChip/DSChip'
+import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
 import {
   faBarsFilter,
   faBookmark,
@@ -16,7 +18,6 @@ import {
 import classnames from 'classnames'
 import React, {useEffect, useMemo, useRef, useState} from 'react'
 import {AmountFilter, type AmountFilterValues} from './amount-filter-dropdown'
-import {Chip} from './chip'
 import {DateFilter, type DatePreset, type DateRange} from './date-filter-dropdown'
 import {
   defaultDisplaySettings,
@@ -49,18 +50,6 @@ export interface DataView {
   keywordSearch?: string
   selectedKeywords?: string[]
   amountFilterValues?: AmountFilterValues
-}
-
-// ============================================================================
-// Icon Components (using Icon design system component)
-// ============================================================================
-
-function BookmarkIcon() {
-  return <Icon icon={faBookmark} size="small" style={{color: 'inherit'}} />
-}
-
-function FilterIcon() {
-  return <Icon icon={faBarsFilter} size="small" style={{color: 'inherit'}} />
 }
 
 // ============================================================================
@@ -702,16 +691,15 @@ export function DSTableToolbar({
             {dataViews.length > 0 || onRequestOpenFilters || onCreateView ? (
               <DropdownMenu open={viewMenuOpen} onOpenChange={setViewMenuOpen}>
                 <DropdownMenuTrigger asChild>
-                  <Chip
-                    leadingIcon={<BookmarkIcon />}
+                  <DSDropdownChip
+                    decorativeIcon={faBookmark}
                     label={
                       activeViewId
                         ? (dataViews.find(v => v.id === activeViewId)?.name ??
                           viewMenuLabel)
                         : viewMenuLabel
                     }
-                    trailingAction="dropdown"
-                    isOpen={viewMenuOpen}
+                    open={viewMenuOpen}
                   />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" className="min-w-[200px]">
@@ -815,10 +803,9 @@ export function DSTableToolbar({
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <Chip
-                leadingIcon={<BookmarkIcon />}
+              <DSDropdownChip
+                decorativeIcon={faBookmark}
                 label={viewMenuLabel}
-                trailingAction="dropdown"
                 onClick={onViewMenuClick}
               />
             )}
@@ -836,12 +823,11 @@ export function DSTableToolbar({
                   onOpenChange={onFilterMenuOpenChange}
                 />
               ) : (
-                <Chip
-                  leadingIcon={<FilterIcon />}
+                <DSDropdownChip
+                  decorativeIcon={faBarsFilter}
                   label={
                     activeFilterCount ? `Filters (${activeFilterCount})` : 'Filters'
                   }
-                  trailingAction="dropdown"
                   onClick={onFiltersClick}
                 />
               ))}
@@ -891,21 +877,20 @@ export function DSTableToolbar({
                   // For other filters with active value, show value with clear button
                   if (filter.value) {
                     return (
-                      <Chip
+                      <DSDropdownChip
                         key={filter.id}
                         label={filter.value}
-                        trailingAction="clear"
-                        onClear={filter.onClear}
+                        active
+                        onRemove={filter.onClear}
                       />
                     )
                   }
 
                   // Default chip for inactive filters
                   return (
-                    <Chip
+                    <DSDropdownChip
                       key={filter.id}
                       label={filter.label}
-                      trailingAction="dropdown"
                       onClick={filter.onClick}
                     />
                   )
@@ -923,12 +908,11 @@ export function DSTableToolbar({
                   style={{left: '-9999px', top: '-9999px'}}
                 >
                   {appliedFilters.map(filter => (
-                    <Chip
+                    <DSDropdownChip
                       key={filter.id}
-                      variant="selected"
                       label={filter.label}
-                      trailingAction="clear"
-                      onClear={() => {}}
+                      active
+                      onRemove={() => {}}
                     />
                   ))}
                 </div>
@@ -939,20 +923,15 @@ export function DSTableToolbar({
                   className="flex items-center gap-2 shrink-0"
                 >
                   {appliedFilters.slice(0, visibleFilterCount).map(filter => (
-                    <Chip
+                    <DSDropdownChip
                       key={filter.id}
-                      variant="selected"
                       label={filter.label}
-                      trailingAction="clear"
-                      onClear={filter.onClear}
+                      active
+                      onRemove={filter.onClear}
                     />
                   ))}
                   {overflowCount > 0 && (
-                    <Chip
-                      variant="selected"
-                      label={`+${overflowCount} more`}
-                      trailingAction="none"
-                    />
+                    <DSChip label={`+${overflowCount} more`} active />
                   )}
                 </div>
               </>
@@ -1122,7 +1101,6 @@ export function DSTableToolbar({
 // ============================================================================
 
 export {dsTableToolbarVariants, ToolbarDivider}
-export {Chip} from './chip'
 export type {DatePreset, DateRange} from './date-filter-dropdown'
 export type {KeywordOption} from './keyword-filter-dropdown'
 export type {AmountFilterValues, AmountDirection} from './amount-filter-dropdown'

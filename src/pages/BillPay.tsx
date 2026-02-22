@@ -1,4 +1,3 @@
-import {Chip} from '@/components/ui/chip'
 import {
   DSTable,
   type DSTableColumn,
@@ -7,6 +6,7 @@ import {
 import {Icon} from '@/components/ui/icon'
 import DSBadge from '@/design-system/DSBadge/DSBadge'
 import DSButton from '@/design-system/DSButton/DSButton'
+import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
 import DSTabBar from '@/design-system/DSTabBar/DSTabBar'
 import {
   faArrowUpFromBracket,
@@ -476,10 +476,9 @@ export function BillPay() {
 
         {/* Filter Row */}
         <div className="px-6 py-3">
-          <Chip
+          <DSDropdownChip
             label="Status"
-            trailingAction="dropdown"
-            isOpen={statusFilterOpen}
+            open={statusFilterOpen}
             onClick={() => setStatusFilterOpen(!statusFilterOpen)}
           />
         </div>

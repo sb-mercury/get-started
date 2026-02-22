@@ -78,6 +78,12 @@ Already-migrated shared helpers available for use:
 - `Map` utils — `@/utils/Map` (functional Map helpers: `fromRecord`, `mapEntries`, `entries`, etc.)
 - `Set` utils — `@/utils/Set` (functional Set helpers: `create`, `has`, `intersection`, `union`, etc.)
 - `safely` / `safelyOr` — `@/utils/safely` (null-safe function application)
+- `DSTextArea` — `@/design-system/DSTextArea/DSTextArea` (multiline text input with auto-resize, progress bar)
+- `DSSegmentedControl` — `@/design-system/DSSegmentedControl/DSSegmentedControl` (2-4 option segment buttons)
+- `DSChip` — `@/design-system/DSChip/DSChip` (compact chip with active/inactive states, polymorphic)
+- `DSBooleanChip` — `@/design-system/DSChip/Variants/DSBooleanChip/DSBooleanChip` (toggle chip, always button)
+- `DSDropdownChip` — `@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip` (dropdown trigger with chevron/remove)
+- `forwardRefForGenericComponent` — `@/utils/forwardRefForGenericComponent` (forwardRef wrapper for generic components)
 
 All token sets (colors, fonts, spacing, shadows, borderRadius, mediaQueries, loading) are migrated.
 
@@ -338,3 +344,5 @@ Diff the CSS Module against mercury-web source. All visual properties must match
 | `Object.entries(obj) as [K, V][]` | Use `M.fromRecord(obj)` or a `for..in` loop |
 | `{...cssCustomProps} as React.CSSProperties` | Use `Object.assign({standardProps}, {'--custom-var': val})` |
 | Leaving `dataTestId` prop | Remove entirely — no test infrastructure here |
+| `cloneNode` from `~/pages/utils` | Use native `element.cloneNode(true)`. Do NOT create elements from scratch and copy computed styles — you lose CSS module classes and get wrong measurements |
+| `text-input-iOS-font-size` mixin | Uses `.isIOSBrowser` runtime body class that doesn't exist in the prototype. Replace with `font-size: max(1em, 16px)` or drop entirely. Affects DSTextArea, DSTextInput, and any input component |
