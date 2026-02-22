@@ -39,6 +39,7 @@ lerna-debug.log*
 coverage/
 playwright-report/
 test-results/
+.playwright-mcp/
 
 # Agent scratch / temp work
 .scratch/
