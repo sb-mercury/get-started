@@ -301,15 +301,11 @@ export function Invoicing() {
           </div>
           <div className="flex items-center gap-2">
             <DSButton
-              variant="tertiary"
-              size="small"
-              leadingIcon={
-                <Icon
-                  icon={faGear}
-                  size="small"
-                  style={{color: 'var(--ds-icon-secondary)'}}
-                />
-              }
+              variant={{
+                style: 'tertiary',
+                size: 'small',
+                icon: {icon: faGear, side: 'left'},
+              }}
             >
               Invoice settings
             </DSButton>
@@ -425,15 +421,11 @@ export function Invoicing() {
             <DSDropdownChip label="Type" onClick={() => {}} />
           </div>
           <DSButton
-            variant="tertiary"
-            size="small"
-            leadingIcon={
-              <Icon
-                icon={faArrowDownToLine}
-                size="small"
-                style={{color: 'var(--ds-icon-secondary)'}}
-              />
-            }
+            variant={{
+              style: 'tertiary',
+              size: 'small',
+              icon: {icon: faArrowDownToLine, side: 'left'},
+            }}
           >
             Export all
           </DSButton>
