@@ -8,7 +8,7 @@ import DSButton from '@/design-system/DSButton/DSButton'
 import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
 import DSLink from '@/design-system/DSLink/DSLink'
 import DSPageHeader from '@/design-system/DSPageHeader/DSPageHeader'
-import DSPaymentCardUI from '@/design-system/DSPaymentCard/DSPaymentCardUI'
+import DSPaymentCard from '@/design-system/DSPaymentCard/DSPaymentCard'
 import type {TDSPaymentCardVariant} from '@/design-system/DSPaymentCard/types'
 import DSTabBar from '@/design-system/DSTabBar/DSTabBar'
 import {
@@ -37,6 +37,10 @@ interface Card {
   type: string
   account: string
   accountNumber: string
+  fullNumber: string
+  expiryMonth: string
+  expiryYear: string
+  cvc: string
   billingAddress: {
     street: string
     city: string
@@ -105,6 +109,10 @@ const cardsData: Card[] = [
     type: 'Virtual Debit',
     account: 'Checking',
     accountNumber: '••0297',
+    fullNumber: '4242424242424521',
+    expiryMonth: '09',
+    expiryYear: '27',
+    cvc: '482',
     billingAddress: {
       street: '660 Mission St Floor 4',
       city: 'San Francisco',
@@ -123,6 +131,10 @@ const cardsData: Card[] = [
     type: 'Virtual Debit',
     account: 'AP',
     accountNumber: '',
+    fullNumber: '4242424242428934',
+    expiryMonth: '03',
+    expiryYear: '28',
+    cvc: '715',
     billingAddress: {
       street: '660 Mission St Floor 4',
       city: 'San Francisco',
@@ -141,6 +153,10 @@ const cardsData: Card[] = [
     type: 'Physical Debit',
     account: 'Ops / Payroll',
     accountNumber: '',
+    fullNumber: '4242424242422156',
+    expiryMonth: '11',
+    expiryYear: '26',
+    cvc: '390',
     billingAddress: {
       street: '660 Mission St Floor 4',
       city: 'San Francisco',
@@ -158,6 +174,10 @@ const cardsData: Card[] = [
     type: 'Virtual Debit',
     account: 'AP',
     accountNumber: '',
+    fullNumber: '4242424242427743',
+    expiryMonth: '06',
+    expiryYear: '29',
+    cvc: '528',
     billingAddress: {
       street: '660 Mission St Floor 4',
       city: 'San Francisco',
@@ -176,6 +196,10 @@ const cardsData: Card[] = [
     type: 'Physical Debit',
     account: 'Ops / Payroll',
     accountNumber: '',
+    fullNumber: '4242424242423367',
+    expiryMonth: '01',
+    expiryYear: '28',
+    cvc: '641',
     billingAddress: {
       street: '660 Mission St Floor 4',
       city: 'San Francisco',
@@ -194,6 +218,10 @@ const cardsData: Card[] = [
     type: 'Virtual Debit',
     account: 'Checking',
     accountNumber: '••0297',
+    fullNumber: '4242424242429012',
+    expiryMonth: '12',
+    expiryYear: '27',
+    cvc: '173',
     billingAddress: {
       street: '660 Mission St Floor 4',
       city: 'San Francisco',
@@ -211,6 +239,10 @@ const cardsData: Card[] = [
     type: 'Virtual Credit',
     account: 'AP',
     accountNumber: '',
+    fullNumber: '5555555555555589',
+    expiryMonth: '08',
+    expiryYear: '26',
+    cvc: '294',
     billingAddress: {
       street: '660 Mission St Floor 4',
       city: 'San Francisco',
@@ -229,6 +261,10 @@ const cardsData: Card[] = [
     type: 'Physical Credit',
     account: 'Ops / Payroll',
     accountNumber: '',
+    fullNumber: '5555555555551234',
+    expiryMonth: '04',
+    expiryYear: '29',
+    cvc: '867',
     billingAddress: {
       street: '660 Mission St Floor 4',
       city: 'San Francisco',
@@ -247,6 +283,10 @@ const cardsData: Card[] = [
     type: 'Virtual Credit',
     account: 'Checking',
     accountNumber: '••0297',
+    fullNumber: '5555555555556601',
+    expiryMonth: '07',
+    expiryYear: '28',
+    cvc: '456',
     billingAddress: {
       street: '660 Mission St Floor 4',
       city: 'San Francisco',
@@ -418,11 +458,16 @@ export function Cards() {
 
               {/* Card visual */}
               <div className="flex justify-center px-6 pb-4">
-                <DSPaymentCardUI
+                <DSPaymentCard
                   variant={cardTypeToVariant(displayRow.type)}
                   lastFour={displayRow.card.slice(-4)}
-                  cardholderName={displayRow.cardholder}
                   status="active"
+                  revealData={{
+                    fullNumber: displayRow.fullNumber,
+                    expiryMonth: displayRow.expiryMonth,
+                    expiryYear: displayRow.expiryYear,
+                    cvc: displayRow.cvc,
+                  }}
                 />
               </div>
 
