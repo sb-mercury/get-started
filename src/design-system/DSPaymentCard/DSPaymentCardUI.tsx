@@ -7,6 +7,7 @@
  * overlays status, cardholder name, and card field text.
  */
 import DSText from '@/design-system/DSText/DSText'
+import DSTooltip from '@/design-system/DSTooltip/DSTooltip'
 import {usePrefersReducedMotion} from '@/hooks/useMediaQuery'
 import classnames from 'classnames'
 import React, {useCallback, useRef} from 'react'
@@ -17,7 +18,7 @@ import type {
   TDSPaymentCardVariant,
   TTooltipState,
 } from './types'
-import {formatCardNumber, maskCardNumber, statusLabel} from './utils'
+import {formatCardNumber, maskCardNumber, statusLabel, tooltipText} from './utils'
 import styles from './DSPaymentCard.module.css'
 
 // ---------------------------------------------------------------------------
@@ -65,7 +66,7 @@ const DSPaymentCardUI = React.forwardRef<HTMLDivElement, IDSPaymentCardUIProps>(
       revealedCvc,
       cardCodeType = 'cvc',
       onFieldClick,
-      tooltipState: _tooltipState,
+      tooltipState,
       className,
       ...props
     },
@@ -146,9 +147,69 @@ const DSPaymentCardUI = React.forwardRef<HTMLDivElement, IDSPaymentCardUIProps>(
     const showInfoOverlay =
       !hasRevealedFields && Boolean(cardholderName || organizationName)
 
+    // Tooltip text for reveal/copy feedback
+    const hasTooltip = tooltipState != null && onFieldClick != null
+    const tooltipLabel = hasTooltip ? tooltipText(tooltipState) : ''
+
+    // Force tooltip open for transient states; let hover handle idle/revealed
+    const tooltipForceOpen =
+      hasTooltip &&
+      (tooltipState.state === 'copied' || tooltipState.state === 'error')
+        ? true
+        : undefined
+
     // ----------------------------------------------------------------
     // Render
     // ----------------------------------------------------------------
+
+    const handleFieldButtonClick = onFieldClick
+      ? (e: React.MouseEvent, field: TCopyableField) => {
+          e.stopPropagation()
+          onFieldClick(field)
+        }
+      : undefined
+
+    const cardFields = (
+      <div
+        className={classnames(styles.cardBottom, onFieldClick && styles.interactive)}
+      >
+        <button
+          type="button"
+          className={styles.cardNumber}
+          onClick={
+            handleFieldButtonClick
+              ? e => handleFieldButtonClick(e, 'cardNumber')
+              : undefined
+          }
+        >
+          {displayNumber}
+        </button>
+        <div className={styles.cardSmallFields}>
+          <button
+            type="button"
+            className={styles.cardSmallLabel}
+            onClick={
+              handleFieldButtonClick
+                ? e => handleFieldButtonClick(e, 'cardExp')
+                : undefined
+            }
+          >
+            Exp {displayExp}
+          </button>
+          <button
+            type="button"
+            className={styles.cardSmallLabel}
+            onClick={
+              handleFieldButtonClick
+                ? e => handleFieldButtonClick(e, 'cardCvc')
+                : undefined
+            }
+          >
+            {codeLabel} {displayCvc}
+          </button>
+        </div>
+      </div>
+    )
 
     return (
       <div
@@ -191,32 +252,18 @@ const DSPaymentCardUI = React.forwardRef<HTMLDivElement, IDSPaymentCardUIProps>(
                 </DSText>
               )}
             </div>
+          ) : hasTooltip ? (
+            <DSTooltip
+              tooltipText={tooltipLabel}
+              open={tooltipForceOpen}
+              disableTooltip={false}
+              tooltipPlacement="top"
+              isChildFocusable
+            >
+              {cardFields}
+            </DSTooltip>
           ) : (
-            <div className={styles.cardBottom}>
-              <button
-                type="button"
-                className={styles.cardNumber}
-                onClick={onFieldClick ? () => onFieldClick('cardNumber') : undefined}
-              >
-                {displayNumber}
-              </button>
-              <div className={styles.cardSmallFields}>
-                <button
-                  type="button"
-                  className={styles.cardSmallLabel}
-                  onClick={onFieldClick ? () => onFieldClick('cardExp') : undefined}
-                >
-                  Exp {displayExp}
-                </button>
-                <button
-                  type="button"
-                  className={styles.cardSmallLabel}
-                  onClick={onFieldClick ? () => onFieldClick('cardCvc') : undefined}
-                >
-                  {codeLabel} {displayCvc}
-                </button>
-              </div>
-            </div>
+            cardFields
           )}
         </div>
       </div>

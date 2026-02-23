@@ -19,12 +19,7 @@ export function DSPaymentCardAllVariantsDemo() {
     <div className="flex flex-wrap gap-6">
       {allVariants.map(v => (
         <div key={v.variant} className="flex flex-col items-center gap-2">
-          <DSPaymentCard
-            variant={v.variant}
-            lastFour="4242"
-            cardholderName="Jane Cooper"
-            status="active"
-          />
+          <DSPaymentCard variant={v.variant} lastFour="4242" status="active" />
           <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
             {v.label}
           </span>
@@ -40,7 +35,6 @@ export function DSPaymentCardRevealableDemo() {
       <DSPaymentCard
         variant="debitVirtual"
         lastFour="7890"
-        cardholderName="Jane Cooper"
         status="active"
         revealData={{
           fullNumber: '4242424242427890',
@@ -70,12 +64,7 @@ export function DSPaymentCardStatusDemo() {
     <div className="flex flex-wrap gap-6">
       {statusVariants.map(v => (
         <div key={v.status} className="flex flex-col items-center gap-2">
-          <DSPaymentCard
-            variant="debitPhysical"
-            lastFour="4242"
-            cardholderName="Jane Cooper"
-            status={v.status}
-          />
+          <DSPaymentCard variant="debitPhysical" lastFour="4242" status={v.status} />
           <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
             {v.label}
           </span>

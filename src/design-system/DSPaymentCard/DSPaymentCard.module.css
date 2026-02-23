@@ -152,12 +152,22 @@
   left: 28px;
 }
 
+.cardBottom.interactive {
+  cursor: pointer;
+
+  & .cardNumber:hover,
+  & .cardSmallLabel:hover {
+    text-decoration: underline;
+  }
+}
+
 .cardNumber {
   all: unset;
   font-family: var(--ds-font-family-text);
   font-size: 12px;
   font-weight: 400;
   line-height: 20px;
+  letter-spacing: 0.2px;
   font-variant-numeric: tabular-nums;
   cursor: inherit;
 }
@@ -173,7 +183,7 @@
   font-size: 10px;
   font-weight: 400;
   line-height: 20px;
-  letter-spacing: 1px;
+  letter-spacing: 0.2px;
   cursor: inherit;
 }
 
