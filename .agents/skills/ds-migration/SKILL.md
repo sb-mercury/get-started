@@ -84,6 +84,19 @@ Already-migrated shared helpers available for use:
 - `DSBooleanChip` — `@/design-system/DSChip/Variants/DSBooleanChip/DSBooleanChip` (toggle chip, always button)
 - `DSDropdownChip` — `@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip` (dropdown trigger with chevron/remove)
 - `forwardRefForGenericComponent` — `@/utils/forwardRefForGenericComponent` (forwardRef wrapper for generic components)
+- `shared/types` — `TDSContentWithPlacementSlot`, `TDSContentWithPlacement`, `TDSPlacement`, `isContentWithPlacement`, `TDSTextInputType` at `@/design-system/shared/types`
+- `DSRadioGroup` — `@/design-system/DSRadioGroup/DSRadioGroup`
+- `DSRadioButton` — `@/design-system/DSRadioGroup/DSRadioButton/DSRadioButton`
+- `DSDropdown` — `@/design-system/DSDropdown/DSDropdown`
+- `DSDropdownMenu` — `@/design-system/DSDropdown/DSDropdownMenu/DSDropdownMenu`
+- `DSDropdownMenuButton` — `@/design-system/DSDropdown/DSDropdownMenuButton/DSDropdownMenuButton`
+- `DSDropdownMenuItem` — `@/design-system/DSDropdown/DSDropdownMenuItem/DSDropdownMenuItem`
+- `DSTextInput` — `@/design-system/DSTextInput/DSTextInput`
+- `DSTextInputBase` — `@/design-system/DSTextInput/DSTextInputBase/DSTextInputBase`
+- `DSTextInputCleave` — `@/design-system/DSTextInput/Variants/DSTextInputCleave/DSTextInputCleave`
+- `DSTextInputDollar` — `@/design-system/DSTextInput/Variants/DSTextInputDollar/DSTextInputDollar`
+- `DSTextInputMasked` — `@/design-system/DSTextInput/Variants/DSTextInputMasked/DSTextInputMasked`
+- `MercuryCleave` — `@/design-system/DSTextInput/MercuryCleave/MercuryCleave`
 
 All token sets (colors, fonts, spacing, shadows, borderRadius, mediaQueries, loading) are migrated.
 

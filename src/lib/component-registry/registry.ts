@@ -1,6 +1,7 @@
 import {TopNav} from '@/components/core'
 import {DSAvatarAllStatesDemo} from './demos/avatar-demos'
 import {DSButtonSmallDemo} from './demos/button-demos'
+import {DSDropdownDefaultDemo} from './demos/dropdown-demos'
 import {DSBadgeAllTypesDemo} from './demos/ds-badge-demos'
 import {DSBannerDefaultDemo} from './demos/ds-banner-demos'
 import {DSButtonGroupDefaultDemo} from './demos/ds-button-group-demos'
@@ -31,13 +32,16 @@ import {
   DSCheckboxDefaultDemo,
   DSComboboxDefaultDemo,
   DSRadioGroupDefaultDemo,
-  DSTextInputDefaultDemo,
 } from './demos/form-demos'
 import {GroupedTableDefaultDemo} from './demos/grouped-table-demos'
 import {IconDefaultDemo} from './demos/icon-demos'
 import {DSLinkAllStatesDemo} from './demos/link-demos'
 import {DSSplitButtonDemo} from './demos/split-button-demos'
 import {DSTableDefaultDemo, DSTableDetailPanelBasicDemo} from './demos/table-demos'
+import {
+  DSTextInputDefaultDemo,
+  dsTextInputVariantComponents,
+} from './demos/text-input-ds-demos'
 import {
   DSTableToolbarTransactionsDemo,
   GroupByButtonDefaultDemo,
@@ -384,6 +388,36 @@ export const componentRegistry: ComponentInfo[] = [
     component: DSSplitButtonDemo,
   },
   {
+    name: 'DSDropdown',
+    category: 'ui',
+    description:
+      'Menu button that triggers a dropdown menu of action items. Supports icons, dangerous actions, disabled items, and configurable placement.',
+    usedIn: ['Sidebar.tsx', 'TopNav.tsx', 'ActionToolbar.tsx'],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Basic dropdown with three items',
+        props: {},
+      },
+      {
+        name: 'With Icons',
+        description: 'Dropdown items with left-side icons',
+        props: {variant: 'withIcons'},
+      },
+      {
+        name: 'Dangerous',
+        description: 'Dropdown with a dangerous delete action',
+        props: {variant: 'dangerous'},
+      },
+      {
+        name: 'Disabled Items',
+        description: 'Dropdown with some items disabled',
+        props: {variant: 'disabled'},
+      },
+    ],
+    component: DSDropdownDefaultDemo,
+  },
+  {
     name: 'MonthlySummary',
     category: 'ui',
     description:
@@ -500,49 +534,20 @@ export const componentRegistry: ComponentInfo[] = [
   {
     name: 'DSTextInput',
     category: 'ui',
-    description: 'Text input with label, states, prefix/suffix, and help text.',
+    description:
+      'Design-system text input with label, error/help text, prefix/suffix, hidden label, and dollar variant.',
     usedIn: [],
     variants: [
       {
         name: 'Default',
-        description: 'Empty text input with label and placeholder',
+        description: 'Overview showing basic, prefix, error, and disabled states',
         props: {},
       },
-      {
-        name: 'With Value',
-        description: 'Text input with a value entered',
-        props: {variant: 'withValue'},
-      },
-      {
-        name: 'With Prefix',
-        description: 'Text input with a currency prefix symbol',
-        props: {variant: 'withPrefix'},
-      },
-      {
-        name: 'With Suffix',
-        description: 'Text input with a percentage suffix',
-        props: {variant: 'withSuffix'},
-      },
-      {
-        name: 'With Prefix & Suffix',
-        description: 'Text input with both prefix and suffix',
-        props: {variant: 'withPrefixSuffix'},
-      },
-      {
-        name: 'Error State',
-        description: 'Text input in error state with error message',
-        props: {variant: 'error'},
-      },
-      {
-        name: 'Disabled',
-        description: 'Text input in disabled state',
-        props: {variant: 'disabled'},
-      },
-      {
-        name: 'With Help Text',
-        description: 'Text input with helper text below',
-        props: {variant: 'helpText'},
-      },
+      ...Object.entries(dsTextInputVariantComponents).map(([name, _component]) => ({
+        name,
+        description: `${name} variant`,
+        props: {variant: name},
+      })),
     ],
     component: DSTextInputDefaultDemo,
   },

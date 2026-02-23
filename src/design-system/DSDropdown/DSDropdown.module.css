@@ -1,0 +1,12 @@
+.dropdownContainer {
+  position: relative;
+
+  /*
+    Ensures the SVG is still bound to the click event
+    when it is replaced by the faChevronUp icon in the DOM.
+    https://css-tricks.com/slightly-careful-sub-elements-clickable-things/
+  */
+  & svg {
+    pointer-events: none;
+  }
+}

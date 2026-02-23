@@ -2,6 +2,8 @@
 
 import DSCheckbox from '@/design-system/DSCheckbox/DSCheckbox'
 import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
+import DSRadioButton from '@/design-system/DSRadioGroup/DSRadioButton/DSRadioButton'
+import DSRadioGroup from '@/design-system/DSRadioGroup/DSRadioGroup'
 import {
   faBarsFilter,
   faBuildingColumns,
@@ -24,7 +26,6 @@ import {
 } from '@/icons'
 import classnames from 'classnames'
 import React, {useEffect, useRef, useState} from 'react'
-import {DSRadioGroup, type RadioOption} from './ds-radio-group'
 import {Icon} from './icon'
 
 // ============================================================================
@@ -448,7 +449,10 @@ function DateContent({
         style={{boxShadow: 'inset 0px -1px 0px 0px var(--ds-purple-base-100)'}}
       >
         <div className="mb-1">
-          <label className="ds-radio-group-label" style={{paddingBottom: '4px'}}>
+          <label
+            className="text-label"
+            style={{paddingBottom: '4px', color: 'var(--ds-text-secondary)'}}
+          >
             Show transactions for
           </label>
         </div>
@@ -489,7 +493,10 @@ function DateContent({
       <div className="px-6 pt-6 pb-2">
         <div className="flex items-center gap-2">
           <div className="flex-1">
-            <label className="ds-radio-group-label" style={{paddingBottom: '4px'}}>
+            <label
+              className="text-label"
+              style={{paddingBottom: '4px', color: 'var(--ds-text-secondary)'}}
+            >
               From
             </label>
             <button
@@ -523,7 +530,10 @@ function DateContent({
           </span>
 
           <div className="flex-1">
-            <label className="ds-radio-group-label" style={{paddingBottom: '4px'}}>
+            <label
+              className="text-label"
+              style={{paddingBottom: '4px', color: 'var(--ds-text-secondary)'}}
+            >
               To
             </label>
             <button
@@ -813,26 +823,30 @@ function AmountContent({
     onMaxAmountChange(parseAmount(value))
   }
 
-  const directionOptions: RadioOption<AmountDirection>[] = [
-    {value: 'any', label: 'Any'},
-    {value: 'in', label: 'In', description: '(e.g. deposits, refunds)'},
-    {value: 'out', label: 'Out', description: '(e.g. purchases, charges)'},
-  ]
-
   return (
     <div className="ds-filter-content p-6 overflow-y-auto">
       <div className="flex flex-col gap-4">
         {/* Direction radio group */}
         <DSRadioGroup
           label="Direction"
-          options={directionOptions}
           value={direction}
           onChange={onDirectionChange}
-        />
+        >
+          <DSRadioButton value="any" label="Any" />
+          <DSRadioButton value="in" label="In" subLabel="(e.g. deposits, refunds)" />
+          <DSRadioButton
+            value="out"
+            label="Out"
+            subLabel="(e.g. purchases, charges)"
+          />
+        </DSRadioGroup>
 
         {/* Specific amount input */}
         <div className="flex flex-col gap-1">
-          <label className="ds-radio-group-label" style={{paddingBottom: 0}}>
+          <label
+            className="text-label"
+            style={{paddingBottom: 0, color: 'var(--ds-text-secondary)'}}
+          >
             Specific amount
           </label>
           <div
@@ -858,7 +872,10 @@ function AmountContent({
 
         {/* At least input */}
         <div className="flex flex-col gap-1">
-          <label className="ds-radio-group-label" style={{paddingBottom: 0}}>
+          <label
+            className="text-label"
+            style={{paddingBottom: 0, color: 'var(--ds-text-secondary)'}}
+          >
             At least
           </label>
           <div
@@ -884,7 +901,10 @@ function AmountContent({
 
         {/* No more than input */}
         <div className="flex flex-col gap-1">
-          <label className="ds-radio-group-label" style={{paddingBottom: 0}}>
+          <label
+            className="text-label"
+            style={{paddingBottom: 0, color: 'var(--ds-text-secondary)'}}
+          >
             No more than
           </label>
           <div
@@ -1004,12 +1024,6 @@ function CategoriesContent({
     }
   }
 
-  const filterModeOptions: RadioOption<CategoryFilterMode>[] = [
-    {value: 'all', label: 'All Transactions'},
-    {value: 'categorized', label: 'Categorized'},
-    {value: 'uncategorized', label: 'Uncategorized'},
-  ]
-
   return (
     <div className="ds-filter-content overflow-y-auto">
       {/* Search Input */}
@@ -1039,10 +1053,15 @@ function CategoriesContent({
       {/* Filter Mode Radio Group */}
       <div className="px-6 pb-4">
         <DSRadioGroup
-          options={filterModeOptions}
+          label="Filter mode"
+          hideLabel
           value={filterMode}
           onChange={onFilterModeChange}
-        />
+        >
+          <DSRadioButton value="all" label="All Transactions" />
+          <DSRadioButton value="categorized" label="Categorized" />
+          <DSRadioButton value="uncategorized" label="Uncategorized" />
+        </DSRadioGroup>
       </div>
 
       {/* Category Section Header */}

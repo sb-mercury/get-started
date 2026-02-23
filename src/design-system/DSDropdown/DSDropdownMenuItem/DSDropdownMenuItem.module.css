@@ -1,0 +1,100 @@
+@import '../../../mixins.css';
+
+.icon {
+  font-size: var(--DSDropdownMenuItem-icon-size);
+  line-height: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.iconRight {
+  margin-left: var(--DSDropdownMenuItem-icon-margin);
+}
+
+.iconLeft {
+  margin-right: var(--DSDropdownMenuItem-icon-margin);
+}
+
+.labelWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0;
+
+  &:active,
+  &:focus {
+    @mixin transparent-outline;
+  }
+
+  &.subLabelRight {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+
+    & .subLabelText {
+      margin-left: auto;
+      text-align: right;
+      max-width: 75%;
+    }
+  }
+}
+
+.dangerousText {
+  @mixin visually-hidden;
+}
+
+.spaceBetween {
+  justify-content: space-between;
+}
+
+.menuItem {
+  --DSDropdownMenuItem-left-padding: 12px;
+  --DSDropdownMenuItem-icon-margin: 8px;
+  --DSDropdownMenuItem-icon-size: 11px;
+  flex-direction: row;
+  display: flex;
+  white-space: nowrap;
+  align-items: center;
+  cursor: pointer;
+  border-radius: var(--ds-border-radius-small);
+  width: 100%;
+  padding: 8px var(--DSDropdownMenuItem-left-padding);
+  box-sizing: border-box;
+  text-align: left;
+  color: var(--ds-text-default);
+
+  &:hover,
+  &:focus,
+  &:focus-visible,
+  &:active {
+    @mixin transparent-outline;
+    color: var(--ds-text-emphasized);
+    background-color: var(--ds-background-default-hovered);
+  }
+
+  &:focus-visible {
+    @mixin focus-ring-default-background;
+    z-index: 5;
+  }
+
+  &.dangerous:hover,
+  &.dangerous:focus {
+    background-color: var(--ds-background-error);
+    color: var(--ds-text-error);
+
+    & svg {
+      color: var(--ds-icon-error);
+    }
+  }
+
+  &:disabled,
+  &.disabled {
+    cursor: not-allowed;
+
+    & > * {
+      opacity: 0.6;
+    }
+  }
+}

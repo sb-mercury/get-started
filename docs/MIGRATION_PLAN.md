@@ -7,8 +7,8 @@
 
 | | Done | Remaining | Skipped | Total |
 |---|---|---|---|---|
-| Components | 25 | 28 | — | 53 |
-| Shared helpers | 7 | — | 2 | 9 |
+| Components | 37 | 16 | — | 53 |
+| Shared helpers | 8 | — | 2 | 10 |
 | Token sets | 7 | — | — | 7 |
 | Utils | 6 | — | — | 6 |
 
@@ -16,16 +16,20 @@
 
 ## Already Migrated
 
-### Components (25)
+### Components (37)
 
 DSAvatar, DSBadge, DSBanner, DSButton, DSButtonGroup, DSCard,
-DSCheckbox, DSChip (DSBooleanChip, DSDropdownChip), DSExpandable,
-DSIconList, DSKeyboardKey, DSLink, DSLoadingIndicator (DSLoadingDots,
-DSLoadingSpinner, DSLoadingProgress), DSLoadingSkeleton, DSMercuryLogo,
-DSMoneyAmount, DSPaymentCardIcon, DSSegmentedControl, DSSelect,
-DSTabBar, DSTag, DSText, DSTextArea, DSToast, DSToggleSwitch
+DSCheckbox, DSChip (DSBooleanChip, DSDropdownChip),
+DSDropdown (DSDropdownMenu, DSDropdownMenuButton, DSDropdownMenuItem),
+DSExpandable, DSIconList, DSKeyboardKey, DSLink, DSLoadingIndicator
+(DSLoadingDots, DSLoadingSpinner, DSLoadingProgress), DSLoadingSkeleton,
+DSMercuryLogo, DSMoneyAmount, DSPaymentCardIcon, DSRadioGroup
+(DSRadioButton), DSSegmentedControl, DSSelect, DSTabBar, DSTag, DSText,
+DSTextArea, DSTextInput (DSTextInputBase, DSTextInputCleave,
+DSTextInputDollar, DSTextInputMasked, MercuryCleave), DSToast,
+DSToggleSwitch
 
-### Shared Helpers (7)
+### Shared Helpers (8)
 
 | Helper | Location |
 |--------|----------|
@@ -34,6 +38,7 @@ DSTabBar, DSTag, DSText, DSTextArea, DSToast, DSToggleSwitch
 | DSInputHelpText | `src/design-system/shared/DSInputHelpText/` |
 | DSInputPopoverError | `src/design-system/shared/DSInputPopoverError/` |
 | DSVisualCheckbox | `src/design-system/shared/DSVisualCheckbox/` |
+| shared/types | `src/design-system/shared/types.ts` |
 | utils/copyTextToClipboard | `src/design-system/shared/utils/copyTextToClipboard/` |
 | utils/highlightText | `src/design-system/shared/utils/highlightText/` |
 
@@ -280,44 +285,32 @@ to a follow-up.
 
 ---
 
-### Step 3 — Migrate Input Layer
+### ~~Step 3 — Migrate Input Layer~~ COMPLETE
 
-#### Step 3a — Migrate `DSRadioGroup` (~1 session)
+#### Step 3a — ~~Migrate `DSRadioGroup`~~ ✅ DONE
 
-- **Source**: 1,939 LOC, 14 files (1 subcomponent: DSRadioButton)
-- **DS Deps**: DSText, shared (migrated)
-- **Then replace**: `src/components/ui/ds-radio-group.tsx` (2 imports)
-- Delete old file
-- **Doc update**: Add registry + demo. Add to `ds-migration` skill
-  and `figma.mdc`. Remove old registry entry.
+Completed: Migrated DSRadioGroup + DSRadioButton from mercury-web.
+Ariakit-based compound component. Added shared content-placement
+types. Replaced old prototype, updated 2 consumers (amount-filter-dropdown,
+filter-menu) and demos. Deleted old ds-radio-group.tsx and CSS.
 
-#### Step 3b — Migrate `DSDropdown` (~1 session)
+#### Step 3b — ~~Migrate `DSDropdown`~~ ✅ DONE
 
-- **Source**: 1,915 LOC, 16 files (3 subcomponents: Menu, MenuButton, MenuItem)
-- **DS Deps**: DSButton, DSText, shared, tokens (migrated)
-- **Then replace**: `src/components/ui/dropdown-menu.tsx` (15 imports —
-  high impact across Sidebar, TopNav, ActionToolbar, AccountDetail,
-  Recipients, TaxesFiling)
-- Delete old file
-- **Doc update**: Add registry + demo. Add to `figma.mdc` and
-  `ds-migration` skill. Remove old dropdown-menu registry entry.
+Completed: Migrated DSDropdown + 3 subcomponents (DSDropdownMenu,
+DSDropdownMenuButton, DSDropdownMenuItem) from mercury-web.
+Ariakit-based. Added gallery demos. Consumer swap deferred — old
+dropdown-menu.tsx kept for table/combobox/split-button consumers
+that will be migrated in later steps.
 
-#### Step 3c — Migrate `DSTextInput` (~1-2 sessions)
+#### Step 3c — ~~Migrate `DSTextInput`~~ ✅ DONE
 
-- **Source**: 2,561 LOC, 20 files (4 variants: Cleave, Dollar, Masked, ForForm — skip ForForm)
-- **DS Deps**: DSLink, DSText, DSTooltip, shared, tokens
-- **Depends on DSTooltip** (not yet migrated). Check if Tooltip
-  usage is optional / help-text only and can be stubbed initially.
-  If not, move this step after Step 4b.
-- **Then replace**: `src/components/ui/ds-text-input.tsx` (1 import)
-- Delete old file
-- **Doc update (AI)**: In `component-development.mdc`, replace
-  "Reference Components → Input" from `src/components/ui/ds-text-input.tsx`
-  → `src/design-system/DSTextInput/DSTextInput.tsx`. Add to
-  `ds-migration` skill and `figma.mdc`.
-- **Doc update (human)**: Add registry + demo. Remove old entry.
+Completed: Migrated DSTextInput + DSTextInputBase (class→functional
+conversion) + 3 variants (Cleave, Dollar, Masked) + MercuryCleave
+wrapper. Added cleave.js and react-text-mask-hoc deps. DSTooltip NOT
+needed (only used in mercury-web stories). Deleted old
+ds-text-input.tsx prototype. Added gallery demos.
 
-**Step 3 total: ~3-4 sessions, 3 migrations, 3 old files deleted.**
+**Step 3 total: ~3-4 sessions, 3 migrations, 3 old files deleted.** ✅ COMPLETE
 
 ---
 
@@ -482,10 +475,10 @@ These `src/components/ui/` files are independent implementations
 | `inline-combobox.tsx` | ~100 | 4 | DSTable sub | Step 7a |
 | ~~`ds-tab-bar.tsx`~~ | ~100 | 3 | DSTabBar | ~~Step 1d~~ ✅ |
 | ~~`toast.tsx`~~ | ~50 | 2 | DSToast | ~~Step 1d~~ ✅ |
-| `ds-radio-group.tsx` | 234 | 2 | DSRadioGroup | Step 3a |
+| ~~`ds-radio-group.tsx`~~ | 234 | 2 | DSRadioGroup | ~~Step 3a~~ ✅ |
 | ~~`ds-checkbox.tsx`~~ | 202 | 2 | DSCheckbox | ~~Step 1d~~ ✅ |
 | ~~`ds-link.tsx`~~ | ~50 | 2 | DSLink | ~~Step 1d~~ ✅ |
-| `ds-text-input.tsx` | ~100 | 1 | DSTextInput | Step 3c |
+| ~~`ds-text-input.tsx`~~ | ~100 | 1 | DSTextInput | ~~Step 3c~~ ✅ |
 | ~~`toggle-switch.tsx`~~ | ~80 | 1 | DSToggleSwitch | ~~Step 1d~~ ✅ |
 | `dialog.tsx` | ~80 | 2 | DSModal | Step 4a |
 | `filter-menu.tsx` | 1,544 | 2 | DSTable sub | Step 7a |
@@ -509,10 +502,11 @@ These `src/components/ui/` files are independent implementations
 ## Critical Path
 
 ```
-Step 1 (replace existing)     -->  no blockers, start immediately
-Step 2a,2b,2c (simple)        -->  no blockers, parallelizable
-Step 3a (RadioGroup)           -->  no blockers
-Step 3b (Dropdown)             -->  no blockers
+Step 1 (replace existing)     -->  ✅ COMPLETE
+Step 2a,2b,2c (simple)        -->  ✅ COMPLETE
+Step 3a (RadioGroup)           -->  ✅ COMPLETE
+Step 3b (Dropdown)             -->  ✅ COMPLETE
+Step 3c (TextInput)            -->  ✅ COMPLETE
 
                                     Step 4a (Modal)
                                         |
@@ -520,13 +514,10 @@ Step 3b (Dropdown)             -->  no blockers
                                         |
             +--------------------------++--------------+
             |                           |               |
-    Step 3c (TextInput)         Step 5a (ChkboxGrp)  Step 5b (FileUpload)
-            |
-    Step 5c (Combobox)  <-- also needs DSTagInput (Step 6 #1)
+    Step 5a (ChkboxGrp)         Step 5b (FileUpload)  Step 5c (Combobox)
+                                                            ^
+                                                also needs DSTagInput (Step 6 #1)
 ```
-
-If DSTextInput's Tooltip usage can be stubbed, Step 3c moves before
-the Modal/Tooltip chain. Otherwise it slots after Step 4b.
 
 ---
 

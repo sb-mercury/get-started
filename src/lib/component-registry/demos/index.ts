@@ -94,5 +94,8 @@ export * from './ds-chip-demos'
 // DS Toast demos
 export * from './ds-toast-demos'
 
+// DS TextInput demos (design system)
+export * from './text-input-ds-demos'
+
 // Re-exports from misc
 export {TopNav} from './misc-demos'

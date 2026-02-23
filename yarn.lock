@@ -2017,6 +2017,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/cleave.js@npm:^1.4.12":
+  version: 1.4.12
+  resolution: "@types/cleave.js@npm:1.4.12"
+  dependencies:
+    "@types/react": "npm:*"
+  checksum: 10/07b82c2cd0a726b3e4c862e684e5409eaae9230faaa9dd7c14daf3691b73bd0690635d370777cc22040fa1bd7c8447fcc4969c8f3384c1ba8f3108429e43d2f5
+  languageName: node
+  linkType: hard
+
 "@types/d3-array@npm:*":
   version: 3.2.2
   resolution: "@types/d3-array@npm:3.2.2"
@@ -2337,7 +2346,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react@npm:^19.2.5":
+"@types/react@npm:*, @types/react@npm:^19.2.5":
   version: 19.2.14
   resolution: "@types/react@npm:19.2.14"
   dependencies:
@@ -3056,6 +3065,13 @@ __metadata:
   version: 2.5.1
   resolution: "classnames@npm:2.5.1"
   checksum: 10/58eb394e8817021b153bb6e7d782cfb667e4ab390cb2e9dac2fc7c6b979d1cc2b2a733093955fc5c94aa79ef5c8c89f11ab77780894509be6afbb91dddd79d15
+  languageName: node
+  linkType: hard
+
+"cleave.js@npm:^1.6.0":
+  version: 1.6.0
+  resolution: "cleave.js@npm:1.6.0"
+  checksum: 10/5631ec2a44504ac57c63d30194692c818bfdc0a256244524a2b660a29aea40fbbbf0e85488ebead643ad3aa4f09e0a15d6090a53a6387a6f41cb9f3690773c66
   languageName: node
   linkType: hard
 
@@ -5746,6 +5762,7 @@ __metadata:
     "@radix-ui/react-separator": "npm:^1.1.8"
     "@radix-ui/react-slot": "npm:^1.2.4"
     "@stylistic/eslint-plugin": "npm:^5.8.0"
+    "@types/cleave.js": "npm:^1.4.12"
     "@types/d3": "npm:^7.4.0"
     "@types/node": "npm:^24.10.4"
     "@types/ramda": "npm:^0.31.1"
@@ -5755,6 +5772,7 @@ __metadata:
     agentation: "npm:^2.2.1"
     agentation-mcp: "npm:^1.2.0"
     classnames: "npm:^2.5.1"
+    cleave.js: "npm:^1.6.0"
     d3: "npm:^7.9.0"
     date-fns: "npm:^4.1.0"
     date-fns-tz: "npm:^3.2.0"
@@ -5775,6 +5793,7 @@ __metadata:
     react: "npm:^19.2.0"
     react-dom: "npm:^19.2.0"
     react-router-dom: "npm:^7.11.0"
+    react-text-mask-hoc: "npm:^0.11.0"
     stylelint: "npm:^17.2.0"
     ts-pattern: "npm:^5.9.0"
     typescript: "npm:~5.9.3"
@@ -6752,6 +6771,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-shallow-equal@npm:^0.1.1":
+  version: 0.1.1
+  resolution: "react-shallow-equal@npm:0.1.1"
+  dependencies:
+    style-equal: "npm:^1.0.0"
+  checksum: 10/1b9b1ae5e837370028df7baa9b3617fed0e0690697a962577791a97ac2f645c9e186f45ddb9226b44fd91a8fe56c9d0f246236904b18f61089324d8387591bae
+  languageName: node
+  linkType: hard
+
 "react-style-singleton@npm:^2.2.2, react-style-singleton@npm:^2.2.3":
   version: 2.2.3
   resolution: "react-style-singleton@npm:2.2.3"
@@ -6765,6 +6793,17 @@ __metadata:
     "@types/react":
       optional: true
   checksum: 10/62498094ff3877a37f351b29e6cad9e38b2eb1ac3c0cb27ebf80aee96554f80b35e17bdb552bcd7ac8b7cb9904fea93ea5668f2057c73d38f90b5d46bb9b27ab
+  languageName: node
+  linkType: hard
+
+"react-text-mask-hoc@npm:^0.11.0":
+  version: 0.11.0
+  resolution: "react-text-mask-hoc@npm:0.11.0"
+  dependencies:
+    react-shallow-equal: "npm:^0.1.1"
+  peerDependencies:
+    react: ">=15"
+  checksum: 10/44700504f02098ee6306ed78b4636f89ec1c5addab64374038a2ce6b274b5b1edf5cf21f690d132f641d1959a44de127b00ede1b41a299753e1836895510c355
   languageName: node
   linkType: hard
 
@@ -7543,6 +7582,13 @@ __metadata:
   version: 2.0.1
   resolution: "strip-json-comments@npm:2.0.1"
   checksum: 10/1074ccb63270d32ca28edfb0a281c96b94dc679077828135141f27d52a5a398ef5e78bcf22809d23cadc2b81dfbe345eb5fd8699b385c8b1128907dec4a7d1e1
+  languageName: node
+  linkType: hard
+
+"style-equal@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "style-equal@npm:1.0.0"
+  checksum: 10/65531ef8674cb04990a9aaf25df9f93476fc66d7b8267aa422ff463b4354ff6f26b74205d760cd67398b4a4b229cbd7f24129409d9970602abf6d64283858402
   languageName: node
   linkType: hard
 

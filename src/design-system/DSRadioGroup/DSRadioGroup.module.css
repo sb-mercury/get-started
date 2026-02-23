@@ -1,0 +1,35 @@
+@import '../../mixins.css';
+
+/*--- Label ---*/
+.groupLabel {
+  color: var(--ds-text-secondary);
+  margin-bottom: 8px;
+  text-align: start;
+}
+
+.hideLabel {
+  @mixin visually-hidden;
+}
+
+.disabledLabel {
+  color: var(--ds-text-disabled);
+}
+
+.errorLabel {
+  color: var(--ds-text-error);
+}
+
+/*--- Layout ---*/
+.radioGroup {
+  display: flex;
+  gap: 8px 8px;
+}
+
+.columnLayout {
+  flex-direction: column;
+}
+
+.rowLayout {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
