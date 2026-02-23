@@ -1,0 +1,140 @@
+.splitButton {
+  display: inline-flex;
+  align-items: stretch;
+  position: relative;
+}
+
+.primaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 16px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  background-color: var(--ds-background-secondary);
+  color: var(--ds-text-default);
+  font-family: var(--ds-font-family-text);
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 400;
+  white-space: nowrap;
+  border-radius: 16px 0 0 16px;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.primaryAction:hover {
+  background-color: var(--ds-background-secondary-hovered);
+  color: var(--ds-text-emphasized);
+}
+
+.primaryAction:focus-visible {
+  background-color: var(--ds-background-secondary-hovered);
+  color: var(--ds-text-emphasized);
+  box-shadow:
+    0 0 0 1px var(--ds-background-default),
+    0 0 0 3px var(--ds-border-focus-ring);
+  z-index: 3;
+  overflow: clip;
+  position: relative;
+}
+
+.primaryAction:disabled {
+  pointer-events: none;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.primaryAction:hover .iconWrapper,
+.primaryAction:focus-visible .iconWrapper {
+  color: var(--ds-icon-emphasized);
+}
+
+.hasIcon {
+  padding-left: 12px;
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--ds-icon-default);
+  transition: color 150ms ease;
+}
+
+.divider {
+  position: relative;
+  width: 1px;
+  align-self: stretch;
+  background-color: var(--ds-background-secondary);
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.divider::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 100%;
+  background-color: var(--ds-border-emphasized);
+}
+
+.menuTrigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 6px 14px 6px 12px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  background-color: var(--ds-background-secondary);
+  color: var(--ds-icon-default);
+  border-radius: 0 16px 16px 0;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+  flex-shrink: 0;
+}
+
+.menuTrigger:hover {
+  background-color: var(--ds-background-secondary-hovered);
+  color: var(--ds-icon-primary);
+}
+
+.menuTrigger:focus-visible {
+  background-color: var(--ds-background-secondary-hovered);
+  color: var(--ds-icon-primary);
+  box-shadow:
+    0 0 0 1px var(--ds-background-default),
+    0 0 0 3px var(--ds-border-focus-ring);
+  z-index: 3;
+  overflow: clip;
+  position: relative;
+}
+
+.menuTrigger[aria-expanded='true'] {
+  color: var(--ds-icon-primary);
+}
+
+.menuTrigger:disabled {
+  pointer-events: none;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.chevronIcon {
+  color: inherit !important;
+  transition: transform 150ms ease;
+}
+
+.menuTrigger[aria-expanded='true'] .chevronIcon {
+  transform: scaleY(-1);
+}

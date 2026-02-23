@@ -1,0 +1,408 @@
+@import '../../mixins.css';
+
+@keyframes rotating {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.outerWrapper {
+  --DSFileUpload-dropzone-height: 108px;
+  position: relative;
+  max-width: 100%;
+}
+
+.dropzoneDefault {
+  border-radius: var(--ds-border-radius-medium);
+  background: var(--ds-background-input);
+  height: var(--DSFileUpload-dropzone-height);
+  padding: 32px 0;
+  border: 1px solid var(--ds-border-input);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  &.hasErrors {
+    border: 1px solid var(--ds-border-error);
+  }
+
+  & .uploadPrompt {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+
+    & .uploadIcon {
+      color: var(--ds-icon-secondary);
+      font-size: 24px;
+      margin: 4px;
+    }
+
+    & .uploadHelpText {
+      flex-grow: 1;
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+
+  &.disabled {
+    cursor: default;
+
+    & .uploadPrompt {
+      opacity: 0.5;
+    }
+  }
+
+  &:hover:not(.disabled),
+  &:focus-within,
+  &.dropzoneStyleActive {
+    @mixin focus-ring-default-background;
+    background: var(--ds-background-input-hovered);
+    border-color: var(--ds-border-input);
+
+    & .uploadIcon {
+      color: var(--ds-icon-primary);
+    }
+  }
+
+  &.hasFiles {
+    border-style: solid;
+    border-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+}
+
+.dropzoneCompact {
+  display: flex;
+  width: fit-content;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 4px;
+  color: var(--ds-text-link);
+  border-radius: 2px;
+  cursor: pointer;
+
+  &.hasFiles {
+    margin-top: 12px;
+  }
+
+  & .uploadButton {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+
+    &:focus {
+      @mixin transparent-outline;
+    }
+
+    &:focus-visible {
+      border-radius: 2px;
+      @mixin focus-ring-default-background;
+    }
+  }
+
+  & .uploadIcon {
+    width: 13px;
+    height: 13px;
+    margin-left: 4px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--ds-text-link-hovered);
+  }
+}
+
+.removeButton {
+  border-radius: var(--ds-border-radius-small);
+  align-items: center;
+  display: flex;
+  height: 24px;
+  justify-content: center;
+  width: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+
+  &:hover {
+    background-color: var(--ds-background-default-hovered);
+  }
+
+  &:focus-visible {
+    background-color: var(--ds-background-default-hovered);
+    @mixin focus-ring-default-background;
+  }
+
+  & .removeIcon {
+    color: var(--ds-icon-default);
+    height: 16px;
+    width: 16px;
+  }
+}
+
+.attachmentLeftSlot {
+  font-size: 13px;
+  min-width: 24px;
+  min-height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 4px;
+
+  & .spinnerIcon {
+    color: var(--ds-icon-primary);
+    animation: rotating 2s linear infinite;
+  }
+
+  & .fileIcon {
+    color: var(--ds-text-secondary);
+  }
+
+  & .errorIcon {
+    color: var(--ds-icon-error);
+  }
+}
+
+.attachmentRightSlot {
+  font-size: 13px;
+  margin-left: 8px;
+  margin-right: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 24px;
+
+  &.includeMinWidth {
+    min-width: 24px;
+  }
+
+  & .retryButton {
+    border-radius: 8px;
+    padding: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      @mixin focus-ring-default-background;
+    }
+
+    &:hover,
+    &:focus {
+      text-decoration: underline;
+    }
+  }
+
+  & .successIcon {
+    color: var(--ds-icon-success);
+  }
+
+  & .successIconMuted {
+    color: var(--ds-icon-secondary);
+  }
+
+  & .downloadIcon {
+    color: var(--ds-icon-default);
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+}
+
+.singleAttachmentContainer {
+  display: flex;
+
+  & .fileUploadAttachment {
+    min-width: 0;
+  }
+}
+
+.endAdornmentRemoveButton {
+  width: 40px;
+  height: 40px;
+  border-right: 1px solid var(--ds-border-input);
+  border-top: 1px solid var(--ds-border-input);
+  border-bottom: 1px solid var(--ds-border-input);
+  border-left: none;
+  border-top-right-radius: var(--ds-border-radius-medium);
+  border-bottom-right-radius: var(--ds-border-radius-medium);
+  background: var(--ds-background-input);
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.first,
+  &.middle {
+    border-bottom-right-radius: 0;
+  }
+  &.last,
+  &.middle {
+    border-top-right-radius: 0;
+  }
+  &.only {
+    border-top-right-radius: var(--ds-border-radius-medium);
+  }
+  &:hover,
+  &:focus-visible {
+    background: var(--ds-background-input-hovered);
+    box-shadow: var(--ds-box-shadow-input-hovered);
+
+    & .removeIcon {
+      color: var(--ds-icon-error);
+    }
+  }
+
+  &:focus-within {
+    outline: 0;
+  }
+
+  &:focus-visible {
+    @mixin focus-ring-default-background;
+    border-radius: var(--ds-border-radius-medium);
+  }
+}
+
+.fileUploadAttachment {
+  border-radius: var(--ds-border-radius-medium);
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: nowrap;
+  border: 1px solid var(--ds-border-input);
+  width: 100%;
+  position: relative;
+  text-align: left;
+  cursor: pointer;
+  height: 40px;
+  padding-left: 8px;
+  transition: var(--ds-transition);
+
+  &.singleAttachment {
+    border: 1px solid var(--ds-border-input);
+    background: var(--ds-background-input);
+    padding-left: 8px;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  &.singleWithEndAdornment {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  &.first,
+  &.middle {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom: none;
+  }
+  &.last,
+  &.middle {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+  &.only {
+    border-top-left-radius: var(--ds-border-radius-medium);
+  }
+
+  & .fileName {
+    flex-grow: 1;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow-x: hidden;
+    text-overflow: ellipsis;
+    width: 0;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--ds-background-default-hovered);
+  }
+
+  &.singleAttachment:hover,
+  &.singleAttachment:focus-visible {
+    background: var(--ds-background-input-hovered);
+    box-shadow: var(--ds-box-shadow-input-hovered);
+  }
+
+  &:focus-visible {
+    @mixin focus-ring-default-background;
+  }
+
+  &:hover .hideOnHover,
+  &:focus-within .hideOnHover {
+    @mixin visually-hidden;
+  }
+  &:not(:hover, :focus-within) .showOnHover {
+    @mixin visually-hidden;
+  }
+}
+
+.helpText {
+  display: flex;
+  margin-top: 4px;
+
+  & .helpErrorIcon {
+    width: 13px;
+    margin-right: 4px;
+    margin-top: 1px;
+  }
+}
+
+.attachmentsList {
+  &.hasErrors {
+    & .fileUploadAttachment:not(.singleAttachmentContainer .fileUploadAttachment) {
+      border-inline-color: var(--ds-border-error);
+
+      &.first {
+        border-block-start-color: var(--ds-border-error);
+      }
+      &.last {
+        border-block-end-color: var(--ds-border-error);
+      }
+      &.only {
+        border-block-color: var(--ds-border-error);
+      }
+    }
+
+    & .singleAttachmentContainer {
+      & .fileUploadAttachment {
+        &:not(.singleWithEndAdornment) {
+          border-color: var(--ds-border-error);
+        }
+
+        &.singleWithEndAdornment {
+          border-inline-start-color: var(--ds-border-error);
+          border-block-color: var(--ds-border-error);
+        }
+      }
+
+      & .endAdornmentRemoveButton {
+        border-right-color: var(--ds-border-error);
+        border-block-color: var(--ds-border-error);
+      }
+    }
+  }
+}
+
+.hiddenLabel {
+  @mixin visually-hidden;
+}

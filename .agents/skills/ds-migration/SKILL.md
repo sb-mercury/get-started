@@ -107,6 +107,14 @@ Already-migrated shared helpers available for use:
 - `DSTooltipHint` — `@/design-system/DSTooltip/DSTooltipHint/DSTooltipHint`
 - `DSTooltipCopyable` — `@/design-system/DSTooltip/DSTooltipCopyable/DSTooltipCopyable`
 - `DSTooltipCopyableBase` — `@/design-system/DSTooltip/DSTooltipCopyable/DSTooltipCopyableBase/DSTooltipCopyableBase`
+- `DSSplitButton` — `@/design-system/DSSplitButton/DSSplitButton`
+- `DSTagInput` — `@/design-system/DSTagInput/DSTagInput`
+- `DSTagControlledInput` — `@/design-system/DSTagInput/DSTagControlledInput`
+- `DSCheckboxGroup` — `@/design-system/DSCheckboxGroup/DSCheckboxGroup`
+- `DSCheckboxGroupWithHeader` — `@/design-system/DSCheckboxGroup/Variants/DSCheckboxGroupWithHeader/DSCheckboxGroupWithHeader`
+- `DSCombobox` — `@/design-system/DSCombobox/DSCombobox` (single-select, multi-select default + tags, search/filter)
+- `DSFileUpload` — `@/design-system/DSFileUpload/DSFileUpload` (drag-drop, compact variant, upload states)
+- `DSFileUploadAttachment` — `@/design-system/DSFileUpload/Subcomponents/DSFileUploadAttachment/DSFileUploadAttachment`
 
 All token sets (colors, fonts, spacing, shadows, borderRadius, mediaQueries, loading) are migrated.
 

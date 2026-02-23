@@ -484,6 +484,9 @@
   --ds-z-index-tooltip: 300;
   --ds-z-index-toast: 1000;
 
+  /* Transition */
+  --ds-transition: all 0.08s linear;
+
   /* ============================================
      SHADCN/UI COMPATIBILITY TOKENS
      ============================================ */

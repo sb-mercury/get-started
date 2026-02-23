@@ -1,0 +1,41 @@
+@import '../../mixins.css';
+
+.legend {
+  margin-bottom: 8px;
+
+  &.hidden {
+    @mixin visually-hidden;
+  }
+
+  &.error {
+    color: var(--ds-text-error);
+  }
+
+  &.disabled {
+    color: var(--ds-text-disabled);
+  }
+}
+
+.outerWrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.innerWrapper {
+  display: flex;
+  flex-wrap: wrap;
+  grid-row-gap: 8px;
+  grid-column-gap: 8px;
+}
+
+.columnLayout {
+  flex-direction: column;
+}
+
+.rowLayout {
+  flex-direction: row;
+}
+
+.errorMessage {
+  padding-top: 4px;
+}

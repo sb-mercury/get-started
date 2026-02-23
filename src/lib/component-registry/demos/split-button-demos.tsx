@@ -1,14 +1,11 @@
-import {DropdownMenuItem} from '@/components/ui/dropdown-menu'
-import {DSSplitButton} from '@/components/ui/ds-split-button'
-import {Icon} from '@/components/ui/icon'
+import type {IDSDropdownMenuItemProps} from '@/design-system/DSDropdown/DSDropdownMenuItem/DSDropdownMenuItem'
+import DSSplitButton from '@/design-system/DSSplitButton/DSSplitButton'
 import {faPlus} from '@/icons'
 
-const defaultDropdownContent = (
-  <>
-    <DropdownMenuItem onSelect={() => {}}>Label</DropdownMenuItem>
-    <DropdownMenuItem onSelect={() => {}}>Label</DropdownMenuItem>
-  </>
-)
+const defaultItems: IDSDropdownMenuItemProps[] = [
+  {uniqueId: 'label-1', label: 'Label', onClick: () => {}},
+  {uniqueId: 'label-2', label: 'Label', onClick: () => {}},
+]
 
 export function DSSplitButtonDemo() {
   return (
@@ -21,10 +18,7 @@ export function DSSplitButtonDemo() {
           Default
         </h3>
         <div className="flex items-center gap-4 flex-wrap">
-          <DSSplitButton
-            onPrimaryClick={() => {}}
-            dropdownContent={defaultDropdownContent}
-          >
+          <DSSplitButton onPrimaryClick={() => {}} dropdownMenuItems={defaultItems}>
             Label
           </DSSplitButton>
         </div>
@@ -36,9 +30,9 @@ export function DSSplitButtonDemo() {
         </h3>
         <div className="flex items-center gap-4 flex-wrap">
           <DSSplitButton
-            leadingIcon={<Icon icon={faPlus} size="small" />}
+            icon={faPlus}
             onPrimaryClick={() => {}}
-            dropdownContent={defaultDropdownContent}
+            dropdownMenuItems={defaultItems}
           >
             Label
           </DSSplitButton>
@@ -53,15 +47,15 @@ export function DSSplitButtonDemo() {
           <DSSplitButton
             disabled
             onPrimaryClick={() => {}}
-            dropdownContent={defaultDropdownContent}
+            dropdownMenuItems={defaultItems}
           >
             Label
           </DSSplitButton>
           <DSSplitButton
-            leadingIcon={<Icon icon={faPlus} size="small" />}
+            icon={faPlus}
             disabled
             onPrimaryClick={() => {}}
-            dropdownContent={defaultDropdownContent}
+            dropdownMenuItems={defaultItems}
           >
             Label
           </DSSplitButton>

@@ -1,5 +1,3 @@
-import {DropdownMenuItem} from '@/components/ui/dropdown-menu'
-import {DSSplitButton} from '@/components/ui/ds-split-button'
 import {
   DSTable,
   type DSTableColumn,
@@ -11,6 +9,7 @@ import DSBadge from '@/design-system/DSBadge/DSBadge'
 import DSButton from '@/design-system/DSButton/DSButton'
 import {DSBooleanChip} from '@/design-system/DSChip/Variants/DSBooleanChip/DSBooleanChip'
 import DSMoneyAmount from '@/design-system/DSMoneyAmount/DSMoneyAmount'
+import DSSplitButton from '@/design-system/DSSplitButton/DSSplitButton'
 import {
   faBarsFilter,
   faClock,
@@ -309,20 +308,20 @@ export function Recipients() {
         >
           <h1 className="text-title-main m-0">Recipients</h1>
           <DSSplitButton
-            leadingIcon={
-              <Icon
-                icon={faPlus}
-                size="small"
-                style={{color: 'var(--ds-icon-default)'}}
-              />
-            }
+            icon={faPlus}
             onPrimaryClick={() => {}}
-            dropdownContent={
-              <>
-                <DropdownMenuItem>Create individual</DropdownMenuItem>
-                <DropdownMenuItem>Bulk create</DropdownMenuItem>
-              </>
-            }
+            dropdownMenuItems={[
+              {
+                uniqueId: 'create-individual',
+                label: 'Create individual',
+                onClick: () => {},
+              },
+              {
+                uniqueId: 'bulk-create',
+                label: 'Bulk create',
+                onClick: () => {},
+              },
+            ]}
           >
             Create recipient
           </DSSplitButton>

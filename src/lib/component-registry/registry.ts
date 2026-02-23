@@ -6,8 +6,13 @@ import {DSBadgeAllTypesDemo} from './demos/ds-badge-demos'
 import {DSBannerDefaultDemo} from './demos/ds-banner-demos'
 import {DSButtonGroupDefaultDemo} from './demos/ds-button-group-demos'
 import {DSCardDefaultDemo} from './demos/ds-card-demos'
+import {
+  DSCheckboxGroupDefaultDemo,
+  DSCheckboxGroupWithHeaderDemo,
+} from './demos/ds-checkbox-group-demos'
 import {DSChipDefaultDemo} from './demos/ds-chip-demos'
 import {DSExpandableDefaultDemo} from './demos/ds-expandable-demos'
+import {DSFileUploadDefaultDemo} from './demos/ds-file-upload-demos'
 import {DSIconListDefaultDemo} from './demos/ds-icon-list-demos'
 import {DSKeyboardKeyDefaultDemo} from './demos/ds-keyboard-key-demos'
 import {DSLoadingIndicatorDefaultDemo} from './demos/ds-loading-indicator-demos'
@@ -19,6 +24,7 @@ import {DSSegmentedControlDefaultDemo} from './demos/ds-segmented-control-demos'
 import {DSSelectDefaultDemo} from './demos/ds-select-demos'
 import {DSTabBarDefaultDemo} from './demos/ds-tab-bar-demos'
 import {DSTagDefaultDemo} from './demos/ds-tag-demos'
+import {DSTagInputDefaultDemo} from './demos/ds-tag-input-demos'
 import {
   DSDefaultInputErrorDefaultDemo,
   DSInputLabelDefaultDemo,
@@ -679,6 +685,52 @@ export const componentRegistry: ComponentInfo[] = [
     component: DSCheckboxDefaultDemo,
   },
   {
+    name: 'DSCheckboxGroup',
+    category: 'ui',
+    description:
+      'Checkbox group with fieldset/legend semantics, column/row/none layouts, selection limit, block style, and error state.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description:
+          'Column, block row, selection limit, error, and disabled states',
+        props: {},
+      },
+    ],
+    component: DSCheckboxGroupDefaultDemo,
+  },
+  {
+    name: 'DSCheckboxGroupWithHeader',
+    category: 'ui',
+    description:
+      'Checkbox group header with Select All / Deselect All / Inverse controls, block style support, and error state.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'With controls, without controls, and block style',
+        props: {},
+      },
+    ],
+    component: DSCheckboxGroupWithHeaderDemo,
+  },
+  {
+    name: 'DSFileUpload',
+    category: 'ui',
+    description:
+      'File upload with drag-and-drop, compact button variant, upload states (uploading/success/failed), and multi-file support.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Single file, multi-file, compact, and upload state demos',
+        props: {},
+      },
+    ],
+    component: DSFileUploadDefaultDemo,
+  },
+  {
     name: 'DSSelect',
     category: 'ui',
     description:
@@ -1137,6 +1189,32 @@ export const componentRegistry: ComponentInfo[] = [
       },
     ],
     component: DSTagDefaultDemo,
+  },
+  {
+    name: 'DSTagInput',
+    category: 'ui',
+    description:
+      'Tag input for entering and managing string tags with suggestions dropdown, keyboard navigation, validation, and paste support.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description:
+          'Basic tag input, with suggestions, select-best-match, and suggestions-only modes',
+        props: {},
+      },
+      {
+        name: 'Controlled',
+        description: 'Controlled tag input with external state management',
+        props: {variant: 'controlled'},
+      },
+      {
+        name: 'States',
+        description: 'Help text, error, disabled, and validation states',
+        props: {variant: 'states'},
+      },
+    ],
+    component: DSTagInputDefaultDemo,
   },
   {
     name: 'DSTabBar',

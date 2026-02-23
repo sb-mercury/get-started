@@ -141,8 +141,12 @@ Before building anything custom, check if a component already exists:
 - `DSDropdown` - Ariakit-based dropdown menu. Import: `@/design-system/DSDropdown/DSDropdown`. Subcomponents: DSDropdownMenu, DSDropdownMenuButton, DSDropdownMenuItem (available individually for custom compositions)
 - `DSModal` - Ariakit-based modal dialog. Import: `@/design-system/DSModal/DSModal`. Variants: DSModalDialog (confirm/destructive), DSModalForm (title + close icon), DSModalSplitForm (two-tone background). Subcomponents: DSModalButtonContainer
 - `DSTooltip` - Ariakit-based tooltip with portal rendering. Import: `@/design-system/DSTooltip/DSTooltip`. Variants: DSTooltipHint (icon/underlined text), DSTooltipCopyable (click-to-copy)
-- `DSCombobox` - Dropdown select with label and states
+- `DSSplitButton` - Primary action + dropdown trigger for secondary actions. Import: `@/design-system/DSSplitButton/DSSplitButton`
+- `DSCombobox` - Searchable combobox with single/multi-select, tags, keyboard nav. Import: `@/design-system/DSCombobox/DSCombobox`
 - `DSCheckbox` - Checkbox with label variants
+- `DSCheckboxGroup` - Checkbox group with fieldset/legend, column/row layouts, selection limit. Import: `@/design-system/DSCheckboxGroup/DSCheckboxGroup`. Variant: DSCheckboxGroupWithHeader
+- `DSTagInput` - Tag input with suggestions dropdown, keyboard nav, validation. Import: `@/design-system/DSTagInput/DSTagInput`
+- `DSFileUpload` - File upload with drag-drop, compact variant, upload states. Import: `@/design-system/DSFileUpload/DSFileUpload`
 - `DSRadioGroup` - Radio button group (compound component with `DSRadioButton` children). Import from `@/design-system/DSRadioGroup/DSRadioGroup` (default export) and `@/design-system/DSRadioGroup/DSRadioButton/DSRadioButton` (default export)
 - `DSTextArea` - Multiline text input with auto-resize, progress bar, error/help text
 - `DSSegmentedControl` - 2-4 option segment buttons with selected state
