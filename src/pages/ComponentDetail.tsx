@@ -124,7 +124,7 @@ export function ComponentDetail() {
             } else if (info.name === 'MonthlySummary') {
               VariantComponent =
                 monthlySummaryVariantComponents[variant.name] || Component
-            } else if (info.name === 'DSTextInput (DS)') {
+            } else if (info.name === 'DSTextInput') {
               VariantComponent =
                 dsTextInputVariantComponents[variant.name] || Component
             } else if (info.name === 'DSCombobox') {
@@ -190,7 +190,7 @@ export function ComponentDetail() {
                     info.name === 'DSTableToolbar' ||
                     info.name === 'DSButton' ||
                     info.name === 'MonthlySummary' ||
-                    info.name === 'DSTextInput (DS)' ||
+                    info.name === 'DSTextInput' ||
                     info.name === 'DSCombobox' ||
                     info.name === 'DSCheckbox' ||
                     info.name === 'DSRadioGroup' ||

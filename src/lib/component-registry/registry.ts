@@ -532,7 +532,7 @@ export const componentRegistry: ComponentInfo[] = [
     component: FilterMenuDefaultDemo,
   },
   {
-    name: 'DSTextInput (DS)',
+    name: 'DSTextInput',
     category: 'ui',
     description:
       'Design-system text input with label, error/help text, prefix/suffix, hidden label, and dollar variant.',
