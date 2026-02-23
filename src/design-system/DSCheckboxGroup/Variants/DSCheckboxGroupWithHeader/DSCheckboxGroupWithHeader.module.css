@@ -1,0 +1,80 @@
+@import '../../../../mixins.css';
+
+.checkboxGroup {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+
+  &:not(.blockCheckboxGroup) {
+    gap: 8px;
+  }
+}
+
+.checkboxGroupHeader {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 4px;
+  width: 100%;
+
+  &:not(.blockCheckboxGroupHeader) {
+    border-bottom: 1px solid var(--ds-border-default);
+  }
+}
+
+.headerControls {
+  vertical-align: middle;
+  flex-shrink: 0;
+  margin: auto 0;
+}
+
+.screenReaderOnly {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+}
+
+.controlSeparator {
+  margin: 0px 4px;
+}
+
+.controlButton {
+  border-radius: var(--ds-border-radius-small);
+  position: relative;
+  z-index: 1;
+
+  &:focus {
+    @mixin transparent-outline;
+  }
+
+  &:focus-visible {
+    color: var(--ds-text-focused);
+
+    &::before {
+      @mixin focus-ring-default-background;
+      background-color: var(--ds-background-default);
+      content: '';
+      height: 100%;
+      position: absolute;
+      z-index: -1;
+      left: -4px;
+      width: calc(100% + 8px);
+    }
+  }
+}
+
+.blockGroupWrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.errorMessage {
+  padding-top: 4px;
+}

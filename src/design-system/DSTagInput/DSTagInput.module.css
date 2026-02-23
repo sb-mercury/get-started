@@ -1,0 +1,243 @@
+@import '../../mixins.css';
+@import '../DSText/mixins.css';
+
+.input {
+  @mixin body-default;
+
+  padding: 2px 2px 2px 6px;
+  border: none;
+  width: 100%;
+  max-width: 100%;
+  display: inline-block;
+  background: none;
+  line-height: 32px;
+  /* Space for error icon */
+  margin-right: 28px;
+  color: var(--ds-text-emphasized);
+
+  &:focus {
+    @mixin transparent-outline;
+  }
+}
+
+.tagsWrapper {
+  display: inline-flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tag {
+  margin: 2px;
+}
+
+.wrapper {
+  position: relative;
+}
+
+.inputWrapper {
+  padding: 1px;
+  border-radius: var(--ds-border-radius-medium);
+  border: 1px solid var(--ds-border-input);
+  position: relative;
+  cursor: text;
+  background: var(--ds-background-input);
+
+  &:hover {
+    background: var(--ds-background-input-hovered);
+  }
+
+  &:focus-within {
+    border-radius: var(--ds-border-radius-medium) var(--ds-border-radius-medium) 2px
+      2px;
+    border-bottom: none;
+    color: var(--ds-text-default);
+    background: var(--ds-background-input-focused);
+    padding-bottom: 2px;
+
+    &:not(.error) {
+      transition: none;
+      box-shadow: 0px 2px 0px var(--ds-border-input-focused-underline);
+    }
+
+    &.error {
+      transition: none;
+      box-shadow: 0px 2px 0px var(--ds-border-input-error-underline);
+    }
+
+    &.hasSuggestions {
+      border-radius: var(--ds-border-radius-medium) var(--ds-border-radius-medium) 0
+        0;
+    }
+  }
+
+  &.error {
+    border-color: var(--ds-border-input-error);
+  }
+
+  &.disabled {
+    background: var(--ds-background-input-disabled);
+    cursor: default;
+  }
+}
+
+.bottomError {
+  margin: 4px 0;
+}
+
+.popoverError {
+  bottom: 10px;
+  height: 20px;
+  position: absolute;
+  right: 12px;
+  width: 16px;
+}
+
+.suggestionPositionWrapper {
+  position: relative;
+  width: 100%;
+  height: 0;
+  overflow: visible;
+  z-index: 2;
+}
+
+.suggestionsWrapper {
+  align-items: center;
+  background: var(--ds-background-surface-floating);
+  border-radius: 0px 0px var(--ds-border-radius-medium)
+    var(--ds-border-radius-medium);
+  border-left: 1px solid var(--ds-border-default);
+  border-bottom: 1px solid var(--ds-border-default);
+  border-right: 1px solid var(--ds-border-default);
+  margin-top: 2px;
+  position: absolute;
+  width: 100%;
+
+  transition:
+    max-height var(--listbox-animation-duration) ease-in-out,
+    opacity var(--listbox-animation-duration) ease-in-out,
+    visibility var(--listbox-animation-duration) ease-in-out;
+
+  &:not(.suggestionsOpen) {
+    max-height: 0px;
+    opacity: 0;
+    visibility: hidden;
+    overflow-y: hidden;
+  }
+
+  &.suggestionsOpen {
+    max-height: var(--listbox-max-height);
+    opacity: 1;
+    visibility: visible;
+    overflow-x: initial;
+    overflow-y: auto;
+  }
+
+  &.subtleHighlightFirstOption
+    .suggestionOptionWrapper:first-child
+    .suggestionOption {
+    background: var(--ds-background-default-hovered);
+  }
+}
+
+.suggestionOptionWrapper {
+  cursor: pointer;
+  padding: 0 4px;
+  position: relative;
+  z-index: 1;
+  list-style: none;
+
+  &:first-child {
+    padding-top: 4px;
+  }
+
+  &:last-child {
+    padding-bottom: 4px;
+  }
+
+  &:hover .suggestionOption {
+    background: var(--ds-background-default-hovered);
+    color: var(--ds-text-emphasized);
+  }
+
+  &.highlighted {
+    z-index: 2;
+
+    & .suggestionOption {
+      @mixin focus-ring-default-background;
+    }
+  }
+}
+
+.suggestionOption {
+  word-break: break-word;
+  border-radius: var(--ds-border-radius-small);
+  padding: 4px 7px;
+  display: flex;
+  align-items: center;
+  white-space: pre-wrap;
+}
+
+.noSuggestions {
+  border-radius: var(--ds-border-radius-small);
+  margin: 4px 7px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  cursor: default;
+}
+
+.dropShadow {
+  box-shadow:
+    0px 14px 20px 0px hsla(240, 86%, 11%, 0.03),
+    0px 8px 12px 0px hsla(240, 86%, 11%, 0.03);
+}
+
+.placeholder {
+  position: absolute;
+  width: 100%;
+  top: 11px;
+  left: 8px;
+  color: var(--ds-text-placeholder);
+  pointer-events: none;
+}
+
+.tagInputBoundingWrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+
+  &.disabled {
+    opacity: 50%;
+  }
+
+  &:focus-within {
+    & > .label {
+      @mixin label-demi;
+    }
+
+    &:not(.error) > .label {
+      color: var(--ds-text-focused);
+    }
+  }
+}
+
+.labelHidden {
+  @mixin visually-hidden;
+}
+
+.checkSvg {
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.helpText {
+  margin-top: 4px;
+  display: block;
+
+  &.disabled {
+    cursor: default;
+    user-select: none;
+  }
+}

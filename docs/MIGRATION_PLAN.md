@@ -346,41 +346,30 @@ DSTooltipHintWithLabel. Added gallery demos and registry entry.
 
 All blocked by Step 4 (need DSTooltip and/or DSModal).
 
-#### Step 5a — Migrate `DSCheckboxGroup` (~1 session)
+#### Step 5a — Migrate `DSCheckboxGroup` (~1 session) ✅ COMPLETE
 
 - **Source**: 2,068 LOC, 13 files (2 variants: ForForm — skip, WithHeader)
 - **DS Deps**: DSCheckbox, DSText, **DSTooltip**, shared
-- **Blocked by Step 4b**
-- **Doc update**: Add registry + demo. Add to `ds-migration` skill.
+- **Migrated**: DSCheckboxGroup + DSCheckboxGroupWithHeader variant
+- **Registry + demo added**
 
-#### Step 5b — Migrate `DSFileUpload` (~1-2 sessions)
+#### Step 5b — Migrate `DSFileUpload` (~1-2 sessions) ✅ COMPLETE
 
 - **Source**: 3,481 LOC, 16 files (1 subcomponent, 2 variants)
-- **DS Deps**: DSBadge, DSButton, **DSModal**, DSTag, DSText,
-  **DSTooltip**, shared, tokens
-- **Blocked by Step 4a and 4b**
-- Needs `faFileUpload` icon — add to `generate-icons.cjs`
-- **Doc update**: Add registry + demo. Add to `ds-migration` skill.
-  Remove the `faFileUpload` icon TODO from this plan once added.
+- **DS Deps**: DSBadge, DSButton, DSModal, DSTag, DSText, DSTooltip, shared, tokens
+- **Migrated**: DSFileUpload + DSFileUploadAttachment (simplified: native drag-drop, no PDF preview)
+- **Skipped**: DSImmediateFileUpload variant, react-dropzone dependency
+- **Registry + demo added**
 
-#### Step 5c — Migrate `DSCombobox` (~2-3 sessions)
+#### Step 5c — Migrate `DSCombobox` (~2-3 sessions) ✅ COMPLETE
 
 - **Source**: 4,969 LOC, 22 files. **Largest component in the DS.**
-- 4 subcomponents: Input, ListBox, TagsInput, Option
-- **DS Deps**: DSBadge, DSButton, DSCard, DSSelect, DSTag,
-  **DSTagInput** (Phase 3), DSText, **DSTextInput**, **DSTooltip**,
-  shared, tokens, utils
-- **Blocked by Step 3c and Step 4b**
-- Needs DSTagInput — pull into this step or migrate just before
-- **Then replace**: `src/components/ui/ds-combobox.tsx` (8 imports)
-- Delete old file
-- **Doc update (AI)**: Add to `figma.mdc`, `ds-migration` skill,
-  `component-development.mdc`. DSCombobox replaces multiple old
-  references — update all.
-- **Doc update (human)**: Add registry + demo. Remove old combobox
-  entry + demo. Update DESIGNER_GUIDE.md if combobox is referenced.
+- **Migrated**: DSCombobox (single-select, multi-select default + tags, search/filter, keyboard nav, grouped options)
+- **Skipped**: Mobile modal variant, portal attachment, ForForm variant
+- **Consumer swap**: Old `ds-combobox.tsx` replaced with compatibility shim (8 imports preserved)
+- **Registry demos**: Using existing form-demos.tsx via compatibility shim
 
-**Step 5 total: ~4-6 sessions, 3 migrations, 1 old file deleted.**
+**Step 5 total: ~4-6 sessions, 3 migrations, 1 old file replaced.** ✅ COMPLETE
 
 ---
 
@@ -391,8 +380,8 @@ by a page or feature. Each is ~1 session unless noted.
 
 | # | Component | LOC | DS Deps (unmigrated) | Notes |
 |---|-----------|-----|---------------------|-------|
-| 1 | **DSTagInput** | 2,149 | _(none)_ | **Needed by DSCombobox (Step 5c)**. Migrate just before or with it |
-| 2 | **DSSplitButton** | 1,000 | **DSDropdown** (Step 3b) | Then replace `ds-split-button.tsx` (4 imports) |
+| 1 | **DSTagInput** | 2,149 | _(none)_ | ✅ **DONE** — Migrated as prereq for DSCombobox |
+| 2 | **DSSplitButton** | 1,000 | **DSDropdown** (Step 3b) | ✅ **DONE** — Migrated, old `ds-split-button.tsx` replaced |
 | 3 | DSAccordion | 1,886 | _(none)_ | — |
 | 4 | DSBreadcrumbs | 601 | _(none)_ | — |
 | 5 | DSBulkActionIsland | 503 | _(none)_ | — |

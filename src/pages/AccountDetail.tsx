@@ -1,9 +1,8 @@
-import {DropdownMenuItem} from '@/components/ui/dropdown-menu'
-import {DSSplitButton} from '@/components/ui/ds-split-button'
 import {DSTable, type DSTableColumn} from '@/components/ui/ds-table'
 import {Icon} from '@/components/ui/icon'
 import {formatBalanceParts, useDataSettings} from '@/context/DataContext'
 import DSAvatar from '@/design-system/DSAvatar/DSAvatar'
+import DSSplitButton from '@/design-system/DSSplitButton/DSSplitButton'
 import {useTransactions} from '@/hooks'
 import {
   faArrowLeft,
@@ -378,16 +377,18 @@ export function AccountDetail() {
               </button>
               <DSSplitButton
                 onPrimaryClick={() => {}}
-                dropdownContent={
-                  <>
-                    <DropdownMenuItem onSelect={() => {}}>
-                      Transfer to another account
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onSelect={() => {}}>
-                      Set up recurring transfer
-                    </DropdownMenuItem>
-                  </>
-                }
+                dropdownMenuItems={[
+                  {
+                    uniqueId: 'transfer-other',
+                    label: 'Transfer to another account',
+                    onClick: () => {},
+                  },
+                  {
+                    uniqueId: 'recurring-transfer',
+                    label: 'Set up recurring transfer',
+                    onClick: () => {},
+                  },
+                ]}
               >
                 Transfer
               </DSSplitButton>

@@ -1,5 +1,3 @@
-import {DropdownMenuItem} from '@/components/ui/dropdown-menu'
-import {DSSplitButton} from '@/components/ui/ds-split-button'
 import {
   DSTable,
   type DSTableColumn,
@@ -14,6 +12,7 @@ import DSCard from '@/design-system/DSCard/DSCard'
 import DSCheckbox from '@/design-system/DSCheckbox/DSCheckbox'
 import DSLink from '@/design-system/DSLink/DSLink'
 import DSMoneyAmount from '@/design-system/DSMoneyAmount/DSMoneyAmount'
+import DSSplitButton from '@/design-system/DSSplitButton/DSSplitButton'
 import DSTabBar from '@/design-system/DSTabBar/DSTabBar'
 import {
   faBell,
@@ -373,20 +372,20 @@ export function TaxesFiling() {
               </span>
               <div className="flex items-center" style={{marginLeft: 8}}>
                 <DSSplitButton
-                  leadingIcon={
-                    <Icon
-                      icon={faPlus}
-                      size="small"
-                      style={{color: 'var(--ds-icon-default)'}}
-                    />
-                  }
+                  icon={faPlus}
                   onPrimaryClick={() => {}}
-                  dropdownContent={
-                    <>
-                      <DropdownMenuItem>Add individual</DropdownMenuItem>
-                      <DropdownMenuItem>Bulk add</DropdownMenuItem>
-                    </>
-                  }
+                  dropdownMenuItems={[
+                    {
+                      uniqueId: 'add-individual',
+                      label: 'Add individual',
+                      onClick: () => {},
+                    },
+                    {
+                      uniqueId: 'bulk-add',
+                      label: 'Bulk add',
+                      onClick: () => {},
+                    },
+                  ]}
                 >
                   Add recipient
                 </DSSplitButton>
