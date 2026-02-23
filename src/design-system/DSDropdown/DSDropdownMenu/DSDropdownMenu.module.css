@@ -1,0 +1,14 @@
+.dropdownMenu {
+  --DSDropdownMenu-padding: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: relative;
+  z-index: var(--ds-z-index-dropdown);
+  padding: var(--DSDropdownMenu-padding);
+  box-sizing: border-box;
+  box-shadow: var(--ds-shadow-L3);
+  border-radius: var(--ds-border-radius-medium);
+  background-color: var(--ds-background-surface-floating);
+}

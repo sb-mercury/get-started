@@ -40,6 +40,13 @@ export interface DSButtonProps extends Omit<
   appearHovered?: boolean
   loading?: boolean
   className?: string
+
+  /**
+   * When false, skips `e.preventDefault()` on click.
+   * Needed for Ariakit MenuButton integration.
+   * @default true
+   */
+  preventDefault?: boolean
 }
 
 const DSButton = React.forwardRef<HTMLButtonElement, DSButtonProps>(
@@ -54,6 +61,7 @@ const DSButton = React.forwardRef<HTMLButtonElement, DSButtonProps>(
       children,
       type,
       onClick,
+      preventDefault: preventDefaultProp = true,
       ...htmlButtonProps
     },
     ref,
@@ -101,7 +109,7 @@ const DSButton = React.forwardRef<HTMLButtonElement, DSButtonProps>(
         disabled={isDisabled}
         className={buttonClassNames}
         onClick={e => {
-          if (type !== 'submit') {
+          if (preventDefaultProp && type !== 'submit') {
             e.preventDefault()
           }
           onClick?.(e)

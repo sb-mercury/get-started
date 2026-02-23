@@ -1,147 +1,9 @@
 import {DSCombobox} from '@/components/ui/ds-combobox'
-import {DSRadioGroup} from '@/components/ui/ds-radio-group'
-import {DSTextInput} from '@/components/ui/ds-text-input'
 import DSCheckbox from '@/design-system/DSCheckbox/DSCheckbox'
+import DSRadioButton from '@/design-system/DSRadioGroup/DSRadioButton/DSRadioButton'
+import DSRadioGroup from '@/design-system/DSRadioGroup/DSRadioGroup'
 import {useState} from 'react'
-import {
-  categoryDemoOptions,
-  comboboxDemoOptions,
-  radioOptions,
-  radioOptionsWithDescription,
-} from '../sample-data'
-
-// ============================================================================
-// DSTextInput Demo Components
-// ============================================================================
-
-export function DSTextInputDefaultDemo() {
-  const [value, setValue] = useState('')
-  return (
-    <div style={{width: 256}}>
-      <DSTextInput
-        label="Label"
-        placeholder="Placeholder"
-        value={value}
-        onChange={e => setValue(e.target.value)}
-      />
-    </div>
-  )
-}
-
-export function DSTextInputWithValueDemo() {
-  const [value, setValue] = useState('Hello World')
-  return (
-    <div style={{width: 256}}>
-      <DSTextInput
-        label="Label"
-        placeholder="Placeholder"
-        value={value}
-        onChange={e => setValue(e.target.value)}
-      />
-    </div>
-  )
-}
-
-export function DSTextInputWithPrefixDemo() {
-  const [value, setValue] = useState('100')
-  return (
-    <div style={{width: 256}}>
-      <DSTextInput
-        label="Amount"
-        placeholder="0.00"
-        prefix="$"
-        value={value}
-        onChange={e => setValue(e.target.value)}
-      />
-    </div>
-  )
-}
-
-export function DSTextInputWithSuffixDemo() {
-  const [value, setValue] = useState('50')
-  return (
-    <div style={{width: 256}}>
-      <DSTextInput
-        label="Percentage"
-        placeholder="0"
-        suffix="%"
-        value={value}
-        onChange={e => setValue(e.target.value)}
-      />
-    </div>
-  )
-}
-
-export function DSTextInputWithPrefixSuffixDemo() {
-  const [value, setValue] = useState('1000')
-  return (
-    <div style={{width: 256}}>
-      <DSTextInput
-        label="Price Range"
-        placeholder="0.00"
-        prefix="$"
-        suffix="USD"
-        value={value}
-        onChange={e => setValue(e.target.value)}
-      />
-    </div>
-  )
-}
-
-export function DSTextInputErrorDemo() {
-  const [value, setValue] = useState('')
-  return (
-    <div style={{width: 256}}>
-      <DSTextInput
-        label="Label"
-        placeholder="Placeholder"
-        value={value}
-        onChange={e => setValue(e.target.value)}
-        error
-        errorMessage="Error message"
-      />
-    </div>
-  )
-}
-
-export function DSTextInputDisabledDemo() {
-  return (
-    <div style={{width: 256}}>
-      <DSTextInput
-        label="Label"
-        placeholder="Placeholder"
-        value="Disabled value"
-        disabled
-      />
-    </div>
-  )
-}
-
-export function DSTextInputWithHelpTextDemo() {
-  const [value, setValue] = useState('')
-  return (
-    <div style={{width: 256}}>
-      <DSTextInput
-        label="Email"
-        placeholder="name@company.com"
-        value={value}
-        onChange={e => setValue(e.target.value)}
-        helpText="Enter your work email address"
-      />
-    </div>
-  )
-}
-
-export const dsTextInputVariantComponents: Record<string, React.ComponentType> = {
-  Default: DSTextInputDefaultDemo,
-  'With Value': DSTextInputWithValueDemo,
-  'With Prefix': DSTextInputWithPrefixDemo,
-  'With Suffix': DSTextInputWithSuffixDemo,
-  'With Prefix & Suffix': DSTextInputWithPrefixSuffixDemo,
-  'Error State': DSTextInputErrorDemo,
-  Disabled: DSTextInputDisabledDemo,
-  'With Help Text': DSTextInputWithHelpTextDemo,
-}
+import {categoryDemoOptions, comboboxDemoOptions} from '../sample-data'
 
 // ============================================================================
 // DSCombobox Demo Components
@@ -467,10 +329,10 @@ export function DSRadioGroupDefaultDemo() {
       className="flex flex-col gap-6 p-6 rounded-md border"
       style={{borderColor: 'var(--ds-border-emphasized)'}}
     >
-      {/* Simple Row */}
+      {/* Default Row */}
       <div className="flex flex-col gap-3">
         <h3 className="text-label-demi" style={{color: 'var(--ds-text-default)'}}>
-          Simple Variant
+          Default Variant
         </h3>
         <DSRadioGroupSimpleDemo />
       </div>
@@ -493,13 +355,11 @@ export function DSRadioGroupSimpleDemo() {
       className="p-4 bg-white rounded-md border"
       style={{borderColor: 'var(--ds-border-default)'}}
     >
-      <DSRadioGroup
-        label="Label"
-        options={radioOptions}
-        value={value}
-        onChange={setValue}
-        variant="simple"
-      />
+      <DSRadioGroup label="Label" value={value} onChange={setValue}>
+        <DSRadioButton value="option1" label="First option" />
+        <DSRadioButton value="option2" label="Second option" />
+        <DSRadioButton value="option3" label="Third option" />
+      </DSRadioGroup>
     </div>
   )
 }
@@ -511,13 +371,15 @@ export function DSRadioGroupSimpleDescriptionDemo() {
       className="p-4 bg-white rounded-md border"
       style={{borderColor: 'var(--ds-border-default)'}}
     >
-      <DSRadioGroup
-        label="Direction"
-        options={radioOptionsWithDescription}
-        value={value}
-        onChange={setValue}
-        variant="simple"
-      />
+      <DSRadioGroup label="Direction" value={value} onChange={setValue}>
+        <DSRadioButton value="any" label="Any" />
+        <DSRadioButton value="in" label="In" subLabel="(e.g. deposits, refunds)" />
+        <DSRadioButton
+          value="out"
+          label="Out"
+          subLabel="(e.g. purchases, charges)"
+        />
+      </DSRadioGroup>
     </div>
   )
 }
@@ -529,13 +391,11 @@ export function DSRadioGroupBlockDemo() {
       className="p-4 bg-white rounded-md border"
       style={{borderColor: 'var(--ds-border-default)'}}
     >
-      <DSRadioGroup
-        label="Label"
-        options={radioOptions}
-        value={value}
-        onChange={setValue}
-        variant="block"
-      />
+      <DSRadioGroup label="Label" value={value} onChange={setValue} variant="block">
+        <DSRadioButton value="option1" label="First option" />
+        <DSRadioButton value="option2" label="Second option" />
+        <DSRadioButton value="option3" label="Third option" />
+      </DSRadioGroup>
     </div>
   )
 }
@@ -549,11 +409,18 @@ export function DSRadioGroupBlockDescriptionDemo() {
     >
       <DSRadioGroup
         label="Direction"
-        options={radioOptionsWithDescription}
         value={value}
         onChange={setValue}
         variant="block"
-      />
+      >
+        <DSRadioButton value="any" label="Any" />
+        <DSRadioButton value="in" label="In" subLabel="(e.g. deposits, refunds)" />
+        <DSRadioButton
+          value="out"
+          label="Out"
+          subLabel="(e.g. purchases, charges)"
+        />
+      </DSRadioGroup>
     </div>
   )
 }
@@ -567,12 +434,14 @@ export function DSRadioGroupHorizontalDemo() {
     >
       <DSRadioGroup
         label="Select one"
-        options={radioOptions}
         value={value}
         onChange={setValue}
-        variant="simple"
-        orientation="horizontal"
-      />
+        layout="row"
+      >
+        <DSRadioButton value="option1" label="First option" />
+        <DSRadioButton value="option2" label="Second option" />
+        <DSRadioButton value="option3" label="Third option" />
+      </DSRadioGroup>
     </div>
   )
 }
@@ -586,12 +455,14 @@ export function DSRadioGroupErrorDemo() {
     >
       <DSRadioGroup
         label="Select one (required)"
-        options={radioOptions}
         value={value}
         onChange={setValue}
-        variant="simple"
-        error
-      />
+        errorMessage="Please select an option"
+      >
+        <DSRadioButton value="option1" label="First option" />
+        <DSRadioButton value="option2" label="Second option" />
+        <DSRadioButton value="option3" label="Third option" />
+      </DSRadioGroup>
     </div>
   )
 }
@@ -602,13 +473,11 @@ export function DSRadioGroupDisabledDemo() {
       className="flex flex-col gap-4 p-4 bg-white rounded-md border"
       style={{borderColor: 'var(--ds-border-default)'}}
     >
-      <DSRadioGroup
-        label="Disabled radio group"
-        options={radioOptions}
-        value="option1"
-        variant="simple"
-        disabled
-      />
+      <DSRadioGroup label="Disabled radio group" value="option1" disabled>
+        <DSRadioButton value="option1" label="First option" />
+        <DSRadioButton value="option2" label="Second option" />
+        <DSRadioButton value="option3" label="Third option" />
+      </DSRadioGroup>
     </div>
   )
 }

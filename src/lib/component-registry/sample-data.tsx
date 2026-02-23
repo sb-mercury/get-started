@@ -131,19 +131,6 @@ export const categoryDemoOptions = [
   {value: 'utilities', label: 'Utilities'},
 ]
 
-// DSRadioGroup Demo Options
-export const radioOptions = [
-  {value: 'option1', label: 'First option'},
-  {value: 'option2', label: 'Second option'},
-  {value: 'option3', label: 'Third option'},
-]
-
-export const radioOptionsWithDescription = [
-  {value: 'any', label: 'Any'},
-  {value: 'in', label: 'In', description: '(e.g. deposits, refunds)'},
-  {value: 'out', label: 'Out', description: '(e.g. purchases, charges)'},
-]
-
 // Sample transaction data for DSTable demos with detail panel
 export const sampleTransactions: Transaction[] = [
   {

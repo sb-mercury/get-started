@@ -12,13 +12,13 @@ import {
   DSCheckboxDefaultDemo,
   DSComboboxDefaultDemo,
   DSRadioGroupDefaultDemo,
-  DSTextInputDefaultDemo,
 } from '@/lib/component-registry/demos/form-demos'
 import {GroupedTableDefaultDemo} from '@/lib/component-registry/demos/grouped-table-demos'
 import {
   DSTableDefaultDemo,
   DSTableInteractiveDemo,
 } from '@/lib/component-registry/demos/table-demos'
+import {DSTextInputDefaultDemo} from '@/lib/component-registry/demos/text-input-ds-demos'
 import {
   DSTableToolbarTransactionsDemo,
   GroupByButtonDefaultDemo,

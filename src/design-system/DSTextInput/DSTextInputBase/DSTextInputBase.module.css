@@ -1,0 +1,198 @@
+@import '../../../mixins.css';
+@import '../../DSText/mixins.css';
+
+.provideDSTextInput {
+  display: flex;
+  flex-flow: row nowrap;
+
+  /* reset CSS default in some browsers of 'auto' which limits min width */
+  min-width: 0;
+
+  &:not(.noWrapperMargin) {
+    margin-top: 12px;
+  }
+}
+
+.textInputWrapper {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  flex-grow: 1;
+  max-width: 100%;
+
+  &:focus-within > .label {
+    @mixin label-demi;
+
+    &:not(.error) {
+      color: var(--ds-text-focused);
+    }
+  }
+}
+
+.label {
+  @mixin text-input-label-base;
+
+  &.disabled {
+    user-select: none;
+  }
+
+  &.hidden {
+    @mixin visually-hidden;
+  }
+}
+
+.inputBoxWrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  position: relative;
+}
+
+.inputBox {
+  @mixin text-input-box-base;
+
+  width: 100%;
+  color: var(--ds-icon-tertiary);
+
+  &:not(.noPaddingOnInputBox) {
+    @mixin text-input-box-padding;
+  }
+
+  &.flatBottom {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  &.hasValue {
+    color: var(--ds-text-default);
+  }
+
+  &:hover:not(.disabled) {
+    transition: all 0.08s linear;
+    background: var(--ds-background-input-hovered);
+    box-shadow: var(--ds-box-shadow-input-hovered);
+    cursor: text;
+  }
+
+  &.error {
+    border-color: var(--ds-border-error);
+  }
+
+  &.disabled {
+    background: var(--ds-background-input-disabled);
+    opacity: 0.5;
+  }
+}
+
+.inputBox:focus-within {
+  border-radius: var(--ds-border-radius-medium) var(--ds-border-radius-medium) 2px
+    2px;
+  border-bottom: none;
+  margin-bottom: 1px;
+  color: var(--ds-text-default);
+  background: var(--ds-background-input-focused);
+
+  &.flatBottom {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  &:not(.error) {
+    transition: none;
+    box-shadow: 0px 2px 0px var(--ds-border-input-focused-underline);
+  }
+
+  &.error {
+    transition: none;
+    box-shadow: 0px 2px 0px var(--ds-border-input-error-underline);
+  }
+}
+
+.input,
+.prefix {
+  @mixin body-default;
+}
+
+.input {
+  transition: all 0.08s linear;
+  border: none;
+  background-color: transparent;
+  box-sizing: content-box;
+  color: var(--ds-text-default);
+  order: 2;
+  flex-grow: 1;
+
+  &:focus {
+    @mixin transparent-outline;
+  }
+
+  &::placeholder {
+    color: var(--ds-text-placeholder);
+  }
+}
+
+.prefix {
+  order: 1;
+  cursor: default;
+  user-select: none;
+  display: flex;
+  align-items: center;
+
+  &:not(.noPrefixMargin) {
+    margin-right: 6px;
+  }
+}
+
+.suffix {
+  order: 3;
+  cursor: default;
+  user-select: none;
+
+  &.withSpaceForError {
+    right: 32px;
+  }
+
+  &:not(.withSpaceForError) {
+    right: 12px;
+  }
+}
+
+.icon {
+  order: 1;
+  cursor: default;
+  user-select: none;
+  margin-right: 11px;
+}
+
+.popoverError {
+  @mixin body-default;
+  order: 4;
+  margin-left: 6px;
+}
+
+.helpText {
+  margin-top: 4px;
+
+  &.disabled {
+    cursor: default;
+    user-select: none;
+  }
+}
+
+.errorMessage {
+  margin-top: 4px;
+}
+
+/*
+These prevent the up/down arrows from appearing
+that normally allow you to change the number by 1
+*/
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  appearance: textfield;
+}

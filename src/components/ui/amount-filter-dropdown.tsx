@@ -1,7 +1,8 @@
 'use client'
 
-import {DSRadioGroup, type RadioOption} from '@/components/ui/ds-radio-group'
 import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
+import DSRadioButton from '@/design-system/DSRadioGroup/DSRadioButton/DSRadioButton'
+import DSRadioGroup from '@/design-system/DSRadioGroup/DSRadioGroup'
 import classnames from 'classnames'
 import React, {useEffect, useRef, useState} from 'react'
 
@@ -93,12 +94,6 @@ export interface AmountFilterDropdownProps {
 // ============================================================================
 // Sub-components
 // ============================================================================
-
-const directionOptions: RadioOption<AmountDirection>[] = [
-  {value: 'any', label: 'Any'},
-  {value: 'in', label: 'In', description: '(e.g. deposits, refunds)'},
-  {value: 'out', label: 'Out', description: '(e.g. purchases, charges)'},
-]
 
 interface AmountInputProps {
   label: string
@@ -272,10 +267,17 @@ export function AmountFilterDropdown({
         {/* Direction radio group */}
         <DSRadioGroup
           label="Direction"
-          options={directionOptions}
           value={direction}
           onChange={handleDirectionChange}
-        />
+        >
+          <DSRadioButton value="any" label="Any" />
+          <DSRadioButton value="in" label="In" subLabel="(e.g. deposits, refunds)" />
+          <DSRadioButton
+            value="out"
+            label="Out"
+            subLabel="(e.g. purchases, charges)"
+          />
+        </DSRadioGroup>
 
         {/* Specific amount input */}
         <AmountInput

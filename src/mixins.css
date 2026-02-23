@@ -272,6 +272,27 @@
    mercury-web/src/design-system/DSTextInput/mixins.css
    ===================================================================== */
 
+@define-mixin text-input-label-base {
+  flex-direction: row;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+@define-mixin text-input-box-padding {
+  padding: 7px 12px;
+}
+
+@define-mixin text-input-box-base {
+  border: 1px solid var(--ds-border-input);
+  border-radius: var(--ds-border-radius-medium);
+  background: var(--ds-background-input);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  flex-flow: row nowrap;
+}
+
 /*
  * Standard padding for text input boxes.
  * Equivalent: @mixin text-input-box-padding

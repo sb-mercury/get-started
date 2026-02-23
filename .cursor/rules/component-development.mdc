@@ -23,7 +23,7 @@ Create demo wrappers for interactive variants (e.g., `MyComponentDefaultDemo`).
 ## Reference Components
 
 Study these for patterns:
-- **Button:** `src/components/ui/ds-button.tsx`
-- **Input:** `src/components/ui/ds-text-input.tsx`
-- **Chip:** `src/components/ui/chip.tsx`
+- **Button:** `src/design-system/DSButton/DSButton.tsx`
+- **Input:** `src/design-system/DSTextInput/DSTextInput.tsx`
+- **Chip:** `src/design-system/DSChip/DSChip.tsx`
 - **Table:** `src/components/ui/ds-table.tsx`

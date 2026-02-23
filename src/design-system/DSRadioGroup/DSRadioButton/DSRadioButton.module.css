@@ -1,0 +1,207 @@
+@import '../../../mixins.css';
+@import '../../DSText/mixins.css';
+
+.radioButtonWrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.radioButtonContentWrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+/* --- Label & SubLabel Text Styles --- */
+
+.labelContentWrapper {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  width: 100%;
+}
+
+/* Default Styles */
+.radioButtonWrapper .labelContent {
+  @mixin body-default;
+  color: var(--ds-text-secondary);
+}
+
+.radioButtonWrapper .subLabelContent {
+  @mixin tiny;
+  color: var(--ds-text-tertiary);
+}
+
+/* Checked Styles */
+.radioButton:checked + .radioButtonContentWrapper .labelContent {
+  color: var(--ds-text-emphasized);
+}
+
+.radioButton:checked + .radioButtonContentWrapper .subLabelContent {
+  color: var(--ds-text-secondary);
+}
+
+/* Disabled Styles */
+.radioButton:disabled
+  + .radioButtonContentWrapper
+  :is(.labelContent, .subLabelContent) {
+  color: var(--ds-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Hover Styles */
+.radioButtonWrapper:hover:has(.radioButton:not(:disabled)) .labelContent {
+  color: var(--ds-text-emphasized);
+}
+
+.radioButtonWrapper:hover:has(.radioButton:not(:disabled)) .subLabelContent {
+  color: var(--ds-text-secondary);
+}
+
+/* Focus Styles */
+.radioButton:focus-visible + .radioButtonContentWrapper .labelContent {
+  color: var(--ds-text-emphasized);
+}
+
+.radioButton:focus-visible + .radioButtonContentWrapper .subLabelContent {
+  color: var(--ds-text-secondary);
+}
+
+/* SubLabel Placement Right Styles */
+.subLabelPlacementRight {
+  flex-direction: row;
+  gap: 24px;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  & .subLabelContent {
+    margin-top: 4px;
+  }
+}
+
+/* Additional Content Styles */
+
+.additionalContentWrapper {
+  text-align: left;
+}
+
+.additionalContentPlacementRight {
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+}
+
+/* --- Radio Button Styles --- */
+
+/* Default Styles */
+.radioButton {
+  appearance: none;
+  background-color: transparent;
+  margin: 0;
+  position: relative;
+  cursor: pointer;
+  height: 18px;
+  width: 18px;
+  margin: 3px 12px 0 0;
+  background: var(--ds-background-input);
+  border-radius: var(--ds-border-radius-round);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--ds-border-input-emphasized);
+  flex: 0 0 auto;
+}
+
+/* Checked Styles */
+.radioButton:checked,
+.radioButton:checked:focus-visible {
+  background: var(--ds-background-input-checked);
+  border-color: var(--ds-background-input-checked);
+
+  &::after {
+    content: '';
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    width: 5px;
+    height: 5px;
+    background-color: var(--ds-neutral-base-000);
+    border-radius: var(--ds-border-radius-round);
+  }
+
+  &:disabled {
+    background-color: var(--ds-background-input-checked-disabled);
+    border-color: var(--ds-background-input-checked-disabled);
+  }
+}
+
+/* Hover on checked */
+.radioButtonWrapper:hover:has(.radioButton:not(:disabled)) .radioButton:checked {
+  background: var(--ds-background-input-checked-hovered);
+  border-color: var(--ds-background-input-checked-hovered);
+}
+
+/* Disabled Styles */
+.radioButton:disabled {
+  background-color: var(--ds-background-secondary);
+}
+
+/* Hover Styles */
+.radioButtonWrapper:hover:has(.radioButton:not(:disabled)) .radioButton {
+  background: var(--ds-background-default);
+}
+
+/* Focus Styles — default variant only */
+.radioButtonWrapper:not(.blockVariant) .radioButton:focus-visible {
+  @mixin transparent-outline;
+
+  &::before {
+    content: '';
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    width: 24px;
+    height: 24px;
+    border-width: 2px;
+    border-style: solid;
+    border-color: var(--ds-border-focus-ring);
+    border-radius: var(--ds-border-radius-round);
+  }
+}
+
+/* Block Variant Styles */
+
+.blockVariant {
+  background: var(--ds-background-input);
+  border: 1px solid var(--ds-border-input);
+  border-radius: var(--ds-border-radius-medium);
+  padding: 12px 24px 12px 20px;
+}
+
+.blockVariant:has(.radioButton:disabled) {
+  background: var(--ds-background-secondary);
+  border-color: var(--ds-border-input-emphasized);
+}
+
+.radioButtonWrapper.blockVariant:hover:has(.radioButton:not(:disabled)) {
+  background: var(--ds-background-input-hovered);
+}
+
+/* Remove focus styles from radio button when in block variant */
+.blockVariant .radioButton:focus-visible {
+  @mixin transparent-outline;
+}
+
+.radioButtonWrapper.blockVariant:has(.radioButton:focus-visible) {
+  @mixin focus-ring-default-background;
+  background: var(--ds-background-input-focused);
+}

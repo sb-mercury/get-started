@@ -137,10 +137,11 @@ Before building anything custom, check if a component already exists:
 
 **Available DS Components:**
 - `DSButton` - Buttons with variants (primary, secondary, tertiary, destructive, floating)
-- `DSTextInput` - Text inputs with label, states, prefix/suffix
+- `DSTextInput` - Text input with label, error, help text, prefix/suffix. Import: `@/design-system/DSTextInput/DSTextInput`. Variants: DSTextInputCleave, DSTextInputDollar, DSTextInputMasked
+- `DSDropdown` - Ariakit-based dropdown menu. Import: `@/design-system/DSDropdown/DSDropdown`. Subcomponents: DSDropdownMenu, DSDropdownMenuButton, DSDropdownMenuItem (available individually for custom compositions)
 - `DSCombobox` - Dropdown select with label and states
 - `DSCheckbox` - Checkbox with label variants
-- `DSRadioGroup` - Radio buttons (simple and block variants)
+- `DSRadioGroup` - Radio button group (compound component with `DSRadioButton` children). Import from `@/design-system/DSRadioGroup/DSRadioGroup` (default export) and `@/design-system/DSRadioGroup/DSRadioButton/DSRadioButton` (default export)
 - `DSTextArea` - Multiline text input with auto-resize, progress bar, error/help text
 - `DSSegmentedControl` - 2-4 option segment buttons with selected state
 - `DSChip` / `DSBooleanChip` / `DSDropdownChip` - Compact chips with active/inactive states
