@@ -1,0 +1,165 @@
+name: Claude Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, labeled, ready_for_review]
+
+concurrency:
+  group: claude-code-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  claude-review:
+    if: github.event.pull_request.user.login != 'claude[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'yarn'
+
+      - name: Install dependencies
+        run: yarn install
+
+      - name: Determine Claude review eligibility
+        id: determine-claude-review
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        with:
+          result-encoding: string
+          script: |
+            const fs = require('fs');
+            const path = '.github/ai-code-review.json';
+
+            let config = { optOutAll: [], claudeCodeReview: { optOut: [] } };
+            try {
+              config = JSON.parse(fs.readFileSync(path, 'utf8'));
+            } catch (e) {
+              core.info('No ai-code-review.json found, running review for all users.');
+            }
+
+            const normalize = (arr = []) => arr.map(user => user.toLowerCase());
+            const optOutAll = new Set(normalize(config.optOutAll));
+            const claudeOptOut = new Set(normalize(config.claudeCodeReview?.optOut));
+
+            const prAuthor = context.payload.pull_request.user.login.toLowerCase();
+            const desiredLabel = 'Claude Code Review';
+
+            const { data: existing } = await github.rest.issues.listLabelsOnIssue({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+
+            const existingLabelNames = new Set(existing.map(label => label.name));
+            const hasDesiredLabel = existingLabelNames.has(desiredLabel);
+
+            if (hasDesiredLabel) {
+              core.info('Claude Code Review label is present.');
+              return 'run';
+            }
+
+            if (context.payload.pull_request.draft) {
+              core.notice('Skipping Claude review: PR is in draft status.');
+              return 'skip';
+            }
+
+            if (optOutAll.has(prAuthor)) {
+              core.notice(`Skipping Claude review: ${prAuthor} has globally opted out.`);
+              return 'skip';
+            }
+
+            if (claudeOptOut.has(prAuthor)) {
+              core.notice(`Skipping Claude review: ${prAuthor} is in claudeCodeReview.optOut.`);
+              return 'skip';
+            }
+
+            core.info('Claude review allowed: author is not opted out.');
+            return 'run';
+
+      - name: Capture review metadata
+        if: ${{ steps.determine-claude-review.outputs.result == 'run' }}
+        id: review-metadata
+        run: |
+          timestamp=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          commit_sha="${{ github.event.pull_request.head.sha }}"
+          git fetch origin "refs/pull/${{ github.event.pull_request.number }}/head" --depth=1
+          commit_hash=$(git rev-parse --short "$commit_sha")
+          commit_message=$(git show -s --pretty=%s "$commit_sha")
+          {
+            echo "timestamp=$timestamp"
+            echo "commit_hash=$commit_hash"
+            echo "commit_message<<EOF"
+            echo "$commit_message"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Run Claude Code Review
+        id: claude-review
+        uses: anthropics/claude-code-action@f30f5eecfce2f34fa72e40fa5f7bcdbdcad12eb8 # v1.0.14
+        if: ${{ steps.determine-claude-review.outputs.result == 'run' }}
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          use_sticky_comment: true
+          allowed_bots: '*'
+          track_progress: ${{ github.event.action != 'labeled' }}
+          include_comments_by_actor: '__EXCLUDE_ALL_COMMENTS__'
+          additional_permissions: |
+            actions: read
+          claude_args: |
+            --model claude-opus-4-6
+            --allowedTools "Bash(find:*),Bash(yarn:*),Bash(ls:*),Bash(git:*),Bash(gh pr diff:*),Bash(gh pr view:*),Bash(grep:*),Read,Write,Edit,MultiEdit,Glob,Grep,LS"
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
+            Please review this pull request thoroughly. Share all findings in the sticky comment only — do not leave inline review comments.
+
+            Repeat the following block verbatim at the very top of your review response before any other content:
+            ```
+            ### Review Details
+            **Timestamp**: ${{ steps.review-metadata.outputs.timestamp }}
+            **Commit Message**: ${{ steps.review-metadata.outputs.commit_message }}
+            **Commit Hash**: ${{ steps.review-metadata.outputs.commit_hash }}
+            ```
+
+            Afterwards, format the review with the following markdown structure:
+            ```
+            ### Critical Issues:
+            - [ ] {SUMMARY + FILE}
+            {DETAILS}
+
+            ### Minor Issues
+            <details><summary>{SUMMARY + FILE}</summary>
+            <p>
+            - [ ] Resolved/Ignored
+
+            {DETAILS}
+            </p>
+            </details>
+            ```
+
+            Use the structure above exactly. Summary should be less than 80 characters. Details can be longer, but be concise.
+
+            IMPORTANT: Do NOT include positive aspects or praise. Focus on issues only. Keep the review terse.
+            IMPORTANT: The PR author is an expert engineer — they will understand concise feedback.
+            IMPORTANT: Do NOT comment on code style, formatting, whitespace, linting, or compiler errors. Focus on runtime behavior, correctness, security, performance, and maintainability.
+            IMPORTANT: IGNORE all existing comments, reviews, and suggestions on this PR. Provide your own independent review.
+
+            This is a React + TypeScript + Vite design prototype repo. Key conventions:
+            - CSS Modules with design tokens (CSS custom properties), NO Tailwind
+            - Arcadia font family via typography classes
+            - Icons via @/icons and the Icon component (Font Awesome Pro)
+            - No semicolons, single quotes, 85 char print width (Prettier)
