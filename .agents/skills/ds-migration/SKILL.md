@@ -126,6 +126,9 @@ Already-migrated shared helpers available for use:
 - `DSDateRangeSelector` — `@/design-system/DSDateRangeSelector/DSDateRangeSelector` (date picker with presets combobox + calendar)
 - `DSCalendarMonthPicker` — `@/design-system/DSDateRangeSelector/Subcomponents/DSCalendarMonthPicker/DSCalendarMonthPicker`
 - `DSEditableText` — `@/design-system/DSEditableText/DSEditableText` (inline editable text with tooltip)
+- `DSPageHeader` — `@/design-system/DSPageHeader/DSPageHeader` (page header with title, badge, up to 2 action controls, editable title support)
+- `DSPaymentCard` — `@/design-system/DSPaymentCard/DSPaymentCard` (payment card with local-state reveal/copy, CSS gradient backgrounds)
+- `DSPaymentCardUI` — `@/design-system/DSPaymentCard/DSPaymentCardUI` (stateless card visual, forwardRef)
 
 All token sets (colors, fonts, spacing, shadows, borderRadius, mediaQueries, loading) are migrated.
 

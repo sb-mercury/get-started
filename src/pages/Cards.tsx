@@ -7,6 +7,9 @@ import {Icon} from '@/components/ui/icon'
 import DSButton from '@/design-system/DSButton/DSButton'
 import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
 import DSLink from '@/design-system/DSLink/DSLink'
+import DSPageHeader from '@/design-system/DSPageHeader/DSPageHeader'
+import DSPaymentCardUI from '@/design-system/DSPaymentCard/DSPaymentCardUI'
+import type {TDSPaymentCardVariant} from '@/design-system/DSPaymentCard/types'
 import DSTabBar from '@/design-system/DSTabBar/DSTabBar'
 import {
   faBarsFilter,
@@ -205,7 +208,7 @@ const cardsData: Card[] = [
     card: '•••• 5589',
     spentThisMonth: 675.3,
     monthlyLimit: 15000,
-    type: 'Physical Debit',
+    type: 'Virtual Credit',
     account: 'AP',
     accountNumber: '',
     billingAddress: {
@@ -223,7 +226,7 @@ const cardsData: Card[] = [
     nickname: 'Software Licenses',
     spentThisMonth: 3890.0,
     monthlyLimit: 100000,
-    type: 'Virtual Debit',
+    type: 'Physical Credit',
     account: 'Ops / Payroll',
     accountNumber: '',
     billingAddress: {
@@ -233,7 +236,38 @@ const cardsData: Card[] = [
       zip: '94105',
     },
   },
+  {
+    id: '9',
+    cardholder: 'Rachel Adams',
+    cardName: 'Finance Card',
+    card: '•••• 6601',
+    nickname: 'Vendor Payments',
+    spentThisMonth: 12450.0,
+    monthlyLimit: 200000,
+    type: 'Virtual Credit',
+    account: 'Checking',
+    accountNumber: '••0297',
+    billingAddress: {
+      street: '660 Mission St Floor 4',
+      city: 'San Francisco',
+      state: 'CA',
+      zip: '94105',
+    },
+  },
 ]
+
+const cardTypeToVariant = (type: string): TDSPaymentCardVariant => {
+  switch (type) {
+    case 'Physical Credit':
+      return 'creditPhysical'
+    case 'Virtual Credit':
+      return 'creditVirtual'
+    case 'Physical Debit':
+      return 'debitPhysical'
+    default:
+      return 'debitVirtual'
+  }
+}
 
 export function Cards() {
   const lastRowRef = useRef<Card | null>(null)
@@ -382,93 +416,14 @@ export function Cards() {
                 </div>
               </div>
 
-              {/* Card visual placeholder */}
-              <div className="px-6 pb-4">
-                <div
-                  className="rounded-lg border p-6"
-                  style={{
-                    borderColor: 'var(--ds-border-default)',
-                    backgroundColor: 'var(--ds-background-default)',
-                    aspectRatio: '1.586',
-                  }}
-                >
-                  <div className="flex flex-col h-full justify-between">
-                    {/* Top row - chip and mastercard logo */}
-                    <div className="flex items-start justify-between">
-                      {/* Chip placeholder */}
-                      <div
-                        className="rounded-md border"
-                        style={{
-                          width: 48,
-                          height: 36,
-                          borderColor: 'var(--ds-border-default)',
-                          backgroundColor: 'var(--ds-neutral-base-100)',
-                        }}
-                      />
-                      {/* Mastercard logo placeholder */}
-                      <div
-                        className="flex items-center gap-0"
-                        style={{marginTop: -8}}
-                      >
-                        <div
-                          className="rounded-full"
-                          style={{
-                            width: 32,
-                            height: 32,
-                            backgroundColor: 'var(--ds-neutral-base-400)',
-                          }}
-                        />
-                        <div
-                          className="rounded-full"
-                          style={{
-                            width: 32,
-                            height: 32,
-                            backgroundColor: 'var(--ds-neutral-base-300)',
-                            marginLeft: -12,
-                          }}
-                        />
-                      </div>
-                    </div>
-
-                    {/* Bottom row - card number and pattern */}
-                    <div className="flex items-end justify-between">
-                      <div className="flex flex-col gap-1">
-                        <span
-                          className="text-body tabular-nums"
-                          style={{
-                            color: 'var(--ds-text-secondary)',
-                            letterSpacing: '2px',
-                          }}
-                        >
-                          •••• •••• •••• {displayRow.card.slice(-4)}
-                        </span>
-                        <div className="flex items-center gap-6">
-                          <span
-                            className="text-label"
-                            style={{color: 'var(--ds-text-tertiary)'}}
-                          >
-                            Exp ••/••
-                          </span>
-                          <span
-                            className="text-label"
-                            style={{color: 'var(--ds-text-tertiary)'}}
-                          >
-                            CVC •••
-                          </span>
-                        </div>
-                      </div>
-                      {/* Pattern placeholder */}
-                      <div
-                        className="rounded-full"
-                        style={{
-                          width: 48,
-                          height: 48,
-                          border: '2px solid var(--ds-border-default)',
-                        }}
-                      />
-                    </div>
-                  </div>
-                </div>
+              {/* Card visual */}
+              <div className="flex justify-center px-6 pb-4">
+                <DSPaymentCardUI
+                  variant={cardTypeToVariant(displayRow.type)}
+                  lastFour={displayRow.card.slice(-4)}
+                  cardholderName={displayRow.cardholder}
+                  status="active"
+                />
               </div>
 
               {/* Action buttons */}
@@ -623,22 +578,21 @@ export function Cards() {
     <div className="h-full flex flex-col items-center">
       <div className="w-full flex flex-col" style={{maxWidth: 1080}}>
         {/* Header: Title + Create card button */}
-        <div
-          className="flex items-center justify-between"
-          style={{paddingTop: 24, paddingBottom: 20}}
-        >
-          <h1 className="text-title-main" style={{margin: 0}}>
-            Cards
-          </h1>
-          <DSButton
-            variant={{
-              style: 'secondary',
-              size: 'small',
-              icon: {icon: faPlus, side: 'left'},
-            }}
-          >
-            Create card
-          </DSButton>
+        <div style={{paddingTop: 24, paddingBottom: 4}}>
+          <DSPageHeader
+            title="Cards"
+            mainControl={
+              <DSButton
+                variant={{
+                  style: 'secondary',
+                  size: 'small',
+                  icon: {icon: faPlus, side: 'left'},
+                }}
+              >
+                Create card
+              </DSButton>
+            }
+          />
         </div>
 
         {/* Tabs */}

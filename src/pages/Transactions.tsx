@@ -32,6 +32,7 @@ import {useToast} from '@/context/ToastContext'
 import DSButton from '@/design-system/DSButton/DSButton'
 import DSModalButtonContainer from '@/design-system/DSModal/DSModalButtonContainer/DSModalButtonContainer'
 import DSModalForm from '@/design-system/DSModal/DSModalForm/DSModalForm'
+import DSPageHeader from '@/design-system/DSPageHeader/DSPageHeader'
 // Import from features module
 import {
   AttachmentButton,
@@ -888,8 +889,8 @@ export function Transactions() {
       )}
       {/* Main Content */}
       <div className="h-full flex flex-col">
-        <div className="px-4 mb-3">
-          <h1 className="text-title-main m-0">Transactions</h1>
+        <div className="px-4">
+          <DSPageHeader title="Transactions" />
         </div>
 
         {/* Table Toolbar */}

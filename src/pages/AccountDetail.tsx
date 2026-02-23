@@ -2,6 +2,7 @@ import {DSTable, type DSTableColumn} from '@/components/ui/ds-table'
 import {Icon} from '@/components/ui/icon'
 import {formatBalanceParts, useDataSettings} from '@/context/DataContext'
 import DSAvatar from '@/design-system/DSAvatar/DSAvatar'
+import DSPageHeader from '@/design-system/DSPageHeader/DSPageHeader'
 import DSSplitButton from '@/design-system/DSSplitButton/DSSplitButton'
 import {useTransactions} from '@/hooks'
 import {
@@ -308,9 +309,9 @@ export function AccountDetail() {
   return (
     <div className="flex flex-col w-full" style={{maxWidth: 968, margin: '0 auto'}}>
       {/* Page Title */}
-      <h1 className="text-title-main" style={{marginBottom: 24}}>
-        {account.name}
-      </h1>
+      <div style={{marginBottom: 8}}>
+        <DSPageHeader title={account.name} />
+      </div>
 
       {/* Cards Row */}
       <div className="flex gap-4" style={{marginBottom: 32}}>

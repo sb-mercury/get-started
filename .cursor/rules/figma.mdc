@@ -157,6 +157,8 @@ Before building anything custom, check if a component already exists:
 - `DSCopyableText` - Input-styled value with copy-to-clipboard button. Import: `@/design-system/DSCopyableText/DSCopyableText`
 - `DSDateRangeSelector` - Date range picker with presets combobox and calendar. Import: `@/design-system/DSDateRangeSelector/DSDateRangeSelector`
 - `DSEditableText` - Inline editable text with tooltip. Import: `@/design-system/DSEditableText/DSEditableText`
+- `DSPageHeader` - Page-level header with title, optional badge, and up to two action controls. Supports editable titles. Import: `@/design-system/DSPageHeader/DSPageHeader`
+- `DSPaymentCard` - Mercury payment card visual with click-to-reveal and click-to-copy. CSS gradient backgrounds, local state. Import: `@/design-system/DSPaymentCard/DSPaymentCard`. Stateless variant: `DSPaymentCardUI`
 - `DSTable` - Data tables with sorting, selection, loading states
 - `Badge` - Status badges (neutral, pearl, highlight, success, warning, error)
 - `Icon` - Standardized icon wrapper

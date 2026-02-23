@@ -9,6 +9,7 @@ import DSBadge from '@/design-system/DSBadge/DSBadge'
 import DSButton from '@/design-system/DSButton/DSButton'
 import {DSBooleanChip} from '@/design-system/DSChip/Variants/DSBooleanChip/DSBooleanChip'
 import DSMoneyAmount from '@/design-system/DSMoneyAmount/DSMoneyAmount'
+import DSPageHeader from '@/design-system/DSPageHeader/DSPageHeader'
 import DSSplitButton from '@/design-system/DSSplitButton/DSSplitButton'
 import {
   faBarsFilter,
@@ -302,29 +303,30 @@ export function Recipients() {
   return (
     <div className="relative h-full overflow-x-hidden">
       <div className="h-full flex flex-col mx-auto px-4" style={{maxWidth: 968}}>
-        <div
-          className="flex items-center justify-between"
-          style={{marginBottom: 20}}
-        >
-          <h1 className="text-title-main m-0">Recipients</h1>
-          <DSSplitButton
-            icon={faPlus}
-            onPrimaryClick={() => {}}
-            dropdownMenuItems={[
-              {
-                uniqueId: 'create-individual',
-                label: 'Create individual',
-                onClick: () => {},
-              },
-              {
-                uniqueId: 'bulk-create',
-                label: 'Bulk create',
-                onClick: () => {},
-              },
-            ]}
-          >
-            Create recipient
-          </DSSplitButton>
+        <div style={{marginBottom: 4}}>
+          <DSPageHeader
+            title="Recipients"
+            mainControl={
+              <DSSplitButton
+                icon={faPlus}
+                onPrimaryClick={() => {}}
+                dropdownMenuItems={[
+                  {
+                    uniqueId: 'create-individual',
+                    label: 'Create individual',
+                    onClick: () => {},
+                  },
+                  {
+                    uniqueId: 'bulk-create',
+                    label: 'Bulk create',
+                    onClick: () => {},
+                  },
+                ]}
+              >
+                Create recipient
+              </DSSplitButton>
+            }
+          />
         </div>
 
         <div className="flex items-center gap-2" style={{marginBottom: 16}}>
