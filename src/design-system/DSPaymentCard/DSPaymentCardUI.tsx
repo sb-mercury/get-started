@@ -162,12 +162,25 @@ const DSPaymentCardUI = React.forwardRef<HTMLDivElement, IDSPaymentCardUIProps>(
     // Render
     // ----------------------------------------------------------------
 
+    const handleFieldButtonClick = onFieldClick
+      ? (e: React.MouseEvent, field: TCopyableField) => {
+          e.stopPropagation()
+          onFieldClick(field)
+        }
+      : undefined
+
     const cardFields = (
-      <div className={styles.cardBottom}>
+      <div
+        className={classnames(styles.cardBottom, onFieldClick && styles.interactive)}
+      >
         <button
           type="button"
           className={styles.cardNumber}
-          onClick={onFieldClick ? () => onFieldClick('cardNumber') : undefined}
+          onClick={
+            handleFieldButtonClick
+              ? e => handleFieldButtonClick(e, 'cardNumber')
+              : undefined
+          }
         >
           {displayNumber}
         </button>
@@ -175,14 +188,22 @@ const DSPaymentCardUI = React.forwardRef<HTMLDivElement, IDSPaymentCardUIProps>(
           <button
             type="button"
             className={styles.cardSmallLabel}
-            onClick={onFieldClick ? () => onFieldClick('cardExp') : undefined}
+            onClick={
+              handleFieldButtonClick
+                ? e => handleFieldButtonClick(e, 'cardExp')
+                : undefined
+            }
           >
             Exp {displayExp}
           </button>
           <button
             type="button"
             className={styles.cardSmallLabel}
-            onClick={onFieldClick ? () => onFieldClick('cardCvc') : undefined}
+            onClick={
+              handleFieldButtonClick
+                ? e => handleFieldButtonClick(e, 'cardCvc')
+                : undefined
+            }
           >
             {codeLabel} {displayCvc}
           </button>

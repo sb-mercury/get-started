@@ -150,7 +150,15 @@
   position: absolute;
   bottom: 16px;
   left: 28px;
+}
+
+.cardBottom.interactive {
   cursor: pointer;
+
+  & .cardNumber:hover,
+  & .cardSmallLabel:hover {
+    text-decoration: underline;
+  }
 }
 
 .cardNumber {
@@ -161,11 +169,7 @@
   line-height: 20px;
   letter-spacing: 0.2px;
   font-variant-numeric: tabular-nums;
-  cursor: pointer;
-
-  &:hover {
-    text-decoration: underline;
-  }
+  cursor: inherit;
 }
 
 .cardSmallFields {
@@ -180,11 +184,7 @@
   font-weight: 400;
   line-height: 20px;
   letter-spacing: 0.2px;
-  cursor: pointer;
-
-  &:hover {
-    text-decoration: underline;
-  }
+  cursor: inherit;
 }
 
 /* ---- Shine overlay (3D hover effect) ---- */
