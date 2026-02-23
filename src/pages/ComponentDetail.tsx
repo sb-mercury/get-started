@@ -11,6 +11,7 @@ import {
   dsInputLabelVariantComponents,
   dsKeyboardKeyVariantComponents,
   dsLoadingIndicatorVariantComponents,
+  dsModalVariantComponents,
   dsRadioGroupVariantComponents,
   dsSegmentedControlVariantComponents,
   dsSelectVariantComponents,
@@ -22,6 +23,7 @@ import {
   dsTextInputVariantComponents,
   dsTextVariantComponents,
   dsToastVariantComponents,
+  dsTooltipVariantComponents,
   getComponentById,
   iconVariantComponents,
   inlineComboboxVariantComponents,
@@ -166,6 +168,11 @@ export function ComponentDetail() {
               VariantComponent = dsTabBarVariantComponents[variant.name] || Component
             } else if (info.name === 'DSToast') {
               VariantComponent = dsToastVariantComponents[variant.name] || Component
+            } else if (info.name === 'DSModal') {
+              VariantComponent = dsModalVariantComponents[variant.name] || Component
+            } else if (info.name === 'DSTooltip') {
+              VariantComponent =
+                dsTooltipVariantComponents[variant.name] || Component
             }
 
             return (
@@ -205,7 +212,9 @@ export function ComponentDetail() {
                     info.name === 'DSLoadingIndicator' ||
                     info.name === 'DSKeyboardKey' ||
                     info.name === 'DSTabBar' ||
-                    info.name === 'DSToast' ? (
+                    info.name === 'DSToast' ||
+                    info.name === 'DSModal' ||
+                    info.name === 'DSTooltip' ? (
                     <VariantComponent />
                   ) : (
                     <Component {...variant.props} />

@@ -1,3 +1,4 @@
+import {DSModalContext} from '@/design-system/DSModal/modalContext'
 import DSText from '@/design-system/DSText/DSText'
 import {colorNameToVar} from '@/design-system/tokens/colors/utils'
 import {faTriangleExclamation} from '@/icons'
@@ -11,7 +12,7 @@ import {
 } from '@ariakit/react'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
-import React, {useState} from 'react'
+import React, {useContext, useState} from 'react'
 import styles from './DSInputPopoverError.module.css'
 
 export type TDSInputPopoverErrorPopoverPosition = 'top' | 'right' | 'bottom'
@@ -33,6 +34,7 @@ const DSInputPopoverError = ({
   popoverPosition = 'top',
   id,
 }: IDSInputPopoverErrorProps) => {
+  const isInsideModal = useContext(DSModalContext)
   const [isOpen, setIsOpen] = useState(true)
 
   const popoverStore = usePopoverStore({
@@ -56,6 +58,7 @@ const DSInputPopoverError = ({
         alwaysVisible
         focusable={false}
         portal
+        style={isInsideModal ? {zIndex: 'var(--ds-z-index-tooltip)'} : undefined}
       >
         <PopoverArrow />
         <PopoverHeading className={styles.popoverErrorHeading}>Error</PopoverHeading>

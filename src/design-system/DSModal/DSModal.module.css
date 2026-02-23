@@ -1,0 +1,104 @@
+@import '../../mixins.css';
+
+.card {
+  position: relative;
+  overflow: visible;
+  background: transparent;
+  box-shadow: var(--ds-shadow-L4);
+}
+
+.small {
+  width: 448px;
+}
+
+.medium {
+  width: 576px;
+}
+
+.large {
+  width: 800px;
+}
+
+.xlarge {
+  width: 1024px;
+}
+
+.defaultPadding {
+  padding: 40px;
+
+  &.xlarge {
+    padding: 84px 128px;
+  }
+}
+
+.cardDividerFirstHalf {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: var(--ds-background-sidebar);
+  border-right: 1px solid var(--ds-border-default);
+  border-bottom-left-radius: var(--ds-border-radius-large);
+  border-top-left-radius: var(--ds-border-radius-large);
+  z-index: -1;
+}
+
+.cardDividerSecondHalf {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  background: var(--ds-background-surface-dialog);
+  border-bottom-right-radius: var(--ds-border-radius-large);
+  border-top-right-radius: var(--ds-border-radius-large);
+  z-index: -1;
+}
+
+.cardBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--ds-background-surface-dialog);
+  border-radius: var(--ds-border-radius-large);
+  z-index: -1;
+}
+
+.modal {
+  @mixin transparent-outline;
+  display: flex;
+  flex-direction: row;
+  border: none;
+
+  &:not(.disableAutoCenter) {
+    justify-content: flex-start;
+    margin: auto auto;
+  }
+
+  &.top96 {
+    margin-top: 96px;
+  }
+}
+
+.overlay {
+  position: fixed;
+  z-index: var(--ds-z-index-modal);
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  overflow: auto;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &.backgroundColor {
+    backdrop-filter: blur(8px);
+    background-color: var(--ds-background-modal-scrim);
+  }
+}

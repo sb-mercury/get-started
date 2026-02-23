@@ -36,6 +36,7 @@ import {
 import {GroupedTableDefaultDemo} from './demos/grouped-table-demos'
 import {IconDefaultDemo} from './demos/icon-demos'
 import {DSLinkAllStatesDemo} from './demos/link-demos'
+import {DSModalSizesDemo} from './demos/modal-demos'
 import {DSSplitButtonDemo} from './demos/split-button-demos'
 import {DSTableDefaultDemo, DSTableDetailPanelBasicDemo} from './demos/table-demos'
 import {
@@ -48,6 +49,7 @@ import {
   MonthlySummaryDefaultDemo,
   SortButtonDefaultDemo,
 } from './demos/toolbar-demos'
+import {DSTooltipDefaultDemo} from './demos/tooltip-demos'
 import type {ComponentInfo} from './types'
 
 export const componentRegistry: ComponentInfo[] = [
@@ -139,6 +141,43 @@ export const componentRegistry: ComponentInfo[] = [
       },
     ],
     component: DSMoneyAmountAllDemo,
+  },
+  {
+    name: 'DSModal',
+    category: 'ui',
+    description:
+      'Modal dialog component with overlay, focus management, and scroll locking. Supports Dialog (confirm/destructive), Form (title + close icon), and SplitForm (two-tone background) variants.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Sizes',
+        description: 'Small, Medium, Large, and XLarge modal sizes',
+        props: {variant: 'sizes'},
+      },
+      {
+        name: 'Dialog',
+        description:
+          'Confirmation dialog with async confirm action and loading state',
+        props: {variant: 'dialog'},
+      },
+      {
+        name: 'Destructive Dialog',
+        description: 'Destructive confirmation dialog with red confirm button',
+        props: {variant: 'destructive'},
+      },
+      {
+        name: 'Form',
+        description:
+          'Form modal with title, sub-heading, close icon, and button container',
+        props: {variant: 'form'},
+      },
+      {
+        name: 'Split Form',
+        description: 'Two-tone split form with title bar icon and two-column layout',
+        props: {variant: 'split-form'},
+      },
+    ],
+    component: DSModalSizesDemo,
   },
   {
     name: 'DSPaymentCardIcon',
@@ -1153,5 +1192,30 @@ export const componentRegistry: ComponentInfo[] = [
       },
     ],
     component: DSToastDefaultDemo,
+  },
+  {
+    name: 'DSTooltip',
+    category: 'ui',
+    description:
+      'Tooltip component with arrow, portal rendering, and z-index management. Includes Hint (icon/underlined text) and Copyable (click-to-copy) variants.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Basic tooltip with placement options',
+        props: {variant: 'default'},
+      },
+      {
+        name: 'Hint',
+        description: 'Icon and underlined text hint tooltips',
+        props: {variant: 'hint'},
+      },
+      {
+        name: 'Copyable',
+        description: 'Click-to-copy with status feedback',
+        props: {variant: 'copyable'},
+      },
+    ],
+    component: DSTooltipDefaultDemo,
   },
 ]

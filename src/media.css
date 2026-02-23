@@ -1,0 +1,14 @@
+/**
+ * Custom media queries — CSS equivalents of
+ * src/design-system/tokens/mediaQueries/index.ts
+ *
+ * Usage: @import '../media.css'; then @media (--mobile-only) { ... }
+ */
+
+@custom-media --mobile-only (max-width: 539.98px);
+@custom-media --mobile-landscape-and-thinner (max-width: 767.98px);
+@custom-media --mobile-landscape-and-wider (min-width: 540px);
+@custom-media --tablet-and-wider (min-width: 768px);
+@custom-media --tablet-and-thinner (max-width: 1099.98px);
+@custom-media --desktop-only (min-width: 1100px);
+@custom-media --large-desktop-and-wider (min-width: 1440px);

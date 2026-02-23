@@ -1,10 +1,3 @@
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog'
 import {DSCombobox} from '@/components/ui/ds-combobox'
 import {
   DSTable,
@@ -37,6 +30,8 @@ import {MonthlySummary} from '@/components/ui/monthly-summary'
 import {SaveViewDialog} from '@/components/ui/save-view-dialog'
 import {useToast} from '@/context/ToastContext'
 import DSButton from '@/design-system/DSButton/DSButton'
+import DSModalButtonContainer from '@/design-system/DSModal/DSModalButtonContainer/DSModalButtonContainer'
+import DSModalForm from '@/design-system/DSModal/DSModalForm/DSModalForm'
 // Import from features module
 import {
   AttachmentButton,
@@ -835,19 +830,15 @@ export function Transactions() {
         appliedFilters={appliedFilterLabels}
         onSave={handleSaveView}
       />
-      <Dialog
-        open={!!renameViewId}
-        onOpenChange={open => {
-          if (!open) {
+      {!!renameViewId && (
+        <DSModalForm
+          title="Rename view"
+          size="small"
+          onRequestClose={() => {
             setRenameViewId(null)
             setRenameViewName('')
-          }
-        }}
-      >
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Rename view</DialogTitle>
-          </DialogHeader>
+          }}
+        >
           <div className="flex flex-col gap-2">
             <label
               htmlFor="rename-view-name"
@@ -862,14 +853,15 @@ export function Transactions() {
               value={renameViewName}
               onChange={e => setRenameViewName(e.target.value)}
               onKeyDown={e => {
-                if (e.key === 'Enter' && renameViewId)
+                if (e.key === 'Enter' && renameViewId) {
                   handleRenameView(renameViewId, renameViewName)
+                }
               }}
               className="ds-input"
               aria-label="View name"
             />
           </div>
-          <DialogFooter>
+          <DSModalButtonContainer layoutStyle="right-align">
             <DSButton
               variant={{style: 'secondary', size: 'small'}}
               onClick={() => {
@@ -891,9 +883,9 @@ export function Transactions() {
             >
               Save
             </DSButton>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+          </DSModalButtonContainer>
+        </DSModalForm>
+      )}
       {/* Main Content */}
       <div className="h-full flex flex-col">
         <div className="px-4 mb-3">

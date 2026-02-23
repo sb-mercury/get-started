@@ -1,0 +1,19 @@
+.wrapper {
+  &:not(.disabled) {
+    cursor: pointer;
+    user-select: none;
+
+    & > * {
+      cursor: pointer;
+      user-select: none;
+    }
+  }
+
+  &.disabled {
+    cursor: default;
+
+    & > * {
+      cursor: default;
+    }
+  }
+}

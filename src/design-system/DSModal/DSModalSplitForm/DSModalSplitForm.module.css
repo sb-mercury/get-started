@@ -1,0 +1,27 @@
+.closeIcon {
+  position: absolute;
+  top: 42px;
+  right: 38px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--ds-icon-tertiary);
+
+  &:hover {
+    color: var(--ds-icon-default);
+  }
+}
+
+.splitTitleContainer {
+  display: flex;
+  align-items: center;
+}
+
+.splitTitle {
+  text-transform: uppercase;
+
+  &.splitTitleWithIcon {
+    margin-left: 12px;
+  }
+}
