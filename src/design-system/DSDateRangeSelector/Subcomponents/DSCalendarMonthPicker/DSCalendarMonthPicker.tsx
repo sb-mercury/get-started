@@ -71,7 +71,8 @@ const DSCalendarMonthPicker = forwardRef<
     },
     ref,
   ) => {
-    const todayMonth = currentMonth()
+    const todayMonthRef = useRef(currentMonth())
+    const todayMonth = todayMonthRef.current
 
     const maxYearOrDefault =
       maximumYear ?? (allowFutureMonths ? todayMonth.year + 1 : todayMonth.year)

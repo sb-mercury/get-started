@@ -9,6 +9,7 @@ import DSButton from '@/design-system/DSButton/DSButton'
 import {DSBooleanChip} from '@/design-system/DSChip/Variants/DSBooleanChip/DSBooleanChip'
 import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
 import DSMoneyAmount from '@/design-system/DSMoneyAmount/DSMoneyAmount'
+import DSPageHeader from '@/design-system/DSPageHeader/DSPageHeader'
 import {faArrowDownToLine, faBarsFilter, faCircleInfo, faGear, faPlus} from '@/icons'
 import {useMemo, useState} from 'react'
 
@@ -291,34 +292,33 @@ export function Invoicing() {
     <div className="relative h-full overflow-x-hidden">
       <div className="h-full flex flex-col mx-auto px-4" style={{maxWidth: 968}}>
         {/* Header */}
-        <div
-          className="flex items-center justify-between"
-          style={{marginBottom: 24}}
-        >
-          <div className="flex items-center gap-3">
-            <h1 className="text-title-main m-0">Invoicing</h1>
-            <MercuryProBadge />
-          </div>
-          <div className="flex items-center gap-2">
-            <DSButton
-              variant={{
-                style: 'tertiary',
-                size: 'small',
-                icon: {icon: faGear, side: 'left'},
-              }}
-            >
-              Invoice settings
-            </DSButton>
-            <DSButton
-              variant={{
-                style: 'primary',
-                size: 'small',
-                icon: {icon: faPlus, side: 'left'},
-              }}
-            >
-              Request money
-            </DSButton>
-          </div>
+        <div style={{marginBottom: 8}}>
+          <DSPageHeader
+            title="Invoicing"
+            badge={<MercuryProBadge />}
+            alternateControl={
+              <DSButton
+                variant={{
+                  style: 'tertiary',
+                  size: 'small',
+                  icon: {icon: faGear, side: 'left'},
+                }}
+              >
+                Invoice settings
+              </DSButton>
+            }
+            mainControl={
+              <DSButton
+                variant={{
+                  style: 'primary',
+                  size: 'small',
+                  icon: {icon: faPlus, side: 'left'},
+                }}
+              >
+                Request money
+              </DSButton>
+            }
+          />
         </div>
 
         {/* Summary Cards */}

@@ -7,7 +7,7 @@
 
 | | Done | Remaining | Skipped | Total |
 |---|---|---|---|---|
-| Components | 45 | 8 | — | 53 |
+| Components | 47 | 6 | — | 53 |
 | Shared helpers | 8 | — | 2 | 10 |
 | Token sets | 7 | — | — | 7 |
 | Utils | 6 | — | — | 6 |
@@ -16,7 +16,7 @@
 
 ## Already Migrated
 
-### Components (39)
+### Components (47)
 
 DSAvatar, DSBadge, DSBanner, DSButton, DSButtonGroup, DSCard,
 DSCheckbox, DSChip (DSBooleanChip, DSDropdownChip),
@@ -24,16 +24,16 @@ DSDropdown (DSDropdownMenu, DSDropdownMenuButton, DSDropdownMenuItem),
 DSExpandable, DSIconList, DSKeyboardKey, DSLink, DSLoadingIndicator
 (DSLoadingDots, DSLoadingSpinner, DSLoadingProgress), DSLoadingSkeleton,
 DSMercuryLogo, DSModal (DSModalDialog, DSModalForm, DSModalSplitForm,
-DSModalButtonContainer), DSMoneyAmount, DSPaymentCardIcon, DSRadioGroup
-(DSRadioButton), DSSegmentedControl, DSSelect, DSTabBar, DSTag, DSText,
-DSTextArea, DSTextInput (DSTextInputBase, DSTextInputCleave,
-DSTextInputDollar, DSTextInputMasked, MercuryCleave), DSToast,
-DSToggleSwitch, DSTooltip (DSTooltipHint, DSTooltipCopyable,
-DSTooltipCopyableBase), DSAccordion (DSAccordionItem,
-DSAccordionItemBody, DSAccordionItemDefaultHeader,
-DSAccordionItemCustomHeader), DSBreadcrumbs, DSBulkActionIsland,
-DSCopyableText, DSDateRangeSelector (DSCalendarMonthPicker),
-DSEditableText
+DSModalButtonContainer), DSMoneyAmount, DSPageHeader, DSPaymentCard
+(DSPaymentCardUI), DSPaymentCardIcon, DSRadioGroup (DSRadioButton),
+DSSegmentedControl, DSSelect, DSTabBar, DSTag, DSText, DSTextArea,
+DSTextInput (DSTextInputBase, DSTextInputCleave, DSTextInputDollar,
+DSTextInputMasked, MercuryCleave), DSToast, DSToggleSwitch,
+DSTooltip (DSTooltipHint, DSTooltipCopyable, DSTooltipCopyableBase),
+DSAccordion (DSAccordionItem, DSAccordionItemBody,
+DSAccordionItemDefaultHeader, DSAccordionItemCustomHeader),
+DSBreadcrumbs, DSBulkActionIsland, DSCopyableText,
+DSDateRangeSelector (DSCalendarMonthPicker), DSEditableText
 
 ### Shared Helpers (8)
 
@@ -395,7 +395,7 @@ by a page or feature. Each is ~1 session unless noted.
 | 9 | DSInlineTextInput | 1,798 | **DSTextInput** (Step 3c) | — |
 | 10 | DSPasswordInput | 1,007 | **DSTextInput** (Step 3c), **DSTooltip** (Step 4b) | — |
 | 11 | DSTimezoneTooltip | 1,472 | **DSTooltip** (Step 4b) | — |
-| 12 | DSPageHeader | 305 | DSEditableText (#8), DSSplitButton (#2) | Migrate last in this group |
+| 12 | **DSPageHeader** | 305 | DSEditableText (#8), DSSplitButton (#2) | ✅ **DONE** — 1:1 port, OmitStrict→Omit. Replaced headers in 7 pages (Cards, Recipients, Payments, AccountDetail, Transactions, Invoicing, Insights). |
 
 **Doc update per component**: Same checklist as above — registry +
 demo, `ds-migration` skill, `figma.mdc`, remove old file's registry
@@ -433,7 +433,7 @@ Migrate last. Most depend on nearly the entire DS.
 | # | Component | LOC | Key DS Deps |
 |---|-----------|-----|-------------|
 | b | DSAccountSelector | 3,440 | DSModal, DSTooltip |
-| c | DSPaymentCard | 4,844 | DSTooltip |
+| c | **DSPaymentCard** | 4,844 | DSTooltip | ✅ **DONE** — Local-state rewrite (~300 LOC vs 4,844). CSS gradients instead of PNGs. Reveal/copy via useState, no Redux. Replaced hand-rolled card in Cards.tsx. |
 | d | DSFoyer | 2,233 | DSDropdown |
 | e | DSPhoneInput | 2,449 | DSTextInput, DSTooltip |
 | f | DSAddressInput | 1,196 | DSCombobox |

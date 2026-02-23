@@ -44,7 +44,8 @@ const DSDateRangeSelector = ({
   label,
   helpText,
 }: TDSDateRangeSelectorProps) => {
-  const todayDay = today()
+  const todayRef = useRef(today())
+  const todayDay = todayRef.current
   const latestDefault = latestSelectableDay ?? todayDay
   const effectiveLatest =
     !allowFutureDates && dayIsAfter(latestDefault, todayDay)
@@ -141,9 +142,13 @@ const DSDateRangeSelector = ({
       setSelectedRange(newRange)
       applyDayRange(clampedStart, endDay, newRange)
       calendarRef.current?.scrollCalendarToYearOnLeftSide(clampedStart.year)
+    } else {
+      // Revert to current valid state on invalid input
+      setStartText(formatDay(startDay))
     }
   }, [
     startText,
+    startDay,
     clamp,
     endDay,
     earliestSelectableDay,
@@ -170,9 +175,13 @@ const DSDateRangeSelector = ({
       setSelectedRange(newRange)
       applyDayRange(startDay, clampedEnd, newRange)
       calendarRef.current?.scrollCalendarToYearOnRightSide(clampedEnd.year)
+    } else {
+      // Revert to current valid state on invalid input
+      setEndText(formatDay(endDay))
     }
   }, [
     endText,
+    endDay,
     clamp,
     startDay,
     earliestSelectableDay,

@@ -1,4 +1,5 @@
 import {Icon} from '@/components/ui/icon'
+import DSPageHeader from '@/design-system/DSPageHeader/DSPageHeader'
 import {
   aggregateByCadence,
   calculateTransactionsSummary,
@@ -525,9 +526,7 @@ const Insights: React.FC = () => {
           }}
         >
           {/* Title */}
-          <h1 className="text-title-main" style={{marginBottom: '16px'}}>
-            Insights
-          </h1>
+          <DSPageHeader title="Insights" />
 
           {/* Controls row */}
           <div

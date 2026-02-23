@@ -12,6 +12,8 @@ import {
   dsKeyboardKeyVariantComponents,
   dsLoadingIndicatorVariantComponents,
   dsModalVariantComponents,
+  dsPageHeaderVariantComponents,
+  dsPaymentCardVariantComponents,
   dsRadioGroupVariantComponents,
   dsSegmentedControlVariantComponents,
   dsSelectVariantComponents,
@@ -166,6 +168,12 @@ export function ComponentDetail() {
                 dsKeyboardKeyVariantComponents[variant.name] || Component
             } else if (info.name === 'DSTabBar') {
               VariantComponent = dsTabBarVariantComponents[variant.name] || Component
+            } else if (info.name === 'DSPageHeader') {
+              VariantComponent =
+                dsPageHeaderVariantComponents[variant.name] || Component
+            } else if (info.name === 'DSPaymentCard') {
+              VariantComponent =
+                dsPaymentCardVariantComponents[variant.name] || Component
             } else if (info.name === 'DSToast') {
               VariantComponent = dsToastVariantComponents[variant.name] || Component
             } else if (info.name === 'DSModal') {
@@ -214,7 +222,9 @@ export function ComponentDetail() {
                     info.name === 'DSTabBar' ||
                     info.name === 'DSToast' ||
                     info.name === 'DSModal' ||
-                    info.name === 'DSTooltip' ? (
+                    info.name === 'DSTooltip' ||
+                    info.name === 'DSPageHeader' ||
+                    info.name === 'DSPaymentCard' ? (
                     <VariantComponent />
                   ) : (
                     <Component {...variant.props} />

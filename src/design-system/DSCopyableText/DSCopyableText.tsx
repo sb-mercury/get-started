@@ -63,9 +63,11 @@ const DSCopyableText = ({
     try {
       if (href !== undefined) {
         await copyTextToClipboard(href)
-      }
-      if (text !== undefined) {
+      } else if (text !== undefined) {
         await copyTextToClipboard(text)
+      } else {
+        setCopyStatus('error')
+        return
       }
       setCopyStatus('success')
     } catch {

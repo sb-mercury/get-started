@@ -1,0 +1,21 @@
+.headerWrapper {
+  display: flex;
+  padding-bottom: 16px;
+  align-items: center;
+  gap: 16px;
+  background: var(--ds-background-default);
+}
+
+.titleWrapper {
+  display: flex;
+  height: 40px;
+  align-items: center;
+  gap: 16px;
+  flex: 1 0 0;
+}
+
+.actionWrapper {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}

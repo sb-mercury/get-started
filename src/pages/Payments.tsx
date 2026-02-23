@@ -1,5 +1,6 @@
 import {Icon} from '@/components/ui/icon'
 import DSButton from '@/design-system/DSButton/DSButton'
+import DSPageHeader from '@/design-system/DSPageHeader/DSPageHeader'
 import {faArrowUpFromLine, faCircleInfo, faPaperPlane} from '@/icons'
 
 interface StatCard {
@@ -33,9 +34,9 @@ const stats: StatCard[] = [
 export function Payments() {
   return (
     <div className="ds-page-stack">
-      <div className="flex items-center justify-between">
-        <h1 className="text-title-main">Payments</h1>
-        <div className="flex items-center gap-3">
+      <DSPageHeader
+        title="Payments"
+        alternateControl={
           <DSButton
             variant={{
               style: 'tertiary',
@@ -45,6 +46,8 @@ export function Payments() {
           >
             Send money
           </DSButton>
+        }
+        mainControl={
           <DSButton
             variant={{
               style: 'secondary',
@@ -54,8 +57,8 @@ export function Payments() {
           >
             Upload bill
           </DSButton>
-        </div>
-      </div>
+        }
+      />
 
       <div className="flex gap-4" style={{marginTop: 24}}>
         {stats.map(stat => (

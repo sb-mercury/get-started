@@ -103,5 +103,11 @@ export * from './tooltip-demos'
 // DS TextInput demos (design system)
 export * from './text-input-ds-demos'
 
+// DS PageHeader demos
+export * from './ds-page-header-demos'
+
+// DS PaymentCard demos
+export * from './ds-payment-card-demos'
+
 // Re-exports from misc
 export {TopNav} from './misc-demos'

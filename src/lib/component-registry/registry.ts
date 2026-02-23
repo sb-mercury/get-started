@@ -25,6 +25,8 @@ import {DSLoadingIndicatorDefaultDemo} from './demos/ds-loading-indicator-demos'
 import {DSLoadingSkeletonDefaultDemo} from './demos/ds-loading-skeleton-demos'
 import {DSMercuryLogoDefaultDemo} from './demos/ds-mercury-logo-demos'
 import {DSMoneyAmountAllDemo} from './demos/ds-money-amount-demos'
+import {DSPageHeaderTitleOnlyDemo} from './demos/ds-page-header-demos'
+import {DSPaymentCardAllVariantsDemo} from './demos/ds-payment-card-demos'
 import {DSPaymentCardIconAllDemo} from './demos/ds-payment-card-icon-demos'
 import {DSSegmentedControlDefaultDemo} from './demos/ds-segmented-control-demos'
 import {DSSelectDefaultDemo} from './demos/ds-select-demos'
@@ -190,6 +192,64 @@ export const componentRegistry: ComponentInfo[] = [
       },
     ],
     component: DSModalSizesDemo,
+  },
+  {
+    name: 'DSPageHeader',
+    category: 'ui',
+    description:
+      'Page-level header with title, optional badge, and up to two action controls. Supports editable titles via DSEditableText.',
+    usedIn: [
+      'Cards.tsx',
+      'Recipients.tsx',
+      'Payments.tsx',
+      'AccountDetail.tsx',
+      'Transactions.tsx',
+      'Invoicing.tsx',
+      'Insights.tsx',
+    ],
+    variants: [
+      {
+        name: 'Title Only',
+        description: 'Minimal page header with just a title',
+        props: {},
+      },
+      {
+        name: 'With Controls',
+        description: 'Page header with badge, alternate control, and main control',
+        props: {variant: 'with-controls'},
+      },
+      {
+        name: 'Editable',
+        description: 'Page header with editable title text',
+        props: {variant: 'editable'},
+      },
+    ],
+    component: DSPageHeaderTitleOnlyDemo,
+  },
+  {
+    name: 'DSPaymentCard',
+    category: 'ui',
+    description:
+      'Visual representation of a Mercury payment card with optional click-to-reveal and click-to-copy functionality. Supports debit/credit variants, physical/virtual, status indicators, and a shiny 3D hover effect.',
+    usedIn: ['Cards.tsx'],
+    variants: [
+      {
+        name: 'All Variants',
+        description: 'All card design variants side by side',
+        props: {},
+      },
+      {
+        name: 'Revealable',
+        description: 'Card with reveal-on-click interaction',
+        props: {variant: 'revealable'},
+      },
+      {
+        name: 'Status Indicators',
+        description: 'Cards showing frozen, cancelled, and expired states',
+        props: {variant: 'status'},
+      },
+    ],
+    component: DSPaymentCardAllVariantsDemo,
   },
   {
     name: 'DSPaymentCardIcon',
