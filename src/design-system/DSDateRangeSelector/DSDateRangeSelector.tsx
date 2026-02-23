@@ -22,6 +22,7 @@ import {NamedDateRange} from './types'
 import {
   dayClamp,
   dayIsAfter,
+  dayIsBefore,
   dayToMonth,
   formatDay,
   getDateRangeLabels,
@@ -124,18 +125,22 @@ const DSDateRangeSelector = ({
   const handleStartBlur = useCallback(() => {
     const parsed = parseDate(startText.trim())
     if (parsed) {
-      const clamped = clamp(parsed)
-      setStartDay(clamped)
-      setStartText(formatDay(clamped))
+      let clampedStart = clamp(parsed)
+      // Ensure start <= end
+      if (dayIsAfter(clampedStart, endDay)) {
+        clampedStart = endDay
+      }
+      setStartDay(clampedStart)
+      setStartText(formatDay(clampedStart))
 
       const newRange = inferNamedRange(
-        {startDay: clamped, endDay: endDay},
+        {startDay: clampedStart, endDay: endDay},
         earliestSelectableDay,
         effectiveLatest,
       )
       setSelectedRange(newRange)
-      applyDayRange(clamped, endDay, newRange)
-      calendarRef.current?.scrollCalendarToYearOnLeftSide(clamped.year)
+      applyDayRange(clampedStart, endDay, newRange)
+      calendarRef.current?.scrollCalendarToYearOnLeftSide(clampedStart.year)
     }
   }, [
     startText,
@@ -149,18 +154,22 @@ const DSDateRangeSelector = ({
   const handleEndBlur = useCallback(() => {
     const parsed = parseDate(endText.trim())
     if (parsed) {
-      const clamped = clamp(parsed)
-      setEndDay(clamped)
-      setEndText(formatDay(clamped))
+      let clampedEnd = clamp(parsed)
+      // Ensure end >= start
+      if (dayIsBefore(clampedEnd, startDay)) {
+        clampedEnd = startDay
+      }
+      setEndDay(clampedEnd)
+      setEndText(formatDay(clampedEnd))
 
       const newRange = inferNamedRange(
-        {startDay: startDay, endDay: clamped},
+        {startDay: startDay, endDay: clampedEnd},
         earliestSelectableDay,
         effectiveLatest,
       )
       setSelectedRange(newRange)
-      applyDayRange(startDay, clamped, newRange)
-      calendarRef.current?.scrollCalendarToYearOnRightSide(clamped.year)
+      applyDayRange(startDay, clampedEnd, newRange)
+      calendarRef.current?.scrollCalendarToYearOnRightSide(clampedEnd.year)
     }
   }, [
     endText,

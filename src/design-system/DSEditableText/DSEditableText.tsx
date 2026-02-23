@@ -96,6 +96,7 @@ const DSEditableText = ({
     }
   }, [value, isEditing])
 
+  const cancelledRef = useRef(false)
   const [originalValue, setOriginalValue] = useState('')
   const [tooltipText, setTooltipText] = useState(tooltipTextHover)
   const [pressedEscapeKeyCount, setPressedEscapeKeyCount] = useState(0)
@@ -150,6 +151,7 @@ const DSEditableText = ({
     }
 
     if (event.key === 'Escape') {
+      cancelledRef.current = true
       setPressedEscapeKeyCount(pressedEscapeKeyCount + 1)
       setIsEditing(false)
       setEditingValue(originalValue)
@@ -162,6 +164,12 @@ const DSEditableText = ({
   const exitEditingMode = (
     event: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
+    // If Escape was pressed, skip saving — the cancel handler already restored the value
+    if (cancelledRef.current) {
+      cancelledRef.current = false
+      return
+    }
+
     if (!isEditing) {
       return
     }

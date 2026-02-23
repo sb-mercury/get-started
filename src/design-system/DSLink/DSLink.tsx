@@ -104,10 +104,12 @@ const DSLink = React.forwardRef<HTMLAnchorElement, DSLinkProps>(
       [styles.sizeSmall]: size === 'small',
     })
 
-    // Use react-router Link for internal navigation, plain <a> for external
+    // Use react-router Link for internal navigation, plain <a> for external.
+    // Strip `href` from anchorProps when using `to` to avoid prop conflicts.
+    const {href: _href, ...restAnchorProps} = anchorProps
     const linkElement = to ? (
       <Link
-        {...anchorProps}
+        {...restAnchorProps}
         ref={ref}
         to={to}
         target={newTab ? '_blank' : target}
