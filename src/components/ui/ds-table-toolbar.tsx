@@ -797,7 +797,7 @@ export function DSTableToolbar({
                         className="mr-2"
                         style={{width: 14, height: 14}}
                       />
-                      + Create view
+                      Create view
                     </DropdownMenuItem>
                   )}
                 </DropdownMenuContent>
@@ -972,7 +972,7 @@ export function DSTableToolbar({
                       }}
                       onClick={onCreateView}
                     >
-                      + Create View
+                      Create View
                     </DSButton>
                   </>
                 )}

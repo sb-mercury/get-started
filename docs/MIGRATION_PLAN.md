@@ -7,7 +7,7 @@
 
 | | Done | Remaining | Skipped | Total |
 |---|---|---|---|---|
-| Components | 37 | 16 | — | 53 |
+| Components | 38 | 15 | — | 53 |
 | Shared helpers | 8 | — | 2 | 10 |
 | Token sets | 7 | — | — | 7 |
 | Utils | 6 | — | — | 6 |
@@ -16,14 +16,15 @@
 
 ## Already Migrated
 
-### Components (37)
+### Components (38)
 
 DSAvatar, DSBadge, DSBanner, DSButton, DSButtonGroup, DSCard,
 DSCheckbox, DSChip (DSBooleanChip, DSDropdownChip),
 DSDropdown (DSDropdownMenu, DSDropdownMenuButton, DSDropdownMenuItem),
 DSExpandable, DSIconList, DSKeyboardKey, DSLink, DSLoadingIndicator
 (DSLoadingDots, DSLoadingSpinner, DSLoadingProgress), DSLoadingSkeleton,
-DSMercuryLogo, DSMoneyAmount, DSPaymentCardIcon, DSRadioGroup
+DSMercuryLogo, DSModal (DSModalDialog, DSModalForm, DSModalSplitForm,
+DSModalButtonContainer), DSMoneyAmount, DSPaymentCardIcon, DSRadioGroup
 (DSRadioButton), DSSegmentedControl, DSSelect, DSTabBar, DSTag, DSText,
 DSTextArea, DSTextInput (DSTextInputBase, DSTextInputCleave,
 DSTextInputDollar, DSTextInputMasked, MercuryCleave), DSToast,
@@ -88,11 +89,8 @@ DSToggleSwitch
 
 ## Known TODOs
 
-- **DSInputPopoverError z-index**: Currently uses `--ds-z-index-dropdown`
-  (50). In mercury-web this component reads `DSModalContext` to escalate
-  its z-index above modals (`--tooltip-over-modal-z-index: 7`). When
-  DSModal is migrated, add a `DSModalContext` provider so the popover
-  can switch to `--ds-z-index-tooltip` when rendered inside a modal.
+- ~~**DSInputPopoverError z-index**~~: Resolved in Step 4a. Now reads
+  `DSModalContext` and escalates to `--ds-z-index-tooltip` inside modals.
 
 - ~~**Missing icons for future phases**~~: `faFileUploadLight` already
   added to `src/icons/index.ts`. No remaining icon gaps.
@@ -318,17 +316,18 @@ ds-text-input.tsx prototype. Added gallery demos.
 
 These two have a hard dependency: DSTooltip imports DSModalContext.
 
-#### Step 4a — Migrate `DSModal` (~2 sessions)
+#### Step 4a — ~~Migrate `DSModal`~~ ✅ DONE
 
-- **Source**: 1,518 LOC, 22 files, 3 variants (Dialog, Form, SplitForm)
-- **DS Deps**: DSButton, DSCard, DSText, tokens (migrated)
-- **Notes**: Portal rendering, animation, focus management, scroll
-  locking. No old prototype equivalent.
-- **Resolves TODO**: After this, update DSInputPopoverError to read
-  DSModalContext for z-index escalation.
-- **Doc update**: Add registry + demo. Add to `ds-migration` skill
-  and `figma.mdc`. Remove the z-index TODO from this plan once
-  resolved.
+Completed: Migrated DSModal + 3 variants (DSModalDialog, DSModalForm,
+DSModalSplitForm) + DSModalButtonContainer + DSModalContext from
+mercury-web. Uses Ariakit Dialog instead of react-modal. Stripped
+analyticsEvent, ProvideForm, FormCancelButton/FormSubmissionButton,
+GlobalErrorDisplay, dataTestIds, safely(). DSModalDialog uses DSButton
+directly with Promise-based confirm and internal loading state.
+Updated DSInputPopoverError to consume DSModalContext for z-index
+escalation. Added postcss-custom-media + @csstools/postcss-global-data
+for global CSS media query tokens (src/media.css). Added gallery demos
+and registry entry.
 
 #### Step 4b — Migrate `DSTooltip` (~1-2 sessions)
 
@@ -480,7 +479,7 @@ These `src/components/ui/` files are independent implementations
 | ~~`ds-link.tsx`~~ | ~50 | 2 | DSLink | ~~Step 1d~~ ✅ |
 | ~~`ds-text-input.tsx`~~ | ~100 | 1 | DSTextInput | ~~Step 3c~~ ✅ |
 | ~~`toggle-switch.tsx`~~ | ~80 | 1 | DSToggleSwitch | ~~Step 1d~~ ✅ |
-| `dialog.tsx` | ~80 | 2 | DSModal | Step 4a |
+| ~~`dialog.tsx`~~ | ~80 | 2 | DSModal | ~~Step 4a~~ ✅ |
 | `filter-menu.tsx` | 1,544 | 2 | DSTable sub | Step 7a |
 | `ds-table-toolbar.tsx` | 1,117 | 2 | DSTable sub | Step 7a |
 | `ds-table-detail-panel.tsx` | 482 | 2 | DSTable sub | Step 7a |

@@ -44,6 +44,7 @@ test-results/
 # Agent scratch / temp work
 .scratch/
 tmp/
+docs/plans/
 
 # Yarn
 .yarn

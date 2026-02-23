@@ -97,6 +97,12 @@ Already-migrated shared helpers available for use:
 - `DSTextInputDollar` — `@/design-system/DSTextInput/Variants/DSTextInputDollar/DSTextInputDollar`
 - `DSTextInputMasked` — `@/design-system/DSTextInput/Variants/DSTextInputMasked/DSTextInputMasked`
 - `MercuryCleave` — `@/design-system/DSTextInput/MercuryCleave/MercuryCleave`
+- `DSModal` — `@/design-system/DSModal/DSModal` (Ariakit Dialog-based modal with overlay, focus trap, scroll locking)
+- `DSModalDialog` — `@/design-system/DSModal/DSModalDialog/DSModalDialog` (confirmation/destructive dialog)
+- `DSModalForm` — `@/design-system/DSModal/DSModalForm/DSModalForm` (form modal with title, subtitle, close icon)
+- `DSModalSplitForm` — `@/design-system/DSModal/DSModalSplitForm/DSModalSplitForm` (two-tone background modal)
+- `DSModalButtonContainer` — `@/design-system/DSModal/DSModalButtonContainer/DSModalButtonContainer` (button layout)
+- `DSModalContext` — `@/design-system/DSModal/modalContext` (boolean context for z-index escalation inside modals)
 
 All token sets (colors, fonts, spacing, shadows, borderRadius, mediaQueries, loading) are migrated.
 

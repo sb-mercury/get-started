@@ -1,15 +1,7 @@
-'use client'
-
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog'
 import DSButton from '@/design-system/DSButton/DSButton'
 import {DSChip} from '@/design-system/DSChip/DSChip'
-import classnames from 'classnames'
+import DSModalButtonContainer from '@/design-system/DSModal/DSModalButtonContainer/DSModalButtonContainer'
+import DSModalForm from '@/design-system/DSModal/DSModalForm/DSModalForm'
 import {useEffect, useState} from 'react'
 
 export interface SaveViewDialogProps {
@@ -21,8 +13,6 @@ export interface SaveViewDialogProps {
   appliedFilters: string[]
   /** Callback when user confirms save with a name */
   onSave: (name: string) => void
-  /** Additional className for the content */
-  className?: string
 }
 
 /**
@@ -34,7 +24,6 @@ export function SaveViewDialog({
   onOpenChange,
   appliedFilters,
   onSave,
-  className,
 }: SaveViewDialogProps) {
   const [name, setName] = useState('')
 
@@ -53,88 +42,82 @@ export function SaveViewDialog({
     }
   }
 
-  const handleOpenChange = (next: boolean) => {
-    if (!next) setName('')
-    onOpenChange(next)
+  const handleClose = () => {
+    setName('')
+    onOpenChange(false)
+  }
+
+  if (!open) {
+    return null
   }
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent
-        className={classnames('save-view-dialog', className)}
-        onPointerDownOutside={e => e.preventDefault()}
-      >
-        <DialogHeader>
-          <DialogTitle>Save view</DialogTitle>
-        </DialogHeader>
-
-        <div className="flex flex-col gap-4">
-          {/* Filters applied */}
-          <div className="flex flex-col gap-2">
-            <span
-              className="text-label text-body"
-              style={{color: 'var(--ds-text-secondary)'}}
-            >
-              Filters applied
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {appliedFilters.length > 0 ? (
-                appliedFilters.map(label => <DSChip key={label} label={label} />)
-              ) : (
-                <span
-                  className="text-body-sm"
-                  style={{color: 'var(--ds-text-tertiary)'}}
-                >
-                  No filters applied
-                </span>
-              )}
-            </div>
-          </div>
-
-          {/* Name view */}
-          <div className="flex flex-col gap-2">
-            <label
-              htmlFor="save-view-name"
-              className="text-label"
-              style={{
-                color: 'var(--ds-text-secondary)',
-                fontFamily: 'var(--ds-font-family-text)',
-              }}
-            >
-              Name view
-            </label>
-            <input
-              id="save-view-name"
-              type="text"
-              value={name}
-              onChange={e => setName(e.target.value)}
-              onKeyDown={e => {
-                if (e.key === 'Enter') handleSave()
-              }}
-              placeholder="e.g. Monthly Burn"
-              className="ds-input"
-              autoFocus
-              aria-label="Name for this view"
-            />
+    <DSModalForm title="Save view" onRequestClose={handleClose} size="small">
+      <div className="flex flex-col gap-4">
+        {/* Filters applied */}
+        <div className="flex flex-col gap-2">
+          <span className="text-label" style={{color: 'var(--ds-text-secondary)'}}>
+            Filters applied
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {appliedFilters.length > 0 ? (
+              appliedFilters.map(label => <DSChip key={label} label={label} />)
+            ) : (
+              <span
+                className="text-body-sm"
+                style={{color: 'var(--ds-text-tertiary)'}}
+              >
+                No filters applied
+              </span>
+            )}
           </div>
         </div>
 
-        <DialogFooter>
-          <DSButton
-            variant={{style: 'secondary', size: 'small'}}
-            onClick={() => handleOpenChange(false)}
+        {/* Name view */}
+        <div className="flex flex-col gap-2">
+          <label
+            htmlFor="save-view-name"
+            className="text-label"
+            style={{
+              color: 'var(--ds-text-secondary)',
+              fontFamily: 'var(--ds-font-family-text)',
+            }}
           >
-            Cancel
-          </DSButton>
-          <DSButton
-            variant={{style: 'primary', size: 'small'}}
-            onClick={handleSave}
-            disabled={!name.trim()}
-          >
-            Save
-          </DSButton>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+            Name view
+          </label>
+          <input
+            id="save-view-name"
+            type="text"
+            value={name}
+            onChange={e => setName(e.target.value)}
+            onKeyDown={e => {
+              if (e.key === 'Enter') {
+                handleSave()
+              }
+            }}
+            placeholder="e.g. Monthly Burn"
+            className="ds-input"
+            autoFocus
+            aria-label="Name for this view"
+          />
+        </div>
+      </div>
+
+      <DSModalButtonContainer layoutStyle="right-align">
+        <DSButton
+          variant={{style: 'secondary', size: 'small'}}
+          onClick={handleClose}
+        >
+          Cancel
+        </DSButton>
+        <DSButton
+          variant={{style: 'primary', size: 'small'}}
+          onClick={handleSave}
+          disabled={!name.trim()}
+        >
+          Save
+        </DSButton>
+      </DSModalButtonContainer>
+    </DSModalForm>
   )
 }

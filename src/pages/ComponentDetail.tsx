@@ -11,6 +11,7 @@ import {
   dsInputLabelVariantComponents,
   dsKeyboardKeyVariantComponents,
   dsLoadingIndicatorVariantComponents,
+  dsModalVariantComponents,
   dsRadioGroupVariantComponents,
   dsSegmentedControlVariantComponents,
   dsSelectVariantComponents,
@@ -166,6 +167,8 @@ export function ComponentDetail() {
               VariantComponent = dsTabBarVariantComponents[variant.name] || Component
             } else if (info.name === 'DSToast') {
               VariantComponent = dsToastVariantComponents[variant.name] || Component
+            } else if (info.name === 'DSModal') {
+              VariantComponent = dsModalVariantComponents[variant.name] || Component
             }
 
             return (
@@ -205,7 +208,8 @@ export function ComponentDetail() {
                     info.name === 'DSLoadingIndicator' ||
                     info.name === 'DSKeyboardKey' ||
                     info.name === 'DSTabBar' ||
-                    info.name === 'DSToast' ? (
+                    info.name === 'DSToast' ||
+                    info.name === 'DSModal' ? (
                     <VariantComponent />
                   ) : (
                     <Component {...variant.props} />
