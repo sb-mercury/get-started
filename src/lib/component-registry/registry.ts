@@ -49,6 +49,7 @@ import {
   MonthlySummaryDefaultDemo,
   SortButtonDefaultDemo,
 } from './demos/toolbar-demos'
+import {DSTooltipDefaultDemo} from './demos/tooltip-demos'
 import type {ComponentInfo} from './types'
 
 export const componentRegistry: ComponentInfo[] = [
@@ -1191,5 +1192,30 @@ export const componentRegistry: ComponentInfo[] = [
       },
     ],
     component: DSToastDefaultDemo,
+  },
+  {
+    name: 'DSTooltip',
+    category: 'ui',
+    description:
+      'Tooltip component with arrow, portal rendering, and z-index management. Includes Hint (icon/underlined text) and Copyable (click-to-copy) variants.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Basic tooltip with placement options',
+        props: {variant: 'default'},
+      },
+      {
+        name: 'Hint',
+        description: 'Icon and underlined text hint tooltips',
+        props: {variant: 'hint'},
+      },
+      {
+        name: 'Copyable',
+        description: 'Click-to-copy with status feedback',
+        props: {variant: 'copyable'},
+      },
+    ],
+    component: DSTooltipDefaultDemo,
   },
 ]

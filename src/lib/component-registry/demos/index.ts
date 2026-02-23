@@ -97,6 +97,9 @@ export * from './ds-toast-demos'
 // DS Modal demos
 export * from './modal-demos'
 
+// DS Tooltip demos
+export * from './tooltip-demos'
+
 // DS TextInput demos (design system)
 export * from './text-input-ds-demos'
 

@@ -1,0 +1,15 @@
+@import '../../mixins.css';
+
+.tooltip-anchor {
+  display: inline-block;
+}
+
+.tooltip-bubble {
+  background: var(--ds-background-inverted);
+  color: var(--ds-text-on-inverted);
+  width: max-content;
+  padding: 8px 12px;
+  border-radius: var(--ds-border-radius-medium);
+  box-shadow: var(--ds-shadow-L3);
+  z-index: var(--ds-z-index-tooltip);
+}

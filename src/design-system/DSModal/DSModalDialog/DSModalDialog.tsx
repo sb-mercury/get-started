@@ -40,7 +40,7 @@ const DSModalDialog = ({
   }, [controlsProps, modalBaseProps])
 
   return (
-    <DSModal {...modalBaseProps} classNames={{container: classNames?.container}}>
+    <DSModal {...modalBaseProps} classNames={classNames}>
       <div className={styles.content}>
         <DSText
           tag="h2"

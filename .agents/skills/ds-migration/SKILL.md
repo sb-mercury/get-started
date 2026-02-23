@@ -103,6 +103,10 @@ Already-migrated shared helpers available for use:
 - `DSModalSplitForm` — `@/design-system/DSModal/DSModalSplitForm/DSModalSplitForm` (two-tone background modal)
 - `DSModalButtonContainer` — `@/design-system/DSModal/DSModalButtonContainer/DSModalButtonContainer` (button layout)
 - `DSModalContext` — `@/design-system/DSModal/modalContext` (boolean context for z-index escalation inside modals)
+- `DSTooltip` — `@/design-system/DSTooltip/DSTooltip`
+- `DSTooltipHint` — `@/design-system/DSTooltip/DSTooltipHint/DSTooltipHint`
+- `DSTooltipCopyable` — `@/design-system/DSTooltip/DSTooltipCopyable/DSTooltipCopyable`
+- `DSTooltipCopyableBase` — `@/design-system/DSTooltip/DSTooltipCopyable/DSTooltipCopyableBase/DSTooltipCopyableBase`
 
 All token sets (colors, fonts, spacing, shadows, borderRadius, mediaQueries, loading) are migrated.
 

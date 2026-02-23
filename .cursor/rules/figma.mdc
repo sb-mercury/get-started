@@ -140,6 +140,7 @@ Before building anything custom, check if a component already exists:
 - `DSTextInput` - Text input with label, error, help text, prefix/suffix. Import: `@/design-system/DSTextInput/DSTextInput`. Variants: DSTextInputCleave, DSTextInputDollar, DSTextInputMasked
 - `DSDropdown` - Ariakit-based dropdown menu. Import: `@/design-system/DSDropdown/DSDropdown`. Subcomponents: DSDropdownMenu, DSDropdownMenuButton, DSDropdownMenuItem (available individually for custom compositions)
 - `DSModal` - Ariakit-based modal dialog. Import: `@/design-system/DSModal/DSModal`. Variants: DSModalDialog (confirm/destructive), DSModalForm (title + close icon), DSModalSplitForm (two-tone background). Subcomponents: DSModalButtonContainer
+- `DSTooltip` - Ariakit-based tooltip with portal rendering. Import: `@/design-system/DSTooltip/DSTooltip`. Variants: DSTooltipHint (icon/underlined text), DSTooltipCopyable (click-to-copy)
 - `DSCombobox` - Dropdown select with label and states
 - `DSCheckbox` - Checkbox with label variants
 - `DSRadioGroup` - Radio button group (compound component with `DSRadioButton` children). Import from `@/design-system/DSRadioGroup/DSRadioGroup` (default export) and `@/design-system/DSRadioGroup/DSRadioButton/DSRadioButton` (default export)
