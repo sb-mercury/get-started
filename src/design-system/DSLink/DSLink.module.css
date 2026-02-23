@@ -1,6 +1,7 @@
 @import '../DSText/mixins.css';
 
 .link {
+  color: inherit;
   cursor: pointer;
 
   &.underlineNever {

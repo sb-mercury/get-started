@@ -2,13 +2,15 @@
  * Design System — Link Component
  * Migrated from mercury-web/src/design-system/DSLink/index.tsx
  *
- * Simplified: renders plain <a> tags instead of react-router Link.
+ * Uses react-router-dom Link for internal navigation (via `to` prop).
+ * Falls back to plain <a> when only `href` is provided (external links).
  * Removes analytics, lazy route preloading, and color token imports.
  */
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import React from 'react'
+import {Link} from 'react-router-dom'
 import styles from './DSLink.module.css'
 
 export type TLinkUnderline = 'never' | 'always' | 'onHover' | boolean
@@ -25,6 +27,9 @@ export interface DSLinkProps extends Omit<
     definition: IconDefinition
     position: 'left' | 'right'
   }
+
+  /** react-router destination for internal navigation. */
+  to?: string
 
   variant?: TDSLinkVariant
   size?: TDSLinkSize
@@ -55,6 +60,7 @@ const DSLink = React.forwardRef<HTMLAnchorElement, DSLinkProps>(
       className,
       wrapperClassName,
       icon,
+      to,
       variant = 'custom',
       size = 'inherit',
       underline = 'onHover',
@@ -84,32 +90,47 @@ const DSLink = React.forwardRef<HTMLAnchorElement, DSLinkProps>(
 
     const computedRel = newTab ? (rel ? 'noopener ' + rel : 'noopener') : rel
 
+    const linkClassName = classnames(className, styles.link, {
+      [styles.hover]: hover,
+      [styles.underlineNever]:
+        !usesFigmaVariant && (underline === 'never' || underline === false),
+      [styles.underlineAlways]:
+        !usesFigmaVariant && (underline === 'always' || underline === true),
+      [styles.underlineOnHover]:
+        !usesFigmaVariant && (underline === 'onHover' || underline === undefined),
+      [styles.variantPrimary]: variant === 'primary',
+      [styles.variantSecondary]: variant === 'secondary',
+      [styles.sizeDefault]: size === 'default',
+      [styles.sizeSmall]: size === 'small',
+    })
+
+    // Use react-router Link for internal navigation, plain <a> for external
+    const linkElement = to ? (
+      <Link
+        {...anchorProps}
+        ref={ref}
+        to={to}
+        target={newTab ? '_blank' : target}
+        rel={computedRel}
+        className={linkClassName}
+      >
+        {linkContent}
+      </Link>
+    ) : (
+      <a
+        {...anchorProps}
+        ref={ref}
+        target={newTab ? '_blank' : target}
+        rel={computedRel}
+        className={linkClassName}
+      >
+        {linkContent}
+      </a>
+    )
+
     return React.createElement(div ? 'div' : 'span', {
       className: wrapperClassName,
-      children: (
-        <a
-          {...anchorProps}
-          ref={ref}
-          target={newTab ? '_blank' : target}
-          rel={computedRel}
-          className={classnames(className, styles.link, {
-            [styles.hover]: hover,
-            [styles.underlineNever]:
-              !usesFigmaVariant && (underline === 'never' || underline === false),
-            [styles.underlineAlways]:
-              !usesFigmaVariant && (underline === 'always' || underline === true),
-            [styles.underlineOnHover]:
-              !usesFigmaVariant &&
-              (underline === 'onHover' || underline === undefined),
-            [styles.variantPrimary]: variant === 'primary',
-            [styles.variantSecondary]: variant === 'secondary',
-            [styles.sizeDefault]: size === 'default',
-            [styles.sizeSmall]: size === 'small',
-          })}
-        >
-          {linkContent}
-        </a>
-      ),
+      children: linkElement,
     })
   },
 )

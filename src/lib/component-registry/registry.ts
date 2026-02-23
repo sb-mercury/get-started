@@ -2,8 +2,11 @@ import {TopNav} from '@/components/core'
 import {DSAvatarAllStatesDemo} from './demos/avatar-demos'
 import {DSButtonSmallDemo} from './demos/button-demos'
 import {DSDropdownDefaultDemo} from './demos/dropdown-demos'
+import {DSAccordionDefaultDemo} from './demos/ds-accordion-demos'
 import {DSBadgeAllTypesDemo} from './demos/ds-badge-demos'
 import {DSBannerDefaultDemo} from './demos/ds-banner-demos'
+import {DSBreadcrumbsDefaultDemo} from './demos/ds-breadcrumbs-demos'
+import {DSBulkActionIslandDefaultDemo} from './demos/ds-bulk-action-island-demos'
 import {DSButtonGroupDefaultDemo} from './demos/ds-button-group-demos'
 import {DSCardDefaultDemo} from './demos/ds-card-demos'
 import {
@@ -11,6 +14,9 @@ import {
   DSCheckboxGroupWithHeaderDemo,
 } from './demos/ds-checkbox-group-demos'
 import {DSChipDefaultDemo} from './demos/ds-chip-demos'
+import {DSCopyableTextDefaultDemo} from './demos/ds-copyable-text-demos'
+import {DSDateRangeSelectorDefaultDemo} from './demos/ds-date-range-selector-demos'
+import {DSEditableTextDefaultDemo} from './demos/ds-editable-text-demos'
 import {DSExpandableDefaultDemo} from './demos/ds-expandable-demos'
 import {DSFileUploadDefaultDemo} from './demos/ds-file-upload-demos'
 import {DSIconListDefaultDemo} from './demos/ds-icon-list-demos'
@@ -1270,6 +1276,97 @@ export const componentRegistry: ComponentInfo[] = [
       },
     ],
     component: DSToastDefaultDemo,
+  },
+  {
+    name: 'DSAccordion',
+    category: 'ui',
+    description:
+      'Vertically stacked set of interactive headings that each reveal or hide associated content. Supports numbered, icon, and custom headers with expand/collapse animation.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Numbered, icon, custom header, and no-border variants',
+        props: {},
+      },
+    ],
+    component: DSAccordionDefaultDemo,
+  },
+  {
+    name: 'DSBreadcrumbs',
+    category: 'ui',
+    description:
+      'Navigation breadcrumbs showing nested page structure. Supports link and button types, read-only mode, and automatic elision of long paths.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Basic, elided, read-only, and button-type breadcrumbs',
+        props: {},
+      },
+    ],
+    component: DSBreadcrumbsDefaultDemo,
+  },
+  {
+    name: 'DSBulkActionIsland',
+    category: 'ui',
+    description:
+      'Floating action bar that appears when items are selected. Shows selection count, action buttons, and optional clear selection. Slides in/out with animation.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Interactive demo with selection counter and action buttons',
+        props: {},
+      },
+    ],
+    component: DSBulkActionIslandDefaultDemo,
+  },
+  {
+    name: 'DSCopyableText',
+    category: 'ui',
+    description:
+      'Input-styled value with a copy-to-clipboard button. Supports plain text and link values, with tooltip status feedback (idle/copied/error).',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Text value, link value, hidden label, and long text variants',
+        props: {},
+      },
+    ],
+    component: DSCopyableTextDefaultDemo,
+  },
+  {
+    name: 'DSDateRangeSelector',
+    category: 'ui',
+    description:
+      'Date range picker with named presets combobox, From/To text inputs, and calendar month picker. Supports clamping, named date range inference, and keyboard navigation.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Date range selector with combobox and calendar',
+        props: {},
+      },
+    ],
+    component: DSDateRangeSelectorDefaultDemo,
+  },
+  {
+    name: 'DSEditableText',
+    category: 'ui',
+    description:
+      'Inline editable text field. Appears as regular text until hovered/focused, then becomes editable. Supports heading styles, multiline, error state, and secondary text.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description:
+          'Default, heading, multiline, error, secondary text, and read-only variants',
+        props: {},
+      },
+    ],
+    component: DSEditableTextDefaultDemo,
   },
   {
     name: 'DSTooltip',
