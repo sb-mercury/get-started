@@ -1,0 +1,30 @@
+.container {
+  width: 328px;
+}
+
+.rangePickerSection {
+  padding-bottom: 24px;
+}
+
+.toFromSection {
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 16px;
+}
+
+.toFromInputWrapper {
+  width: 142px;
+}
+
+.errorMessageSection {
+  padding: 0px 24px 16px;
+}
+
+.dash {
+  line-height: 40px;
+  padding: 0 16px;
+}
+
+.calendarSection {
+  height: 172px;
+}

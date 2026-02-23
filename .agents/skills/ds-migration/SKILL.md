@@ -115,6 +115,17 @@ Already-migrated shared helpers available for use:
 - `DSCombobox` — `@/design-system/DSCombobox/DSCombobox` (single-select, multi-select default + tags, search/filter)
 - `DSFileUpload` — `@/design-system/DSFileUpload/DSFileUpload` (drag-drop, compact variant, upload states)
 - `DSFileUploadAttachment` — `@/design-system/DSFileUpload/Subcomponents/DSFileUploadAttachment/DSFileUploadAttachment`
+- `DSAccordion` — `@/design-system/DSAccordion/DSAccordion` (compound component with expand/collapse animation)
+- `DSAccordionItem` — `@/design-system/DSAccordion/Subcomponents/DSAccordionItem/DSAccordionItem`
+- `DSAccordionItemBody` — `@/design-system/DSAccordion/Subcomponents/DSAccordionItemBody/DSAccordionItemBody`
+- `DSAccordionItemDefaultHeader` — `@/design-system/DSAccordion/Subcomponents/DSAccordionItemDefaultHeader/DSAccordionItemDefaultHeader`
+- `DSAccordionItemCustomHeader` — `@/design-system/DSAccordion/Subcomponents/DSAccordionItemCustomHeader/DSAccordionItemCustomHeader`
+- `DSBreadcrumbs` — `@/design-system/DSBreadcrumbs/DSBreadcrumbs` (nav breadcrumbs with link/button types, elision)
+- `DSBulkActionIsland` — `@/design-system/DSBulkActionIsland/DSBulkActionIsland` (floating action bar for bulk selection)
+- `DSCopyableText` — `@/design-system/DSCopyableText/DSCopyableText` (text/link with copy-to-clipboard button)
+- `DSDateRangeSelector` — `@/design-system/DSDateRangeSelector/DSDateRangeSelector` (date picker with presets combobox + calendar)
+- `DSCalendarMonthPicker` — `@/design-system/DSDateRangeSelector/Subcomponents/DSCalendarMonthPicker/DSCalendarMonthPicker`
+- `DSEditableText` — `@/design-system/DSEditableText/DSEditableText` (inline editable text with tooltip)
 
 All token sets (colors, fonts, spacing, shadows, borderRadius, mediaQueries, loading) are migrated.
 

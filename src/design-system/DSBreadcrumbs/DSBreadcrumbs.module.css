@@ -1,0 +1,41 @@
+.breadcrumbs {
+  height: 24px;
+  display: flex;
+  flex-direction: row;
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.breadcrumbs li {
+  list-style-type: none;
+}
+
+.breadcrumb {
+  border-bottom: 2px solid transparent;
+  padding-bottom: 2px;
+}
+
+.breadcrumbText {
+  cursor: default;
+}
+
+.breadcrumbLink {
+  &:hover {
+    color: var(--ds-text-default);
+    border-bottom: 2px solid var(--ds-border-default);
+  }
+}
+
+.breadcrumbButton {
+  all: unset;
+  cursor: pointer;
+  color: inherit;
+}
+
+.divider {
+  color: var(--ds-icon-tertiary);
+  height: 20px;
+  margin: 0 8px;
+  width: 7px;
+}

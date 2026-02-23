@@ -1,0 +1,50 @@
+.headerButton {
+  padding-left: 20px;
+  padding-right: 20px;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: initial;
+}
+
+.iconAndTitle {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.identifyingIconContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--ds-icon-secondary);
+  background-color: var(--ds-background-default);
+  border: 1px solid var(--ds-border-default);
+  transition: 350ms;
+
+  & svg {
+    width: 11px;
+    height: 11px;
+    min-width: 11px;
+  }
+
+  &.open {
+    background-color: var(--ds-background-primary);
+    border: none;
+    color: var(--ds-icon-on-primary);
+  }
+
+  &.complete {
+    background-color: var(--ds-background-default);
+    border: none;
+    color: var(--ds-icon-success);
+
+    & svg {
+      height: 100%;
+      width: 100%;
+    }
+  }
+}

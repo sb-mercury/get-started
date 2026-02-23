@@ -7,7 +7,7 @@
 
 | | Done | Remaining | Skipped | Total |
 |---|---|---|---|---|
-| Components | 39 | 14 | — | 53 |
+| Components | 45 | 8 | — | 53 |
 | Shared helpers | 8 | — | 2 | 10 |
 | Token sets | 7 | — | — | 7 |
 | Utils | 6 | — | — | 6 |
@@ -29,7 +29,11 @@ DSModalButtonContainer), DSMoneyAmount, DSPaymentCardIcon, DSRadioGroup
 DSTextArea, DSTextInput (DSTextInputBase, DSTextInputCleave,
 DSTextInputDollar, DSTextInputMasked, MercuryCleave), DSToast,
 DSToggleSwitch, DSTooltip (DSTooltipHint, DSTooltipCopyable,
-DSTooltipCopyableBase)
+DSTooltipCopyableBase), DSAccordion (DSAccordionItem,
+DSAccordionItemBody, DSAccordionItemDefaultHeader,
+DSAccordionItemCustomHeader), DSBreadcrumbs, DSBulkActionIsland,
+DSCopyableText, DSDateRangeSelector (DSCalendarMonthPicker),
+DSEditableText
 
 ### Shared Helpers (8)
 
@@ -382,12 +386,12 @@ by a page or feature. Each is ~1 session unless noted.
 |---|-----------|-----|---------------------|-------|
 | 1 | **DSTagInput** | 2,149 | _(none)_ | ✅ **DONE** — Migrated as prereq for DSCombobox |
 | 2 | **DSSplitButton** | 1,000 | **DSDropdown** (Step 3b) | ✅ **DONE** — Migrated, old `ds-split-button.tsx` replaced |
-| 3 | DSAccordion | 1,886 | _(none)_ | — |
-| 4 | DSBreadcrumbs | 601 | _(none)_ | — |
-| 5 | DSBulkActionIsland | 503 | _(none)_ | — |
-| 6 | DSCopyableText | 613 | **DSTooltip** (Step 4b) | — |
-| 7 | DSDateRangeSelector | 3,609 | **DSCombobox** (Step 5c), **DSTextInput** (Step 3c) | ~2 sessions |
-| 8 | DSEditableText | 977 | **DSTooltip** (Step 4b) | — |
+| 3 | **DSAccordion** | 1,886 | _(none)_ | ✅ **DONE** — Compound component with context, numbered/icon/custom headers, expand animation |
+| 4 | **DSBreadcrumbs** | 601 | _(none)_ | ✅ **DONE** — Simplified: plain href instead of LocationDescriptor, no react-router |
+| 5 | **DSBulkActionIsland** | 503 | _(none)_ | ✅ **DONE** — Stripped analyticsEvent, inlined pluralize |
+| 6 | **DSCopyableText** | 613 | **DSTooltip** (Step 4b) | ✅ **DONE** — Replaced DSExternalLink with plain `<a>`, stripped analytics |
+| 7 | **DSDateRangeSelector** | 3,609 | **DSCombobox** (Step 5c), **DSTextInput** (Step 3c) | ✅ **DONE** — Major rewrite: removed ProvideForm/Day/Month/parsimmon, uses date-fns + plain TDay objects |
+| 8 | **DSEditableText** | 977 | **DSTooltip** (Step 4b) | ✅ **DONE** — Replaced useSyncState with useRef, generateUniqueId with useId |
 | 9 | DSInlineTextInput | 1,798 | **DSTextInput** (Step 3c) | — |
 | 10 | DSPasswordInput | 1,007 | **DSTextInput** (Step 3c), **DSTooltip** (Step 4b) | — |
 | 11 | DSTimezoneTooltip | 1,472 | **DSTooltip** (Step 4b) | — |

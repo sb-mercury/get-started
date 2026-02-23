@@ -1,0 +1,93 @@
+.floatingBulkActionsOuterContainer {
+  z-index: 1;
+  position: fixed;
+  bottom: 60px;
+  left: var(--layout-side-bar-width, 0);
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  will-change: opacity, transform;
+  transform: translateY(150px);
+  opacity: 0;
+  transition:
+    opacity 300ms ease-in-out 0ms,
+    transform 300ms ease-in-out 0ms,
+    color 0ms;
+
+  border: transparent;
+  background: transparent;
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  & .floatingBulkActionsInnerContainer {
+    box-shadow: var(--ds-shadow-L3);
+
+    display: flex;
+    align-items: center;
+    padding: 10px 16px 10px 20px;
+    border-radius: 100px;
+    background-color: var(--ds-background-surface-floating);
+
+    & .contentContainer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+
+      & .actionInfo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      & .actionButtons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+      }
+    }
+
+    & .clearSelectionContainer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+
+      & .verticalDivider {
+        margin-left: 16px;
+        width: 1px;
+        height: 25px;
+        background-color: var(--ds-border-default);
+      }
+    }
+
+    & .clearButton {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      color: var(--ds-icon-secondary);
+      cursor: pointer;
+
+      &:hover {
+        background-color: var(--ds-background-secondary-hovered);
+        color: var(--ds-icon-emphasized);
+      }
+
+      &:focus-visible {
+        outline: transparent;
+        box-shadow:
+          0px 0px 0px 1px var(--ds-background-default),
+          0px 0px 0px 3px var(--ds-border-focus-ring);
+      }
+    }
+  }
+}

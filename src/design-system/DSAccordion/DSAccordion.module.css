@@ -1,0 +1,214 @@
+@import '../../mixins.css';
+
+.accordionWrapper {
+  border-radius: var(--ds-border-radius-large);
+}
+
+.accordionBorder {
+  border: 1px solid var(--ds-border-default);
+
+  & .expandable {
+    &:last-of-type {
+      border-bottom: none;
+    }
+  }
+
+  & .accordionItemHeader,
+  & .accordionItemBody {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  & > :first-of-type {
+    & > .accordionItemHeader {
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+  }
+
+  & > :last-of-type {
+    & > .accordionItemHeader {
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+    }
+  }
+}
+
+.accordionItemHeader {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  width: 100%;
+
+  &:focus-within {
+    @mixin transparent-outline;
+  }
+
+  &:focus-visible {
+    @mixin focus-ring-default-background;
+  }
+}
+
+.accordionItemBody {
+  padding-bottom: 20px;
+}
+
+.expandable {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--ds-border-default);
+}
+
+.textOnlyContent {
+  margin-left: 16px;
+}
+
+.labelButton {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  max-width: fit-content;
+
+  & .label {
+    display: flex;
+    align-items: center;
+    flex: 1 1 0;
+
+    & .caret {
+      width: 12px;
+      margin-right: 4px;
+    }
+  }
+
+  & .extraLabel {
+    flex: 1 1 0;
+    text-align: end;
+  }
+}
+
+.labelButton.hasExtraLabel {
+  max-width: none;
+}
+
+.labelButton:focus {
+  outline: none;
+}
+
+.expandable.focusVisible .labelButton,
+.labelButton:focus-visible {
+  @mixin focus-ring-default-background;
+  border-radius: var(--ds-border-radius-small);
+}
+
+.expandable:hover,
+.expandable.hover {
+  & .labelButton .label {
+    color: var(--ds-text-emphasized);
+  }
+}
+
+.expandable.animated {
+  &.open .content {
+    animation-name: expand;
+    animation-timing-function: ease-out;
+  }
+
+  &:not(.open) .content {
+    animation-name: contract;
+    animation-timing-function: ease-out;
+  }
+
+  & .labelButton {
+    & .caret {
+      transition: transform var(--expandable-animation-duration) ease;
+    }
+
+    & .extraLabel {
+      transition:
+        opacity var(--expandable-animation-duration) ease-out,
+        transform var(--expandable-animation-duration) ease-out;
+    }
+  }
+}
+
+.expandable:not(.open) {
+  & .labelButton .extraLabel {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+
+  & .labelButton .caret {
+    transform: rotate(-90deg);
+  }
+
+  & .content {
+    pointer-events: none;
+    overflow-y: hidden;
+    visibility: hidden;
+    max-height: 0px;
+    opacity: 0;
+    transform: translateY(0px);
+  }
+}
+
+.expandable.open {
+  & .labelButton .extraLabel {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+
+  & .labelButton .caret {
+    transform: rotate(0deg);
+  }
+
+  & .content {
+    pointer-events: auto;
+    max-height: unset;
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes expand {
+  from {
+    max-height: 0px;
+    opacity: 0;
+    transform: translateY(0px);
+  }
+
+  to {
+    max-height: var(--expandable-content-height);
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes contract {
+  0% {
+    max-height: var(--expandable-content-height);
+    opacity: 1;
+    transform: translateY(0px);
+    visibility: visible;
+  }
+
+  99% {
+    max-height: 0px;
+    opacity: 0;
+    transform: translateY(0px);
+    visibility: visible;
+  }
+
+  100% {
+    max-height: 0px;
+    opacity: 0;
+    transform: translateY(0px);
+    visibility: hidden;
+  }
+}
+
+.animating {
+  overflow-y: hidden;
+}

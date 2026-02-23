@@ -1,0 +1,207 @@
+@import '../../../../mixins.css';
+
+.container {
+  --year-container-width: 156px;
+  --year-inner-gap: 16px;
+
+  width: calc(2 * (var(--year-container-width) + var(--year-inner-gap)));
+  position: relative;
+}
+
+.hidden {
+  @mixin visually-hidden;
+}
+
+.slideWrapper {
+  width: calc(2 * var(--year-container-width) + var(--year-inner-gap));
+  overflow: hidden;
+  position: relative;
+}
+
+.yearsTrack {
+  display: flex;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.yearWrapper {
+  @mixin transparent-outline;
+  display: inline-block;
+  width: calc(var(--year-container-width) + var(--year-inner-gap));
+  flex: 0 0 auto;
+}
+
+.yearContainer {
+  width: var(--year-container-width);
+}
+
+.arrowContainer {
+  cursor: pointer;
+  position: absolute;
+  top: 4px;
+  padding: 4px;
+  margin: -4px;
+  font-size: 12px;
+  line-height: 16px;
+  z-index: 1;
+
+  &:focus {
+    @mixin transparent-outline;
+  }
+
+  &:focus-visible {
+    @mixin focus-ring-default-background;
+  }
+}
+
+.leftArrowContainer {
+  left: 16px;
+}
+
+.rightArrowContainer {
+  right: calc(16px + var(--year-inner-gap));
+}
+
+.headerContainer {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+  text-align: center;
+  user-select: none;
+}
+
+.monthsGridContainer {
+  display: grid;
+  grid-template-columns: 52px 52px 52px;
+  grid-template-rows: 36px 36px 36px 36px;
+  position: relative;
+}
+
+.monthsGridRow {
+  display: contents;
+}
+
+.defaultMonthCellOuterWrapper {
+  margin-top: 4px;
+  height: 32px;
+  width: 52px;
+  background-color: transparent;
+}
+
+.defaultMonthCellInnerWrapper {
+  height: 100%;
+  width: 100%;
+  background-color: transparent;
+}
+
+.rangeSelectedAfterStartCellOuterWrapper {
+  background-color: var(--ds-background-emphasized);
+  border-radius: 8px 0 0 8px;
+
+  & > .defaultMonthCellInnerWrapper {
+    height: 100%;
+    width: 100%;
+    background-color: var(--ds-background-default);
+    border-radius: 8px;
+  }
+}
+
+.endCellSelectedOuterWrapper {
+  background-color: var(--ds-background-emphasized);
+  border-radius: 0 8px 8px 0;
+
+  & > .defaultMonthCellInnerWrapper {
+    height: 100%;
+    width: 100%;
+    background-color: var(--ds-background-default);
+    border-radius: 8px;
+  }
+}
+
+.rangeHoveredAfterStartCellOuterWrapper {
+  background-color: var(--ds-background-default-hovered);
+  border-radius: 8px 0 0 8px;
+
+  & > .defaultMonthCellInnerWrapper {
+    height: 100%;
+    width: 100%;
+    background-color: var(--ds-background-default);
+    border-radius: 8px;
+  }
+}
+
+.endCellHoveredOuterWrapper {
+  background-color: var(--ds-background-default-hovered);
+  border-radius: 0 8px 8px 0;
+
+  & > .defaultMonthCellInnerWrapper {
+    height: 100%;
+    width: 100%;
+    background-color: var(--ds-background-default);
+    border-radius: 8px;
+  }
+}
+
+.rangeCellSelectedAndHoveredOuterWrapper {
+  background-color: var(--ds-background-emphasized);
+
+  & > .defaultMonthCellInnerWrapper {
+    height: 100%;
+    width: 100%;
+    background-color: var(--ds-background-default);
+    border-radius: 8px;
+  }
+}
+
+.defaultMonthCell {
+  cursor: pointer;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  background-color: transparent;
+  color: var(--ds-text-secondary);
+
+  &:focus {
+    @mixin transparent-outline;
+  }
+
+  &:focus-visible {
+    @mixin focus-ring-default-background;
+  }
+}
+
+.startCellSelected,
+.endCellSelected,
+.onlyCellSelected {
+  background-color: var(--ds-background-emphasized-hovered);
+  color: var(--ds-text-default);
+  border-radius: 8px;
+  border: var(--ds-background-surface-raised) solid 1px;
+}
+
+.rangeCellSelected {
+  background-color: var(--ds-background-emphasized);
+  color: var(--ds-text-default);
+  border-radius: 0;
+}
+
+.currentCellHovered {
+  background-color: var(--ds-background-secondary-hovered);
+  color: var(--ds-text-default);
+  border-radius: 8px;
+  border: var(--ds-background-surface-raised) solid 1px;
+}
+
+.rangeCellHovered {
+  background-color: var(--ds-background-default-hovered);
+  color: var(--ds-text-default);
+  border-radius: 0;
+}
+
+.disabledMonthCell {
+  cursor: default;
+  color: var(--ds-text-disabled);
+}

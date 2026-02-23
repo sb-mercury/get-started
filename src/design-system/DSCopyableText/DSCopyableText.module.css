@@ -1,0 +1,101 @@
+@import '../../mixins.css';
+@import '../DSText/mixins.css';
+
+.copyableTextLabel {
+  @mixin text-input-label-base;
+
+  &.hidden {
+    @mixin visually-hidden;
+  }
+}
+
+.copyableTextContainer {
+  display: flex;
+}
+
+.copyableValue,
+.copyableTextCopyButton {
+  @mixin text-input-box-padding;
+  line-height: 24px;
+  min-height: 40px;
+}
+
+.wrapper,
+.copyableLink,
+.linkContainer {
+  min-width: 0;
+}
+
+.copyableValue,
+.linkContainer {
+  flex-grow: 1;
+  flex-shrink: 1;
+}
+
+.copyableValue {
+  @mixin text-input-box-base;
+
+  border-width: 1px 0 1px 1px;
+  border-radius: var(--ds-border-radius-medium) 0 0 var(--ds-border-radius-medium);
+}
+
+.copyableLink {
+  display: block;
+  position: relative;
+  color: var(--ds-text-link);
+  text-decoration: none;
+
+  &:hover,
+  &:focus,
+  &:focus-visible {
+    background: var(--ds-background-input-hovered);
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    z-index: 1;
+    @mixin focus-ring-default-background;
+  }
+}
+
+.truncateText {
+  display: block;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.copyIcon {
+  color: var(--ds-icon-secondary);
+  width: 16px;
+}
+
+.copyableTextCopyButton {
+  @mixin text-input-box-base;
+  border-radius: 0 var(--ds-border-radius-medium) var(--ds-border-radius-medium) 0;
+
+  &:focus,
+  &:focus-visible {
+    & .copyIcon {
+      color: var(--ds-icon-emphasized);
+    }
+  }
+
+  &:focus {
+    @mixin transparent-outline;
+  }
+
+  &:focus-visible {
+    @mixin focus-ring-default-background;
+    background: var(--ds-background-input-hovered);
+    border-radius: var(--ds-border-radius-medium);
+  }
+
+  &:hover {
+    background: var(--ds-background-input-hovered);
+
+    & .copyIcon {
+      color: var(--ds-icon-emphasized);
+    }
+  }
+}

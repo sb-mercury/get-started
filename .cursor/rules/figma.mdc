@@ -151,6 +151,12 @@ Before building anything custom, check if a component already exists:
 - `DSTextArea` - Multiline text input with auto-resize, progress bar, error/help text
 - `DSSegmentedControl` - 2-4 option segment buttons with selected state
 - `DSChip` / `DSBooleanChip` / `DSDropdownChip` - Compact chips with active/inactive states
+- `DSAccordion` - Vertically stacked expandable sections. Import: `@/design-system/DSAccordion/DSAccordion`. Subcomponents: DSAccordionItem, DSAccordionItemBody, DSAccordionItemDefaultHeader, DSAccordionItemCustomHeader
+- `DSBreadcrumbs` - Navigation breadcrumbs with link/button types and elision. Import: `@/design-system/DSBreadcrumbs/DSBreadcrumbs`
+- `DSBulkActionIsland` - Floating action bar for bulk selection. Import: `@/design-system/DSBulkActionIsland/DSBulkActionIsland`
+- `DSCopyableText` - Input-styled value with copy-to-clipboard button. Import: `@/design-system/DSCopyableText/DSCopyableText`
+- `DSDateRangeSelector` - Date range picker with presets combobox and calendar. Import: `@/design-system/DSDateRangeSelector/DSDateRangeSelector`
+- `DSEditableText` - Inline editable text with tooltip. Import: `@/design-system/DSEditableText/DSEditableText`
 - `DSTable` - Data tables with sorting, selection, loading states
 - `Badge` - Status badges (neutral, pearl, highlight, success, warning, error)
 - `Icon` - Standardized icon wrapper

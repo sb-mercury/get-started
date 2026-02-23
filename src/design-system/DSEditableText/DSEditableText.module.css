@@ -1,0 +1,136 @@
+@import '../../mixins.css';
+@import '../DSText/mixins.css';
+
+.multiline {
+  width: 100%;
+
+  & .editableTextTooltipWrapper {
+    width: 100%;
+  }
+
+  & .editableTextField {
+    width: 100%;
+    padding: 0;
+  }
+}
+
+.editableTextLabel {
+  @mixin visually-hidden;
+}
+
+.autoresizeWrapper {
+  display: inline-grid;
+  align-items: stretch;
+  vertical-align: top;
+  width: 100%;
+
+  & .autoresizeTextarea {
+    grid-area: 1 / 1 / 2 / 2;
+    overflow: hidden;
+  }
+
+  & .autoresizeSizingDuplicate {
+    @mixin body-default;
+
+    white-space: pre-wrap;
+    pointer-events: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    word-break: break-word;
+    visibility: hidden;
+    grid-area: 1 / 1 / 2 / 2;
+  }
+
+  &.textFieldHeading .autoresizeSizingDuplicate {
+    @mixin title-main;
+    color: var(--ds-text-title);
+  }
+  &.editableTextSecondaryTitle .autoresizeSizingDuplicate {
+    @mixin title-secondary;
+  }
+}
+
+.editableTextField {
+  @mixin body-default;
+
+  border: transparent;
+  border-radius: var(--ds-border-radius-small);
+  display: inline-block;
+  padding-left: 2px;
+  padding-right: 2px;
+  resize: none;
+
+  color: var(--ds-text-emphasized);
+  background-color: var(--ds-background-default);
+
+  &.textFieldHeading {
+    @mixin title-main;
+  }
+  &.editableTextSecondaryTitle {
+    @mixin title-secondary;
+  }
+
+  &:focus,
+  &:focus-visible {
+    @mixin transparent-outline;
+    cursor: auto;
+  }
+}
+
+.textFieldNotEditing {
+  text-overflow: ellipsis;
+
+  &.textFieldCanEdit:hover {
+    cursor: pointer;
+  }
+}
+
+.textFieldEditing {
+  color: var(--ds-text-default);
+}
+
+.editableTextSecondaryText,
+.editableTextInstructionalText {
+  @mixin tiny;
+  color: var(--ds-text-tertiary);
+  opacity: 0;
+  padding-left: 2px;
+}
+
+.editableTextVisibleText {
+  opacity: 1;
+}
+
+.editableTextTooltipAnchor {
+  @mixin transparent-outline;
+  border-radius: var(--ds-border-radius-small);
+  display: inline-block;
+
+  &:focus {
+    @mixin focus-ring-default-background;
+
+    & .editableTextTooltipBubble {
+      display: inline;
+    }
+  }
+
+  &:focus-within {
+    cursor: auto;
+  }
+}
+
+.editableTextErrorWrapper {
+  align-items: center;
+  display: flex;
+}
+
+.editableTextErrorMessage {
+  @mixin tiny;
+  color: var(--ds-text-error);
+}
+
+.editableTextErrorIcon {
+  margin-right: 4px;
+  width: 12px;
+}
