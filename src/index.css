@@ -780,6 +780,12 @@ button {
   font-family: var(--ds-font-family-text);
 }
 
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
 body {
   margin: 0;
   font-family: var(--ds-font-family-text);
