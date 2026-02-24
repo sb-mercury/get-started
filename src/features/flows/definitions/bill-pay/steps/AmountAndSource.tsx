@@ -1,20 +1,45 @@
-import DSCombobox from '@/design-system/DSCombobox/DSCombobox'
+import {DSAccountSelector} from '@/design-system/DSAccountSelector/DSAccountSelector'
+import type {AccountSelectorAccount} from '@/design-system/DSAccountSelector/types'
 import DSTextInput from '@/design-system/DSTextInput/DSTextInput'
 import {FlowPageNavigation, FlowPageWrapper} from '@/features/flows/components'
 import type {FlowStepProps} from '@/features/flows/types'
 import {useAccounts} from '@/hooks'
-import {useState} from 'react'
+import {useMemo, useState} from 'react'
+
+function formatBalance(balance: number, currency: string) {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency,
+  }).format(balance)
+}
 
 export function BillPayAmountAndSource({payload, onBack, onNext}: FlowStepProps) {
-  const {accounts, isLoading} = useAccounts()
+  const {accounts} = useAccounts()
   const [amount, setAmount] = useState(
     typeof payload.amount === 'string' ? payload.amount : '',
   )
-  const [accountId, setAccountId] = useState(
-    typeof payload.accountId === 'string' ? payload.accountId : '',
+  const [accountId, setAccountId] = useState<string | undefined>(
+    typeof payload.accountId === 'string' ? payload.accountId : undefined,
   )
   const [memo, setMemo] = useState(
     typeof payload.memo === 'string' ? payload.memo : '',
+  )
+
+  const accountsMap = useMemo(
+    () =>
+      new Map<string, AccountSelectorAccount>(
+        accounts.map(a => [
+          a.id,
+          {
+            id: a.id,
+            title: a.name,
+            tag: a.currency,
+            balance: formatBalance(a.balance, a.currency),
+            bank: 'mercury',
+          },
+        ]),
+      ),
+    [accounts],
   )
 
   return (
@@ -31,15 +56,11 @@ export function BillPayAmountAndSource({payload, onBack, onNext}: FlowStepProps)
           onChange={event => setAmount(event.target.value)}
           prefix="$"
         />
-        <DSCombobox
+        <DSAccountSelector
           label="Pay from"
+          accounts={accountsMap}
           value={accountId}
-          placeholder={isLoading ? 'Loading accounts...' : 'Select an account'}
-          options={accounts.map(account => ({
-            value: account.id,
-            label: `${account.name} (${account.currency})`,
-          }))}
-          onChange={(value: string) => setAccountId(value)}
+          onAccountSelected={account => setAccountId(account?.id)}
         />
         <DSTextInput
           label="Memo (optional)"

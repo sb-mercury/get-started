@@ -1,0 +1,28 @@
+.flexRow {
+  display: flex;
+  flex-flow: row nowrap;
+}
+
+.optionTextWrapper {
+  width: 100%;
+}
+
+.optionTitle {
+  text-overflow: ellipsis;
+}
+
+.optionTextWrapper,
+.optionTitle,
+.nicknamedClarifierBadge {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.divider {
+  padding-inline: 6px;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+}

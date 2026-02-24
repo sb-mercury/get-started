@@ -31,22 +31,9 @@
   display: block;
 }
 
-/* FontAwesome icon sizing - ensure inline styles are respected */
+/* FontAwesome icon sizing */
 svg[data-icon] {
   flex-shrink: 0;
-  max-width: 100%;
-  max-height: 100%;
-}
-
-/* Ensure FontAwesome icons respect their inline style dimensions */
-svg[data-icon][style*='width'],
-svg[data-icon][style*='height'] {
-  width: auto !important;
-  height: auto !important;
-}
-
-/* FontAwesome icon container - don't force size on SVG */
-svg[data-icon] {
   display: inline-block;
 }
 

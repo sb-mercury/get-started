@@ -1,0 +1,136 @@
+@import '../../mixins.css';
+
+.accountSelectorWrapper {
+  display: block;
+  position: relative;
+}
+
+.selectButtonWrapper {
+  user-select: none;
+
+  &:focus {
+    @mixin transparent-outline;
+  }
+
+  &.disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.selectButton {
+  background: var(--ds-background-input);
+  border: 1px solid var(--ds-border-input);
+  border-radius: var(--ds-border-radius-medium);
+  display: flex;
+  align-items: center;
+  height: 68px;
+  width: 100%;
+
+  &:focus-visible,
+  &:hover {
+    background: var(--ds-background-input-hovered);
+    box-shadow: var(--ds-box-shadow-input-hovered);
+  }
+
+  &:focus-visible {
+    @mixin focus-ring-default-background;
+  }
+
+  &:disabled,
+  &.disabled {
+    background: var(--ds-background-input-disabled);
+  }
+
+  &.error {
+    border-color: var(--ds-border-error);
+  }
+}
+
+.selectButtonPopoverIsOpen:not(.selectButtonPopoverIsOpenButEmpty) {
+  border-color: var(--ds-border-input);
+
+  & .arrowIcon {
+    transform: rotate(180deg);
+  }
+}
+
+.popover {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  left: 0;
+  right: 0;
+  margin-top: 4px;
+  padding: 4px;
+  max-height: 208px;
+  overflow-y: auto;
+  background-color: var(--ds-background-surface-floating);
+  color: var(--ds-text-default);
+  border: 1px solid var(--ds-border-default);
+  border-radius: var(--ds-border-radius-medium);
+  user-select: none;
+
+  composes: shadow-input-dropdown from '../../mixins.css';
+
+  &.popoverIsEmpty {
+    /* avoiding 1px jumpiness when there are no items in the menu being opened */
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+}
+
+.popoverOption {
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  border-radius: var(--ds-border-radius-medium);
+
+  &:hover,
+  &[data-active-item='true'] {
+    @mixin transparent-outline;
+    background-color: var(--ds-background-default-hovered);
+    box-shadow:
+      0px 0px 0px 2px rgba(96, 122, 255, 0.5) inset,
+      0px 0px 0px 3px var(--ds-background-default) inset;
+  }
+
+  &:last-of-type {
+    border-bottom-left-radius: var(--ds-border-radius-medium);
+    border-bottom-right-radius: var(--ds-border-radius-medium);
+  }
+
+  &:only-child > div {
+    border-top: none;
+  }
+}
+
+.arrowIcon {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  width: 9px;
+  height: 24px;
+  right: 22px;
+  top: 22px;
+  color: var(--ds-icon-default);
+  transition: transform 250ms ease-out;
+}
+
+.arrowIconDisabled {
+  opacity: 0.5;
+}
+
+.errorPopoverWrapper {
+  /* Matches the input's padding */
+  margin-right: 16px;
+}
+
+.errorBeneath {
+  margin-top: 4px;
+}
+
+.hiddenFormLabel {
+  @mixin visually-hidden;
+}

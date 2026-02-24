@@ -109,5 +109,14 @@ export * from './ds-payment-card-demos'
 // DS Table (design-system compound) demos
 export * from './ds-table-ds-demos'
 
+// DS AddressInput demos
+export * from './ds-address-input-demos'
+
+// DS SubNav demos
+export * from './ds-sub-nav-demos'
+
+// DS Foyer demos (DSFoyerCard, DSFoyerBackground, DSFoyerCardButtonContainer)
+export * from './ds-foyer-demos'
+
 // Re-exports from misc
 export {TopNav} from './misc-demos'
