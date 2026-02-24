@@ -226,14 +226,21 @@ The galleries are perfect for:
 
 ### Changing Colors
 
-Open `src/index.css` and update the CSS variables:
+Open `src/index.css` and find the semantic color tokens. They're organized by category:
 
 ```css
 :root {
-  --color-primary: #5746af;     /* Change this hex code */
-  --color-accent: #00d4aa;       /* Or this one */
+  /* Background tokens */
+  --ds-background-primary: ...;         /* Primary button/action color */
+  --ds-background-default: ...;         /* Page background */
+
+  /* Text tokens */
+  --ds-text-default: ...;               /* Default text color */
+  --ds-text-secondary: ...;             /* Supporting text color */
 }
 ```
+
+Search for `--ds-background-*`, `--ds-text-*`, `--ds-border-*`, or `--ds-icon-*` to find the token you want to change.
 
 ### Typography
 

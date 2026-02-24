@@ -171,6 +171,17 @@ Before building anything custom, check if a component already exists:
 - `DSAddressInput` - Address input with suggestions. Import: `@/design-system/DSAddressInput/DSAddressInput`
 - `DSSubNav` - Sub-navigation with typed nav items. Import: `@/design-system/DSSubNav/DSSubNav`
 - `DSConsolidateToDropdown` - Overflow consolidation into "More" menu. Import: `@/design-system/DSConsolidateToDropdown/DSConsolidateToDropdown`
+- `DSCard` - Container card with optional header, sections, dividers. Import: `@/design-system/DSCard/DSCard`
+- `DSBanner` - Info/warning/error/success banners. Import: `@/design-system/DSBanner/DSBanner`
+- `DSLink` - Styled links with optional icon. Import: `@/design-system/DSLink/DSLink`
+- `DSText` - Typography component (handles font, size, weight, color). Import: `@/design-system/DSText/DSText`
+- `DSMoneyAmount` - Formatted currency display. Import: `@/design-system/DSMoneyAmount/DSMoneyAmount`
+- `DSTag` - Removable tags. Import: `@/design-system/DSTag/DSTag`
+- `DSToggleSwitch` - Toggle switch with label. Import: `@/design-system/DSToggleSwitch/DSToggleSwitch`
+- `DSTabBar` - Tab navigation. Import: `@/design-system/DSTabBar/DSTabBar`
+- `DSLoadingIndicator` - Dots/spinner/progress loading states. Import: `@/design-system/DSLoadingIndicator/DSLoadingIndicator`
+- `DSLoadingSkeleton` - Skeleton loading placeholders. Import: `@/design-system/DSLoadingSkeleton/DSLoadingSkeleton`
+- `DSSelect` - Ariakit-based select dropdown. Import: `@/design-system/DSSelect/DSSelect`
 - `Icon` - Standardized icon wrapper (app-level code only)
 
 **If a component exists → USE IT with appropriate props**
