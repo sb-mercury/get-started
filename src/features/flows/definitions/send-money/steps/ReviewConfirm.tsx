@@ -1,3 +1,4 @@
+import DSText from '@/design-system/DSText/DSText'
 import {FlowPageNavigation, FlowPageWrapper} from '@/features/flows/components'
 import type {FlowStepProps} from '@/features/flows/types'
 
@@ -12,17 +13,15 @@ function ReviewRow({
 }) {
   return (
     <div className="flow-review-detail-row">
-      <span className="text-body" style={{color: 'var(--ds-text-secondary)'}}>
+      <DSText size="body-default" color="text-secondary">
         {label}
-      </span>
+      </DSText>
       <div className="flow-review-detail-value">
-        <span className="text-body-demi" style={{color: 'var(--ds-text-default)'}}>
-          {value}
-        </span>
+        <DSText size="body-default-demi">{value}</DSText>
         {secondary && (
-          <span className="text-label" style={{color: 'var(--ds-text-secondary)'}}>
+          <DSText size="label" color="text-secondary">
             {secondary}
-          </span>
+          </DSText>
         )}
       </div>
     </div>
@@ -50,22 +49,23 @@ export function ReviewConfirm({payload, onBack, onNext}: FlowStepProps) {
   return (
     <FlowPageWrapper title="Review">
       <div className="flow-review-summary-card">
-        <span className="text-label" style={{color: 'var(--ds-text-secondary)'}}>
+        <DSText size="label" color="text-secondary">
           {methodLabel} payment to {recipientName}
-        </span>
+        </DSText>
         <span className="text-title-hero flow-review-amount">${amount}</span>
       </div>
 
-      <p
-        className="text-body-sm"
+      <DSText
+        tag="p"
+        size="body-secondary"
+        color="text-secondary"
         style={{
-          color: 'var(--ds-text-secondary)',
           marginTop: 16,
           marginBottom: 24,
         }}
       >
         Payment should arrive instantly.
-      </p>
+      </DSText>
 
       <div className="flow-review-details">
         <div className="flow-review-section">

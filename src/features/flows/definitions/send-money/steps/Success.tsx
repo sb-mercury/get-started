@@ -1,5 +1,6 @@
 import DSButton from '@/design-system/DSButton/DSButton'
 import DSButtonGroup from '@/design-system/DSButtonGroup/DSButtonGroup'
+import DSText from '@/design-system/DSText/DSText'
 import type {FlowStepProps} from '@/features/flows/types'
 
 export function Success({payload, onNext}: FlowStepProps) {
@@ -12,21 +13,15 @@ export function Success({payload, onNext}: FlowStepProps) {
       <h1 className="text-title-hero flow-success-title">
         You've sent a real-time payment
       </h1>
-      <p
-        className="text-body-lg"
-        style={{
-          color: 'var(--ds-text-default)',
-          marginTop: 8,
-        }}
-      >
+      <DSText tag="p" size="body-large" style={{marginTop: 8}}>
         The money should arrive instantly.
-      </p>
+      </DSText>
 
       <div className="flow-success-card">
         <div className="flow-success-card-header">
-          <span className="text-label" style={{color: 'var(--ds-text-secondary)'}}>
+          <DSText size="label" color="text-secondary">
             Real-time payment to {recipientName}
-          </span>
+          </DSText>
         </div>
         <span className="text-title-hero flow-success-amount">${amount}</span>
       </div>

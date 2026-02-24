@@ -1,5 +1,6 @@
 import {DSCurrencyInput} from '@/components/ui/ds-currency-input'
 import DSCombobox from '@/design-system/DSCombobox/DSCombobox'
+import DSText from '@/design-system/DSText/DSText'
 import DSTextInput from '@/design-system/DSTextInput/DSTextInput'
 import DSToggleSwitch from '@/design-system/DSToggleSwitch/DSToggleSwitch'
 import {FlowPageNavigation, FlowPageWrapper} from '@/features/flows/components'
@@ -146,46 +147,22 @@ export function AmountAndSource({payload, onBack, onNext}: FlowStepProps) {
 
             <div className="flow-exchange-summary">
               <div className="flow-exchange-row">
-                <span
-                  className="text-label"
-                  style={{color: 'var(--ds-text-secondary)'}}
-                >
+                <DSText size="label" color="text-secondary">
                   Exchange rate
-                </span>
-                <span
-                  className="text-label"
-                  style={{color: 'var(--ds-text-default)'}}
-                >
+                </DSText>
+                <DSText size="label">
                   1 USD = {exchangeRate} {currency}
-                </span>
+                </DSText>
               </div>
               <div className="flow-exchange-row">
-                <span
-                  className="text-label"
-                  style={{color: 'var(--ds-text-secondary)'}}
-                >
+                <DSText size="label" color="text-secondary">
                   Exchange fee (1%)
-                </span>
-                <span
-                  className="text-label"
-                  style={{color: 'var(--ds-text-default)'}}
-                >
-                  {formatUsd(fee)}
-                </span>
+                </DSText>
+                <DSText size="label">{formatUsd(fee)}</DSText>
               </div>
               <div className="flow-exchange-row flow-exchange-total">
-                <span
-                  className="text-body-demi"
-                  style={{color: 'var(--ds-text-default)'}}
-                >
-                  Your total
-                </span>
-                <span
-                  className="text-body-demi"
-                  style={{color: 'var(--ds-text-default)'}}
-                >
-                  {formatUsd(total)}
-                </span>
+                <DSText size="body-default-demi">Your total</DSText>
+                <DSText size="body-default-demi">{formatUsd(total)}</DSText>
               </div>
             </div>
           </>

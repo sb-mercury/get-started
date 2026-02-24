@@ -119,9 +119,8 @@ This project has migrated away from Tailwind CSS entirely. Never use Tailwind pa
 
 Instead use:
 - Layout/spacing: utility classes from `src/utilities.css` (`flex`, `gap-4`, `p-4`)
-- Colors: CSS custom properties via inline styles (`var(--ds-text-default)`)
+- Text: `DSText` component with `size` and `color` props (see Typography section)
 - Hover/focus/responsive: define in CSS files (`src/components.css`)
-- Typography: design system classes (`text-body`, `text-title-secondary`)
 
 Reference files: `src/utilities.css`, `src/components.css`, `src/index.css`, `src/typography.css`
 
@@ -133,27 +132,63 @@ Font variables:
 - `var(--ds-font-family-text)` — Arcadia (body text)
 - `var(--ds-font-family-display)` — Arcadia Display (titles/headings)
 
-### Available Classes
+### Always use `DSText`
 
-| Class | Size | Weight | Line Height | Use Case |
-|-------|------|--------|-------------|----------|
-| `.text-title-hero` | 34px | 380 | 44px | Hero titles |
-| `.text-title-main` | 28px | 380 | 36px | Page titles |
-| `.text-title-secondary` | 19px | 400 | 28px | Section titles |
-| `.text-title-minor` | 17px | 400 | 28px | Subsection titles |
-| `.text-title-eyebrow` | 12px | 480 | 24px | Eyebrow/overline (uppercase) |
-| `.text-body-lg` | 17px | 400 | 28px | Large body |
-| `.text-body-lg-demi` | 17px | 480 | 28px | Large body bold |
-| `.text-body` | 15px | 400 | 24px | **Default body** |
-| `.text-body-demi` | 15px | 480 | 24px | Default body bold |
-| `.text-body-sm` | 14px | 400 | 20px | Small body |
-| `.text-body-sm-demi` | 14px | 480 | 20px | Small body bold |
-| `.text-label` | 13px | 400 | 20px | Labels |
-| `.text-label-demi` | 13px | 480 | 20px | Labels bold |
-| `.text-tiny` | 12px | 400 | 20px | Tiny text |
-| `.text-tiny-demi` | 12px | 480 | 20px | Tiny text bold |
-| `.text-micro` | 10px | 400 | 20px | Micro text |
-| `.text-micro-demi` | 10px | 480 | 20px | Micro text bold |
+Never write raw `<span>`, `<p>`, or other text elements with inline `style={{color: 'var(--ds-text-*)'}}`. Always use the `DSText` component from `@/design-system/DSText/DSText`.
+
+```tsx
+// BAD — raw element with inline color
+<span className="text-label" style={{color: 'var(--ds-text-secondary)'}}>Label</span>
+
+// GOOD — DSText component
+<DSText size="label" color="text-secondary">Label</DSText>
+```
+
+`DSText` handles font family, size, weight, line height, and color automatically. It renders a `<span>` by default; use `tag` to change the element:
+
+```tsx
+<DSText tag="p" size="body-default" color="text-secondary">Paragraph</DSText>
+<DSText tag="h2" size="title-main">Heading</DSText>
+```
+
+**When raw elements are acceptable:**
+- Elements that need additional CSS classes beyond text styling (e.g., `<span className="text-title-hero flow-success-amount">`)
+- Headings already styled by a CSS class without an inline color override (e.g., `<h3 className="text-title-minor">`)
+
+### DSText Size Reference
+
+| DSText `size` | CSS class equiv | px | Weight | Use Case |
+|---------------|-----------------|-----|--------|----------|
+| `title-hero` | `.text-title-hero` | 34 | 380 | Hero titles |
+| `title-main` | `.text-title-main` | 28 | 380 | Page titles |
+| `title-secondary` | `.text-title-secondary` | 19 | 400 | Section titles |
+| `title-minor` | `.text-title-minor` | 17 | 400 | Subsection titles |
+| `title-eyebrow` | `.text-title-eyebrow` | 12 | 480 | Eyebrow/overline |
+| `body-large` | `.text-body-lg` | 17 | 400 | Large body |
+| `body-large-demi` | `.text-body-lg-demi` | 17 | 480 | Large body bold |
+| **`body-default`** | **`.text-body`** | **15** | **400** | **Default body** |
+| `body-default-demi` | `.text-body-demi` | 15 | 480 | Default body bold |
+| `body-secondary` | `.text-body-sm` | 14 | 400 | Small body |
+| `body-secondary-demi` | `.text-body-sm-demi` | 14 | 480 | Small body bold |
+| `label` | `.text-label` | 13 | 400 | Labels |
+| `label-demi` | `.text-label-demi` | 13 | 480 | Labels bold |
+| `tiny` | `.text-tiny` | 12 | 400 | Tiny text |
+| `tiny-demi` | `.text-tiny-demi` | 12 | 480 | Tiny text bold |
+| `micro` | `.text-micro` | 10 | 400 | Micro text |
+| `micro-demi` | `.text-micro-demi` | 10 | 480 | Micro text bold |
+
+### DSText Color Reference
+
+| DSText `color` | CSS variable | Use Case |
+|----------------|-------------|----------|
+| *(omit)* | `--ds-text-default` | Default text (most content) |
+| `text-secondary` | `--ds-text-secondary` | Supporting/secondary text |
+| `text-tertiary` | `--ds-text-tertiary` | De-emphasized text |
+| `text-emphasized` | `--ds-text-emphasized` | Emphasized text |
+| `text-error` | `--ds-text-error` | Error messages |
+| `text-success` | `--ds-text-success` | Success messages |
+| `text-warning` | `--ds-text-warning` | Warning messages |
+| `text-link` | `--ds-text-link` | Hyperlinks |
 
 When using inline `fontSize`, always include `fontFamily`:
 ```tsx
