@@ -14,7 +14,6 @@
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\"",
     "fix": "yarn format && yarn lint:fix && yarn lint:css",
     "preview": "vite preview",
-    "track-usage": "node scripts/track-usage.js",
     "check:tailwind": "node scripts/check-no-tailwind.js",
     "test:visual": "playwright test",
     "test:visual:update": "playwright test --update-snapshots",

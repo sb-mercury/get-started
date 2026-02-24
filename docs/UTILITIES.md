@@ -25,7 +25,7 @@ This document is the single source of truth for styling conventions in this code
 | **Utility classes** | Layout, spacing, positioning | `className="flex items-center gap-4"` |
 | **CSS custom properties** | Colors, semantic tokens | `style={{ color: 'var(--ds-text-default)' }}` |
 | **Component CSS** | Component-specific styles, states, responsive | `.ds-button:hover { ... }` |
-| **Design system classes** | Typography, semantic colors | `className="text-body text-muted-foreground"` |
+| **DS components** | Typography, form controls, etc. | `<DSText size="body-default" color="text-secondary">` |
 
 ### What NOT to Use (Forbidden Patterns)
 
@@ -565,11 +565,11 @@ When creating or updating a component, verify:
 // Utility classes (from utilities.css)
 className="flex items-center gap-4 p-4 rounded-md"
 
-// Design system typography
-className="text-body text-muted-foreground"
+// Design system typography (via DSText component — preferred)
+<DSText size="body-default" color="text-secondary">Label</DSText>
 
-// Semantic color classes
-className="bg-background border-border"
+// Or typography CSS classes
+className="text-body"
 
 // Inline styles with CSS variables
 style={{ color: 'var(--ds-text-default)' }}

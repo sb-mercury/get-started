@@ -207,8 +207,8 @@ Note:
 
 | mercury-web | mercury-vibe-design | Notes |
 |-------------|---------------------|-------|
-| `import classnames from 'classnames'` | `import {cn} from '@/lib/utils'` | Same API (`cn(a, b && c)`) |
-| `import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'` | `import {Icon} from '@/components/ui/icon'` | Use `<Icon icon={faX} />` instead of `<FontAwesomeIcon icon={faX} />` |
+| `import classnames from 'classnames'` | `import classnames from 'classnames'` | **Keep as-is** in DS code for mercury-web parity. App-level code may use `cn` from `@/lib/utils` |
+| `import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'` | `import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'` | **Keep as-is** in DS code. The `Icon` wrapper (`@/components/ui/icon`) adds a 24×24 container that distorts sizing in compact DS contexts. The `Icon` wrapper is for app-level code only |
 | `import {faX} from '~/icons'` or `'@fortawesome/...'` | `import {faX} from '@/icons'` | All icons come from the project registry. If the icon isn't in `@/icons`, add it to `src/icons/generate-icons.cjs` and regenerate |
 | `import DSText from '~/design-system/DSText'` | `import DSText from '@/design-system/DSText/DSText'` | Direct file import |
 | `import styles from './styles.module.css'` | `import styles from './DSComponentName.module.css'` | Rename file to match component name |
@@ -239,7 +239,7 @@ src/design-system/DSComponentName/
  *
  * [Brief note on what was changed: flattened, removed analytics, etc.]
  */
-import {cn} from '@/lib/utils'
+import classnames from 'classnames'
 import * as React from 'react'
 import styles from './DSComponentName.module.css'
 
@@ -391,7 +391,7 @@ Diff the CSS Module against mercury-web source. All visual properties must match
 | Pitfall | Fix |
 |---------|-----|
 | Inlining focus-ring / visually-hidden CSS | Use `@import '../../mixins.css'` + `@mixin focus-ring-default-background;` etc. PostCSS mixins are configured |
-| Importing from `@/components/ui/ds-*` in demos | Always import from `@/design-system/DS*/DS*.tsx` for migrated components |
+| Importing from `@/components/ui/*` in demos | Always import from `@/design-system/DS*/DS*.tsx` for migrated components |
 | Using `--ds-bg-*` token names | Use `--ds-background-*` — the `bg` aliases were removed |
 | Hardcoding `font-weight: 400` or `font-weight: bold` | Mercury uses non-standard weights (360, 380, 400, 480). Use exact values from `DSText/mixins.css` |
 | Missing `displayName` | Always set `ComponentName.displayName = 'ComponentName'` |

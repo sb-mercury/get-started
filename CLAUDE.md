@@ -33,20 +33,23 @@ Mercury Vibe Design is a lightweight React prototype that mirrors Mercury's prod
 
 ```
 src/
+├── design-system/   # DS components (DSButton, DSTextInput, DSTable, etc.) — PRIMARY UI LIBRARY
+│   ├── DS*/         # Each component: DSComponentName.tsx + .module.css
+│   ├── shared/      # Shared helpers (DSInputLabel, DSVisualCheckbox, etc.)
+│   ├── tokens/      # Color, spacing, media query tokens
+│   └── utils/       # DSImageWithFallback, ScrollIntoView
 ├── components/
-│   ├── core/        # Custom Mercury product components (Sidebar, TopNav, AccountCard, etc.)
-│   ├── ui/          # shadcn/ui primitives (auto-generated, do not edit)
-│   └── design-system/ # DS components (DSButton, DSTextInput, DSTable, etc.)
+│   ├── core/        # Product-level components (Sidebar, TopNav, AccountCard, etc.)
+│   └── ui/          # App-level wrappers (Icon, MercuryProBadge)
 ├── pages/           # Page components (Dashboard, Transactions, Cards, etc.)
+├── features/        # Feature-specific modules (transactions toolbar, etc.)
 ├── data/            # Mock JSON data (accounts, transactions, users)
-├── design-system/   # DS building blocks
 ├── hooks/           # Custom React hooks
 ├── types/           # TypeScript type definitions
 ├── icons/           # Font Awesome Pro icon registry
 ├── context/         # React context providers
-├── features/        # Feature-specific modules
 ├── utils/           # Utility functions
-├── lib/             # Library wrappers
+├── lib/             # Library wrappers (component-registry, etc.)
 ├── tests/           # Visual regression test specs
 ├── index.css        # Design tokens (CSS custom properties)
 ├── typography.css   # Typography classes (Arcadia font family)
@@ -240,29 +243,40 @@ Use only the 4-tier system. Never use arbitrary values.
 
 ### Directory Structure
 
-- `src/components/ui/` — Base UI primitives (buttons, inputs, badges)
-- `src/components/core/` — Business components (AccountCard, TransactionRow)
+- `src/design-system/` — **Design system components** (DSButton, DSTextInput, DSTable, etc.). Always prefer these over bespoke alternatives.
+- `src/components/core/` — Product-level components (Sidebar, TopNav, AccountCard, Layout, etc.)
+- `src/components/ui/` — App-level wrappers (Icon, MercuryProBadge only)
 
 ### New Component Checklist
 
-1. Create component in appropriate directory
-2. Export from index file (`src/components/core/index.ts` for core)
-3. Add to component registry: `src/lib/component-registry.tsx`
+For **DS components** (most new UI):
+1. Create in `src/design-system/DSComponentName/` with co-located CSS Module
+2. Follow the `ds-migration` skill conventions (see `src/design-system/README.md`)
+3. Create demo in `src/lib/component-registry/demos/`
+4. Register in `src/lib/component-registry/registry.ts`
+
+For **product components**:
+1. Create in `src/components/core/`
+2. Export from `src/components/core/index.ts`
+3. Compose from DS components wherever possible
 
 ### Component Structure
 
-Reference: `src/components/ui/ds-button.tsx` for canonical example
+Reference: `src/design-system/DSButton/DSButton.tsx` for canonical DS example
 
-- Props interface extends `React.ComponentProps<"element">`
-- Use `data-slot="ds-component-name"` attribute
-- Use `data-variant` and `data-size` for debugging
-- Use `classnames()` for className composition
-- Spread `...props` to allow standard HTML attributes
-- Named exports only
+**DS components** (`src/design-system/`):
+- Co-located CSS Modules (`DSComponentName.module.css`)
+- Use `classnames` (not `cn`) for className composition — matches mercury-web
+- Use `FontAwesomeIcon` directly (not the `Icon` wrapper) — the wrapper adds sizing that doesn't work in compact DS contexts
+- `React.forwardRef` when source component uses it
+- Set `displayName`
+
+**Product components** (`src/components/core/`):
+- Use the `Icon` wrapper from `@/components/ui/icon`
+- Use `classnames()` or `cn()` for className composition
+- Styles in `src/components.css` or co-located CSS Modules
 
 ### Styling
-
-All styles in `src/components.css`, not inline.
 
 - Use CSS variables for colors (`--ds-background-*`, `--ds-text-*`)
 - Handle states in CSS: `:hover`, `:focus-visible`, `:disabled`, `[data-state]`

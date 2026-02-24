@@ -161,15 +161,20 @@ Once approved, click "Merge pull request" and your changes go live!
 | File/Folder | What's Inside | How to Edit |
 |-------------|--------------|-------------|
 | `src/data/*.json` | Mock data (accounts, transactions, users) | Change values directly |
-| `src/components/core/*` | Custom components | Modify styles, layout |
+| `src/components/core/*` | Product-level components (TopNav, AccountCard, etc.) | Modify styles, layout |
 | `src/pages/*` | Page layouts | Rearrange, add sections |
 | `src/index.css` | Design tokens (colors, fonts, spacing) | Update CSS variables |
+
+### ⚠️ Edit with Care
+
+| File/Folder | Why |
+|-------------|-----|
+| `src/design-system/*` | DS components mirroring production — changes should match upstream |
 
 ### ❌ Avoid Editing
 
 | File/Folder | Why |
 |-------------|-----|
-| `src/components/ui/*` | Auto-generated shadcn/ui components |
 | `node_modules/` | External dependencies |
 | `package.json` | Project configuration |
 | Config files at root | Build configuration |
@@ -187,9 +192,9 @@ The prototype includes interactive galleries where you can view all design syste
 3. Or navigate to [http://localhost:5173/components](http://localhost:5173/components)
 
 **What's in the Component Gallery:**
-- **All Core Components**: Header, AccountCard, TransactionRow
+- **50+ Design System Components**: DSButton, DSTextInput, DSTable, DSModal, DSCombobox, and more
+- **Product Components**: AccountCard, TransactionRow, TopNav
 - **All Variants**: See every state and variation of each component
-- **Usage Tracking**: See which files use each component
 - **Search**: Filter components by name or description
 - **Live Previews**: Interactive previews of each component state
 
@@ -236,8 +241,8 @@ This app uses **Arcadia** as its exclusive font family. Arcadia is a variable fo
 
 #### Font Families Available
 
-- **Arcadia** (via `--font-sans`) - Used for all body text and UI elements
-- **Arcadia Display** (via `--font-display`) - Used for headings and display text
+- **Arcadia Text** (via `--ds-font-family-text`) - Used for all body text and UI elements
+- **Arcadia Display** (via `--ds-font-family-display`) - Used for headings and display text
 
 Both fonts support:
 - Variable font weights (100-900)
@@ -246,20 +251,30 @@ Both fonts support:
 
 #### Using Typography in Components
 
-Use design system utility classes with the font variables:
+The preferred way to render text is with the `DSText` component, which handles font family, size, weight, line height, and color automatically:
 
 ```tsx
-// Regular text (default)
-<p className="text-body">This uses Arcadia</p>
+import DSText from '@/design-system/DSText/DSText'
 
-// Display text for headings
-<h1 className="text-title-primary font-display">Display Heading</h1>
+// Body text
+<DSText size="body-default">This uses Arcadia</DSText>
 
-// Different weights
-<p className="font-light">Light text (300)</p>
-<p className="font-normal">Normal text (400)</p>
-<p className="font-semibold">Semibold text (600)</p>
-<p className="font-bold">Bold text (700)</p>
+// Display heading
+<DSText tag="h1" size="title-main">Display Heading</DSText>
+
+// Secondary text
+<DSText size="body-secondary" color="text-secondary">Supporting info</DSText>
+
+// Bold label
+<DSText size="label-demi">Required</DSText>
+```
+
+You can also use CSS utility classes directly:
+
+```tsx
+<p className="text-body">Default body text</p>
+<h1 className="text-title-main">Page title</h1>
+<span className="text-label">Label text</span>
 ```
 
 #### Font Files Location
@@ -319,8 +334,8 @@ Edit files in `src/components/core/`. For example, to change the AccountCard:
 ```tsx
 // src/components/core/AccountCard.tsx
 
-// Find the Card component and modify its className
-<Card className="cursor-pointer transition-all hover:shadow-lg">
+// AccountCard uses DSCard from the design system
+<DSCard className="cursor-pointer">
 ```
 
 ---

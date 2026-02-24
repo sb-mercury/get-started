@@ -32,28 +32,35 @@ The app will be available at [http://localhost:5173](http://localhost:5173)
 ```
 mercury-prototype/
 ├── src/
+│   ├── design-system/         # DS components (DSButton, DSTable, etc.) — primary UI library
+│   │   ├── DS*/               # Each component with co-located CSS Module
+│   │   ├── shared/            # Shared helpers (DSInputLabel, etc.)
+│   │   └── tokens/            # Color, spacing, media query tokens
 │   ├── components/
-│   │   ├── core/              # Custom Mercury components
+│   │   ├── core/              # Product-level components
 │   │   │   ├── AccountCard.tsx
 │   │   │   ├── TransactionRow.tsx
-│   │   │   └── Header.tsx
-│   │   ├── ui/                # shadcn/ui primitives (auto-generated)
-│   │   └── component-registry.json  # Component usage tracking
-│   ├── pages/
-│   │   ├── Dashboard.tsx      # Main dashboard view
-│   │   └── ComponentGallery.tsx  # Component preview gallery
+│   │   │   ├── TopNav.tsx
+│   │   │   ├── Sidebar.tsx
+│   │   │   └── Layout.tsx
+│   │   └── ui/                # App-level wrappers (Icon, MercuryProBadge)
+│   ├── pages/                 # Page components (Dashboard, Transactions, Cards, etc.)
+│   ├── features/              # Feature-specific modules (transactions toolbar, etc.)
 │   ├── data/                  # Mock JSON data
 │   │   ├── accounts.json
 │   │   ├── transactions.json
 │   │   └── users.json
 │   ├── hooks/                 # Custom React hooks
-│   ├── styles/
-│   │   └── index.css          # Design tokens (colors, fonts)
-│   └── types/                 # TypeScript types
+│   ├── context/               # React context providers
+│   ├── types/                 # TypeScript types
+│   ├── icons/                 # Font Awesome Pro icon registry
+│   ├── utils/                 # Utility functions
+│   ├── lib/                   # Library wrappers (component-registry, etc.)
+│   ├── index.css              # Design tokens (CSS custom properties)
+│   ├── typography.css         # Typography classes (Arcadia font family)
+│   └── utilities.css          # Layout and spacing utility classes
 ├── docs/
 │   └── DESIGNER_GUIDE.md      # Complete designer onboarding guide
-├── scripts/
-│   └── track-usage.js         # Automated component usage tracker
 └── package.json
 ```
 
@@ -109,17 +116,27 @@ See the complete [Designer Guide](docs/DESIGNER_GUIDE.md) for:
 
 ## 🧩 Component Architecture
 
-### Core Components (`src/components/core/`)
+### Design System Components (`src/design-system/`)
 
-Your team's custom components built on top of UI primitives:
+50+ migrated DS components from Mercury's production design system. These are the primary UI building blocks:
 
-- **Header** - Navigation with user menu
+- **DSButton** - Buttons (primary, secondary, tertiary, destructive, floating)
+- **DSTextInput** - Text inputs with label, error, help text
+- **DSTable** - Data tables with sorting, selection, loading states
+- **DSModal** - Dialogs and form modals
+- **DSCombobox** - Searchable dropdowns with single/multi-select
+- **DSCheckbox**, **DSRadioGroup**, **DSToggleSwitch** - Form controls
+- And many more — see the Component Gallery at `/components`
+
+### Product Components (`src/components/core/`)
+
+App-level components built on top of DS primitives:
+
+- **TopNav** - Top navigation bar
+- **Sidebar** - Navigation sidebar
 - **AccountCard** - Display account balance, type, APY
 - **TransactionRow** - Transaction list item with merchant, amount, category
-
-### UI Components (`src/components/ui/`)
-
-shadcn/ui primitive components (Button, Card, Badge, etc.). These are auto-generated and shouldn't be manually edited.
+- **Layout** - Page layout wrapper
 
 ## 📊 Mock Data System
 
@@ -156,9 +173,6 @@ yarn format:check # Check formatting without writing
 yarn lint         # Run ESLint
 yarn lint:fix     # Run ESLint with auto-fix
 yarn lint:css     # Run Stylelint on CSS files
-
-# Component Tracking
-yarn track-usage  # Update component usage data (requires ripgrep)
 
 # Visual Testing
 yarn test:visual         # Run visual regression tests
@@ -218,18 +232,18 @@ This opens an interactive UI where you can:
 
 ### What Gets Tested
 
-| Component    | Variants             |
-| ------------ | -------------------- |
-| DSButton     | Small, Large, All    |
-| DSTextInput  | Default states       |
-| DSCombobox   | All variants         |
-| DSCheckbox   | All states           |
-| DSRadioGroup | All variants         |
-| DSTable      | Default, Interactive |
-| GroupedTable | Default              |
-| Badge        | All types            |
-| FilterMenu   | Default              |
-| And more...  |                      |
+| Component        | Variants             |
+| ---------------- | -------------------- |
+| DSButton         | Small, Large, All    |
+| DSTextInput      | Default states       |
+| DSCombobox       | All variants         |
+| DSCheckbox       | All states           |
+| DSRadioGroup     | All variants         |
+| DSTable          | Default, Interactive |
+| DSBadge          | All types            |
+| DSModal          | Dialog, Form         |
+| DSDropdown       | Default              |
+| And more...      |                      |
 
 ### Screenshot Storage
 
@@ -259,23 +273,24 @@ This project is optimized for **Vercel** deployment:
 3. Every push creates a preview deployment
 4. Every PR gets a unique preview URL
 
-## 🔄 Keeping Components in Sync
+## 🔄 Component Registry
 
-The `component-registry.json` tracks where each component is used. To update:
-
-```bash
-yarn track-usage
-```
-
-This script uses `ripgrep` to scan the codebase and update usage information.
+The component registry at `src/lib/component-registry/registry.ts` tracks all available components with their demos and metadata. Visit `/components` in the dev server to browse all registered components.
 
 ## 📝 Adding New Components
 
-1. Create component in `src/components/core/`
-2. Add variants to `ComponentGallery.tsx`
-3. Update `component-registry.json` with metadata
-4. Run `yarn track-usage` to update usage data
-5. Document in Designer Guide if needed
+### DS Components (preferred for reusable UI)
+
+1. Create in `src/design-system/DSComponentName/` with co-located CSS Module
+2. Create demo in `src/lib/component-registry/demos/`
+3. Register in `src/lib/component-registry/registry.ts`
+4. See `src/design-system/README.md` for full conventions
+
+### Product Components
+
+1. Create in `src/components/core/`
+2. Export from `src/components/core/index.ts`
+3. Compose from DS components wherever possible
 
 ## 🐛 Troubleshooting
 
