@@ -2,7 +2,6 @@ import DSBadge from '@/design-system/DSBadge/DSBadge'
 import DSButton from '@/design-system/DSButton/DSButton'
 import DSCard from '@/design-system/DSCard/DSCard'
 import {DSChip} from '@/design-system/DSChip/DSChip'
-import {DSTableToolbar} from '@/features/transactions'
 import {componentRegistry, getComponentId} from '@/lib/component-registry'
 import {useState} from 'react'
 import {Link} from 'react-router-dom'
@@ -23,18 +22,11 @@ const functionalCategoryByComponent: Record<string, FunctionalCategory> = {
   DSMoneyAmount: 'Data & Status',
   DSPaymentCardIcon: 'Data & Status',
   Icon: 'Data & Status',
-  DSTableToolbar: 'Data & Status',
-  InlineCombobox: 'Inputs',
   DSTable: 'Data & Status',
   DSTableDetailPanel: 'Data & Status',
   TopNav: 'Navigation',
   DSButton: 'Controls',
   DSSplitButton: 'Controls',
-  MonthlySummary: 'Data & Status',
-  GroupByButton: 'Controls',
-  SortButton: 'Controls',
-  GroupedTable: 'Data & Status',
-  FilterMenu: 'Inputs',
   DSTextInput: 'Inputs',
   DSCombobox: 'Inputs',
   DSCheckbox: 'Inputs',
@@ -130,49 +122,35 @@ export function ComponentGallery() {
           )}
         </div>
 
-        <div className="mt-3">
-          <DSTableToolbar
-            className="max-w-full overflow-hidden"
-            showFilters={false}
-            showGroupButton={false}
-            showSortButton={false}
-            showDisplayButton={false}
-            showExportButton={false}
-            leftContent={
-              <div className="flex items-center gap-2 min-w-0 max-w-full overflow-hidden">
-                {functionalCategories.map(category => {
-                  const isActive = selectedCategories.includes(category)
-                  return (
-                    <DSChip
-                      key={category}
-                      as="button"
-                      label={category}
-                      active={isActive}
-                      truncate
-                      onClick={() => {
-                        toggleCategory(category)
-                      }}
-                    />
-                  )
-                })}
-              </div>
-            }
-            rightContent={
-              <div className="flex items-center gap-2">
-                {selectedCategories.length > 0 && (
-                  <DSButton
-                    variant={{
-                      style: 'tertiary',
-                      size: 'small',
-                    }}
-                    onClick={() => setSelectedCategories([])}
-                  >
-                    Reset categories
-                  </DSButton>
-                )}
-              </div>
-            }
-          />
+        <div className="mt-3 flex items-center justify-between gap-2 max-w-full overflow-hidden">
+          <div className="flex items-center gap-2 min-w-0 max-w-full overflow-hidden">
+            {functionalCategories.map(category => {
+              const isActive = selectedCategories.includes(category)
+              return (
+                <DSChip
+                  key={category}
+                  as="button"
+                  label={category}
+                  active={isActive}
+                  truncate
+                  onClick={() => {
+                    toggleCategory(category)
+                  }}
+                />
+              )
+            })}
+          </div>
+          {selectedCategories.length > 0 && (
+            <DSButton
+              variant={{
+                style: 'tertiary',
+                size: 'small',
+              }}
+              onClick={() => setSelectedCategories([])}
+            >
+              Reset categories
+            </DSButton>
+          )}
         </div>
       </div>
 
