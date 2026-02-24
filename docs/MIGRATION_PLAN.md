@@ -7,7 +7,7 @@
 
 | | Done | Remaining | Skipped | Total |
 |---|---|---|---|---|
-| Components | 48 | 5 | — | 53 |
+| Components | 51 | 2 | — | 53 |
 | Shared helpers | 8 | — | 2 | 10 |
 | Token sets | 7 | — | — | 7 |
 | Utils | 6 | — | — | 6 |
@@ -37,7 +37,11 @@ DSTooltip (DSTooltipHint, DSTooltipCopyable, DSTooltipCopyableBase),
 DSAccordion (DSAccordionItem, DSAccordionItemBody,
 DSAccordionItemDefaultHeader, DSAccordionItemCustomHeader),
 DSBreadcrumbs, DSBulkActionIsland, DSCopyableText,
-DSDateRangeSelector (DSCalendarMonthPicker), DSEditableText
+DSDateRangeSelector (DSCalendarMonthPicker), DSEditableText,
+DSInlineTextInput (DSInlineTextInputBase, DSInlineTextInputCleave,
+DSInlineTextInputDollar, DSInlineTextInputPercentage),
+DSPasswordInput (DSInputValueVisibilityToggleButton),
+DSTimezoneTooltip (DSTimezoneTooltipTable)
 
 ### Shared Helpers (8)
 
@@ -396,9 +400,9 @@ by a page or feature. Each is ~1 session unless noted.
 | 6 | **DSCopyableText** | 613 | **DSTooltip** (Step 4b) | ✅ **DONE** — Replaced DSExternalLink with plain `<a>`, stripped analytics |
 | 7 | **DSDateRangeSelector** | 3,609 | **DSCombobox** (Step 5c), **DSTextInput** (Step 3c) | ✅ **DONE** — Major rewrite: removed ProvideForm/Day/Month/parsimmon, uses date-fns + plain TDay objects |
 | 8 | **DSEditableText** | 977 | **DSTooltip** (Step 4b) | ✅ **DONE** — Replaced useSyncState with useRef, generateUniqueId with useId |
-| 9 | DSInlineTextInput | 1,798 | **DSTextInput** (Step 3c) | — |
-| 10 | DSPasswordInput | 1,007 | **DSTextInput** (Step 3c), **DSTooltip** (Step 4b) | — |
-| 11 | DSTimezoneTooltip | 1,472 | **DSTooltip** (Step 4b) | — |
+| 9 | **DSInlineTextInput** | 1,798 | **DSTextInput** (Step 3c) | ✅ **DONE** — Base + Cleave/Dollar/Percentage variants. Stripped ForForm, dataTestIds, generateUniqueId → useId(), iOS font mixin |
+| 10 | **DSPasswordInput** | 1,007 | **DSTextInput** (Step 3c), **DSTooltip** (Step 4b) | ✅ **DONE** — Visibility toggle with DSTooltip. Stripped ForForm, session-replay, analyticsEvent |
+| 11 | **DSTimezoneTooltip** | 1,472 | **DSTooltip** (Step 4b) | ✅ **DONE** — Uses DSTooltip directly. Stripped dataTestId, ramda, inlined getDeviceTimezone/toSentenceCase/newDate |
 | 12 | **DSPageHeader** | 305 | DSEditableText (#8), DSSplitButton (#2) | ✅ **DONE** — 1:1 port, OmitStrict→Omit. Replaced headers in 7 pages (Cards, Recipients, Payments, AccountDetail, Transactions, Invoicing, Insights). |
 
 **Doc update per component**: Same checklist as above — registry +

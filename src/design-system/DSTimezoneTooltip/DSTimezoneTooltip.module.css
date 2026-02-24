@@ -1,0 +1,14 @@
+.tooltipAnchor {
+  cursor: default;
+  display: inline;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 40%;
+  text-decoration-color: var(--ds-text-placeholder);
+  text-decoration-thickness: 8.5%;
+  text-decoration-skip-ink: all;
+}
+
+.tooltipBubble {
+  padding: 0;
+}

@@ -9,12 +9,12 @@ import {
 } from '@/components/ui/dropdown-menu'
 import {Icon} from '@/components/ui/icon'
 import DSButton from '@/design-system/DSButton/DSButton'
+import DSDropdown from '@/design-system/DSDropdown/DSDropdown'
 import {useUser} from '@/hooks'
 import {
   faArrowLeftToLine,
   faArrowsLeftRight,
   faBell,
-  faChevronDown,
   faCreditCard,
   faFile,
   faGlobe,
@@ -578,7 +578,11 @@ export function TopNav() {
     >
       <div className="flex flex-1 items-center justify-between min-h-px min-w-0">
         {/* Omnisearch Bar */}
-        <div className="relative flex-1 min-w-0" ref={searchContainerRef}>
+        <div
+          className="relative flex-1 min-w-0"
+          ref={searchContainerRef}
+          style={{height: 40}}
+        >
           {/* Search Trigger (shown when closed) */}
           {!isSearchOpen && (
             <button
@@ -898,98 +902,47 @@ export function TopNav() {
         {/* Right Side Content */}
         <div className="flex items-center justify-end gap-6 self-stretch">
           {/* Move Money Button */}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <DSButton
-                variant={{
-                  style: 'primary',
-                  size: 'large',
-                  icon: {icon: faChevronDown, side: 'right'},
-                }}
-                className="move-money-trigger"
-              >
-                Move Money
-              </DSButton>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              className="move-money-dropdown"
-              align="start"
-              sideOffset={4}
-            >
-              <DropdownMenuItem className="move-money-dropdown-item">
-                <Icon
-                  icon={faPaperPlane}
-                  size="default"
-                  style={{
-                    color: 'var(--ds-icon-tertiary)',
-                    width: 16,
-                    height: 24,
-                    padding: 0,
-                  }}
-                />
-                <span
-                  className="text-body"
-                  style={{color: 'var(--ds-text-default)'}}
-                >
-                  Send
-                </span>
-              </DropdownMenuItem>
-              <DropdownMenuItem className="move-money-dropdown-item">
-                <Icon
-                  icon={faArrowLeftToLine}
-                  size="default"
-                  style={{
-                    color: 'var(--ds-icon-tertiary)',
-                    width: 16,
-                    height: 24,
-                    padding: 0,
-                  }}
-                />
-                <span
-                  className="text-body"
-                  style={{color: 'var(--ds-text-default)'}}
-                >
-                  Request
-                </span>
-              </DropdownMenuItem>
-              <DropdownMenuItem className="move-money-dropdown-item">
-                <Icon
-                  icon={faArrowsLeftRight}
-                  size="default"
-                  style={{
-                    color: 'var(--ds-icon-tertiary)',
-                    width: 16,
-                    height: 24,
-                    padding: 0,
-                  }}
-                />
-                <span
-                  className="text-body"
-                  style={{color: 'var(--ds-text-default)'}}
-                >
-                  Transfer
-                </span>
-              </DropdownMenuItem>
-              <DropdownMenuItem className="move-money-dropdown-item">
-                <Icon
-                  icon={faPlus}
-                  size="default"
-                  style={{
-                    color: 'var(--ds-icon-tertiary)',
-                    width: 16,
-                    height: 24,
-                    padding: 0,
-                  }}
-                />
-                <span
-                  className="text-body"
-                  style={{color: 'var(--ds-text-default)'}}
-                >
-                  Deposit
-                </span>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <DSDropdown
+            placement="bottom-start"
+            portal
+            classNames={{
+              wrapper: 'move-money-dropdown-wrapper',
+              menuButton: 'move-money-trigger',
+            }}
+            menuButtonProps={{
+              variant: {
+                style: 'primary',
+                size: 'large',
+              },
+              children: 'Move Money',
+            }}
+            dropdownMenuItems={[
+              {
+                uniqueId: 'send',
+                label: 'Send',
+                onClick: () => {},
+                icon: {icon: faPaperPlane, side: 'left'},
+              },
+              {
+                uniqueId: 'request',
+                label: 'Request',
+                onClick: () => {},
+                icon: {icon: faArrowLeftToLine, side: 'left'},
+              },
+              {
+                uniqueId: 'transfer',
+                label: 'Transfer',
+                onClick: () => {},
+                icon: {icon: faArrowsLeftRight, side: 'left'},
+              },
+              {
+                uniqueId: 'deposit',
+                label: 'Deposit',
+                onClick: () => {},
+                icon: {icon: faPlus, side: 'left'},
+              },
+            ]}
+          />
 
           {/* Notifications and User Menu */}
           <div className="flex h-full items-center justify-center gap-4">

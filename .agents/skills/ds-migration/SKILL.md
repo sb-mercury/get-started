@@ -129,6 +129,15 @@ Already-migrated shared helpers available for use:
 - `DSPageHeader` — `@/design-system/DSPageHeader/DSPageHeader` (page header with title, badge, up to 2 action controls, editable title support)
 - `DSPaymentCard` — `@/design-system/DSPaymentCard/DSPaymentCard` (payment card with local-state reveal/copy, CSS gradient backgrounds)
 - `DSPaymentCardUI` — `@/design-system/DSPaymentCard/DSPaymentCardUI` (stateless card visual, forwardRef)
+- `DSInlineTextInput` — `@/design-system/DSInlineTextInput/DSInlineTextInput` (inline text input with error popovers, prefix/suffix)
+- `DSInlineTextInputBase` — `@/design-system/DSInlineTextInput/DSInlineTextInputBase/DSInlineTextInputBase` (base component for all inline input variants)
+- `DSInlineTextInputCleave` — `@/design-system/DSInlineTextInput/Variants/DSInlineTextInputCleave/DSInlineTextInputCleave` (Cleave.js autoformatting)
+- `DSInlineTextInputDollar` — `@/design-system/DSInlineTextInput/Variants/DSInlineTextInputDollar/DSInlineTextInputDollar` (US dollar formatting)
+- `DSInlineTextInputPercentage` — `@/design-system/DSInlineTextInput/Variants/DSInlineTextInputPercentage/DSInlineTextInputPercentage` (percentage formatting)
+- `DSPasswordInput` — `@/design-system/DSPasswordInput/DSPasswordInput` (password input with show/hide toggle)
+- `DSInputValueVisibilityToggleButton` — `@/design-system/DSPasswordInput/Subcomponents/DSInputValueVisibilityToggleButton/DSInputValueVisibilityToggleButton`
+- `DSTimezoneTooltip` — `@/design-system/DSTimezoneTooltip/DSTimezoneTooltip` (datetime with timezone tooltip table)
+- `DSTimezoneTooltipTable` — `@/design-system/DSTimezoneTooltip/Subcomponents/DSTimezoneTooltipTable/DSTimezoneTooltipTable`
 - `DSTable` — `@/design-system/DSTable` (compound data table with TanStack React Table, sorting, selection, loading states)
 - `DSTableHead` — `@/design-system/DSTable/Subcomponents/DSTableHead` (table header with sortable + checkbox head cells)
 - `DSTableBody` — `@/design-system/DSTable/Subcomponents/DSTableBody` (table body with row rendering)

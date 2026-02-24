@@ -157,6 +157,9 @@ Before building anything custom, check if a component already exists:
 - `DSCopyableText` - Input-styled value with copy-to-clipboard button. Import: `@/design-system/DSCopyableText/DSCopyableText`
 - `DSDateRangeSelector` - Date range picker with presets combobox and calendar. Import: `@/design-system/DSDateRangeSelector/DSDateRangeSelector`
 - `DSEditableText` - Inline editable text with tooltip. Import: `@/design-system/DSEditableText/DSEditableText`
+- `DSInlineTextInput` - Inline text input with error popovers, prefix/suffix. Variants: Cleave, Dollar, Percentage. Import: `@/design-system/DSInlineTextInput/DSInlineTextInput`
+- `DSPasswordInput` - Password input with show/hide toggle. Import: `@/design-system/DSPasswordInput/DSPasswordInput`
+- `DSTimezoneTooltip` - Datetime with timezone conversion tooltip table. Import: `@/design-system/DSTimezoneTooltip/DSTimezoneTooltip`
 - `DSPageHeader` - Page-level header with title, optional badge, and up to two action controls. Supports editable titles. Import: `@/design-system/DSPageHeader/DSPageHeader`
 - `DSPaymentCard` - Mercury payment card visual with click-to-reveal and click-to-copy. CSS gradient backgrounds, local state. Import: `@/design-system/DSPaymentCard/DSPaymentCard`. Stateless variant: `DSPaymentCardUI`
 - `DSTable` - Compound data table with TanStack React Table. Import: `@/design-system/DSTable`. Subcomponents: DSTableHead (DSTableHeadCell, DSTableHeadCellSortable, DSTableHeadCellCheckbox), DSTableBody, DSTableRow, DSTableCell (typed variants: Text, Name, Amount, Date, Badge, Link, Button, AvatarText, IconText, Checkbox, Custom, Loading, Empty), DSTableDetailPanel (DSTableDetailPanelHeader), DSTableStatusOverlay, DSTableToolbar (DSTableToolbarQuickFilter, DSTableToolbarFilterMenu, DSTableToolbarChipDropdown)

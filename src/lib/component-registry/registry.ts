@@ -20,12 +20,14 @@ import {DSEditableTextDefaultDemo} from './demos/ds-editable-text-demos'
 import {DSExpandableDefaultDemo} from './demos/ds-expandable-demos'
 import {DSFileUploadDefaultDemo} from './demos/ds-file-upload-demos'
 import {DSIconListDefaultDemo} from './demos/ds-icon-list-demos'
+import {DSInlineTextInputDefaultDemo} from './demos/ds-inline-text-input-demos'
 import {DSKeyboardKeyDefaultDemo} from './demos/ds-keyboard-key-demos'
 import {DSLoadingIndicatorDefaultDemo} from './demos/ds-loading-indicator-demos'
 import {DSLoadingSkeletonDefaultDemo} from './demos/ds-loading-skeleton-demos'
 import {DSMercuryLogoDefaultDemo} from './demos/ds-mercury-logo-demos'
 import {DSMoneyAmountAllDemo} from './demos/ds-money-amount-demos'
 import {DSPageHeaderTitleOnlyDemo} from './demos/ds-page-header-demos'
+import {DSPasswordInputDefaultDemo} from './demos/ds-password-input-demos'
 import {DSPaymentCardAllVariantsDemo} from './demos/ds-payment-card-demos'
 import {DSPaymentCardIconAllDemo} from './demos/ds-payment-card-icon-demos'
 import {DSSegmentedControlDefaultDemo} from './demos/ds-segmented-control-demos'
@@ -40,6 +42,7 @@ import {
   DSTextDefaultDemo,
 } from './demos/ds-text-demos'
 import {DSTextAreaDefaultDemo} from './demos/ds-textarea-demos'
+import {DSTimezoneTooltipDefaultDemo} from './demos/ds-timezone-tooltip-demos'
 import {DSToastDefaultDemo} from './demos/ds-toast-demos'
 import {DSToggleSwitchDefaultDemo} from './demos/ds-toggle-switch-demos'
 import {FilterMenuDefaultDemo, InlineComboboxDefaultDemo} from './demos/filter-demos'
@@ -450,7 +453,7 @@ export const componentRegistry: ComponentInfo[] = [
     category: 'ui',
     description:
       'Menu button that triggers a dropdown menu of action items. Supports icons, dangerous actions, disabled items, and configurable placement.',
-    usedIn: ['Sidebar.tsx', 'TopNav.tsx', 'ActionToolbar.tsx'],
+    usedIn: ['Sidebar.tsx', 'TopNav.tsx'],
     variants: [
       {
         name: 'Default',
@@ -1358,5 +1361,51 @@ export const componentRegistry: ComponentInfo[] = [
       },
     ],
     component: DSTooltipDefaultDemo,
+  },
+  {
+    name: 'DSInlineTextInput',
+    category: 'ui',
+    description:
+      'Inline text input styled to sit within text. Supports labels, error states with popovers, prefix/suffix, and blur-on-enter. Dollar and Percentage variants with Cleave.js formatting.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Default, dollar, percentage, error, and disabled variants',
+        props: {},
+      },
+    ],
+    component: DSInlineTextInputDefaultDemo,
+  },
+  {
+    name: 'DSPasswordInput',
+    category: 'ui',
+    description:
+      'Password input with show/hide toggle button. Built on DSTextInput with a visibility toggle subcomponent and tooltip.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Current-password, new-password, error, and disabled variants',
+        props: {},
+      },
+    ],
+    component: DSPasswordInputDefaultDemo,
+  },
+  {
+    name: 'DSTimezoneTooltip',
+    category: 'ui',
+    description:
+      'Displays a datetime with a tooltip showing timezone conversions. Supports device time, UTC, additional timezones, and relative time.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description:
+          'Default, custom format, additional timezones, and styled variants',
+        props: {},
+      },
+    ],
+    component: DSTimezoneTooltipDefaultDemo,
   },
 ]

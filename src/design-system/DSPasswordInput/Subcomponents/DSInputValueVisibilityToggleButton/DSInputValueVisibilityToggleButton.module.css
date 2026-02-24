@@ -1,0 +1,49 @@
+@import '../../../../mixins.css';
+
+.showHidePasswordButton {
+  border-bottom-left-radius: 0;
+  border-top-left-radius: 0;
+
+  /* Mirrors DSTextInputBase's styles */
+  padding: 7px 12px;
+  line-height: 24px;
+  background: var(--ds-background-input);
+  border: 1px solid var(--ds-border-input);
+  border-top-right-radius: var(--ds-border-radius-medium);
+  border-bottom-right-radius: var(--ds-border-radius-medium);
+
+  &:focus,
+  &.focus {
+    background: var(--ds-background-input-hovered);
+    border-top-left-radius: var(--ds-border-radius-medium);
+    border-bottom-left-radius: var(--ds-border-radius-medium);
+    @mixin focus-ring-default-background;
+
+    & .showHidePasswordIcon {
+      color: var(--ds-icon-emphasized);
+    }
+  }
+
+  &:hover,
+  &.hover {
+    background: var(--ds-background-input-hovered);
+
+    & .showHidePasswordIcon {
+      color: var(--ds-icon-emphasized);
+    }
+  }
+
+  &.error {
+    border-left: none;
+  }
+
+  &:disabled {
+    background: var(--ds-background-input-disabled);
+    opacity: 0.5;
+  }
+}
+
+.showHidePasswordIcon {
+  color: var(--ds-icon-secondary);
+  width: 16px;
+}
