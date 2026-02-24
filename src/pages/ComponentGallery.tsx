@@ -1,17 +1,92 @@
-import {Button} from '@/components/ui/button'
+import {DSTableToolbar} from '@/components/ui/ds-table-toolbar'
 import DSBadge from '@/design-system/DSBadge/DSBadge'
+import DSButton from '@/design-system/DSButton/DSButton'
 import DSCard from '@/design-system/DSCard/DSCard'
+import {DSChip} from '@/design-system/DSChip/DSChip'
 import {componentRegistry, getComponentId} from '@/lib/component-registry'
 import {useState} from 'react'
 import {Link} from 'react-router-dom'
 
+type FunctionalCategory = 'Controls' | 'Inputs' | 'Navigation' | 'Data & Status'
+
+const functionalCategories: FunctionalCategory[] = [
+  'Controls',
+  'Inputs',
+  'Navigation',
+  'Data & Status',
+]
+
+const functionalCategoryByComponent: Record<string, FunctionalCategory> = {
+  DSAvatar: 'Data & Status',
+  DSLink: 'Navigation',
+  DSBadge: 'Data & Status',
+  DSMoneyAmount: 'Data & Status',
+  DSPaymentCardIcon: 'Data & Status',
+  Icon: 'Data & Status',
+  DSTableToolbar: 'Data & Status',
+  InlineCombobox: 'Inputs',
+  DSTable: 'Data & Status',
+  DSTableDetailPanel: 'Data & Status',
+  TopNav: 'Navigation',
+  DSButton: 'Controls',
+  DSSplitButton: 'Controls',
+  MonthlySummary: 'Data & Status',
+  GroupByButton: 'Controls',
+  SortButton: 'Controls',
+  GroupedTable: 'Data & Status',
+  FilterMenu: 'Inputs',
+  DSTextInput: 'Inputs',
+  DSCombobox: 'Inputs',
+  DSCheckbox: 'Inputs',
+  DSSelect: 'Inputs',
+  DSSegmentedControl: 'Controls',
+  DSChip: 'Controls',
+  DSTextArea: 'Inputs',
+  DSText: 'Data & Status',
+  DSInputLabel: 'Inputs',
+  DSDefaultInputError: 'Data & Status',
+  DSRadioGroup: 'Inputs',
+  DSBanner: 'Data & Status',
+  DSButtonGroup: 'Controls',
+  DSLoadingIndicator: 'Data & Status',
+  DSLoadingSkeleton: 'Data & Status',
+  DSMercuryLogo: 'Data & Status',
+  DSCard: 'Data & Status',
+  DSIconList: 'Data & Status',
+  DSToggleSwitch: 'Controls',
+  DSExpandable: 'Data & Status',
+  DSKeyboardKey: 'Data & Status',
+  DSTag: 'Data & Status',
+  DSTabBar: 'Navigation',
+  DSToast: 'Data & Status',
+}
+
+function getFunctionalCategory(componentName: string): FunctionalCategory {
+  return functionalCategoryByComponent[componentName] ?? 'Data & Status'
+}
+
 export function ComponentGallery() {
   const [searchTerm, setSearchTerm] = useState('')
+  const [selectedCategories, setSelectedCategories] = useState<FunctionalCategory[]>(
+    [],
+  )
+
+  const toggleCategory = (category: FunctionalCategory) => {
+    setSelectedCategories(current => {
+      if (current.includes(category)) {
+        return current.filter(value => value !== category)
+      }
+
+      return [...current, category]
+    })
+  }
 
   const filteredComponents = componentRegistry.filter(
     comp =>
-      comp.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      comp.description.toLowerCase().includes(searchTerm.toLowerCase()),
+      (comp.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        comp.description.toLowerCase().includes(searchTerm.toLowerCase())) &&
+      (selectedCategories.length === 0 ||
+        selectedCategories.includes(getFunctionalCategory(comp.name))),
   )
 
   return (
@@ -42,9 +117,62 @@ export function ComponentGallery() {
             onChange={e => setSearchTerm(e.target.value)}
             className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 max-w-sm"
           />
-          <Button variant="outline" onClick={() => setSearchTerm('')}>
-            Clear
-          </Button>
+          {searchTerm && (
+            <DSButton
+              variant={{
+                style: 'tertiary',
+                size: 'small',
+              }}
+              onClick={() => setSearchTerm('')}
+            >
+              Clear search
+            </DSButton>
+          )}
+        </div>
+
+        <div className="mt-3">
+          <DSTableToolbar
+            className="max-w-full overflow-hidden"
+            showFilters={false}
+            showGroupButton={false}
+            showSortButton={false}
+            showDisplayButton={false}
+            showExportButton={false}
+            leftContent={
+              <div className="flex items-center gap-2 min-w-0 max-w-full overflow-hidden">
+                {functionalCategories.map(category => {
+                  const isActive = selectedCategories.includes(category)
+                  return (
+                    <DSChip
+                      key={category}
+                      as="button"
+                      label={category}
+                      active={isActive}
+                      truncate
+                      onClick={() => {
+                        toggleCategory(category)
+                      }}
+                    />
+                  )
+                })}
+              </div>
+            }
+            rightContent={
+              <div className="flex items-center gap-2">
+                {selectedCategories.length > 0 && (
+                  <DSButton
+                    variant={{
+                      style: 'tertiary',
+                      size: 'small',
+                    }}
+                    onClick={() => setSelectedCategories([])}
+                  >
+                    Reset categories
+                  </DSButton>
+                )}
+              </div>
+            }
+          />
         </div>
       </div>
 
@@ -75,6 +203,10 @@ export function ComponentGallery() {
                           >
                             {component.name}
                           </div>
+                          <DSBadge
+                            badgeType="highlight"
+                            label={getFunctionalCategory(component.name)}
+                          />
                           <DSBadge badgeType="pearl" label={component.category} />
                         </div>
                         <p className="text-body-sm text-muted-foreground line-clamp-2">
@@ -128,9 +260,15 @@ export function ComponentGallery() {
             </div>
             <div>
               <div className="text-title-main">
-                {componentRegistry.filter(c => c.category === 'core').length}
+                {selectedCategories.length === 0
+                  ? componentRegistry.length
+                  : componentRegistry.filter(c =>
+                      selectedCategories.includes(getFunctionalCategory(c.name)),
+                    ).length}
               </div>
-              <div className="text-tiny text-muted-foreground">Core Components</div>
+              <div className="text-tiny text-muted-foreground">
+                Matching Selected Categories
+              </div>
             </div>
           </div>
         </div>

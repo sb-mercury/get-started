@@ -516,6 +516,9 @@ svg[data-icon] {
 }
 
 /* ========================================
+   ======================================== */
+
+/* ========================================
    SEPARATOR
    ======================================== */
 
@@ -7077,4 +7080,739 @@ body.ds-panel-open-side.ds-panel-resizing
 
 .account-detail-documents-button {
   gap: 8px;
+}
+
+/* ========================================
+   Flow System
+   ======================================== */
+
+.flow-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--ds-background-default);
+}
+
+.flow-layout-standard {
+  display: grid;
+  grid-template-columns: minmax(min-content, 1fr) auto minmax(130px, 1fr);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.flow-layout-sidebar-column {
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+}
+
+.flow-layout-content-column {
+  width: 560px;
+  overflow: auto;
+  padding-bottom: 160px;
+}
+
+.flow-overlay > .flow-layout-close-button {
+  position: absolute;
+  right: 54px;
+  top: 46px;
+  z-index: 61;
+}
+
+.flow-sidebar {
+  min-width: 323px;
+  max-width: 420px;
+  padding-left: 48px;
+}
+
+.flow-sidebar-logo-row {
+  display: flex;
+  align-items: center;
+  margin-top: 48px;
+}
+
+.flow-sidebar-logo {
+  height: 24px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.flow-sidebar-logo-divider {
+  width: 1px;
+  height: 24px;
+  flex-shrink: 0;
+  margin-left: 24px;
+  background: var(--ds-border-default);
+}
+
+.flow-sidebar-org-name {
+  margin-left: 16px;
+  color: var(--ds-text-default);
+  white-space: nowrap;
+}
+
+.flow-sidebar-progress {
+  margin-top: 48px;
+  margin-left: 48px;
+}
+
+.flow-page-wrapper {
+  margin-top: 140px;
+  width: 100%;
+}
+
+.flow-page-wrapper.standard {
+  width: 100%;
+}
+
+.flow-page-wrapper.wide {
+  width: 100%;
+}
+
+.flow-page-wrapper.entry {
+  width: 100%;
+}
+
+.flow-page-title {
+  margin: 0 0 16px 0;
+}
+
+.flow-page-subtitle {
+  margin: 0 0 24px 0;
+  color: var(--ds-text-secondary);
+}
+
+.flow-form-stack {
+  display: grid;
+  gap: 16px;
+}
+
+/* Exchange rate summary */
+.flow-exchange-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.flow-exchange-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.flow-exchange-total {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ds-border-default);
+}
+
+.flow-page-navigation {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.flow-page-navigation-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.flow-review-card {
+  border: 1px solid var(--ds-border-default);
+  border-radius: var(--ds-border-radius-medium);
+  background: var(--ds-background-surface-raised);
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.flow-review-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.flow-upload-meta {
+  margin-top: 16px;
+  display: grid;
+  gap: 4px;
+}
+
+.flow-dropzone {
+  border: 1px dashed var(--ds-border-default);
+  border-radius: var(--ds-border-radius-medium);
+  background: var(--ds-background-secondary);
+  padding: 24px;
+  display: grid;
+  gap: 12px;
+}
+
+.flow-dropzone-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.flow-file-input {
+  display: none;
+}
+
+.flow-layout-split {
+  --flow-grid-preview-open: 0px 1fr minmax(0px, 50vw);
+  --flow-grid-dropzone-open: 240px 1fr minmax(64px, 5vw);
+  --flow-grid-closed: 240px 1fr minmax(48px, 4vw);
+  display: grid;
+  grid-template-columns: var(--flow-grid-dropzone-open);
+  height: 100vh;
+  overflow: hidden;
+  transition: grid-template-columns 300ms ease-out;
+}
+
+.flow-layout-split.preview-open {
+  grid-template-columns: var(--flow-grid-preview-open);
+}
+
+.flow-layout-split.closed {
+  grid-template-columns: var(--flow-grid-closed);
+}
+
+.flow-layout-split-labels {
+  opacity: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  padding-left: 96px;
+  padding-top: 140px;
+}
+
+.flow-layout-split.preview-open .flow-layout-split-labels {
+  opacity: 0;
+}
+
+.flow-layout-split-content {
+  overflow: auto;
+  position: relative;
+  padding-bottom: 100px;
+}
+
+.flow-layout-split-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding-top: 48px;
+  padding-right: 48px;
+  display: flex;
+  justify-content: flex-end;
+  z-index: 2;
+}
+
+.flow-preview-panel {
+  position: relative;
+  background: var(--ds-background-canvas);
+  border-left: 1px solid var(--ds-border-default);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.flow-preview-toggle {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 0;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  border-radius: var(--ds-border-radius-round);
+  border: 1px solid var(--ds-border-default);
+  background: var(--ds-background-surface-raised);
+  color: var(--ds-icon-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flow-preview-body {
+  flex: 1;
+  overflow: auto;
+}
+
+.flow-preview-empty {
+  min-height: 100%;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.flow-preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.flow-preview-footer {
+  padding: 12px;
+  border-top: 1px solid var(--ds-border-default);
+}
+
+/* No-chrome layout (Step 1 - Select Recipient) */
+.flow-layout-no-chrome {
+  display: grid;
+  grid-template-columns: minmax(min-content, 1fr) auto minmax(130px, 1fr);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.flow-layout-no-chrome .flow-layout-close-column {
+  pointer-events: none;
+}
+
+.flow-layout-logo-bar {
+  position: fixed;
+  top: 48px;
+  left: 48px;
+  display: flex;
+  align-items: center;
+  z-index: 61;
+}
+
+/* Start screen sections */
+.flow-start-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.flow-start-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.flow-start-divider::before,
+.flow-start-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--ds-border-default);
+}
+
+.flow-start-divider-text {
+  font-family: var(--ds-font-family-text);
+  font-size: 12px;
+  font-weight: 480;
+  line-height: 24px;
+  color: var(--ds-text-secondary);
+}
+
+.flow-start-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.flow-start-section-header > * {
+  margin: 0;
+}
+
+.flow-start-recipient-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.flow-start-recipient-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.flow-start-recipient-actions > * {
+  flex: 1;
+}
+
+/* Recently paid recipients list */
+.flow-recent-recipients {
+  display: flex;
+  flex-direction: column;
+}
+
+.flow-recent-recipients-title {
+  padding-bottom: 4px;
+  color: var(--ds-text-default);
+}
+
+.flow-recipient-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-top: 1px solid var(--ds-border-default);
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: background-color 150ms ease;
+}
+
+.flow-recipient-row:hover {
+  background: var(--ds-background-secondary);
+}
+
+.flow-recipient-row-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.flow-recipient-row-info {
+  display: flex;
+  flex-direction: column;
+}
+
+/* RecipientMatchCard (Step 2) */
+.flow-rmc {
+  background: var(--ds-background-secondary);
+  border-radius: var(--ds-border-radius-medium);
+  padding: 16px;
+}
+
+.flow-rmc-inner {
+  background: var(--ds-background-default);
+  border-radius: var(--ds-border-radius-medium);
+  padding: 16px;
+}
+
+.flow-rmc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flow-rmc-identity {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.flow-rmc-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.flow-rmc-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flow-rmc-subtitle-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.flow-rmc-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ds-text-tertiary);
+  flex-shrink: 0;
+}
+
+.flow-rmc-address {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding-top: 16px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.flow-rmc-address-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.flow-rmc-address-info {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Recipient bank details card */
+.flow-bank-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.flow-bank-details-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--ds-border-default);
+  border-radius: var(--ds-border-radius-medium);
+  background: var(--ds-background-default);
+}
+
+.flow-bank-details-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--ds-border-radius-round);
+  background: var(--ds-background-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.flow-bank-details-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.flow-bank-details-edit {
+  background: none;
+  border: none;
+  color: var(--ds-text-link);
+  cursor: pointer;
+  padding: 0;
+  font-family: var(--ds-font-family-text);
+  flex-shrink: 0;
+}
+
+.flow-bank-details-edit:hover {
+  text-decoration: underline;
+}
+
+/* Check mailing address card */
+.flow-check-address {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.flow-check-address-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--ds-border-default);
+  border-radius: var(--ds-border-radius-medium);
+  background: var(--ds-background-default);
+}
+
+.flow-check-address-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.flow-check-address-edit {
+  background: none;
+  border: none;
+  color: var(--ds-text-link);
+  cursor: pointer;
+  padding: 0;
+  font-family: var(--ds-font-family-text);
+  flex-shrink: 0;
+}
+
+.flow-check-address-edit:hover {
+  text-decoration: underline;
+}
+
+/* Currency badge */
+.flow-currency-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: var(--ds-border-radius-small);
+  font-family: var(--ds-font-family-text);
+  font-size: 14px;
+  font-weight: 480;
+  color: var(--ds-text-default);
+}
+
+/* Review summary card */
+.flow-review-summary-card {
+  border: 1px solid var(--ds-border-default);
+  border-radius: var(--ds-border-radius-medium);
+  background: var(--ds-background-surface-raised);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.flow-review-amount {
+  color: var(--ds-text-emphasized);
+}
+
+/* Review details */
+.flow-review-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.flow-review-section {
+  padding: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--ds-border-default);
+}
+
+.flow-review-detail-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 24px;
+  align-items: baseline;
+}
+
+.flow-review-detail-value {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Success layout */
+.flow-success-bg {
+  background: #d3d6e7;
+}
+
+.flow-success-layout {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.flow-success-close-area {
+  position: absolute;
+  top: 48px;
+  right: 64px;
+}
+
+.flow-success-close-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--ds-icon-secondary);
+}
+
+.flow-success-close-x {
+  font-size: 32px;
+  line-height: 1;
+  font-weight: 300;
+  color: var(--ds-text-secondary);
+}
+
+.flow-success-close-esc {
+  color: var(--ds-text-tertiary);
+}
+
+.flow-success-content {
+  width: 496px;
+  max-width: calc(100vw - 128px);
+}
+
+/* Success card */
+.flow-success-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.flow-success-title {
+  color: var(--ds-text-emphasized);
+}
+
+.flow-success-card {
+  margin-top: 24px;
+  border: 1px solid var(--ds-border-default);
+  border-radius: var(--ds-border-radius-large);
+  background: var(--ds-background-default);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow:
+    0 0 2px 0 rgba(175, 178, 206, 0.56),
+    0 1px 4px 0 rgba(4, 4, 52, 0.1);
+}
+
+.flow-success-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flow-success-amount {
+  color: var(--ds-text-emphasized);
+}
+
+.flow-success-actions {
+  margin-top: 40px;
+}
+
+/* Sticky navigation */
+.flow-page-navigation.sticky {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin-top: 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--ds-border-default);
+  background: var(--ds-background-default);
+  display: grid;
+  grid-template-columns: minmax(min-content, 1fr) auto minmax(130px, 1fr);
+  z-index: 4;
+}
+
+.flow-page-navigation.sticky .flow-page-navigation-inner {
+  grid-column: 2;
+  width: 560px;
+}
+
+/* ================================================================
+   DSCurrencyInput — suffix with flag + currency code
+   ================================================================ */
+
+.ds-currency-suffix {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.ds-currency-suffix-flag {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.ds-currency-suffix-code {
+  color: var(--ds-text-default);
 }

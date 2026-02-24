@@ -5,6 +5,7 @@ import DSAvatar from '@/design-system/DSAvatar/DSAvatar'
 import DSBadge from '@/design-system/DSBadge/DSBadge'
 import DSButton from '@/design-system/DSButton/DSButton'
 import {DSBooleanChip} from '@/design-system/DSChip/Variants/DSBooleanChip/DSBooleanChip'
+import {useFlow} from '@/features/flows'
 import {useTransactions, useUser} from '@/hooks'
 import {
   faArrowDownRight,
@@ -23,7 +24,7 @@ import {
 } from '@/icons'
 import classnames from 'classnames'
 import {useEffect, useMemo, useRef, useState} from 'react'
-import {Link} from 'react-router-dom'
+import {Link, useLocation} from 'react-router-dom'
 
 // Chart settings interface
 interface ChartSettings {
@@ -1370,6 +1371,8 @@ interface DemoSettingsFABProps {
 }
 
 function DemoSettingsFAB({settings, onSettingsChange}: DemoSettingsFABProps) {
+  const {activeFlow} = useFlow()
+  const {pathname} = useLocation()
   const [isOpen, setIsOpen] = useState(false)
   const [dataSettingsOpen, setDataSettingsOpen] = useState(true)
   const [chartSettingsOpen, setChartSettingsOpen] = useState(false)
@@ -1433,6 +1436,10 @@ function DemoSettingsFAB({settings, onSettingsChange}: DemoSettingsFABProps) {
     {label: 'Orange', value: 'var(--ds-orange-magic-400)'},
     {label: 'Red', value: 'var(--ds-red-magic-400)'},
   ]
+
+  if (pathname !== '/home' || activeFlow) {
+    return null
+  }
 
   return (
     <>

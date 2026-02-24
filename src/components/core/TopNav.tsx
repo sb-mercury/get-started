@@ -10,6 +10,7 @@ import {
 import {Icon} from '@/components/ui/icon'
 import DSButton from '@/design-system/DSButton/DSButton'
 import DSDropdown from '@/design-system/DSDropdown/DSDropdown'
+import {useFlow} from '@/features/flows'
 import {useUser} from '@/hooks'
 import {
   faArrowLeftToLine,
@@ -201,6 +202,7 @@ function ResultItem({
 
 export function TopNav() {
   const {user, fullName, initials} = useUser()
+  const {open} = useFlow()
   const navigate = useNavigate()
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
@@ -478,7 +480,10 @@ export function TopNav() {
         icon: faList,
         title: 'Send money',
         keywords: ['send', 'payment', 'transfer'],
-        onSelect: () => closeSearch(),
+        onSelect: () => {
+          closeSearch()
+          open('send-money')
+        },
       },
       {
         id: 'action:add-recipient',
@@ -491,7 +496,7 @@ export function TopNav() {
     ]
 
     return [...pages, ...actions]
-  }, [navigate])
+  }, [navigate, open])
 
   const visibleResults = useMemo(() => {
     const raw = deferredQuery.trim()
@@ -920,7 +925,7 @@ export function TopNav() {
               {
                 uniqueId: 'send',
                 label: 'Send',
-                onClick: () => {},
+                onClick: () => open('send-money'),
                 icon: {icon: faPaperPlane, side: 'left'},
               },
               {

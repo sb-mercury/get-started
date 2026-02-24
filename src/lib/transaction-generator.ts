@@ -1,4 +1,17 @@
+import transactionsData from '@/data/transactions.json'
 import type {Transaction} from '@/types'
+
+export interface AddTransactionInput {
+  description: string
+  merchant: string
+  amount: number
+  type: 'credit' | 'debit' | 'transfer'
+  date: string
+  category: string
+  status: 'completed' | 'pending' | 'failed'
+  accountId: string
+  hasAttachment?: boolean
+}
 
 // Global state for generated transactions
 let generatedTransactions: Transaction[] | null = null
@@ -178,4 +191,25 @@ export function getGeneratedTransactions(): Transaction[] | null {
 export function clearGeneratedTransactions(): void {
   generatedTransactions = null
   notifyListeners()
+}
+
+// Add a new transaction (prepends to list, triggers listeners)
+export function addTransaction(input: AddTransactionInput | Transaction): void {
+  const base = getGeneratedTransactions()
+  const defaultData = transactionsData.transactions as Transaction[]
+  const data = base ?? defaultData
+  const transactionId = 'id' in input ? input.id : `gen_txn_${Date.now()}_new`
+  const txn: Transaction = {
+    id: transactionId,
+    description: input.description,
+    merchant: input.merchant,
+    amount: input.amount,
+    type: input.type,
+    date: input.date,
+    category: input.category,
+    status: input.status,
+    accountId: input.accountId,
+    hasAttachment: input.hasAttachment ?? false,
+  }
+  setGeneratedTransactions([txn, ...data])
 }
