@@ -1,15 +1,16 @@
 'use client'
 
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
 import {InlineCombobox, type ComboboxOption} from '@/components/ui/inline-combobox'
 import DSButton from '@/design-system/DSButton/DSButton'
 import {faLayerGroup} from '@/icons'
+import {
+  Menu,
+  MenuButton,
+  MenuProvider,
+  useMenuStore,
+  useStoreState,
+} from '@ariakit/react'
 import classnames from 'classnames'
-import React from 'react'
 
 // ============================================================================
 // Types
@@ -56,11 +57,12 @@ export function GroupByButton({
   className,
   tooltip = 'Group',
 }: GroupByButtonProps) {
-  const [internalOpen, setInternalOpen] = React.useState(false)
-
-  const isControlled = open !== undefined
-  const isOpen = isControlled ? open : internalOpen
-  const setIsOpen = isControlled ? onOpenChange : setInternalOpen
+  const menuStore = useMenuStore({
+    open,
+    setOpen: onOpenChange,
+    placement: 'bottom-end',
+  })
+  const isOpen = useStoreState(menuStore, 'open')
 
   const hasGrouping = value !== 'none'
 
@@ -69,40 +71,43 @@ export function GroupByButton({
   }
 
   return (
-    <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
-      <DropdownMenuTrigger asChild>
-        <div className={classnames('relative', className)} title={tooltip}>
-          <DSButton
-            variant={{
-              style: 'tertiary',
-              size: 'small',
-              icon: {icon: faLayerGroup, side: 'center'},
-            }}
-            data-state={isOpen ? 'open' : 'closed'}
-            className="ds-menu-trigger"
-            aria-label="Group by"
-          >
-            Group by
-          </DSButton>
-          {/* Indicator dot when grouping is active */}
-          {hasGrouping && (
-            <div
-              className="absolute rounded-full pointer-events-none"
-              style={{
-                top: 7,
-                right: 7,
-                width: 6,
-                height: 6,
-                backgroundColor: 'var(--ds-background-primary)',
+    <MenuProvider store={menuStore}>
+      <div className={classnames('relative', className)} title={tooltip}>
+        <MenuButton
+          render={
+            <DSButton
+              variant={{
+                style: 'tertiary',
+                size: 'small',
+                icon: {icon: faLayerGroup, side: 'center'},
               }}
-              aria-hidden="true"
-            />
-          )}
-        </div>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="end"
-        sideOffset={4}
+              preventDefault={false}
+              data-state={isOpen ? 'open' : 'closed'}
+              className="ds-menu-trigger"
+              aria-label="Group by"
+            >
+              Group by
+            </DSButton>
+          }
+        />
+        {/* Indicator dot when grouping is active */}
+        {hasGrouping && (
+          <div
+            className="absolute rounded-full pointer-events-none"
+            style={{
+              top: 7,
+              right: 7,
+              width: 6,
+              height: 6,
+              backgroundColor: 'var(--ds-background-primary)',
+            }}
+            aria-hidden="true"
+          />
+        )}
+      </div>
+      <Menu
+        portal
+        gutter={4}
         style={{
           width: 288,
           backgroundColor: 'var(--ds-background-default)',
@@ -124,8 +129,8 @@ export function GroupByButton({
             fullWidth
           />
         </div>
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </Menu>
+    </MenuProvider>
   )
 }
 

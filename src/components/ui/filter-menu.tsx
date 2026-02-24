@@ -2,14 +2,15 @@
 
 import DSCheckbox from '@/design-system/DSCheckbox/DSCheckbox'
 import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
+import DSDateRangeSelector from '@/design-system/DSDateRangeSelector/DSDateRangeSelector'
+import type {TDay} from '@/design-system/DSDateRangeSelector/types'
+import {NamedDateRange} from '@/design-system/DSDateRangeSelector/types'
 import DSRadioButton from '@/design-system/DSRadioGroup/DSRadioButton/DSRadioButton'
 import DSRadioGroup from '@/design-system/DSRadioGroup/DSRadioGroup'
 import {
   faBarsFilter,
   faBuildingColumns,
   faCalendar,
-  faChevronDown,
-  faChevronLeft,
   faChevronRight,
   faCircleCheck,
   faCreditCard,
@@ -38,18 +39,6 @@ function SearchIcon({className}: {className?: string}) {
 
 function GreaterThanEqualIcon({className}: {className?: string}) {
   return <Icon icon={faGreaterThanEqual} size="small" className={className} />
-}
-
-function ChevronRightIcon({className}: {className?: string}) {
-  return <Icon icon={faChevronRight} size="small" className={className} />
-}
-
-function ChevronLeftIcon({className}: {className?: string}) {
-  return <Icon icon={faChevronLeft} size="small" className={className} />
-}
-
-function ChevronDownIcon({className}: {className?: string}) {
-  return <Icon icon={faChevronDown} size="small" className={className} />
 }
 
 // CircleCheckIcon - reserved for future use
@@ -372,6 +361,53 @@ function FilterSidebar({
   )
 }
 
+// ============================================================================
+// Mapping helpers between filter-menu types and DSDateRangeSelector types
+// ============================================================================
+
+const NAMED_TO_PRESET: Partial<Record<NamedDateRange, DatePreset>> = {
+  [NamedDateRange.LAST_30_DAYS]: 'last_30_days',
+  [NamedDateRange.THIS_MONTH]: 'this_month',
+  [NamedDateRange.LAST_MONTH]: 'last_month',
+  [NamedDateRange.CURRENT_QUARTER]: 'this_quarter',
+  [NamedDateRange.PREVIOUS_QUARTER]: 'last_quarter',
+  [NamedDateRange.THIS_YEAR]: 'this_year',
+  [NamedDateRange.LAST_YEAR]: 'last_year',
+  [NamedDateRange.ALL_TIME]: 'all_time',
+  [NamedDateRange.CUSTOM_DATE_RANGE]: 'custom',
+}
+
+/** Convert external DateRange (0-based month) to TDay (1-based). */
+function dateRangeToTDays(range?: DateRange): {
+  startDay: TDay
+  endDay: TDay
+} {
+  const now = new Date()
+  const startDay: TDay = range?.from
+    ? {year: range.from.year, month: range.from.month + 1, day: 1}
+    : {year: now.getFullYear(), month: 1, day: 1}
+  const endDay: TDay = range?.to
+    ? {
+        year: range.to.year,
+        month: range.to.month + 1,
+        day: new Date(range.to.year, range.to.month + 1, 0).getDate(),
+      }
+    : {
+        year: now.getFullYear(),
+        month: now.getMonth() + 1,
+        day: now.getDate(),
+      }
+  return {startDay, endDay}
+}
+
+/** Convert TDay (1-based) to external DateRange (0-based month). */
+function tDaysToDateRange(startDay?: TDay, endDay?: TDay): DateRange {
+  return {
+    from: startDay ? {month: startDay.month - 1, year: startDay.year} : undefined,
+    to: endDay ? {month: endDay.month - 1, year: endDay.year} : undefined,
+  }
+}
+
 interface DateContentProps {
   preset: DatePreset
   dateRange?: DateRange
@@ -380,262 +416,30 @@ interface DateContentProps {
 }
 
 function DateContent({
-  preset,
+  preset: _preset,
   dateRange,
   onPresetChange,
   onDateRangeChange,
 }: DateContentProps) {
-  const [isSelectingFrom, setIsSelectingFrom] = useState(true)
-  const currentYear = new Date().getFullYear()
-  const [baseYear, setBaseYear] = useState(currentYear - 1)
-  const [isPresetOpen, setIsPresetOpen] = useState(false)
-  const presetRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (presetRef.current && !presetRef.current.contains(event.target as Node)) {
-        setIsPresetOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
-
-  const handleMonthSelect = (month: number, year: number) => {
-    const newDate = {month, year}
-
-    if (isSelectingFrom) {
-      const newRange = {from: newDate, to: dateRange?.to}
-      onDateRangeChange(newRange)
-      setIsSelectingFrom(false)
-
-      if (preset !== 'custom') {
-        onPresetChange('custom')
-      }
-    } else {
-      const newRange = {from: dateRange?.from, to: newDate}
-      onDateRangeChange(newRange)
-      setIsSelectingFrom(true)
-
-      if (preset !== 'custom') {
-        onPresetChange('custom')
-      }
-    }
-  }
-
-  const isMonthSelected = (month: number, targetYear: number) => {
-    if (dateRange?.from?.month === month && dateRange?.from?.year === targetYear)
-      return 'from'
-    if (dateRange?.to?.month === month && dateRange?.to?.year === targetYear)
-      return 'to'
-    return null
-  }
-
-  const isMonthInRange = (month: number, targetYear: number) => {
-    if (!dateRange?.from || !dateRange?.to) return false
-
-    const fromDate = dateRange.from.year * 12 + dateRange.from.month
-    const toDate = dateRange.to.year * 12 + dateRange.to.month
-    const currentDate = targetYear * 12 + month
-
-    return currentDate > fromDate && currentDate < toDate
-  }
+  void _preset
+  const {startDay, endDay} = dateRangeToTDays(dateRange)
 
   return (
-    <div className="ds-filter-content">
-      {/* Preset dropdown */}
-      <div
-        className="p-6"
-        style={{boxShadow: 'inset 0px -1px 0px 0px var(--ds-purple-base-100)'}}
-      >
-        <div className="mb-1">
-          <label
-            className="text-label"
-            style={{paddingBottom: '4px', color: 'var(--ds-text-secondary)'}}
-          >
-            Show transactions for
-          </label>
-        </div>
-        <div ref={presetRef} className="relative">
-          <button
-            type="button"
-            onClick={() => setIsPresetOpen(!isPresetOpen)}
-            className="ds-filter-select"
-          >
-            <span>{getPresetLabel(preset)}</span>
-            <ChevronDownIcon className="text-foreground" />
-          </button>
-
-          {isPresetOpen && (
-            <div className="ds-filter-dropdown">
-              {DATE_PRESETS.map(presetOption => (
-                <button
-                  key={presetOption.value}
-                  type="button"
-                  onClick={() => {
-                    onPresetChange(presetOption.value)
-                    setIsPresetOpen(false)
-                  }}
-                  className={classnames(
-                    'ds-filter-dropdown-item',
-                    preset === presetOption.value && 'selected',
-                  )}
-                >
-                  {presetOption.label}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* From / To inputs */}
-      <div className="px-6 pt-6 pb-2">
-        <div className="flex items-center gap-2">
-          <div className="flex-1">
-            <label
-              className="text-label"
-              style={{paddingBottom: '4px', color: 'var(--ds-text-secondary)'}}
-            >
-              From
-            </label>
-            <button
-              type="button"
-              onClick={() => setIsSelectingFrom(true)}
-              className={classnames(
-                'ds-filter-input',
-                isSelectingFrom && 'ds-filter-input-focused',
-              )}
-              style={{
-                color: dateRange?.from
-                  ? 'var(--ds-neutral-base-700)'
-                  : 'var(--ds-neutral-base-400)',
-              }}
-            >
-              {dateRange?.from
-                ? formatMonthYear(dateRange.from.month, dateRange.from.year)
-                : ''}
-            </button>
-          </div>
-
-          <span
-            style={{
-              color: 'var(--ds-neutral-base-500)',
-              fontFamily: 'var(--ds-font-family-text)',
-              fontSize: '13px',
-              marginTop: '20px',
-            }}
-          >
-            —
-          </span>
-
-          <div className="flex-1">
-            <label
-              className="text-label"
-              style={{paddingBottom: '4px', color: 'var(--ds-text-secondary)'}}
-            >
-              To
-            </label>
-            <button
-              type="button"
-              onClick={() => setIsSelectingFrom(false)}
-              className={classnames(
-                'ds-filter-input',
-                !isSelectingFrom && 'ds-filter-input-focused',
-              )}
-              style={{
-                color: dateRange?.to
-                  ? 'var(--ds-neutral-base-700)'
-                  : 'var(--ds-neutral-base-400)',
-              }}
-            >
-              {dateRange?.to
-                ? formatMonthYear(dateRange.to.month, dateRange.to.year)
-                : ''}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Month picker */}
-      <div className="px-6 pt-6 flex-1 min-h-0 overflow-y-auto">
-        {/* Year navigation */}
-        <div className="flex items-center gap-4 mb-3">
-          <button
-            type="button"
-            onClick={() => setBaseYear(prev => prev - 1)}
-            className="ds-filter-month-nav"
-          >
-            <ChevronLeftIcon />
-          </button>
-
-          <div className="flex-1 flex justify-center" style={{gap: '68px'}}>
-            <span
-              style={{
-                fontFamily: 'var(--ds-font-family-text)',
-                fontSize: '12px',
-                color: 'var(--ds-neutral-base-600)',
-                fontWeight: 480,
-                letterSpacing: '1px',
-                textTransform: 'uppercase',
-                lineHeight: '24px',
-              }}
-            >
-              {baseYear}
-            </span>
-            <span
-              style={{
-                fontFamily: 'var(--ds-font-family-text)',
-                fontSize: '12px',
-                color: 'var(--ds-neutral-base-600)',
-                fontWeight: 480,
-                letterSpacing: '1px',
-                textTransform: 'uppercase',
-                lineHeight: '24px',
-              }}
-            >
-              {baseYear + 1}
-            </span>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setBaseYear(prev => prev + 1)}
-            className="ds-filter-month-nav"
-          >
-            <ChevronRightIcon />
-          </button>
-        </div>
-
-        {/* Month grids */}
-        <div className="flex gap-4">
-          {[baseYear, baseYear + 1].map(year => (
-            <div key={year} className="flex-1">
-              <div className="grid grid-cols-3 gap-1">
-                {MONTHS.map((monthName, monthIndex) => {
-                  const selection = isMonthSelected(monthIndex, year)
-                  const inRange = isMonthInRange(monthIndex, year)
-
-                  return (
-                    <button
-                      key={monthName}
-                      type="button"
-                      onClick={() => handleMonthSelect(monthIndex, year)}
-                      className={classnames(
-                        'ds-filter-month-btn',
-                        (selection === 'from' || selection === 'to') && 'selected',
-                        inRange && 'in-range',
-                      )}
-                    >
-                      {monthName}
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+    <div className="ds-filter-content" style={{padding: 24}}>
+      <DSDateRangeSelector
+        label="Show transactions for"
+        initialDayRange={{startDay, endDay}}
+        earliestSelectableDay={{year: 2000, month: 1, day: 1}}
+        applyDayRange={(start, end, rangeName) => {
+          if (rangeName) {
+            const mapped = NAMED_TO_PRESET[rangeName]
+            if (mapped) {
+              onPresetChange(mapped)
+            }
+          }
+          onDateRangeChange(tDaysToDateRange(start, end))
+        }}
+      />
     </div>
   )
 }

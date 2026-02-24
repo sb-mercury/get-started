@@ -1,5 +1,5 @@
-import {Button} from '@/components/ui/button'
 import DSBadge from '@/design-system/DSBadge/DSBadge'
+import DSButton from '@/design-system/DSButton/DSButton'
 import DSCard from '@/design-system/DSCard/DSCard'
 import {componentRegistry, getComponentId} from '@/lib/component-registry'
 import {useState} from 'react'
@@ -42,9 +42,12 @@ export function ComponentGallery() {
             onChange={e => setSearchTerm(e.target.value)}
             className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 max-w-sm"
           />
-          <Button variant="outline" onClick={() => setSearchTerm('')}>
+          <DSButton
+            variant={{style: 'secondary', size: 'small'}}
+            onClick={() => setSearchTerm('')}
+          >
             Clear
-          </Button>
+          </DSButton>
         </div>
       </div>
 

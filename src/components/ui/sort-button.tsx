@@ -1,13 +1,9 @@
 'use client'
 
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
 import {InlineCombobox, type ComboboxOption} from '@/components/ui/inline-combobox'
 import DSButton from '@/design-system/DSButton/DSButton'
 import {faArrowDownArrowUp} from '@/icons'
+import {Menu, MenuButton, MenuProvider, useMenuStore} from '@ariakit/react'
 import classnames from 'classnames'
 import React from 'react'
 
@@ -107,6 +103,12 @@ export function SortButton({
   const isOpen = isControlled ? open : internalOpen
   const setIsOpen = isControlled ? onOpenChange : setInternalOpen
 
+  const menuStore = useMenuStore({
+    open: isOpen,
+    setOpen: setIsOpen,
+    placement: 'bottom-end',
+  })
+
   // Get direction options based on current field
   const currentDirectionOptions =
     directionOptions || getDirectionOptions(value.field)
@@ -131,26 +133,29 @@ export function SortButton({
   }
 
   return (
-    <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
-      <DropdownMenuTrigger asChild>
-        <div className={classnames('relative', className)} title={tooltip}>
-          <DSButton
-            variant={{
-              style: 'tertiary',
-              size: 'small',
-              icon: {icon: faArrowDownArrowUp, side: 'center'},
-            }}
-            data-state={isOpen ? 'open' : 'closed'}
-            className="ds-menu-trigger"
-            aria-label="Sort"
-          >
-            Sort
-          </DSButton>
-        </div>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="end"
-        sideOffset={4}
+    <MenuProvider store={menuStore}>
+      <div className={classnames('relative', className)} title={tooltip}>
+        <MenuButton
+          render={
+            <DSButton
+              variant={{
+                style: 'tertiary',
+                size: 'small',
+                icon: {icon: faArrowDownArrowUp, side: 'center'},
+              }}
+              preventDefault={false}
+              data-state={isOpen ? 'open' : 'closed'}
+              className="ds-menu-trigger"
+              aria-label="Sort"
+            >
+              Sort
+            </DSButton>
+          }
+        />
+      </div>
+      <Menu
+        portal
+        gutter={4}
         style={{
           width: 288,
           backgroundColor: 'var(--ds-background-default)',
@@ -182,8 +187,8 @@ export function SortButton({
             />
           </div>
         </div>
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </Menu>
+    </MenuProvider>
   )
 }
 

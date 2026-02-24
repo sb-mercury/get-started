@@ -15,6 +15,14 @@ import {
   faSort,
   faXmark,
 } from '@/icons'
+import {
+  Menu,
+  MenuButton,
+  MenuItem,
+  MenuProvider,
+  MenuSeparator,
+  useMenuStore,
+} from '@ariakit/react'
 import classnames from 'classnames'
 import React, {useEffect, useMemo, useRef, useState} from 'react'
 import {AmountFilter, type AmountFilterValues} from './amount-filter-dropdown'
@@ -24,13 +32,6 @@ import {
   DisplaySettingsMenu,
   type DisplaySettings,
 } from './display-settings-menu'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from './dropdown-menu'
 import {FilterMenuButton, type FilterValues} from './filter-menu'
 import {GroupByButton, type GroupByOption} from './group-by-button'
 import {Icon} from './icon'
@@ -475,6 +476,10 @@ export function DSTableToolbar({
 
   // Data Views dropdown open state
   const [viewMenuOpen, setViewMenuOpen] = useState(false)
+  const viewMenuStore = useMenuStore({
+    open: viewMenuOpen,
+    setOpen: setViewMenuOpen,
+  })
 
   // Overflow handling for filter chips
   const filterChipsContainerRef = useRef<HTMLDivElement>(null)
@@ -689,30 +694,38 @@ export function DSTableToolbar({
           <>
             {/* View Menu / Data Views */}
             {dataViews.length > 0 || onRequestOpenFilters || onCreateView ? (
-              <DropdownMenu open={viewMenuOpen} onOpenChange={setViewMenuOpen}>
-                <DropdownMenuTrigger asChild>
-                  <DSDropdownChip
-                    decorativeIcon={faBookmark}
-                    label={
-                      activeViewId
-                        ? (dataViews.find(v => v.id === activeViewId)?.name ??
-                          viewMenuLabel)
-                        : viewMenuLabel
-                    }
-                    open={viewMenuOpen}
-                  />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="min-w-[200px]">
+              <MenuProvider store={viewMenuStore}>
+                <MenuButton
+                  render={
+                    <DSDropdownChip
+                      decorativeIcon={faBookmark}
+                      label={
+                        activeViewId
+                          ? (dataViews.find(v => v.id === activeViewId)?.name ??
+                            viewMenuLabel)
+                          : viewMenuLabel
+                      }
+                      open={viewMenuOpen}
+                    />
+                  }
+                />
+                <Menu
+                  portal
+                  gutter={4}
+                  className="ds-dropdown-content"
+                  style={{minWidth: 200}}
+                >
                   {dataViews.map(view => (
-                    <DropdownMenuItem
+                    <MenuItem
                       key={view.id}
-                      onSelect={e => {
+                      onClick={e => {
                         const target = e?.target as HTMLElement | null
                         if (target?.closest?.('[data-data-view-action]')) return
                         onSelectView?.(view.id)
                         setViewMenuOpen(false)
                       }}
-                      className="data-views-dropdown-item"
+                      hideOnClick={false}
+                      className="ds-dropdown-item data-views-dropdown-item"
                     >
                       {activeViewId === view.id && (
                         <span
@@ -779,14 +792,15 @@ export function DSTableToolbar({
                           )}
                         </span>
                       )}
-                    </DropdownMenuItem>
+                    </MenuItem>
                   ))}
                   {dataViews.length > 0 && onRequestOpenFilters && (
-                    <DropdownMenuSeparator />
+                    <MenuSeparator className="ds-dropdown-separator" />
                   )}
                   {onRequestOpenFilters && (
-                    <DropdownMenuItem
-                      onSelect={() => {
+                    <MenuItem
+                      className="ds-dropdown-item"
+                      onClick={() => {
                         onRequestOpenFilters()
                         setViewMenuOpen(false)
                       }}
@@ -798,10 +812,10 @@ export function DSTableToolbar({
                         style={{width: 14, height: 14}}
                       />
                       Create view
-                    </DropdownMenuItem>
+                    </MenuItem>
                   )}
-                </DropdownMenuContent>
-              </DropdownMenu>
+                </Menu>
+              </MenuProvider>
             ) : (
               <DSDropdownChip
                 decorativeIcon={faBookmark}

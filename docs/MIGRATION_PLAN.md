@@ -461,14 +461,14 @@ These `src/components/ui/` files are independent implementations
 |----------|-----|---------|-------------|-----------|
 | `icon.tsx` | — | 41 | _(keep — app-level wrapper)_ | — |
 | ~~`ds-button.tsx`~~ | 173 | 25 | DSButton | ~~Step 1b~~ ✅ |
-| `dropdown-menu.tsx` | 229 | 15 | DSDropdown | Step 3b |
+| ~~`dropdown-menu.tsx`~~ | 229 | 15 | Ariakit Menu | ~~Cleanup~~ ✅ |
 | ~~`badge.tsx`~~ | ~100 | 13 | DSBadge | ~~Step 1a~~ ✅ |
 | ~~`ds-table.tsx`~~ | 1,311 | 9 | DSTable | ~~Step 7a~~ ✅ |
-| `ds-combobox.tsx` | 285 | 8 | DSCombobox | Step 5c |
+| ~~`ds-combobox.tsx`~~ | 285 | 8 | DSCombobox | ~~Step 5c~~ ✅ |
 | ~~`card.tsx`~~ | ~100 | 8 | DSCard | ~~Step 1c~~ ✅ |
-| `chip.tsx` | ~200 | 7 | DSChip | Step 2c |
+| ~~`chip.tsx`~~ | ~200 | 7 | DSChip | ~~Step 2c~~ ✅ |
 | ~~`ds-avatar.tsx`~~ | 352 | 6 | DSAvatar | ~~Step 1d~~ ✅ |
-| `ds-split-button.tsx` | ~150 | 4 | DSSplitButton | Step 6 #2 |
+| ~~`ds-split-button.tsx`~~ | ~150 | 4 | DSSplitButton | ~~Step 6 #2~~ ✅ |
 | ~~`ds-money-amount.tsx`~~ | ~100 | 4 | DSMoneyAmount | ~~Step 1d~~ ✅ |
 | `inline-combobox.tsx` | ~100 | 4 | DSTable sub | Step 7a |
 | ~~`ds-tab-bar.tsx`~~ | ~100 | 3 | DSTabBar | ~~Step 1d~~ ✅ |

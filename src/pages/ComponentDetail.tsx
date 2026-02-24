@@ -1,4 +1,3 @@
-import {Separator} from '@/components/ui/separator'
 import DSBadge from '@/design-system/DSBadge/DSBadge'
 import DSCard from '@/design-system/DSCard/DSCard'
 import {
@@ -228,7 +227,9 @@ export function ComponentDetail() {
                   )}
                 </div>
 
-                {idx < info.variants.length - 1 && <Separator className="mt-6" />}
+                {idx < info.variants.length - 1 && (
+                  <div role="separator" className="ds-separator mt-6" />
+                )}
               </div>
             )
           })}

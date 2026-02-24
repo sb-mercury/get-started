@@ -1,13 +1,3 @@
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
 import {Icon} from '@/components/ui/icon'
 import {useDataSettings} from '@/context/DataContext'
 import {useUI} from '@/context/UIContext'
@@ -38,6 +28,13 @@ import {
   faSquare,
 } from '@/icons'
 import {componentRegistry, getComponentId} from '@/lib/component-registry'
+import {
+  Menu,
+  MenuButton,
+  MenuItem,
+  MenuProvider,
+  MenuSeparator,
+} from '@ariakit/react'
 import {useEffect, useMemo, useState} from 'react'
 import {Link, useLocation} from 'react-router-dom'
 
@@ -288,53 +285,43 @@ export function Sidebar() {
     <aside className="ds-sidebar">
       <div className="ds-sidebar-header" style={{height: '64px'}}>
         <div className="ds-sidebar-header-row">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button className="ds-company-selector">
-                <div className="ds-company-logo">
-                  <img
-                    src="/logo.svg"
-                    alt="Company"
-                    className="ds-company-logo-img"
-                  />
-                </div>
-                <span className="ds-company-selector-name">MTS LLC</span>
-                <Icon
-                  icon={faAnglesUpDown}
-                  size="small"
-                  style={{color: 'var(--ds-icon-secondary)'}}
-                />
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="ds-company-dropdown">
-              <DropdownMenuItem className="ds-dropdown-menu-item">
-                Settings
-              </DropdownMenuItem>
-              <DropdownMenuItem className="ds-dropdown-menu-item">
-                Users
-              </DropdownMenuItem>
-              <DropdownMenuItem className="ds-dropdown-menu-item">
-                Documents & Data
-              </DropdownMenuItem>
-              <DropdownMenuItem className="ds-dropdown-menu-item">
-                Plan & Billing
-              </DropdownMenuItem>
-              <DropdownMenuItem className="ds-dropdown-menu-item">
+          <MenuProvider placement="bottom-start">
+            <MenuButton className="ds-company-selector">
+              <div className="ds-company-logo">
+                <img src="/logo.svg" alt="Company" className="ds-company-logo-img" />
+              </div>
+              <span className="ds-company-selector-name">MTS LLC</span>
+              <Icon
+                icon={faAnglesUpDown}
+                size="small"
+                style={{color: 'var(--ds-icon-secondary)'}}
+              />
+            </MenuButton>
+            <Menu
+              className="ds-dropdown-content ds-company-dropdown"
+              portal
+              gutter={4}
+            >
+              <MenuItem className="ds-dropdown-menu-item">Settings</MenuItem>
+              <MenuItem className="ds-dropdown-menu-item">Users</MenuItem>
+              <MenuItem className="ds-dropdown-menu-item">Documents & Data</MenuItem>
+              <MenuItem className="ds-dropdown-menu-item">Plan & Billing</MenuItem>
+              <MenuItem className="ds-dropdown-menu-item">
                 Referrals
                 <span className="org-referral-badge">
                   <Icon icon={faGrip} size="small" />
                   Earn $250
                 </span>
-              </DropdownMenuItem>
+              </MenuItem>
 
               <div className="org-section-label">Switch accounts</div>
 
-              <DropdownMenuItem className="ds-dropdown-menu-item org-account-row">
+              <MenuItem className="ds-dropdown-menu-item org-account-row">
                 <Icon icon={faGrip} style={{color: 'var(--ds-icon-default)'}} />
                 View All Accounts
-              </DropdownMenuItem>
+              </MenuItem>
 
-              <DropdownMenuItem className="ds-dropdown-menu-item org-account-row">
+              <MenuItem className="ds-dropdown-menu-item org-account-row">
                 <div className="org-avatar" style={{backgroundColor: '#FFD60A'}}>
                   <img src="/logo.svg" alt="MTS LLC" className="org-avatar-img" />
                 </div>
@@ -347,23 +334,23 @@ export function Sidebar() {
                     marginLeft: 'auto',
                   }}
                 />
-              </DropdownMenuItem>
+              </MenuItem>
 
-              <DropdownMenuItem className="ds-dropdown-menu-item org-account-row">
+              <MenuItem className="ds-dropdown-menu-item org-account-row">
                 <div className="org-avatar" style={{backgroundColor: '#E8927C'}}>
                   <span className="org-avatar-initial">E</span>
                 </div>
                 Eddie
-              </DropdownMenuItem>
+              </MenuItem>
 
-              <DropdownMenuItem className="ds-dropdown-menu-item org-account-row">
+              <MenuItem className="ds-dropdown-menu-item org-account-row">
                 <div className="org-avatar" style={{backgroundColor: '#1E3A5F'}}>
                   <span className="org-avatar-initial">IS</span>
                 </div>
                 Intimate Scenes
-              </DropdownMenuItem>
+              </MenuItem>
 
-              <DropdownMenuItem className="ds-dropdown-menu-item org-account-row">
+              <MenuItem className="ds-dropdown-menu-item org-account-row">
                 <div
                   className="org-avatar"
                   style={{
@@ -379,41 +366,37 @@ export function Sidebar() {
                   />
                 </div>
                 Mercury
-              </DropdownMenuItem>
+              </MenuItem>
 
-              <DropdownMenuItem className="ds-dropdown-menu-item org-account-row">
+              <MenuItem className="ds-dropdown-menu-item org-account-row">
                 <div className="org-avatar" style={{backgroundColor: '#7C5CFC'}}>
                   <span className="org-avatar-initial">T</span>
                 </div>
                 Tinker Studio Labs
-              </DropdownMenuItem>
+              </MenuItem>
 
-              <DropdownMenuSeparator className="ds-dropdown-separator" />
-              <DropdownMenuItem className="ds-dropdown-menu-item">
+              <MenuSeparator className="ds-dropdown-separator" />
+              <MenuItem className="ds-dropdown-menu-item">
                 Apply for a new account
-              </DropdownMenuItem>
-              <DropdownMenuItem className="ds-dropdown-menu-item">
+              </MenuItem>
+              <MenuItem className="ds-dropdown-menu-item">
                 Link an existing account
-              </DropdownMenuItem>
-              <DropdownMenuSeparator className="ds-dropdown-separator" />
-              <DropdownMenuSub>
-                <DropdownMenuSubTrigger className="ds-dropdown-menu-item">
+              </MenuItem>
+              <MenuSeparator className="ds-dropdown-separator" />
+              <MenuProvider>
+                <MenuItem render={<MenuButton />} className="ds-dropdown-menu-item">
                   Internal Tools
-                </DropdownMenuSubTrigger>
-                <DropdownMenuSubContent>
-                  <DropdownMenuItem className="ds-dropdown-menu-item">
+                </MenuItem>
+                <Menu className="ds-dropdown-content" portal gutter={4}>
+                  <MenuItem className="ds-dropdown-menu-item">
                     Developer Console
-                  </DropdownMenuItem>
-                  <DropdownMenuItem className="ds-dropdown-menu-item">
-                    API Logs
-                  </DropdownMenuItem>
-                </DropdownMenuSubContent>
-              </DropdownMenuSub>
-              <DropdownMenuItem className="ds-dropdown-menu-item">
-                Log out
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+                  </MenuItem>
+                  <MenuItem className="ds-dropdown-menu-item">API Logs</MenuItem>
+                </Menu>
+              </MenuProvider>
+              <MenuItem className="ds-dropdown-menu-item">Log out</MenuItem>
+            </Menu>
+          </MenuProvider>
           {isMobileViewport && (
             <button
               type="button"

@@ -1,13 +1,5 @@
-import {Avatar, AvatarFallback} from '@/components/ui/avatar'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
 import {Icon} from '@/components/ui/icon'
+import DSAvatar from '@/design-system/DSAvatar/DSAvatar'
 import DSButton from '@/design-system/DSButton/DSButton'
 import DSDropdown from '@/design-system/DSDropdown/DSDropdown'
 import {useUser} from '@/hooks'
@@ -27,6 +19,13 @@ import {
   faUserCircle,
   faXmark,
 } from '@/icons'
+import {
+  Menu,
+  MenuButton,
+  MenuItem,
+  MenuProvider,
+  MenuSeparator,
+} from '@ariakit/react'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
 import {useDeferredValue, useEffect, useMemo, useRef, useState} from 'react'
 import {useNavigate} from 'react-router-dom'
@@ -200,7 +199,7 @@ function ResultItem({
 }
 
 export function TopNav() {
-  const {user, fullName, initials} = useUser()
+  const {user, fullName} = useUser()
   const navigate = useNavigate()
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
@@ -950,29 +949,20 @@ export function TopNav() {
             <UpdatesButton hasUpdates />
 
             {/* User Menu */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  className="flex items-start rounded-sm"
-                  style={{backgroundColor: 'transparent'}}
-                >
-                  <Avatar style={{height: 40, width: 40}}>
-                    <AvatarFallback
-                      style={{
-                        backgroundColor: 'var(--ds-purple-magic-600)',
-                        color: 'white',
-                        fontFamily: 'var(--ds-font-family-text)',
-                        fontSize: 15,
-                        fontWeight: 500,
-                      }}
-                    >
-                      {initials}
-                    </AvatarFallback>
-                  </Avatar>
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent style={{width: 224}} align="end" forceMount>
-                <DropdownMenuLabel className="font-normal">
+            <MenuProvider placement="bottom-end">
+              <MenuButton
+                className="flex items-start rounded-sm"
+                style={{backgroundColor: 'transparent'}}
+              >
+                <DSAvatar name={fullName} size="large" noHover />
+              </MenuButton>
+              <Menu
+                className="ds-dropdown-content"
+                portal
+                gutter={4}
+                style={{width: 224}}
+              >
+                <div className="ds-dropdown-label font-normal">
                   <div className="flex flex-col gap-1">
                     <p className="text-label-demi" style={{lineHeight: 1}}>
                       {fullName}
@@ -984,15 +974,15 @@ export function TopNav() {
                       {user?.email}
                     </p>
                   </div>
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>Profile</DropdownMenuItem>
-                <DropdownMenuItem>Settings</DropdownMenuItem>
-                <DropdownMenuItem>Team</DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>Log out</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+                </div>
+                <MenuSeparator className="ds-dropdown-separator" />
+                <MenuItem className="ds-dropdown-item">Profile</MenuItem>
+                <MenuItem className="ds-dropdown-item">Settings</MenuItem>
+                <MenuItem className="ds-dropdown-item">Team</MenuItem>
+                <MenuSeparator className="ds-dropdown-separator" />
+                <MenuItem className="ds-dropdown-item">Log out</MenuItem>
+              </Menu>
+            </MenuProvider>
           </div>
         </div>
       </div>
