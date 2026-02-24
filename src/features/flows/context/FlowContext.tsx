@@ -77,7 +77,11 @@ export function FlowProvider({children}: {children: React.ReactNode}) {
 
     if (isLastStep) {
       activeFlow.onComplete(nextPayload, {showToast, navigate})
-      close()
+      if (output.action === 'restart') {
+        open(activeFlow.id)
+      } else {
+        close()
+      }
       return
     }
 
