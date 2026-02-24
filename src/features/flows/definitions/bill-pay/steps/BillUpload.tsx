@@ -7,7 +7,15 @@ import {useCallback, useEffect, useRef, useState} from 'react'
 export function BillUpload({payload, onBack, onNext, previewPanel}: FlowStepProps) {
   const [files, setFiles] = useState<TDSFileUploadFile[]>(() => {
     if (typeof payload.billFileName === 'string' && payload.billFileName) {
-      return []
+      return [
+        {
+          name: payload.billFileName,
+          uuid: 'restored',
+          uploaded: 'previousSession',
+          url: '',
+          uploadStatus: 'success',
+        },
+      ]
     }
     return []
   })
