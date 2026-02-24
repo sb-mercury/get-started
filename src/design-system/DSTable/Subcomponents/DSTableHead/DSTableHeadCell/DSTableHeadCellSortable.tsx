@@ -1,4 +1,4 @@
-import {faArrowDown, faArrowDownArrowUp, faArrowUp} from '@/icons'
+import {faArrowDown, faArrowUp, faArrowUpArrowDown} from '@/icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import React from 'react'
@@ -53,7 +53,7 @@ const DSTableHeadCellSortable = React.forwardRef<
         )}
       >
         <FontAwesomeIcon
-          icon={isAsc ? faArrowUp : isDesc ? faArrowDown : faArrowDownArrowUp}
+          icon={isAsc ? faArrowUp : isDesc ? faArrowDown : faArrowUpArrowDown}
         />
       </span>
     )
