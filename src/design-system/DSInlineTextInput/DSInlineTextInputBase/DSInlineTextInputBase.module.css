@@ -1,0 +1,144 @@
+@import '../../../mixins.css';
+@import '../../DSText/mixins.css';
+
+.outerInputWrapper {
+  display: flex;
+  flex-flow: row nowrap;
+
+  /* reset CSS default in some browsers of 'auto' which limits min width */
+  min-width: 0;
+}
+
+.innerInputWrapper {
+  background: var(--ds-background-input);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border: 1px solid var(--ds-border-input);
+  border-radius: var(--ds-border-radius-small);
+  height: 32px;
+  flex-grow: 1;
+  max-width: 100%;
+
+  &:not(.noPadding) {
+    padding: 3px 7px;
+  }
+
+  &.disabled {
+    background: var(--ds-background-input-disabled);
+  }
+
+  &.error {
+    border-color: var(--ds-border-input-error);
+  }
+
+  &:hover:not(.disabled, :focus-within) {
+    background: var(--ds-background-input-hovered);
+    box-shadow: var(--ds-box-shadow-input-hovered);
+  }
+
+  &:focus-within {
+    background: var(--ds-background-input-focused);
+    border-radius: var(--ds-border-radius-small) var(--ds-border-radius-small) 2px
+      2px;
+    box-shadow: 0px 2px 0px var(--ds-border-input-focused-underline);
+    height: 30px;
+    margin-bottom: 2px;
+    border-bottom: none;
+
+    &.error {
+      box-shadow: 0px 2px 0px var(--ds-border-input-error-underline);
+    }
+  }
+
+  transition: background 50ms ease-in-out;
+}
+
+.inputAndAffixesWrapper {
+  display: flex;
+  flex-flow: row nowrap;
+}
+
+.input,
+.prefix,
+.suffix {
+  padding: 0 0 3px 0;
+  border: none;
+  background-color: transparent;
+  box-sizing: content-box;
+  color: var(--ds-text-default);
+
+  &:not(.noTextStyles) {
+    @mixin body-default;
+  }
+
+  &:disabled,
+  &.disabled {
+    color: var(--ds-text-disabled);
+  }
+}
+
+.prefix,
+.suffix {
+  cursor: default;
+  user-select: none;
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  flex-grow: 1;
+
+  /* The placeholder text color is the same regardless if the input is disabled or not */
+  &::placeholder {
+    color: var(--ds-text-placeholder);
+  }
+
+  &:focus {
+    @mixin transparent-outline;
+  }
+
+  /* By default, we hide the placeholder when focused. */
+  &:not(.keepPlaceholderWhileFocused):focus {
+    &::placeholder {
+      opacity: 0;
+    }
+  }
+}
+
+.prefix {
+  padding-right: 2px;
+}
+
+.suffix {
+  padding-left: 2px;
+}
+
+/*
+These prevent the up/down arrows from appearing
+that normally allow you to change the number by 1
+*/
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+.errorIcon {
+  transform: translate(1px, -2px);
+}
+
+/*
+Apply safari-specific style, the above style for errorIcon doesn't work on safari
+From: https://stackoverflow.com/questions/16348489/is-there-a-css-hack-for-safari-only-not-chrome
+*/
+@media not all and (min-resolution: 0.001dpcm) {
+  @supports (-webkit-appearance: none) {
+    .errorIcon {
+      transform: translate(0px, 2px);
+    }
+  }
+}

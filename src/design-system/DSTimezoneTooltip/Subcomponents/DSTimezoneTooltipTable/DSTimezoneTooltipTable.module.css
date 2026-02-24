@@ -1,0 +1,57 @@
+@import '../../../../mixins.css';
+
+.tooltip {
+  border-radius: var(--ds-border-radius-medium);
+  line-height: 20px;
+  letter-spacing: 0.4px;
+  padding: 5px 10px;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  min-width: 300px;
+  font-size: 13px;
+
+  & .tableHead {
+    @mixin visually-hidden;
+
+    & th {
+      padding: 3px 4px 3px 0;
+    }
+  }
+
+  & .tableRow {
+    & > td {
+      padding: 3px 4px 3px 0;
+      white-space: nowrap;
+    }
+
+    & > td:last-child {
+      padding-right: 0;
+    }
+
+    & .absorbingCell {
+      white-space: pre;
+      /* needed for safari otherwise text will wrap
+         see https://stackoverflow.com/questions/44754987 */
+      word-break: normal;
+      width: 100%;
+      padding-right: 6px;
+      color: var(--ds-text-on-inverted-secondary);
+    }
+
+    & .dateColumn {
+      text-align: right;
+      color: var(--ds-text-on-inverted-secondary);
+    }
+
+    & .timeColumn {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    & .relativeTimeColumn {
+      text-align: right;
+      color: var(--ds-text-on-inverted-secondary);
+    }
+  }
+}
