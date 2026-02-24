@@ -1,13 +1,8 @@
 'use client'
 
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
 import {Icon} from '@/components/ui/icon'
 import {faCaretDown} from '@/icons'
+import {Menu, MenuButton, MenuItem, MenuProvider, useMenuStore} from '@ariakit/react'
 import classnames from 'classnames'
 import React from 'react'
 
@@ -48,6 +43,12 @@ export interface InlineComboboxProps {
 // InlineCombobox Component
 // ============================================================================
 
+const ALIGN_TO_PLACEMENT = {
+  start: 'bottom-start',
+  center: 'bottom',
+  end: 'bottom-end',
+} as const
+
 export function InlineCombobox({
   value,
   placeholder = 'Select...',
@@ -61,6 +62,12 @@ export function InlineCombobox({
   triggerProps,
 }: InlineComboboxProps) {
   const [open, setOpen] = React.useState(false)
+
+  const menuStore = useMenuStore({
+    open,
+    setOpen: disabled ? undefined : setOpen,
+    placement: ALIGN_TO_PLACEMENT[align],
+  })
 
   const selectedOption = options.find(opt => opt.value === value)
   const displayValue = selectedOption?.label || placeholder
@@ -76,43 +83,34 @@ export function InlineCombobox({
   }
 
   return (
-    <DropdownMenu open={open} onOpenChange={disabled ? undefined : setOpen}>
-      <DropdownMenuTrigger asChild disabled={disabled}>
-        <button
-          type="button"
-          className={classnames(
-            'ds-inline-combobox-trigger text-body select-none',
-            stateClass,
-            fullWidth ? 'w-full' : '',
-            className,
-          )}
-          aria-expanded={open}
-          aria-haspopup="listbox"
-          disabled={disabled}
-          {...triggerProps}
-        >
-          <span
-            className={classnames(
-              'truncate',
-              !hasValue && 'ds-combobox-placeholder',
-            )}
-          >
-            {displayValue}
-          </span>
-          <Icon
-            icon={faCaretDown}
-            size="small"
-            className="ds-inline-combobox-chevron"
-          />
-        </button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align={align}
-        className="ds-combobox-content"
-        sideOffset={4}
+    <MenuProvider store={menuStore}>
+      <MenuButton
+        type="button"
+        className={classnames(
+          'ds-inline-combobox-trigger text-body select-none',
+          stateClass,
+          fullWidth ? 'w-full' : '',
+          className,
+        )}
+        aria-expanded={open}
+        aria-haspopup="listbox"
+        disabled={disabled}
+        {...triggerProps}
       >
+        <span
+          className={classnames('truncate', !hasValue && 'ds-combobox-placeholder')}
+        >
+          {displayValue}
+        </span>
+        <Icon
+          icon={faCaretDown}
+          size="small"
+          className="ds-inline-combobox-chevron"
+        />
+      </MenuButton>
+      <Menu portal gutter={4} className="ds-combobox-content">
         {options.map(option => (
-          <DropdownMenuItem
+          <MenuItem
             key={option.value}
             onClick={() => handleSelect(option.value)}
             disabled={option.disabled}
@@ -123,9 +121,9 @@ export function InlineCombobox({
             )}
           >
             {option.label}
-          </DropdownMenuItem>
+          </MenuItem>
         ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </Menu>
+    </MenuProvider>
   )
 }

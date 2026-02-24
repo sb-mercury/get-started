@@ -1,11 +1,6 @@
 'use client'
 
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
-import {
   groupByOptions as groupByOptionsFromButton,
   type GroupByOption,
 } from '@/components/ui/group-by-button'
@@ -13,6 +8,13 @@ import {InlineCombobox, type ComboboxOption} from '@/components/ui/inline-combob
 import DSButton from '@/design-system/DSButton/DSButton'
 import DSToggleSwitch from '@/design-system/DSToggleSwitch/DSToggleSwitch'
 import {faSliders} from '@/icons'
+import {
+  Menu,
+  MenuButton,
+  MenuProvider,
+  useMenuStore,
+  useStoreState,
+} from '@ariakit/react'
 import classnames from 'classnames'
 import React from 'react'
 
@@ -154,7 +156,7 @@ export interface DisplaySettingsMenuProps {
   /** Button variant */
   buttonVariant?: 'icon' | 'button'
   /** Trigger element (for custom triggers) */
-  trigger?: React.ReactNode
+  trigger?: React.ReactElement
 }
 
 // ============================================================================
@@ -263,11 +265,12 @@ export function DisplaySettingsMenu({
   buttonVariant = 'icon',
   trigger,
 }: DisplaySettingsMenuProps) {
-  const [internalOpen, setInternalOpen] = React.useState(false)
-
-  const isControlled = open !== undefined
-  const isOpen = isControlled ? open : internalOpen
-  const setIsOpen = isControlled ? onOpenChange : setInternalOpen
+  const menuStore = useMenuStore({
+    open,
+    setOpen: onOpenChange,
+    placement: 'bottom-end',
+  })
+  const isOpen = useStoreState(menuStore, 'open')
 
   const getSortDirectionOptions = (sortBy: SortByOption): ComboboxOption[] => {
     switch (sortBy) {
@@ -318,6 +321,7 @@ export function DisplaySettingsMenu({
           size: 'small',
           icon: {icon: faSliders, side: 'left'},
         }}
+        preventDefault={false}
         data-state={isOpen ? 'open' : 'closed'}
       >
         Display
@@ -329,6 +333,7 @@ export function DisplaySettingsMenu({
           size: 'small',
           icon: {icon: faSliders, side: 'center'},
         }}
+        preventDefault={false}
         data-state={isOpen ? 'open' : 'closed'}
         aria-label="Display settings"
       >
@@ -337,11 +342,11 @@ export function DisplaySettingsMenu({
     )
 
   return (
-    <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
-      <DropdownMenuTrigger asChild>{trigger || defaultTrigger}</DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="end"
-        sideOffset={4}
+    <MenuProvider store={menuStore}>
+      <MenuButton render={trigger || defaultTrigger} />
+      <Menu
+        portal
+        gutter={4}
         style={{
           width: 280,
           backgroundColor: 'var(--ds-background-default)',
@@ -426,8 +431,8 @@ export function DisplaySettingsMenu({
           </div>
           <ChevronRightIcon style={{color: 'var(--ds-icon-secondary)'}} />
         </div>
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </Menu>
+    </MenuProvider>
   )
 }
 
