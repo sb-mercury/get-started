@@ -163,10 +163,15 @@ Before building anything custom, check if a component already exists:
 - `DSPageHeader` - Page-level header with title, optional badge, and up to two action controls. Supports editable titles. Import: `@/design-system/DSPageHeader/DSPageHeader`
 - `DSPaymentCard` - Mercury payment card visual with click-to-reveal and click-to-copy. CSS gradient backgrounds, local state. Import: `@/design-system/DSPaymentCard/DSPaymentCard`. Stateless variant: `DSPaymentCardUI`
 - `DSTable` - Compound data table with TanStack React Table. Import: `@/design-system/DSTable`. Subcomponents: DSTableHead (DSTableHeadCell, DSTableHeadCellSortable, DSTableHeadCellCheckbox), DSTableBody, DSTableRow, DSTableCell (typed variants: Text, Name, Amount, Date, Badge, Link, Button, AvatarText, IconText, Checkbox, Custom, Loading, Empty), DSTableDetailPanel (DSTableDetailPanelHeader), DSTableStatusOverlay, DSTableToolbar (DSTableToolbarQuickFilter, DSTableToolbarFilterMenu, DSTableToolbarChipDropdown)
-- `Badge` - Status badges (neutral, pearl, highlight, success, warning, error)
-- `Icon` - Standardized icon wrapper
-- `FilterMenu` - Multi-category filter popover
-- `InlineCombobox` - Compact dropdown for table cells
+- `DSBadge` - Status badges (neutral, pearl, highlight, success, warning, error). Import: `@/design-system/DSBadge/DSBadge`
+- `DSAvatar` - User/entity avatars. Import: `@/design-system/DSAvatar/DSAvatar`
+- `DSAccountSelector` - Account selection dropdown. Import: `@/design-system/DSAccountSelector/DSAccountSelector`
+- `DSFoyer` - Landing/foyer card layout. Import: `@/design-system/DSFoyer`
+- `DSPhoneInput` - Phone number input with country picker. Import: `@/design-system/DSPhoneInput/DSPhoneInput`
+- `DSAddressInput` - Address input with suggestions. Import: `@/design-system/DSAddressInput/DSAddressInput`
+- `DSSubNav` - Sub-navigation with typed nav items. Import: `@/design-system/DSSubNav/DSSubNav`
+- `DSConsolidateToDropdown` - Overflow consolidation into "More" menu. Import: `@/design-system/DSConsolidateToDropdown/DSConsolidateToDropdown`
+- `Icon` - Standardized icon wrapper (app-level code only)
 
 **If a component exists → USE IT with appropriate props**
 
@@ -380,7 +385,7 @@ Before submitting code, verify:
 >
 
 // Button (use DSButton component)
-<DSButton variant="primary" size="small">
+<DSButton variant={{style: 'primary', size: 'small'}}>
   Click me
 </DSButton>
 ```

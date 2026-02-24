@@ -223,6 +223,24 @@ These colors are automatically applied by the typography classes.
 
 ---
 
+## Preferred Approach: `DSText` Component
+
+For all text in React components, prefer the `DSText` component over raw elements with CSS classes. `DSText` handles font family, size, weight, line height, and color automatically:
+
+```tsx
+import DSText from '@/design-system/DSText/DSText'
+
+<DSText size="title-main">Page Title</DSText>
+<DSText size="body-default" color="text-secondary">Supporting text</DSText>
+<DSText tag="p" size="label-demi">Bold label</DSText>
+```
+
+See `CLAUDE.md` for the full DSText size and color reference tables.
+
+Raw CSS classes (documented below) are still useful for elements that need additional styling beyond text, or in CSS-only contexts.
+
+---
+
 ## Usage Guidelines
 
 ### Hierarchy

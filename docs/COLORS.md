@@ -70,10 +70,10 @@ background-color: var(--blue-base-50);
 Semantic colors are mapped from foundational colors and available as CSS variables:
 
 #### Primary Colors (Purple Magic)
-- `--color-primary` → `--purple-magic-600`
-- `--color-primary-hover` → `--purple-magic-700`
-- `--color-primary-light` → `--purple-magic-400`
-- `--color-primary-dark` → `--purple-magic-800`
+- `--ds-background-primary` → `--purple-magic-600`
+- `--ds-background-primary-hovered` → `--purple-magic-700`
+- `--purple-magic-400` — Light primary (use foundational token directly)
+- `--purple-magic-800` — Dark primary (use foundational token directly)
 
 #### Background Colors (Design System - `--ds-background-*`)
 
@@ -113,10 +113,12 @@ Semantic colors are mapped from foundational colors and available as CSS variabl
 - `--ds-background-role-bookkeeper` → `--neutral-base-200` (light) / `--neutral-base-700` (dark)
 - `--ds-background-role-card-only` → `--green-base-200` (light) / `--green-base-700` (dark)
 
-#### Text Colors (Neutral Base)
-- `--color-text-primary` → `--neutral-base-900` (light) / `--neutral-base-0` (dark)
-- `--color-text-secondary` → `--neutral-base-600` (light) / `--neutral-base-400` (dark)
-- `--color-text-muted` → `--neutral-base-500` (light) / `--neutral-base-500` (dark)
+#### Text Colors (Design System — `--ds-text-*`)
+- `--ds-text-default` → `--neutral-base-700` (light) / `--neutral-base-200` (dark)
+- `--ds-text-secondary` → `--neutral-base-500` (light) / `--neutral-base-400` (dark)
+- `--ds-text-tertiary` → `--neutral-base-400` (light) / `--neutral-base-500` (dark)
+- `--ds-text-emphasized` → `--neutral-base-900` (light) / `--neutral-base-0` (dark)
+- `--ds-text-title` → `--neutral-base-900` (light) / `--neutral-base-0` (dark)
 
 #### Status Colors
 - `--ds-green-magic-600` → `--green-magic-600`
