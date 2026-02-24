@@ -1,8 +1,3 @@
-import {
-  DSTable,
-  type DSTableColumn,
-  type SortDirection,
-} from '@/components/ui/ds-table'
 import {Icon} from '@/components/ui/icon'
 import {MercuryProBadge} from '@/components/ui/mercury-pro-badge'
 import {taxRecipients, type TaxRecipient, type W9Status} from '@/data/tax-recipients'
@@ -14,6 +9,7 @@ import DSLink from '@/design-system/DSLink/DSLink'
 import DSMoneyAmount from '@/design-system/DSMoneyAmount/DSMoneyAmount'
 import DSSplitButton from '@/design-system/DSSplitButton/DSSplitButton'
 import DSTabBar from '@/design-system/DSTabBar/DSTabBar'
+import DSTable from '@/design-system/DSTable'
 import {
   faBell,
   faFile,
@@ -237,12 +233,32 @@ function TaxDocumentsTab() {
   )
 }
 
+function Form1099Cell({row, field}: {row: TaxRecipient; field: 'nec' | 'misc'}) {
+  const status = field === 'nec' ? row.necStatus : row.miscStatus
+  const amount = field === 'nec' ? row.nec1099 : row.misc1099
+
+  if (status === 'no_payments') {
+    return <DSBadge badgeType="error" label="No payments" />
+  }
+  if (status === 'unassigned') {
+    return <DSBadge badgeType="pearl" label="Unassigned" />
+  }
+  if (amount == null) {
+    return (
+      <span className="text-body" style={{color: 'var(--ds-text-secondary)'}}>
+        —
+      </span>
+    )
+  }
+  return <DSMoneyAmount dollars={amount} />
+}
+
 export function TaxesFiling() {
   const [activeTab, setActiveTab] = useState<'1099' | 'documents'>('1099')
   const [selectedRowKeys, setSelectedRowKeys] = useState<Set<string>>(new Set())
   const [sortState, setSortState] = useState<{
     columnId: string
-    direction: SortDirection
+    direction: 'asc' | 'desc' | false
   }>({
     columnId: 'w9',
     direction: 'asc',
@@ -251,7 +267,9 @@ export function TaxesFiling() {
   const sortedRecipients = useMemo(() => {
     const sorted = [...taxRecipients]
     const {columnId, direction} = sortState
-    if (!direction) return sorted
+    if (!direction) {
+      return sorted
+    }
     sorted.sort((a, b) => {
       if (columnId === 'name') {
         const cmp = a.name.localeCompare(b.name)
@@ -275,67 +293,43 @@ export function TaxesFiling() {
     return sorted
   }, [sortState])
 
-  const columns: DSTableColumn<TaxRecipient>[] = [
-    {
-      id: 'name',
-      header: 'Name',
-      accessor: 'name',
-      sortable: true,
-      cell: value => <span className="text-body">{value as string}</span>,
-    },
-    {
-      id: 'w9',
-      header: 'W-9',
-      accessor: 'w9Status',
-      sortable: true,
-      cell: value => {
-        const status = value as W9Status
-        return (
-          <DSBadge badgeType={W9_BADGE_TYPE[status]} label={W9_LABELS[status]} />
-        )
-      },
-    },
-    {
-      id: 'nec1099',
-      header: '1099-NEC',
-      accessor: 'nec1099',
-      align: 'right',
-      cell: (value, row) => {
-        if (row.necStatus === 'no_payments')
-          return <DSBadge badgeType="error" label="No payments" />
-        if (row.necStatus === 'unassigned')
-          return <DSBadge badgeType="pearl" label="Unassigned" />
-        const amount = value as number | null
-        if (amount == null)
-          return (
-            <span className="text-body" style={{color: 'var(--ds-text-secondary)'}}>
-              —
-            </span>
-          )
-        return <DSMoneyAmount dollars={amount} />
-      },
-    },
-    {
-      id: 'misc1099',
-      header: '1099-MISC',
-      accessor: 'misc1099',
-      align: 'right',
-      cell: (value, row) => {
-        if (row.miscStatus === 'no_payments')
-          return <DSBadge badgeType="error" label="No payments" />
-        if (row.miscStatus === 'unassigned')
-          return <DSBadge badgeType="pearl" label="Unassigned" />
-        const amount = value as number | null
-        if (amount == null)
-          return (
-            <span className="text-body" style={{color: 'var(--ds-text-secondary)'}}>
-              —
-            </span>
-          )
-        return <DSMoneyAmount dollars={amount} />
-      },
-    },
-  ]
+  const allSelected =
+    sortedRecipients.length > 0 &&
+    sortedRecipients.every(r => selectedRowKeys.has(r.id))
+  const someSelected = sortedRecipients.some(r => selectedRowKeys.has(r.id))
+
+  const headerChecked = allSelected ? true : someSelected ? 'indeterminate' : false
+
+  const toggleAll = () => {
+    if (allSelected) {
+      setSelectedRowKeys(new Set())
+    } else {
+      setSelectedRowKeys(new Set(sortedRecipients.map(r => r.id)))
+    }
+  }
+
+  const toggleOne = (id: string) => {
+    setSelectedRowKeys(prev => {
+      const next = new Set(prev)
+      if (next.has(id)) {
+        next.delete(id)
+      } else {
+        next.add(id)
+      }
+      return next
+    })
+  }
+
+  const getSorted = (columnId: string): 'asc' | 'desc' | false => {
+    if (sortState.columnId !== columnId) {
+      return false
+    }
+    return sortState.direction
+  }
+
+  const handleSort = (columnId: string, direction: 'asc' | 'desc' | false) => {
+    setSortState({columnId, direction})
+  }
 
   return (
     <div className="relative h-full overflow-x-hidden">
@@ -427,7 +421,10 @@ export function TaxesFiling() {
                         <Icon
                           icon={item.icon}
                           size="small"
-                          style={{color: item.iconColor, flexShrink: 0}}
+                          style={{
+                            color: item.iconColor,
+                            flexShrink: 0,
+                          }}
                         />
                         <span className="text-body ds-filing-updates-message">
                           {item.message}
@@ -445,18 +442,59 @@ export function TaxesFiling() {
             </div>
 
             <div className="flex-1 overflow-auto">
-              <DSTable
-                columns={columns}
-                data={sortedRecipients}
-                getRowKey={row => row.id}
-                selectable
-                selectedRowKeys={selectedRowKeys}
-                onSelectionChange={setSelectedRowKeys}
-                sortState={sortState}
-                onSort={(columnId, direction) => setSortState({columnId, direction})}
-                variant="fullWidth"
-                emptyMessage="No recipients."
-              />
+              <DSTable caption="Tax recipients">
+                <DSTable.Head>
+                  <DSTable.HeadCell.Checkbox
+                    checked={headerChecked}
+                    onChange={toggleAll}
+                    width={40}
+                  />
+                  <DSTable.HeadCell.Sortable
+                    sorted={getSorted('name')}
+                    onSort={dir => handleSort('name', dir)}
+                  >
+                    Name
+                  </DSTable.HeadCell.Sortable>
+                  <DSTable.HeadCell.Sortable
+                    sorted={getSorted('w9')}
+                    onSort={dir => handleSort('w9', dir)}
+                  >
+                    W-9
+                  </DSTable.HeadCell.Sortable>
+                  <DSTable.HeadCell alignment="end">1099-NEC</DSTable.HeadCell>
+                  <DSTable.HeadCell alignment="end">1099-MISC</DSTable.HeadCell>
+                </DSTable.Head>
+                <DSTable.Body>
+                  {sortedRecipients.map(row => (
+                    <DSTable.Row
+                      key={row.id}
+                      id={row.id}
+                      selected={selectedRowKeys.has(row.id)}
+                    >
+                      <DSTable.Cell.Checkbox
+                        checkboxProps={{
+                          checked: selectedRowKeys.has(row.id),
+                          onClick: () => toggleOne(row.id),
+                        }}
+                        width={40}
+                      />
+                      <DSTable.Cell.Text>{row.name}</DSTable.Cell.Text>
+                      <DSTable.Cell.Badge
+                        badgeProps={{
+                          badgeType: W9_BADGE_TYPE[row.w9Status],
+                          label: W9_LABELS[row.w9Status],
+                        }}
+                      />
+                      <DSTable.Cell.Custom alignment="end">
+                        <Form1099Cell row={row} field="nec" />
+                      </DSTable.Cell.Custom>
+                      <DSTable.Cell.Custom alignment="end">
+                        <Form1099Cell row={row} field="misc" />
+                      </DSTable.Cell.Custom>
+                    </DSTable.Row>
+                  ))}
+                </DSTable.Body>
+              </DSTable>
             </div>
           </>
         ) : (

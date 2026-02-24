@@ -1,0 +1,36 @@
+@import '../../mixins.css';
+
+.tableWrapper {
+  --table-row-hover-shoulder-padding: 16px;
+  position: relative;
+  isolation: isolate;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: auto;
+  background-color: var(--ds-background-default);
+  font-family: var(--ds-font-family-text);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.tableCaption {
+  @mixin visually-hidden;
+}
+
+.linkIdentifier {
+  @mixin visually-hidden;
+}
+
+.isCondensed {
+  --DSTable-condensed-width: 100%;
+  width: var(--DSTable-condensed-width);
+
+  & tbody,
+  & thead {
+    width: var(--DSTable-condensed-width);
+  }
+}

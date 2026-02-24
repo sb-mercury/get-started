@@ -18,9 +18,8 @@ import {
   dsSegmentedControlVariantComponents,
   dsSelectVariantComponents,
   dsTabBarVariantComponents,
-  dsTableDetailPanelVariantComponents,
+  dsTableDSVariantComponents,
   dsTableToolbarVariantComponents,
-  dsTableVariantComponents,
   dsTextAreaVariantComponents,
   dsTextInputVariantComponents,
   dsTextVariantComponents,
@@ -113,10 +112,8 @@ export function ComponentDetail() {
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             let VariantComponent: React.ComponentType<any> = Component
             if (info.name === 'DSTable') {
-              VariantComponent = dsTableVariantComponents[variant.name] || Component
-            } else if (info.name === 'DSTableDetailPanel') {
               VariantComponent =
-                dsTableDetailPanelVariantComponents[variant.name] || Component
+                dsTableDSVariantComponents[variant.name] || Component
             } else if (info.name === 'InlineCombobox') {
               VariantComponent =
                 inlineComboboxVariantComponents[variant.name] || Component

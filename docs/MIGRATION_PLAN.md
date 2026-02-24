@@ -7,7 +7,7 @@
 
 | | Done | Remaining | Skipped | Total |
 |---|---|---|---|---|
-| Components | 47 | 6 | — | 53 |
+| Components | 48 | 5 | — | 53 |
 | Shared helpers | 8 | — | 2 | 10 |
 | Token sets | 7 | — | — | 7 |
 | Utils | 6 | — | — | 6 |
@@ -16,7 +16,7 @@
 
 ## Already Migrated
 
-### Components (47)
+### Components (48)
 
 DSAvatar, DSBadge, DSBanner, DSButton, DSButtonGroup, DSCard,
 DSCheckbox, DSChip (DSBooleanChip, DSDropdownChip),
@@ -26,7 +26,11 @@ DSExpandable, DSIconList, DSKeyboardKey, DSLink, DSLoadingIndicator
 DSMercuryLogo, DSModal (DSModalDialog, DSModalForm, DSModalSplitForm,
 DSModalButtonContainer), DSMoneyAmount, DSPageHeader, DSPaymentCard
 (DSPaymentCardUI), DSPaymentCardIcon, DSRadioGroup (DSRadioButton),
-DSSegmentedControl, DSSelect, DSTabBar, DSTag, DSText, DSTextArea,
+DSSegmentedControl, DSSelect, DSTabBar, DSTable (DSTableHead,
+DSTableHeadCell, DSTableBody, DSTableRow, DSTableCell,
+DSTableDetailPanel, DSTableStatusOverlay, DSTableToolbar,
+DSTableToolbarQuickFilter, DSTableToolbarFilterMenu,
+DSTableToolbarChipDropdown), DSTag, DSText, DSTextArea,
 DSTextInput (DSTextInputBase, DSTextInputCleave, DSTextInputDollar,
 DSTextInputMasked, MercuryCleave), DSToast, DSToggleSwitch,
 DSTooltip (DSTooltipHint, DSTooltipCopyable, DSTooltipCopyableBase),
@@ -408,25 +412,24 @@ entry if one existed. For DSSplitButton (#2), also update
 
 Migrate last. Most depend on nearly the entire DS.
 
-#### Step 7a — Migrate `DSTable` (~5+ sessions)
+#### Step 7a — ~~Migrate `DSTable`~~ ✅ DONE
 
 - **Source**: 14,437 LOC, 96 files. **Largest component by far.**
-- **DS Deps**: 20+ (nearly the entire DS)
-- **Then replace**: `ds-table.tsx`, `grouped-table.tsx`,
-  `ds-table-toolbar.tsx`, `ds-table-detail-panel.tsx`,
-  `filter-menu.tsx`, `sort-button.tsx`, `group-by-button.tsx`,
-  `display-settings-menu.tsx`, `inline-combobox.tsx`,
-  `amount-filter-dropdown.tsx`, `date-filter-dropdown.tsx`,
-  `keyword-filter-dropdown.tsx`, `monthly-summary.tsx`,
-  `save-view-dialog.tsx`, `bulk-action-bar.tsx`
-- Delete ~15 old files. Single biggest cleanup payoff.
-- **Doc update (AI)**: Major update to `component-development.mdc` —
-  replace "Reference Components → Table" from
-  `src/components/ui/ds-table.tsx` → `src/design-system/DSTable/`.
-  Add DSTable + all sub-components to `figma.mdc` and `ds-migration`
-  skill. Remove all old table/filter/toolbar registry entries.
-- **Doc update (human)**: Overhaul table demos. Remove ~10 old demo
-  files. Update any DESIGNER_GUIDE references to table patterns.
+- **Migrated**: DSTable compound component with TanStack React Table.
+  Subcomponents: DSTableHead (DSTableHeadCell, DSTableHeadCellSortable,
+  DSTableHeadCellCheckbox), DSTableBody, DSTableRow (hover context,
+  selectable, clickable), DSTableCell (13 typed variants: Text, Name,
+  Amount, Date, Badge, Link, Button, AvatarText, IconText, Checkbox,
+  Custom, Loading, Empty), DSTableDetailPanel (with header),
+  DSTableStatusOverlay (loading/empty/error), DSTableToolbar
+  (DSTableToolbarQuickFilter, DSTableToolbarFilterMenu,
+  DSTableToolbarChipDropdown).
+- **Consumer pages migrated (7)**: AccountDetail, Recipients,
+  TaxesFiling, BillPay, Invoicing, Cards, Transactions.
+- **Old files deleted**: `ds-table.tsx`, `ds-table-detail-panel.tsx`,
+  `ds-toolbar.tsx`. Old toolbar files (ds-table-toolbar.tsx,
+  filter-menu.tsx, sort-button.tsx, etc.) still exist -- used by
+  Transactions toolbar which uses its own custom toolbar pattern.
 
 #### Step 7b-7h — Remaining Phase 4 (each ~1-2 sessions)
 
@@ -456,7 +459,7 @@ These `src/components/ui/` files are independent implementations
 | ~~`ds-button.tsx`~~ | 173 | 25 | DSButton | ~~Step 1b~~ ✅ |
 | `dropdown-menu.tsx` | 229 | 15 | DSDropdown | Step 3b |
 | ~~`badge.tsx`~~ | ~100 | 13 | DSBadge | ~~Step 1a~~ ✅ |
-| `ds-table.tsx` | 1,311 | 9 | DSTable | Step 7a |
+| ~~`ds-table.tsx`~~ | 1,311 | 9 | DSTable | ~~Step 7a~~ ✅ |
 | `ds-combobox.tsx` | 285 | 8 | DSCombobox | Step 5c |
 | ~~`card.tsx`~~ | ~100 | 8 | DSCard | ~~Step 1c~~ ✅ |
 | `chip.tsx` | ~200 | 7 | DSChip | Step 2c |
@@ -474,13 +477,13 @@ These `src/components/ui/` files are independent implementations
 | ~~`dialog.tsx`~~ | ~80 | 2 | DSModal | ~~Step 4a~~ ✅ |
 | `filter-menu.tsx` | 1,544 | 2 | DSTable sub | Step 7a |
 | `ds-table-toolbar.tsx` | 1,117 | 2 | DSTable sub | Step 7a |
-| `ds-table-detail-panel.tsx` | 482 | 2 | DSTable sub | Step 7a |
+| ~~`ds-table-detail-panel.tsx`~~ | 482 | 2 | DSTable sub | ~~Step 7a~~ ✅ |
 | `grouped-table.tsx` | 300 | 2 | DSTable sub | Step 7a |
 | `sort-button.tsx` | 212 | 2 | DSTable sub | Step 7a |
 | `monthly-summary.tsx` | 166 | 2 | DSTable sub | Step 7a |
 | `group-by-button.tsx` | ~100 | 2 | DSTable sub | Step 7a |
 | `display-settings-menu.tsx` | 466 | ~1 | DSTable sub | Step 7a |
-| `ds-toolbar.tsx` | 664 | ~1 | DSTable sub | Step 7a |
+| ~~`ds-toolbar.tsx`~~ | 664 | ~1 | DSTable sub | ~~Step 7a~~ ✅ |
 | `date-filter-dropdown.tsx` | 669 | 1 | DSTable sub | Step 7a |
 | `amount-filter-dropdown.tsx` | 390 | ~1 | DSTable sub | Step 7a |
 | `keyword-filter-dropdown.tsx` | 450 | ~1 | DSTable sub | Step 7a |

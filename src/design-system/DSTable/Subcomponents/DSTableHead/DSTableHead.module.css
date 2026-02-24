@@ -1,0 +1,10 @@
+@import '../../../../mixins.css';
+
+.tableHead {
+  isolation: isolate;
+  z-index: 2;
+  background-color: inherit;
+  position: sticky;
+  top: 0;
+  user-select: none;
+}

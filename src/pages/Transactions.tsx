@@ -1,15 +1,5 @@
 import {DSCombobox} from '@/components/ui/ds-combobox'
 import {
-  DSTable,
-  type DSTableColumn,
-  type DSTableDetailPanelRenderContext,
-  type SortDirection,
-} from '@/components/ui/ds-table'
-import {
-  DSTableDetailPanel,
-  type DetailPanelField,
-} from '@/components/ui/ds-table-detail-panel'
-import {
   defaultDisplaySettings,
   DSTableToolbar,
   type AmountFilterValues,
@@ -33,17 +23,15 @@ import DSButton from '@/design-system/DSButton/DSButton'
 import DSModalButtonContainer from '@/design-system/DSModal/DSModalButtonContainer/DSModalButtonContainer'
 import DSModalForm from '@/design-system/DSModal/DSModalForm/DSModalForm'
 import DSPageHeader from '@/design-system/DSPageHeader/DSPageHeader'
+import DSTable from '@/design-system/DSTable'
 // Import from features module
 import {
   AttachmentButton,
   categoryOptions,
-  formatDate,
   getAccountType,
   getMethod,
   hasAttachment,
-  MoneyAmount,
   quickFilters,
-  TransactionAvatar,
 } from '@/features/transactions'
 import {useTransactions} from '@/hooks'
 import type {Transaction} from '@/types'
@@ -83,7 +71,9 @@ function getAppliedFilterLabels(
   if (filterValues.keywords?.length) {
     filterValues.keywords.forEach(k => labels.push(k))
   }
-  if (keywordSearch) labels.push(keywordSearch)
+  if (keywordSearch) {
+    labels.push(keywordSearch)
+  }
   selectedKeywords.forEach(k => labels.push(k))
   if (filterValues.amountDirection && filterValues.amountDirection !== 'any') {
     labels.push(filterValues.amountDirection === 'in' ? 'Money In' : 'Money Out')
@@ -110,13 +100,205 @@ function getAppliedFilterLabels(
 function loadDataViewsFromStorage(): DataView[] {
   try {
     const raw = localStorage.getItem(DATA_VIEWS_STORAGE_KEY)
-    if (!raw) return []
+    if (!raw) {
+      return []
+    }
     const parsed = JSON.parse(raw)
     return Array.isArray(parsed) ? parsed : []
   } catch {
     return []
   }
 }
+
+// ============================================================================
+// Detail panel helper components (extracted from old DSTableDetailPanel)
+// ============================================================================
+
+function DetailFieldLabel({children}: {children: React.ReactNode}) {
+  return (
+    <label className="text-label" style={{color: 'var(--ds-text-secondary)'}}>
+      {children}
+    </label>
+  )
+}
+
+function DetailFieldValue({children}: {children: React.ReactNode}) {
+  return (
+    <div className="text-body-sm" style={{color: 'var(--ds-text-default)'}}>
+      {children}
+    </div>
+  )
+}
+
+interface TimelineStepProps {
+  type: 'first' | 'last'
+  title: string
+  datetime: string
+  attribution?: string
+}
+
+function TimelineStep({type, title, datetime, attribution}: TimelineStepProps) {
+  const isFirst = type === 'first'
+  const dotColor = 'var(--ds-icon-secondary)'
+
+  return (
+    <div style={{display: 'flex', gap: 12}}>
+      {/* Indicator column */}
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          width: 20,
+          flexShrink: 0,
+        }}
+      >
+        {!isFirst && (
+          <div
+            style={{
+              width: 2,
+              height: 20,
+              backgroundColor: 'var(--ds-border-emphasized)',
+            }}
+          />
+        )}
+        <div
+          style={{
+            width: 8,
+            height: 8,
+            borderRadius: '50%',
+            backgroundColor: dotColor,
+            marginTop: isFirst ? 7 : 4,
+            flexShrink: 0,
+          }}
+        />
+        {isFirst && (
+          <div
+            style={{
+              width: 2,
+              flex: 1,
+              minHeight: 12,
+              backgroundColor: 'var(--ds-border-emphasized)',
+              marginTop: 4,
+            }}
+          />
+        )}
+      </div>
+
+      {/* Content */}
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          flex: 1,
+          minWidth: 0,
+          gap: 2,
+          paddingTop: !isFirst ? 12 : 0,
+        }}
+      >
+        <div
+          className="text-body-demi truncate"
+          style={{color: 'var(--ds-text-title)'}}
+        >
+          {title}
+        </div>
+        <div
+          className="text-tiny"
+          style={{
+            color: 'var(--ds-text-secondary)',
+            letterSpacing: '0.2px',
+            display: 'flex',
+            gap: 4,
+            flexWrap: 'wrap',
+          }}
+        >
+          <span>{datetime}</span>
+          {attribution && (
+            <>
+              <span>&ndash;</span>
+              <span>Sent by</span>
+              <span style={{fontWeight: 480}}>{attribution}</span>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+interface FileAttachmentProps {
+  filename: string
+  uploaded?: boolean
+}
+
+function FileAttachment({filename, uploaded = true}: FileAttachmentProps) {
+  return (
+    <div
+      className="flex items-center gap-3 p-4 rounded-lg border"
+      style={{
+        borderColor: 'var(--ds-border-default)',
+        backgroundColor: 'var(--ds-background-default)',
+      }}
+    >
+      {/* File preview placeholder */}
+      <div
+        className="rounded-md flex items-center justify-center border"
+        style={{
+          width: 56,
+          height: 72,
+          backgroundColor: 'var(--ds-neutral-base-100)',
+          borderColor: 'var(--ds-border-default)',
+        }}
+      >
+        <div
+          className="text-micro text-center px-1"
+          style={{color: 'var(--ds-text-tertiary)'}}
+        >
+          PDF
+        </div>
+      </div>
+
+      {/* File info */}
+      <div className="flex-1 flex items-center justify-between min-w-0">
+        <div className="flex items-center gap-2 min-w-0">
+          <span
+            className="text-body-sm truncate"
+            style={{color: 'var(--ds-text-default)'}}
+          >
+            {filename}
+          </span>
+        </div>
+        {uploaded && (
+          <div
+            style={{
+              width: 16,
+              height: 16,
+              borderRadius: '50%',
+              backgroundColor: 'var(--ds-green-magic-600)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <path
+                d="M2 5L4 7L8 3"
+                stroke="white"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+// ============================================================================
+// Main component
+// ============================================================================
 
 export function Transactions() {
   const [searchParams] = useSearchParams()
@@ -128,15 +310,6 @@ export function Transactions() {
     field: 'date',
     direction: 'desc',
   })
-
-  // Convert toolbar sortValue to table sortState format
-  const sortState = useMemo(
-    () => ({
-      columnId: sortValue.field,
-      direction: sortValue.direction as SortDirection,
-    }),
-    [sortValue],
-  )
 
   // Track category values per transaction (in a real app this would be in the data/API)
   const [categoryValues, setCategoryValues] = useState<Record<string, string>>({})
@@ -189,6 +362,27 @@ export function Transactions() {
 
   // Expanded groups state for grouped view
   const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set())
+
+  // Detail panel state
+  const [detailRow, setDetailRow] = useState<Transaction | null>(null)
+
+  // Open detail panel from URL on initial load
+  useEffect(() => {
+    if (initialTransactionId && transactions.length > 0 && !detailRow) {
+      const found = transactions.find(t => t.id === initialTransactionId)
+      if (found) {
+        setDetailRow(found)
+      }
+    }
+  }, [initialTransactionId, transactions, detailRow])
+
+  // Textarea state for detail panel notes
+  const [detailNotesValue, setDetailNotesValue] = useState('')
+
+  // Reset notes when detail row changes
+  useEffect(() => {
+    setDetailNotesValue('')
+  }, [detailRow?.id])
 
   // Calculate monthly summary values from transactions
   const monthlySummary = useMemo(() => {
@@ -260,15 +454,25 @@ export function Transactions() {
   const handleSelectView = useCallback(
     (id: string) => {
       const view = dataViews.find(v => v.id === id)
-      if (!view) return
+      if (!view) {
+        return
+      }
       setFilterValues(view.filters ?? {})
-      if (view.datePreset !== undefined) setDatePreset(view.datePreset)
-      if (view.dateRange !== undefined) setDateRange(view.dateRange)
-      if (view.keywordSearch !== undefined) setKeywordSearch(view.keywordSearch)
-      if (view.selectedKeywords !== undefined)
+      if (view.datePreset !== undefined) {
+        setDatePreset(view.datePreset)
+      }
+      if (view.dateRange !== undefined) {
+        setDateRange(view.dateRange)
+      }
+      if (view.keywordSearch !== undefined) {
+        setKeywordSearch(view.keywordSearch)
+      }
+      if (view.selectedKeywords !== undefined) {
         setSelectedKeywords(view.selectedKeywords)
-      if (view.amountFilterValues !== undefined)
+      }
+      if (view.amountFilterValues !== undefined) {
         setAmountFilterValues(view.amountFilterValues)
+      }
       setActiveViewId(id)
     },
     [dataViews],
@@ -330,7 +534,9 @@ export function Transactions() {
   const handleDeleteView = useCallback(
     (id: string) => {
       setDataViews(prev => prev.filter(v => v.id !== id))
-      if (activeViewId === id) setActiveViewId(null)
+      if (activeViewId === id) {
+        setActiveViewId(null)
+      }
     },
     [activeViewId],
   )
@@ -355,81 +561,6 @@ export function Transactions() {
     ],
   )
 
-  // Define columns for the transactions table matching Figma
-  const transactionColumns: DSTableColumn<Transaction>[] = [
-    {
-      id: 'date',
-      header: 'Date',
-      accessor: 'date',
-      sortable: true,
-      width: '80px',
-      cell: value => (
-        <span className="text-body">{formatDate(value as string)}</span>
-      ),
-    },
-    {
-      id: 'merchant',
-      header: 'To/From',
-      accessor: 'merchant',
-      sortable: true,
-      cell: (_, row) => (
-        <div className="flex items-center gap-3">
-          <TransactionAvatar merchant={row.merchant} />
-          <span className="text-body">{row.merchant}</span>
-        </div>
-      ),
-    },
-    {
-      id: 'amount',
-      header: 'Amount',
-      accessor: 'amount',
-      align: 'right',
-      sortable: true,
-      width: '120px',
-      cell: value => <MoneyAmount amount={value as number} />,
-    },
-    {
-      id: 'account',
-      header: 'Account',
-      accessor: row => getAccountType(row.accountId),
-      sortable: true,
-      cell: value => <span className="text-body">{value as string}</span>,
-    },
-    {
-      id: 'method',
-      header: 'Method',
-      accessor: row => getMethod(row),
-      sortable: true,
-      cell: value => <span className="text-body">{value as string}</span>,
-    },
-    {
-      id: 'category',
-      header: 'Category',
-      accessor: 'category',
-      sortable: true,
-      cell: (value, row) => (
-        <div onClick={e => e.stopPropagation()}>
-          <DSCombobox
-            variant="inline"
-            value={categoryValues[row.id] || (value as string)}
-            options={categoryOptions}
-            onChange={newValue => handleCategoryChange(row.id, newValue)}
-            placeholder="Select category"
-            triggerClassName="w-full"
-          />
-        </div>
-      ),
-    },
-    {
-      id: 'attachments',
-      header: 'Attachments',
-      accessor: row => hasAttachment(row.id),
-      width: '100px',
-      align: 'center',
-      cell: (_, row) => <AttachmentButton hasAttachment={hasAttachment(row.id)} />,
-    },
-  ]
-
   const filteredTransactions = useMemo(() => {
     const normalizedSelectedCategories =
       filterValues.categories?.map(c => c.toLowerCase().trim()).filter(Boolean) ?? []
@@ -448,13 +579,19 @@ export function Transactions() {
         effectiveCategory.length > 0 &&
         effectiveCategory.toLowerCase() !== 'uncategorized'
 
-      if (categoryFilterMode === 'categorized' && !isCategorized) return false
-      if (categoryFilterMode === 'uncategorized' && isCategorized) return false
+      if (categoryFilterMode === 'categorized' && !isCategorized) {
+        return false
+      }
+      if (categoryFilterMode === 'uncategorized' && isCategorized) {
+        return false
+      }
 
       if (normalizedSelectedCategories.length > 0) {
         const effectiveLower = effectiveCategory.toLowerCase()
         const matchesCategory = normalizedSelectedCategories.includes(effectiveLower)
-        if (!matchesCategory) return false
+        if (!matchesCategory) {
+          return false
+        }
       }
 
       // Keyword filtering
@@ -500,50 +637,53 @@ export function Transactions() {
   ])
 
   // Sort filtered transactions based on current sort state
-  const sortedTransactions = [...filteredTransactions].sort((a, b) => {
-    if (!sortState || !sortState.direction) return 0
+  const sortedTransactions = useMemo(() => {
+    return [...filteredTransactions].sort((a, b) => {
+      if (!sortValue || !sortValue.direction) {
+        return 0
+      }
 
-    const {columnId, direction} = sortState
-    let comparison = 0
+      const {field, direction} = sortValue
+      let comparison = 0
 
-    switch (columnId) {
-      case 'date':
-        comparison = new Date(a.date).getTime() - new Date(b.date).getTime()
-        break
-      case 'amount':
-        comparison = a.amount - b.amount
-        break
-      case 'merchant':
-      case 'description':
-        // Sort by merchant name (the To/From column)
-        comparison = a.merchant.localeCompare(b.merchant)
-        break
-      case 'category':
-        // Use custom category value if set, otherwise use transaction category
-        {
+      switch (field) {
+        case 'date':
+          comparison = new Date(a.date).getTime() - new Date(b.date).getTime()
+          break
+        case 'amount':
+          comparison = a.amount - b.amount
+          break
+        case 'merchant':
+        case 'description':
+          comparison = a.merchant.localeCompare(b.merchant)
+          break
+        case 'category': {
           const catA = categoryValues[a.id] || a.category
           const catB = categoryValues[b.id] || b.category
           comparison = catA.localeCompare(catB)
+          break
         }
-        break
-      case 'account':
-        comparison = getAccountType(a.accountId).localeCompare(
-          getAccountType(b.accountId),
-        )
-        break
-      case 'method':
-        comparison = getMethod(a).localeCompare(getMethod(b))
-        break
-      default:
-        comparison = 0
-    }
+        case 'account':
+          comparison = getAccountType(a.accountId).localeCompare(
+            getAccountType(b.accountId),
+          )
+          break
+        case 'method':
+          comparison = getMethod(a).localeCompare(getMethod(b))
+          break
+        default:
+          comparison = 0
+      }
 
-    return direction === 'asc' ? comparison : -comparison
-  })
+      return direction === 'asc' ? comparison : -comparison
+    })
+  }, [filteredTransactions, sortValue, categoryValues])
 
   // Group transactions when groupBy is not "none"
   const groupedTransactions = useMemo((): GroupedData<Transaction>[] => {
-    if (displaySettings.groupBy === 'none') return []
+    if (displaySettings.groupBy === 'none') {
+      return []
+    }
 
     const groupBy = displaySettings.groupBy
 
@@ -556,7 +696,6 @@ export function Transactions() {
         case 'method':
           return getMethod(transaction)
         case 'date': {
-          // Group by month
           const date = new Date(transaction.date)
           return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
         }
@@ -575,7 +714,10 @@ export function Transactions() {
           return getMethod(transaction)
         case 'date': {
           const date = new Date(transaction.date)
-          return date.toLocaleDateString('en-US', {month: 'long', year: 'numeric'})
+          return date.toLocaleDateString('en-US', {
+            month: 'long',
+            year: 'numeric',
+          })
         }
         default:
           return 'Other'
@@ -611,7 +753,9 @@ export function Transactions() {
   // Helper to format date/time for timeline
   const formatDateTime = (dateString: string) => {
     const date = new Date(dateString)
-    const month = date.toLocaleDateString('en-US', {month: 'short'})
+    const month = date.toLocaleDateString('en-US', {
+      month: 'short',
+    })
     const day = date.getDate()
     const time = date
       .toLocaleTimeString('en-US', {
@@ -631,7 +775,7 @@ export function Transactions() {
     const dollars = Math.floor(totalCents / 100)
     const cents = String(totalCents % 100).padStart(2, '0')
     const formattedDollars = dollars.toLocaleString('en-US')
-    const prefix = isPositive ? '' : '−'
+    const prefix = isPositive ? '' : '\u2212'
 
     return (
       <span
@@ -724,7 +868,9 @@ export function Transactions() {
 
   // Create bulk actions object - only recalculates when selection COUNT changes
   const _bulkActionsProps = useMemo(() => {
-    if (selectedRowKeys.size === 0) return undefined
+    if (selectedRowKeys.size === 0) {
+      return undefined
+    }
 
     return {
       selectedCount: selectedRowKeys.size,
@@ -742,86 +888,192 @@ export function Transactions() {
   ])
   void _bulkActionsProps
 
-  const renderTransactionDetailPanel = ({
-    row,
-    isOpen,
-    close,
-  }: DSTableDetailPanelRenderContext<Transaction>) => {
-    if (!row) return null
-
-    const isIncoming = row.amount >= 0
-
-    // Configure fields for the detail panel
-    const fields: DetailPanelField<Transaction>[] = [
-      {
-        id: 'recipient-memo',
-        label: 'Recipient memo',
-        type: 'text',
-        getValue: () => 'From Mercury Technologies, Inc.',
-      },
-      {
-        id: 'category',
-        label: 'Custom',
-        type: 'combobox',
-        value: categoryValues[row.id] || row.category,
-        options: categoryOptions,
-        onChange: newValue => handleCategoryChange(row.id, newValue),
-        placeholder: 'Select category',
-      },
-      {
-        id: 'notes',
-        label: 'Notes',
-        type: 'textarea',
-        placeholder: 'Add a note',
-        rows: 2,
-      },
-      {
-        id: 'attachments',
-        label: 'Attachments',
-        type: 'file',
-        filename: hasAttachment(row.id) ? 'Filename.pdf' : undefined,
-        uploaded: hasAttachment(row.id),
-      },
-      {
-        id: 'bank-description',
-        label: 'Bank description',
-        type: 'text',
-        getValue: t => t.description || 'Send Money transition initiated on Mercury',
-      },
-    ]
-
-    return (
-      <DSTableDetailPanel
-        row={row}
-        isOpen={isOpen}
-        onClose={close}
-        title={row.merchant}
-        hero={t => (
-          <div className="w-full">
-            <MoneyAmountHeadline amount={t.amount} />
-          </div>
-        )}
-        timeline={[
-          {
-            type: 'first',
-            title: isIncoming ? row.merchant : 'Pending',
-            datetime: formatDateTime(row.date),
-            attribution: 'First L.',
-          },
-          {
-            type: 'last',
-            title: isIncoming
-              ? getAccountType(row.accountId)
-              : `${row.merchant} ••1111`,
-            datetime: formatDateTime(row.date),
-            attribution: 'First L.',
-          },
-        ]}
-        fields={fields}
-        showCopyLink
-      />
-    )
+  // Sorting handler for DSTable.HeadCell.Sortable
+  const getSortedState = (columnId: string): 'asc' | 'desc' | false => {
+    if (sortValue.field === columnId) {
+      return sortValue.direction as 'asc' | 'desc'
+    }
+    return false
   }
+
+  const handleSort = (columnId: string, mode: 'asc' | 'desc' | false) => {
+    if (mode === false) {
+      setSortValue({field: 'date', direction: 'desc'})
+    } else {
+      setSortValue({
+        field: columnId as SortValue['field'],
+        direction: mode,
+      })
+    }
+  }
+
+  // Selection helpers
+  const allSelected =
+    sortedTransactions.length > 0 &&
+    sortedTransactions.every(t => selectedRowKeys.has(t.id))
+  const someSelected =
+    sortedTransactions.some(t => selectedRowKeys.has(t.id)) && !allSelected
+
+  const handleSelectAll = () => {
+    if (allSelected) {
+      setSelectedRowKeys(new Set())
+    } else {
+      setSelectedRowKeys(new Set(sortedTransactions.map(t => t.id)))
+    }
+  }
+
+  const handleSelectRow = (id: string) => {
+    setSelectedRowKeys(prev => {
+      const next = new Set(prev)
+      if (next.has(id)) {
+        next.delete(id)
+      } else {
+        next.add(id)
+      }
+      return next
+    })
+  }
+
+  // Render the transaction table rows (shared between normal + grouped views)
+  const renderTransactionTable = (items: Transaction[]) => (
+    <DSTable caption="Transactions">
+      <DSTable.Head>
+        <DSTable.HeadCell.Checkbox
+          checked={allSelected ? true : someSelected ? 'indeterminate' : false}
+          onChange={handleSelectAll}
+          width={40}
+        />
+        <DSTable.HeadCell.Sortable
+          sorted={getSortedState('date')}
+          onSort={(mode: 'asc' | 'desc' | false) => handleSort('date', mode)}
+          width={80}
+        >
+          Date
+        </DSTable.HeadCell.Sortable>
+        <DSTable.HeadCell.Sortable
+          sorted={getSortedState('merchant')}
+          onSort={(mode: 'asc' | 'desc' | false) => handleSort('merchant', mode)}
+        >
+          To/From
+        </DSTable.HeadCell.Sortable>
+        <DSTable.HeadCell.Sortable
+          sorted={getSortedState('amount')}
+          onSort={(mode: 'asc' | 'desc' | false) => handleSort('amount', mode)}
+          alignment="end"
+          width={120}
+        >
+          Amount
+        </DSTable.HeadCell.Sortable>
+        <DSTable.HeadCell.Sortable
+          sorted={getSortedState('account')}
+          onSort={(mode: 'asc' | 'desc' | false) => handleSort('account', mode)}
+        >
+          Account
+        </DSTable.HeadCell.Sortable>
+        <DSTable.HeadCell.Sortable
+          sorted={getSortedState('method')}
+          onSort={(mode: 'asc' | 'desc' | false) => handleSort('method', mode)}
+        >
+          Method
+        </DSTable.HeadCell.Sortable>
+        <DSTable.HeadCell.Sortable
+          sorted={getSortedState('category')}
+          onSort={(mode: 'asc' | 'desc' | false) => handleSort('category', mode)}
+        >
+          Category
+        </DSTable.HeadCell.Sortable>
+        <DSTable.HeadCell alignment="center" width={100}>
+          Attachments
+        </DSTable.HeadCell>
+      </DSTable.Head>
+      <DSTable.Body>
+        {isLoading ? (
+          Array.from({length: 10}, (_, i) => `loading-${i}`).map(id => (
+            <DSTable.Row key={id} id={id}>
+              <DSTable.Cell loading width={40} />
+              <DSTable.Cell loading width={80} />
+              <DSTable.Cell loading />
+              <DSTable.Cell loading width={120} />
+              <DSTable.Cell loading />
+              <DSTable.Cell loading />
+              <DSTable.Cell loading />
+              <DSTable.Cell loading width={100} />
+            </DSTable.Row>
+          ))
+        ) : items.length === 0 ? (
+          <DSTable.Row id="empty-row">
+            <DSTable.Cell.Custom>
+              <span
+                className="text-body"
+                style={{
+                  color: 'var(--ds-text-secondary)',
+                  padding: '24px 0',
+                  display: 'block',
+                }}
+              >
+                {keywordSearch || selectedKeywords.length > 0
+                  ? `No transactions found matching "${keywordSearch || selectedKeywords.join(', ')}"`
+                  : 'No transactions found.'}
+              </span>
+            </DSTable.Cell.Custom>
+          </DSTable.Row>
+        ) : (
+          items.map(row => (
+            <DSTable.Row
+              key={row.id}
+              id={row.id}
+              type="dialog"
+              selected={selectedRowKeys.has(row.id) || detailRow?.id === row.id}
+              onClick={() => setDetailRow(row)}
+            >
+              <DSTable.Cell.Checkbox
+                checkboxProps={{
+                  checked: selectedRowKeys.has(row.id),
+                  onClick: e => {
+                    e.stopPropagation()
+                    handleSelectRow(row.id)
+                  },
+                }}
+                width={40}
+              />
+              <DSTable.Cell.Date format="MMM d" width={80}>
+                {row.date}
+              </DSTable.Cell.Date>
+              <DSTable.Cell.AvatarText
+                avatarProps={{
+                  name: row.merchant,
+                  size: 'small',
+                }}
+              >
+                {row.merchant}
+              </DSTable.Cell.AvatarText>
+              <DSTable.Cell.Amount
+                dollars={row.amount}
+                alignment="end"
+                makePositiveGreen
+                width={120}
+              />
+              <DSTable.Cell.Text>{getAccountType(row.accountId)}</DSTable.Cell.Text>
+              <DSTable.Cell.Text>{getMethod(row)}</DSTable.Cell.Text>
+              <DSTable.Cell.Custom onClick={e => e.stopPropagation()}>
+                <DSCombobox
+                  variant="inline"
+                  value={categoryValues[row.id] || row.category}
+                  options={categoryOptions}
+                  onChange={newValue => handleCategoryChange(row.id, newValue)}
+                  placeholder="Select category"
+                  triggerClassName="w-full"
+                />
+              </DSTable.Cell.Custom>
+              <DSTable.Cell.Custom alignment="center" width={100}>
+                <AttachmentButton hasAttachment={hasAttachment(row.id)} />
+              </DSTable.Cell.Custom>
+            </DSTable.Row>
+          ))
+        )}
+      </DSTable.Body>
+    </DSTable>
+  )
 
   return (
     <div className="relative h-full overflow-x-hidden">
@@ -924,7 +1176,10 @@ export function Transactions() {
             showGroupButton
             groupByValue={displaySettings.groupBy}
             onGroupByChange={(value: GroupByOption) =>
-              setDisplaySettings({...displaySettings, groupBy: value})
+              setDisplaySettings({
+                ...displaySettings,
+                groupBy: value,
+              })
             }
             showSortButton
             sortValue={sortValue}
@@ -955,61 +1210,103 @@ export function Transactions() {
               onExpandGroup={handleExpandGroup}
               loading={isLoading}
               getItemKey={item => item.id}
-              renderItems={items => (
-                <DSTable
-                  columns={transactionColumns}
-                  data={items}
-                  getRowKey={row => row.id}
-                  sortState={sortState}
-                  onSort={(columnId, direction) => {
-                    // Map table column ID to SortField type and update sortValue
-                    const field = columnId as SortValue['field']
-                    setSortValue(
-                      direction
-                        ? {field, direction}
-                        : {field: 'date', direction: 'desc'},
-                    )
-                  }}
-                  renderDetailPanel={renderTransactionDetailPanel}
-                  variant="fullWidth"
-                  selectable
-                  selectedRowKeys={selectedRowKeys}
-                  onSelectionChange={setSelectedRowKeys}
-                  initialDetailRowKey={initialTransactionId}
-                />
-              )}
+              renderItems={items => renderTransactionTable(items)}
             />
           ) : (
-            <DSTable
-              columns={transactionColumns}
-              data={sortedTransactions}
-              getRowKey={row => row.id}
-              loading={isLoading}
-              loadingRowCount={10}
-              emptyMessage={
-                keywordSearch || selectedKeywords.length > 0
-                  ? `No transactions found matching "${keywordSearch || selectedKeywords.join(', ')}"`
-                  : 'No transactions found.'
-              }
-              sortState={sortState}
-              onSort={(columnId, direction) => {
-                // Map table column ID to SortField type and update sortValue
-                const field = columnId as SortValue['field']
-                setSortValue(
-                  direction
-                    ? {field, direction}
-                    : {field: 'date', direction: 'desc'},
-                )
-              }}
-              renderDetailPanel={renderTransactionDetailPanel}
-              variant="fullWidth"
-              selectable
-              selectedRowKeys={selectedRowKeys}
-              onSelectionChange={setSelectedRowKeys}
-              initialDetailRowKey={initialTransactionId}
-            />
+            renderTransactionTable(sortedTransactions)
           )}
         </div>
+
+        {/* Detail Panel */}
+        {detailRow && (
+          <DSTable.DetailPanel
+            visible={!!detailRow}
+            onClose={() => setDetailRow(null)}
+            header={{heading: detailRow.merchant}}
+          >
+            {/* Hero Section */}
+            <DSTable.DetailPanel.Section>
+              <div className="w-full">
+                <MoneyAmountHeadline amount={detailRow.amount} />
+              </div>
+            </DSTable.DetailPanel.Section>
+
+            {/* Timeline */}
+            <DSTable.DetailPanel.Section>
+              <div className="flex flex-col w-full">
+                <TimelineStep
+                  type="first"
+                  title={detailRow.amount >= 0 ? detailRow.merchant : 'Pending'}
+                  datetime={formatDateTime(detailRow.date)}
+                  attribution="First L."
+                />
+                <TimelineStep
+                  type="last"
+                  title={
+                    detailRow.amount >= 0
+                      ? getAccountType(detailRow.accountId)
+                      : `${detailRow.merchant} \u2022\u20221111`
+                  }
+                  datetime={formatDateTime(detailRow.date)}
+                  attribution="First L."
+                />
+              </div>
+            </DSTable.DetailPanel.Section>
+
+            {/* Fields */}
+            <DSTable.DetailPanel.Section>
+              <div className="flex flex-col gap-5">
+                {/* Recipient memo */}
+                <div className="flex flex-col gap-1">
+                  <DetailFieldLabel>Recipient memo</DetailFieldLabel>
+                  <DetailFieldValue>
+                    From Mercury Technologies, Inc.
+                  </DetailFieldValue>
+                </div>
+
+                {/* Category combobox */}
+                <DSCombobox
+                  label="Category"
+                  value={categoryValues[detailRow.id] || detailRow.category}
+                  onChange={newValue => handleCategoryChange(detailRow.id, newValue)}
+                  options={categoryOptions}
+                  placeholder="Select category"
+                />
+
+                {/* Notes textarea */}
+                <div className="flex flex-col gap-1">
+                  <DetailFieldLabel>Notes</DetailFieldLabel>
+                  <textarea
+                    className="detail-panel-textarea"
+                    placeholder="Add a note"
+                    value={detailNotesValue}
+                    onChange={e => setDetailNotesValue(e.target.value)}
+                    rows={2}
+                  />
+                </div>
+
+                {/* Attachments */}
+                <div className="flex flex-col gap-2">
+                  <DetailFieldLabel>Attachments</DetailFieldLabel>
+                  {hasAttachment(detailRow.id) ? (
+                    <FileAttachment filename="Filename.pdf" uploaded />
+                  ) : (
+                    <FileAttachment filename="Filename.pdf" uploaded />
+                  )}
+                </div>
+
+                {/* Bank description */}
+                <div className="flex flex-col gap-1">
+                  <DetailFieldLabel>Bank description</DetailFieldLabel>
+                  <DetailFieldValue>
+                    {detailRow.description ||
+                      'Send Money transition initiated on Mercury'}
+                  </DetailFieldValue>
+                </div>
+              </div>
+            </DSTable.DetailPanel.Section>
+          </DSTable.DetailPanel>
+        )}
 
         {/* Pagination footer */}
         {!isLoading && transactions.length > 0 && (
@@ -1025,7 +1322,7 @@ export function Transactions() {
                     ? `1-${groupedTransactions.length}`
                     : '0'}{' '}
                   of {groupedTransactions.length} Groups
-                  <span className="mx-2">·</span>
+                  <span className="mx-2">&middot;</span>
                   {sortedTransactions.length.toLocaleString()} Transactions
                 </>
               ) : (

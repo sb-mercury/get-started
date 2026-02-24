@@ -1,0 +1,30 @@
+@import '../../../../mixins.css';
+
+.tableRow {
+  position: relative;
+  border-top: 1px solid var(--ds-border-default);
+  transition: background-color 150ms ease;
+
+  & > td {
+    height: 49px;
+  }
+
+  &.large > td {
+    height: 65px;
+  }
+}
+
+.tableRow.interactiveRows {
+  cursor: pointer;
+
+  &:hover,
+  &:focus-within,
+  &.selectedRow {
+    background-color: var(--ds-background-default-hovered);
+  }
+
+  &:focus-within {
+    @mixin transparent-outline;
+    outline-offset: -2px;
+  }
+}

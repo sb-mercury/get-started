@@ -159,7 +159,7 @@ Before building anything custom, check if a component already exists:
 - `DSEditableText` - Inline editable text with tooltip. Import: `@/design-system/DSEditableText/DSEditableText`
 - `DSPageHeader` - Page-level header with title, optional badge, and up to two action controls. Supports editable titles. Import: `@/design-system/DSPageHeader/DSPageHeader`
 - `DSPaymentCard` - Mercury payment card visual with click-to-reveal and click-to-copy. CSS gradient backgrounds, local state. Import: `@/design-system/DSPaymentCard/DSPaymentCard`. Stateless variant: `DSPaymentCardUI`
-- `DSTable` - Data tables with sorting, selection, loading states
+- `DSTable` - Compound data table with TanStack React Table. Import: `@/design-system/DSTable`. Subcomponents: DSTableHead (DSTableHeadCell, DSTableHeadCellSortable, DSTableHeadCellCheckbox), DSTableBody, DSTableRow, DSTableCell (typed variants: Text, Name, Amount, Date, Badge, Link, Button, AvatarText, IconText, Checkbox, Custom, Loading, Empty), DSTableDetailPanel (DSTableDetailPanelHeader), DSTableStatusOverlay, DSTableToolbar (DSTableToolbarQuickFilter, DSTableToolbarFilterMenu, DSTableToolbarChipDropdown)
 - `Badge` - Status badges (neutral, pearl, highlight, success, warning, error)
 - `Icon` - Standardized icon wrapper
 - `FilterMenu` - Multi-category filter popover

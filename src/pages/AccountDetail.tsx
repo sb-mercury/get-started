@@ -1,9 +1,8 @@
-import {DSTable, type DSTableColumn} from '@/components/ui/ds-table'
 import {Icon} from '@/components/ui/icon'
 import {formatBalanceParts, useDataSettings} from '@/context/DataContext'
-import DSAvatar from '@/design-system/DSAvatar/DSAvatar'
 import DSPageHeader from '@/design-system/DSPageHeader/DSPageHeader'
 import DSSplitButton from '@/design-system/DSSplitButton/DSSplitButton'
+import DSTable from '@/design-system/DSTable'
 import {useTransactions} from '@/hooks'
 import {
   faArrowLeft,
@@ -112,7 +111,7 @@ function CopyButton({value}: {value: string}) {
   )
 }
 
-// Transaction row interface
+// Transaction row data for the new DSTable
 interface TransactionRow {
   id: string
   date: string
@@ -159,12 +158,6 @@ export function AccountDetail() {
 
   const tableData: TransactionRow[] = useMemo(() => {
     return transactions.slice(0, 5).map((txn: Transaction) => {
-      const date = new Date(txn.date)
-      const formattedDate = date.toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-      })
-
       const isMercuryTransfer =
         txn.merchant.toLowerCase().includes('mercury') ||
         txn.merchant.toLowerCase().includes('from ar') ||
@@ -187,7 +180,7 @@ export function AccountDetail() {
 
       return {
         id: txn.id,
-        date: formattedDate,
+        date: txn.date,
         merchant: txn.merchant,
         amount: txn.amount,
         method,
@@ -196,107 +189,6 @@ export function AccountDetail() {
       }
     })
   }, [transactions])
-
-  // Table columns
-  const columns: DSTableColumn<TransactionRow>[] = [
-    {
-      id: 'date',
-      header: 'Date',
-      accessor: 'date',
-      width: '100px',
-      cell: value => (
-        <span className="text-body" style={{color: 'var(--ds-text-secondary)'}}>
-          {value as string}
-        </span>
-      ),
-    },
-    {
-      id: 'toFrom',
-      header: 'To/From',
-      accessor: row => row.merchant,
-      cell: (_, row) => (
-        <div className="flex items-center gap-3">
-          <DSAvatar name={row.merchant} size="small" />
-          <span className="text-body" style={{color: 'var(--ds-text-default)'}}>
-            {row.merchant}
-          </span>
-        </div>
-      ),
-    },
-    {
-      id: 'amount',
-      header: 'Amount',
-      accessor: 'amount',
-      align: 'right',
-      width: '140px',
-      cell: value => {
-        const amount = value as number
-        const isNegative = amount < 0
-        const absAmount = Math.abs(amount)
-        const formatted = absAmount.toLocaleString('en-US', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        })
-
-        return (
-          <span
-            className="text-body"
-            style={{
-              color: isNegative
-                ? 'var(--ds-text-default)'
-                : 'var(--ds-green-magic-600)',
-              fontVariantNumeric: 'tabular-nums',
-            }}
-          >
-            {isNegative ? `−$${formatted}` : `$${formatted}`}
-          </span>
-        )
-      },
-    },
-    {
-      id: 'method',
-      header: 'Method',
-      accessor: 'method',
-      width: '200px',
-      cell: (value, row) => {
-        const method = value as string
-
-        if (method === 'card') {
-          return (
-            <div className="flex items-center gap-2">
-              <Icon
-                icon={faCreditCard}
-                size="small"
-                style={{color: 'var(--ds-icon-secondary)'}}
-              />
-              <span
-                className="text-body"
-                style={{color: 'var(--ds-text-secondary)'}}
-              >
-                {row.cardHolder}
-              </span>
-            </div>
-          )
-        }
-
-        const methodInfo = TRANSACTION_METHODS[method]
-        if (!methodInfo) return null
-
-        return (
-          <div className="flex items-center gap-2">
-            <Icon
-              icon={methodInfo.icon === 'arrow-left' ? faArrowLeft : faArrowRight}
-              size="small"
-              style={{color: 'var(--ds-icon-secondary)'}}
-            />
-            <span className="text-body" style={{color: 'var(--ds-text-secondary)'}}>
-              {methodInfo.label}
-            </span>
-          </div>
-        )
-      },
-    },
-  ]
 
   if (!account || !metadata) {
     return (
@@ -613,13 +505,48 @@ export function AccountDetail() {
         </div>
 
         {/* Transactions Table */}
-        <DSTable
-          columns={columns}
-          data={tableData}
-          getRowKey={row => row.id}
-          variant="centered"
-          emptyMessage="No recent transactions"
-        />
+        <DSTable caption="Recent transactions">
+          <DSTable.Head>
+            <DSTable.HeadCell width="100px">Date</DSTable.HeadCell>
+            <DSTable.HeadCell>To/From</DSTable.HeadCell>
+            <DSTable.HeadCell alignment="end" width="140px">
+              Amount
+            </DSTable.HeadCell>
+            <DSTable.HeadCell width="200px">Method</DSTable.HeadCell>
+          </DSTable.Head>
+          <DSTable.Body>
+            {tableData.map(row => (
+              <DSTable.Row key={row.id} id={row.id}>
+                <DSTable.Cell.Date format="MMM d">{row.date}</DSTable.Cell.Date>
+                <DSTable.Cell.AvatarText
+                  avatarProps={{name: row.merchant, size: 'small'}}
+                >
+                  {row.merchant}
+                </DSTable.Cell.AvatarText>
+                <DSTable.Cell.Amount
+                  dollars={row.amount}
+                  alignment="end"
+                  makePositiveGreen
+                />
+                {row.method === 'card' ? (
+                  <DSTable.Cell.IconText icon={faCreditCard}>
+                    {row.cardHolder}
+                  </DSTable.Cell.IconText>
+                ) : (
+                  <DSTable.Cell.IconText
+                    icon={
+                      TRANSACTION_METHODS[row.method]?.icon === 'arrow-left'
+                        ? faArrowLeft
+                        : faArrowRight
+                    }
+                  >
+                    {TRANSACTION_METHODS[row.method]?.label}
+                  </DSTable.Cell.IconText>
+                )}
+              </DSTable.Row>
+            ))}
+          </DSTable.Body>
+        </DSTable>
       </div>
     </div>
   )

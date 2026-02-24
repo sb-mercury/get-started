@@ -26,4 +26,4 @@ Study these for patterns:
 - **Button:** `src/design-system/DSButton/DSButton.tsx`
 - **Input:** `src/design-system/DSTextInput/DSTextInput.tsx`
 - **Chip:** `src/design-system/DSChip/DSChip.tsx`
-- **Table:** `src/components/ui/ds-table.tsx`
+- **Table:** `src/design-system/DSTable/` (compound component with TanStack React Table)

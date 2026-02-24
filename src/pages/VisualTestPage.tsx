@@ -5,6 +5,10 @@ import {
   DSButtonSmallDemo,
 } from '@/lib/component-registry/demos/button-demos'
 import {
+  DSTableDSDefaultDemo,
+  DSTableDSSortableDemo,
+} from '@/lib/component-registry/demos/ds-table-ds-demos'
+import {
   FilterMenuDefaultDemo,
   InlineComboboxDefaultDemo,
 } from '@/lib/component-registry/demos/filter-demos'
@@ -14,16 +18,10 @@ import {
   DSRadioGroupDefaultDemo,
 } from '@/lib/component-registry/demos/form-demos'
 import {GroupedTableDefaultDemo} from '@/lib/component-registry/demos/grouped-table-demos'
-import {
-  DSTableDefaultDemo,
-  DSTableInteractiveDemo,
-} from '@/lib/component-registry/demos/table-demos'
 import {DSTextInputDefaultDemo} from '@/lib/component-registry/demos/text-input-ds-demos'
 import {
   DSTableToolbarTransactionsDemo,
-  GroupByButtonDefaultDemo,
   MonthlySummaryDefaultDemo,
-  SortButtonDefaultDemo,
 } from '@/lib/component-registry/demos/toolbar-demos'
 import {useParams} from 'react-router-dom'
 
@@ -56,12 +54,12 @@ const demoComponentMap: Record<string, Record<string, React.ComponentType>> = {
     all: DSRadioGroupDefaultDemo,
   },
   'ds-table': {
-    default: DSTableDefaultDemo,
-    interactive: DSTableInteractiveDemo,
+    default: DSTableDSDefaultDemo,
+    sortable: DSTableDSSortableDemo,
     all: () => (
       <div className="space-y-8">
-        <DSTableDefaultDemo />
-        <DSTableInteractiveDemo />
+        <DSTableDSDefaultDemo />
+        <DSTableDSSortableDemo />
       </div>
     ),
   },
@@ -80,14 +78,6 @@ const demoComponentMap: Record<string, Record<string, React.ComponentType>> = {
   'ds-table-toolbar': {
     default: DSTableToolbarTransactionsDemo,
     all: DSTableToolbarTransactionsDemo,
-  },
-  'group-by-button': {
-    default: GroupByButtonDefaultDemo,
-    all: GroupByButtonDefaultDemo,
-  },
-  'sort-button': {
-    default: SortButtonDefaultDemo,
-    all: SortButtonDefaultDemo,
   },
   'monthly-summary': {
     default: MonthlySummaryDefaultDemo,

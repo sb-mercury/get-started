@@ -1,16 +1,10 @@
-import {
-  DSTable,
-  type DSTableColumn,
-  type SortDirection,
-} from '@/components/ui/ds-table'
 import {Icon} from '@/components/ui/icon'
-import DSAvatar from '@/design-system/DSAvatar/DSAvatar'
-import DSBadge from '@/design-system/DSBadge/DSBadge'
 import DSButton from '@/design-system/DSButton/DSButton'
+import type {TChecked} from '@/design-system/DSCheckbox/DSCheckbox'
 import {DSBooleanChip} from '@/design-system/DSChip/Variants/DSBooleanChip/DSBooleanChip'
-import DSMoneyAmount from '@/design-system/DSMoneyAmount/DSMoneyAmount'
 import DSPageHeader from '@/design-system/DSPageHeader/DSPageHeader'
 import DSSplitButton from '@/design-system/DSSplitButton/DSSplitButton'
+import DSTable from '@/design-system/DSTable'
 import {
   faBarsFilter,
   faClock,
@@ -20,10 +14,12 @@ import {
   faPaperPlane,
   faPlus,
 } from '@/icons'
-import {useMemo, useState} from 'react'
+import {useCallback, useMemo, useState} from 'react'
 
 type TaxDocStatus = 'none' | 'received' | 'pending'
 type RecipientFilter = 'all' | 'has_tax_docs' | 'needs_tax_docs'
+type SortColumn = 'name' | 'totalPaid' | 'lastPaid'
+type SortDirection = 'asc' | 'desc' | false
 
 interface RecipientRow {
   id: string
@@ -133,11 +129,6 @@ const RECIPIENTS: RecipientRow[] = [
   },
 ]
 
-function formatLastPaid(dateString: string): string {
-  const date = new Date(dateString + 'T12:00:00')
-  return date.toLocaleDateString('en-US', {month: 'short', day: 'numeric'})
-}
-
 function TaxDocIcon({status}: {status: TaxDocStatus}) {
   if (status === 'received') {
     return (
@@ -177,14 +168,9 @@ function TaxDocIcon({status}: {status: TaxDocStatus}) {
 
 export function Recipients() {
   const [activeFilter, setActiveFilter] = useState<RecipientFilter>('all')
-  const [selectedRowKeys, setSelectedRowKeys] = useState<Set<string>>(new Set())
-  const [sortState, setSortState] = useState<{
-    columnId: string
-    direction: SortDirection
-  }>({
-    columnId: 'lastPaid',
-    direction: 'desc',
-  })
+  const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
+  const [sortColumn, setSortColumn] = useState<SortColumn>('lastPaid')
+  const [sortDirection, setSortDirection] = useState<SortDirection>('desc')
 
   const filteredRecipients = useMemo(() => {
     switch (activeFilter) {
@@ -199,106 +185,63 @@ export function Recipients() {
 
   const sortedRecipients = useMemo(() => {
     const sorted = [...filteredRecipients]
-    const {columnId, direction} = sortState
-    if (!direction) return sorted
+    if (sortDirection === false) {
+      return sorted
+    }
     sorted.sort((a, b) => {
       let cmp = 0
-      if (columnId === 'name') cmp = a.name.localeCompare(b.name)
-      else if (columnId === 'totalPaid') cmp = a.totalPaid - b.totalPaid
-      else if (columnId === 'lastPaid')
+      if (sortColumn === 'name') {
+        cmp = a.name.localeCompare(b.name)
+      } else if (sortColumn === 'totalPaid') {
+        cmp = a.totalPaid - b.totalPaid
+      } else if (sortColumn === 'lastPaid') {
         cmp = new Date(a.lastPaid).getTime() - new Date(b.lastPaid).getTime()
-      return direction === 'asc' ? cmp : -cmp
+      }
+      return sortDirection === 'asc' ? cmp : -cmp
     })
     return sorted
-  }, [filteredRecipients, sortState])
+  }, [filteredRecipients, sortColumn, sortDirection])
 
-  const columns: DSTableColumn<RecipientRow>[] = [
-    {
-      id: 'name',
-      header: 'Name',
-      accessor: 'name',
-      cell: (value, row) => (
-        <div className="flex items-center gap-3">
-          <DSAvatar name={row.name} size="small" />
-          <span className="text-body">{value as string}</span>
-        </div>
-      ),
-    },
-    {
-      id: 'totalPaid',
-      header: 'Total paid',
-      accessor: 'totalPaid',
-      align: 'right',
-      width: '140px',
-      cell: value => <DSMoneyAmount dollars={value as number} />,
-    },
-    {
-      id: 'lastPaid',
-      header: 'Last paid',
-      accessor: 'lastPaid',
-      sortable: true,
-      width: '110px',
-      cell: value => (
-        <span className="text-body">{formatLastPaid(value as string)}</span>
-      ),
-    },
-    {
-      id: 'status',
-      header: 'Status',
-      accessor: 'hasPendingDetails',
-      width: '150px',
-      cell: value => {
-        if (!value) return null
-        return (
-          <div className="flex items-center" style={{height: '100%'}}>
-            <DSBadge badgeType="highlight" label="Pending details" />
-          </div>
-        )
-      },
-    },
-    {
-      id: 'taxDocs',
-      header: 'Tax docs',
-      accessor: 'taxDocStatus',
-      width: '90px',
-      align: 'center',
-      cell: value => (
-        <div className="flex items-center justify-center">
-          <TaxDocIcon status={value as TaxDocStatus} />
-        </div>
-      ),
-    },
-    {
-      id: 'actions',
-      header: '',
-      accessor: row => row.id,
-      width: '90px',
-      cell: () => (
-        <div className="flex items-center gap-1">
-          <DSButton
-            variant={{
-              style: 'tertiary',
-              size: 'small',
-              icon: {icon: faList, side: 'center'},
-            }}
-            aria-label="Transactions"
-          >
-            Transactions
-          </DSButton>
-          <DSButton
-            variant={{
-              style: 'tertiary',
-              size: 'small',
-              icon: {icon: faPaperPlane, side: 'center'},
-            }}
-            aria-label="Send"
-          >
-            Send
-          </DSButton>
-        </div>
-      ),
-    },
-  ]
+  const handleSort = (column: SortColumn) => (mode: 'asc' | 'desc' | false) => {
+    setSortColumn(column)
+    setSortDirection(mode)
+  }
+
+  const sortedFor = (column: SortColumn): 'asc' | 'desc' | false => {
+    return sortColumn === column ? sortDirection : false
+  }
+
+  // --- Selection helpers ---
+  const allKeys = useMemo(() => sortedRecipients.map(r => r.id), [sortedRecipients])
+
+  const allSelected = allKeys.length > 0 && allKeys.every(k => selectedKeys.has(k))
+  const someSelected = !allSelected && allKeys.some(k => selectedKeys.has(k))
+
+  const headCheckboxChecked: TChecked = allSelected
+    ? true
+    : someSelected
+      ? 'indeterminate'
+      : false
+
+  const handleHeadCheckboxChange = useCallback(() => {
+    if (allSelected) {
+      setSelectedKeys(new Set())
+    } else {
+      setSelectedKeys(new Set(allKeys))
+    }
+  }, [allSelected, allKeys])
+
+  const toggleRowSelection = useCallback((rowId: string) => {
+    setSelectedKeys(prev => {
+      const next = new Set(prev)
+      if (next.has(rowId)) {
+        next.delete(rowId)
+      } else {
+        next.add(rowId)
+      }
+      return next
+    })
+  }, [])
 
   return (
     <div className="relative h-full overflow-x-hidden">
@@ -371,18 +314,118 @@ export function Recipients() {
         </div>
 
         <div className="flex-1 overflow-auto">
-          <DSTable
-            columns={columns}
-            data={sortedRecipients}
-            getRowKey={row => row.id}
-            selectable
-            selectedRowKeys={selectedRowKeys}
-            onSelectionChange={setSelectedRowKeys}
-            sortState={sortState}
-            onSort={(columnId, direction) => setSortState({columnId, direction})}
-            variant="centered"
-            emptyMessage="No recipients found."
-          />
+          <DSTable caption="Recipients">
+            <DSTable.Head>
+              <DSTable.HeadCell.Checkbox
+                checked={headCheckboxChecked}
+                onChange={handleHeadCheckboxChange}
+              />
+              <DSTable.HeadCell.Sortable
+                sorted={sortedFor('name')}
+                onSort={handleSort('name')}
+              >
+                Name
+              </DSTable.HeadCell.Sortable>
+              <DSTable.HeadCell.Sortable
+                alignment="end"
+                width={140}
+                sorted={sortedFor('totalPaid')}
+                onSort={handleSort('totalPaid')}
+              >
+                Total paid
+              </DSTable.HeadCell.Sortable>
+              <DSTable.HeadCell.Sortable
+                width={110}
+                sorted={sortedFor('lastPaid')}
+                onSort={handleSort('lastPaid')}
+              >
+                Last paid
+              </DSTable.HeadCell.Sortable>
+              <DSTable.HeadCell width={150}>Status</DSTable.HeadCell>
+              <DSTable.HeadCell width={90} alignment="center">
+                Tax docs
+              </DSTable.HeadCell>
+              <DSTable.HeadCell width={90} />
+            </DSTable.Head>
+
+            <DSTable.Body>
+              {sortedRecipients.length === 0 ? (
+                <DSTable.Row id="empty-row">
+                  <DSTable.Cell alignment="center">
+                    <span className="text-body">No recipients found.</span>
+                  </DSTable.Cell>
+                </DSTable.Row>
+              ) : (
+                sortedRecipients.map(row => (
+                  <DSTable.Row
+                    key={row.id}
+                    id={`recipient-${row.id}`}
+                    selected={selectedKeys.has(row.id)}
+                  >
+                    <DSTable.Cell.Checkbox
+                      checkboxProps={{
+                        checked: selectedKeys.has(row.id),
+                        onClick: () => toggleRowSelection(row.id),
+                        'aria-label': `Select ${row.name}`,
+                      }}
+                    />
+                    <DSTable.Cell.AvatarText avatarProps={{name: row.name}}>
+                      {row.name}
+                    </DSTable.Cell.AvatarText>
+                    <DSTable.Cell.Amount alignment="end" dollars={row.totalPaid} />
+                    <DSTable.Cell.Date format="MMM d">
+                      {row.lastPaid}
+                    </DSTable.Cell.Date>
+                    {row.hasPendingDetails ? (
+                      <DSTable.Cell.Badge
+                        badgeProps={{
+                          badgeType: 'highlight',
+                          label: 'Pending details',
+                        }}
+                      />
+                    ) : (
+                      <DSTable.Cell.Empty />
+                    )}
+                    <DSTable.Cell.Custom alignment="center">
+                      <div className="flex items-center justify-center">
+                        <TaxDocIcon status={row.taxDocStatus} />
+                      </div>
+                    </DSTable.Cell.Custom>
+                    <DSTable.Cell.Custom>
+                      <div className="flex items-center gap-1">
+                        <DSButton
+                          variant={{
+                            style: 'tertiary',
+                            size: 'small',
+                            icon: {
+                              icon: faList,
+                              side: 'center',
+                            },
+                          }}
+                          aria-label="Transactions"
+                        >
+                          Transactions
+                        </DSButton>
+                        <DSButton
+                          variant={{
+                            style: 'tertiary',
+                            size: 'small',
+                            icon: {
+                              icon: faPaperPlane,
+                              side: 'center',
+                            },
+                          }}
+                          aria-label="Send"
+                        >
+                          Send
+                        </DSButton>
+                      </div>
+                    </DSTable.Cell.Custom>
+                  </DSTable.Row>
+                ))
+              )}
+            </DSTable.Body>
+          </DSTable>
         </div>
       </div>
     </div>

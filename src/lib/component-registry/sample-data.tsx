@@ -1,7 +1,17 @@
 import type {ComboboxOption} from '@/components/ui/ds-combobox'
-import type {DSTableColumn} from '@/components/ui/ds-table'
 import DSBadge from '@/design-system/DSBadge/DSBadge'
 import type {Transaction} from '@/types'
+
+/** Local column type for old-style table demos (kept for sample data). */
+interface DSTableColumn<T> {
+  id: string
+  header: string
+  accessor: keyof T | ((row: T) => React.ReactNode)
+  align?: 'left' | 'center' | 'right'
+  width?: string
+  sortable?: boolean
+  cell?: (value: unknown, row: T) => React.ReactNode
+}
 
 // Sample data for DSTable demos
 export interface Person {
