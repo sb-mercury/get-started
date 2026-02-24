@@ -69,11 +69,10 @@ background-color: var(--blue-base-50);
 
 Semantic colors are mapped from foundational colors and available as CSS variables:
 
-#### Primary Colors (Purple Magic)
-- `--ds-background-primary` → `--purple-magic-600`
-- `--ds-background-primary-hovered` → `--purple-magic-700`
-- `--purple-magic-400` — Light primary (use foundational token directly)
-- `--purple-magic-800` — Dark primary (use foundational token directly)
+#### Primary Colors
+
+- `--ds-background-primary` — Primary action color (buttons, etc.)
+- `--ds-background-primary-hovered` — Primary hover state
 
 #### Background Colors (Design System - `--ds-background-*`)
 
@@ -114,11 +113,16 @@ Semantic colors are mapped from foundational colors and available as CSS variabl
 - `--ds-background-role-card-only` → `--green-base-200` (light) / `--green-base-700` (dark)
 
 #### Text Colors (Design System — `--ds-text-*`)
-- `--ds-text-default` → `--neutral-base-700` (light) / `--neutral-base-200` (dark)
-- `--ds-text-secondary` → `--neutral-base-500` (light) / `--neutral-base-400` (dark)
-- `--ds-text-tertiary` → `--neutral-base-400` (light) / `--neutral-base-500` (dark)
-- `--ds-text-emphasized` → `--neutral-base-900` (light) / `--neutral-base-0` (dark)
-- `--ds-text-title` → `--neutral-base-900` (light) / `--neutral-base-0` (dark)
+
+Use these semantic tokens for text. Exact values are defined in `src/index.css`.
+
+- `--ds-text-default` — Standard body text
+- `--ds-text-secondary` — Supporting/secondary text
+- `--ds-text-tertiary` — De-emphasized text
+- `--ds-text-emphasized` — Emphasized text
+- `--ds-text-title` — Title text
+- `--ds-text-disabled` — Disabled text
+- `--ds-text-placeholder` — Placeholder text
 
 #### Status Colors
 - `--ds-green-magic-600` → `--green-magic-600`

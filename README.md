@@ -110,7 +110,7 @@ See the complete [Designer Guide](docs/DESIGNER_GUIDE.md) for:
 
 ❌ **Avoid editing:**
 
-- `src/components/ui/*` - Auto-generated shadcn/ui components
+- `src/design-system/*` - DS components mirroring production (edit with care)
 - `node_modules/` - External dependencies
 - Config files
 
@@ -260,8 +260,8 @@ These should be committed to git so the whole team uses the same baselines.
 - **Vite** - Lightning-fast dev server
 - **React 19** - UI framework
 - **TypeScript** - Type safety
-- **Custom CSS Design System** - Utility classes and CSS custom properties
-- **shadcn/ui** - Component primitives
+- **Mercury Design System** - 50+ migrated DS components with CSS Modules
+- **Ariakit** - Accessible UI primitives (used by DS components)
 - **React Router** - Client-side routing
 
 ## 🚢 Deployment
@@ -342,7 +342,7 @@ yarn dev
 - [Designer Guide](docs/DESIGNER_GUIDE.md) - Complete guide for non-technical users
 - [Typography System](docs/TYPOGRAPHY.md) - Complete typography documentation
 - [Utilities Reference](docs/UTILITIES.md) - Complete styling utilities reference
-- [shadcn/ui docs](https://ui.shadcn.com/) - Component library documentation
+- [Ariakit docs](https://ariakit.org/) - Accessible UI primitives (used by DS components)
 - [Vite](https://vitejs.dev/) - Build tool documentation
 
 ## 📄 License
