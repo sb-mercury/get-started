@@ -1,0 +1,7 @@
+.popoverSelectorDefaultZIndex {
+  z-index: var(--ds-z-index-overlay);
+}
+
+.popoverSelectorInModalZIndex {
+  z-index: var(--ds-z-index-tooltip);
+}

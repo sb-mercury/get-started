@@ -3,6 +3,8 @@ import {DSAvatarAllStatesDemo} from './demos/avatar-demos'
 import {DSButtonSmallDemo} from './demos/button-demos'
 import {DSDropdownDefaultDemo} from './demos/dropdown-demos'
 import {DSAccordionDefaultDemo} from './demos/ds-accordion-demos'
+import {DSAccountSelectorDefaultDemo} from './demos/ds-account-selector-demos'
+import {DSAddressInputDefaultDemo} from './demos/ds-address-input-demos'
 import {DSBadgeAllTypesDemo} from './demos/ds-badge-demos'
 import {DSBannerDefaultDemo} from './demos/ds-banner-demos'
 import {DSBreadcrumbsDefaultDemo} from './demos/ds-breadcrumbs-demos'
@@ -14,11 +16,13 @@ import {
   DSCheckboxGroupWithHeaderDemo,
 } from './demos/ds-checkbox-group-demos'
 import {DSChipDefaultDemo} from './demos/ds-chip-demos'
+import {DSConsolidateToDropdownDefaultDemo} from './demos/ds-consolidate-to-dropdown-demos'
 import {DSCopyableTextDefaultDemo} from './demos/ds-copyable-text-demos'
 import {DSDateRangeSelectorDefaultDemo} from './demos/ds-date-range-selector-demos'
 import {DSEditableTextDefaultDemo} from './demos/ds-editable-text-demos'
 import {DSExpandableDefaultDemo} from './demos/ds-expandable-demos'
 import {DSFileUploadDefaultDemo} from './demos/ds-file-upload-demos'
+import {DSFoyerCardDemo} from './demos/ds-foyer-demos'
 import {DSIconListDefaultDemo} from './demos/ds-icon-list-demos'
 import {DSInlineTextInputDefaultDemo} from './demos/ds-inline-text-input-demos'
 import {DSKeyboardKeyDefaultDemo} from './demos/ds-keyboard-key-demos'
@@ -30,8 +34,10 @@ import {DSPageHeaderTitleOnlyDemo} from './demos/ds-page-header-demos'
 import {DSPasswordInputDefaultDemo} from './demos/ds-password-input-demos'
 import {DSPaymentCardAllVariantsDemo} from './demos/ds-payment-card-demos'
 import {DSPaymentCardIconAllDemo} from './demos/ds-payment-card-icon-demos'
+import {DSPhoneInputDefaultDemo} from './demos/ds-phone-input-demos'
 import {DSSegmentedControlDefaultDemo} from './demos/ds-segmented-control-demos'
 import {DSSelectDefaultDemo} from './demos/ds-select-demos'
+import {DSSubNavDefaultDemo} from './demos/ds-sub-nav-demos'
 import {DSTabBarDefaultDemo} from './demos/ds-tab-bar-demos'
 import {DSTableDSDefaultDemo} from './demos/ds-table-ds-demos'
 import {DSTagDefaultDemo} from './demos/ds-tag-demos'
@@ -1125,6 +1131,21 @@ export const componentRegistry: ComponentInfo[] = [
     component: DSExpandableDefaultDemo,
   },
   {
+    name: 'DSFoyer',
+    category: 'ui',
+    description:
+      'Foyer layout components for onboarding and sign-up flows. Includes DSFoyerCard (content card with heading, subheading, toast, right pane), DSFoyerCardButtonContainer (responsive button layout), and DSFoyerBackground (full-page background with Mercury logo and navigation bar).',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'DSFoyerCard with heading, subheading, and button container',
+        props: {},
+      },
+    ],
+    component: DSFoyerCardDemo,
+  },
+  {
     name: 'DSKeyboardKey',
     category: 'ui',
     description:
@@ -1222,6 +1243,31 @@ export const componentRegistry: ComponentInfo[] = [
     component: DSTabBarDefaultDemo,
   },
   {
+    name: 'DSSubNav',
+    category: 'ui',
+    description:
+      'Vertical sub-navigation for switching between sections within a page. Supports item counts, disabled items, and accessible labelling.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Basic sub-nav with selectable items',
+        props: {},
+      },
+      {
+        name: 'With Counts',
+        description: 'Sub-nav items with count badges',
+        props: {variant: 'counts'},
+      },
+      {
+        name: 'With Disabled Items',
+        description: 'Sub-nav with disabled items',
+        props: {variant: 'disabled'},
+      },
+    ],
+    component: DSSubNavDefaultDemo,
+  },
+  {
     name: 'DSToast',
     category: 'ui',
     description:
@@ -1245,6 +1291,31 @@ export const componentRegistry: ComponentInfo[] = [
       },
     ],
     component: DSToastDefaultDemo,
+  },
+  {
+    name: 'DSAddressInput',
+    category: 'ui',
+    description:
+      'Address autocomplete input that suggests full addresses as the user types. Wraps DSCombobox with mock address data (replaces Google Maps API in prototype).',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Address input with selection and parsed address display',
+        props: {},
+      },
+      {
+        name: 'States',
+        description: 'Help text, error, and disabled states',
+        props: {variant: 'states'},
+      },
+      {
+        name: 'Prefilled',
+        description: 'Pre-filled input text with suggestions',
+        props: {variant: 'prefilled'},
+      },
+    ],
+    component: DSAddressInputDefaultDemo,
   },
   {
     name: 'DSAccordion',
@@ -1305,6 +1376,22 @@ export const componentRegistry: ComponentInfo[] = [
       },
     ],
     component: DSCopyableTextDefaultDemo,
+  },
+  {
+    name: 'DSConsolidateToDropdown',
+    category: 'ui',
+    description:
+      'Dynamically displays menu items inline or collapses overflow items into a "More" dropdown when container space is limited. Uses ResizeObserver to recalculate on resize.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description:
+          'Interactive demo with resizable container showing consolidation behavior',
+        props: {},
+      },
+    ],
+    component: DSConsolidateToDropdownDefaultDemo,
   },
   {
     name: 'DSDateRangeSelector',
@@ -1407,5 +1494,36 @@ export const componentRegistry: ComponentInfo[] = [
       },
     ],
     component: DSTimezoneTooltipDefaultDemo,
+  },
+  {
+    name: 'DSAccountSelector',
+    category: 'ui',
+    description:
+      'Account picker dropdown with bank avatars, balance display, and link/remove account options. Built on Ariakit Select.',
+    usedIn: ['bill-pay/AmountAndSource.tsx', 'send-money/AmountAndSource.tsx'],
+    variants: [
+      {
+        name: 'Default',
+        description:
+          'Default, with value, error, disabled, link account, remove account, no accounts, and hidden label variants',
+        props: {},
+      },
+    ],
+    component: DSAccountSelectorDefaultDemo,
+  },
+  {
+    name: 'DSPhoneInput',
+    category: 'ui',
+    description:
+      'Phone number input with country code picker, as-you-type formatting, and flag display. Supports international numbers, NANP formatting, and country search.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'Default, prefilled, error, and disabled variants',
+        props: {},
+      },
+    ],
+    component: DSPhoneInputDefaultDemo,
   },
 ]

@@ -1,5 +1,6 @@
 import {DSCurrencyInput} from '@/components/ui/ds-currency-input'
-import DSCombobox from '@/design-system/DSCombobox/DSCombobox'
+import {DSAccountSelector} from '@/design-system/DSAccountSelector/DSAccountSelector'
+import type {AccountSelectorAccount} from '@/design-system/DSAccountSelector/types'
 import DSText from '@/design-system/DSText/DSText'
 import DSTextInput from '@/design-system/DSTextInput/DSTextInput'
 import DSToggleSwitch from '@/design-system/DSToggleSwitch/DSToggleSwitch'
@@ -34,8 +35,14 @@ function formatUsd(value: number): string {
   return `$${value.toFixed(2)}`
 }
 
+function formatBalance(balance: number, cur: string) {
+  return new Intl.NumberFormat('en-US', {style: 'currency', currency: cur}).format(
+    balance,
+  )
+}
+
 export function AmountAndSource({payload, onBack, onNext}: FlowStepProps) {
-  const {accounts, isLoading} = useAccounts()
+  const {accounts} = useAccounts()
   const paymentMethod =
     typeof payload.paymentMethod === 'string' ? payload.paymentMethod : ''
   const currency = typeof payload.currency === 'string' ? payload.currency : 'USD'
@@ -102,8 +109,25 @@ export function AmountAndSource({payload, onBack, onNext}: FlowStepProps) {
 
   const effectiveAmount = showExchange ? displayRecipientAmount : recipientAmount
 
-  const [accountId, setAccountId] = useState(
-    typeof payload.accountId === 'string' ? payload.accountId : '',
+  const [accountId, setAccountId] = useState<string | undefined>(
+    typeof payload.accountId === 'string' ? payload.accountId : undefined,
+  )
+
+  const accountsMap = useMemo(
+    () =>
+      new Map<string, AccountSelectorAccount>(
+        accounts.map(a => [
+          a.id,
+          {
+            id: a.id,
+            title: a.name,
+            tag: a.currency,
+            balance: formatBalance(a.balance, a.currency),
+            bank: 'mercury',
+          },
+        ]),
+      ),
+    [accounts],
   )
 
   const today = new Date()
@@ -177,15 +201,11 @@ export function AmountAndSource({payload, onBack, onNext}: FlowStepProps) {
           />
         )}
 
-        <DSCombobox
+        <DSAccountSelector
           label="Send from"
+          accounts={accountsMap}
           value={accountId}
-          placeholder={isLoading ? 'Loading accounts...' : 'Select an account'}
-          options={accounts.map(account => ({
-            value: account.id,
-            label: `${account.name} (${account.currency})`,
-          }))}
-          onChange={(value: string) => setAccountId(value)}
+          onAccountSelected={account => setAccountId(account?.id)}
         />
 
         <DSTextInput

@@ -1,0 +1,110 @@
+@import '../../mixins.css';
+
+.flag {
+  display: block;
+  width: 20px;
+}
+
+.caret {
+  color: var(--ds-icon-default);
+  font-size: 13px;
+  margin-left: 8px;
+}
+
+.countryButton {
+  align-items: center;
+  display: flex;
+  justify-content: flex-start;
+  border-right: solid 1px var(--ds-border-emphasized);
+
+  &:focus {
+    @mixin transparent-outline;
+    border-right: solid 1px transparent;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &:not(:disabled) {
+    &:hover,
+    &:focus {
+      background: var(--ds-background-secondary-hovered);
+    }
+  }
+
+  &.fullRoundedLeft {
+    border-radius: 7px 0 0 7px;
+  }
+
+  &.topRoundedLeft {
+    border-radius: 7px 0 0 1px;
+  }
+
+  &:not(:focus-visible) {
+    height: 38px;
+    margin-bottom: 0;
+    margin-top: 0;
+    margin-left: 0px;
+    margin-right: 12px;
+    padding-left: 12px;
+    padding-right: 12px;
+
+    &:active {
+      border-right: solid 1px var(--ds-border-emphasized);
+    }
+  }
+
+  &:focus-visible {
+    @mixin focus-ring-default-background;
+    height: 34px;
+    margin-top: 2px;
+    margin-bottom: 2px;
+    padding-left: 10px;
+    padding-right: 9px;
+    margin-left: 2px;
+    margin-right: 15px;
+    border-radius: 5px;
+  }
+}
+
+.inputBoxReset {
+  &:focus-within {
+    border: 1px solid var(--ds-border-input);
+    border-radius: var(--ds-border-radius-medium);
+    margin-bottom: 0px;
+
+    &:not(.error) {
+      box-shadow: none;
+    }
+
+    &.error {
+      border-color: var(--ds-border-input-error);
+      box-shadow: none;
+    }
+  }
+
+  &.focus {
+    border-radius: var(--ds-border-radius-medium) var(--ds-border-radius-medium) 2px
+      2px;
+    border-bottom: none;
+    margin-bottom: 1px;
+
+    &:not(.error) {
+      box-shadow: 0px 2px 0px var(--ds-border-input-focused-underline);
+    }
+
+    &.error {
+      box-shadow: 0px 2px 0px var(--ds-border-input-error-underline);
+    }
+  }
+}
+
+.phoneInputBox {
+  padding-right: 10px;
+  align-items: center;
+  display: flex;
+  flex-wrap: nowrap;
+  flex-grow: 1;
+  justify-content: flex-start;
+}

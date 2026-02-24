@@ -1,0 +1,22 @@
+@import '../../../media.css';
+
+.dsFoyerButtonWrapper {
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: flex-start;
+  gap: 8px;
+
+  &:not(.noTopMargin):not(:empty) {
+    margin-top: 32px;
+  }
+}
+
+@media (--mobile-only) {
+  .dsFoyerButtonWrapper {
+    flex-direction: column;
+  }
+
+  .fullWidthOnMobileButtonClassName {
+    width: 100%;
+  }
+}

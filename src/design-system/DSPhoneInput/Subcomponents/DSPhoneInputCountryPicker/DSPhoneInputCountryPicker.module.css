@@ -1,0 +1,57 @@
+@import '../../../../mixins.css';
+
+.countryPickerWrapper {
+  position: relative;
+}
+
+.countryList {
+  max-height: 252px;
+  overflow-y: scroll;
+  background-color: var(--ds-background-surface-floating);
+  padding: 4px 0;
+  box-sizing: border-box;
+  border-radius: 0px 0px var(--ds-border-radius-medium)
+    var(--ds-border-radius-medium);
+  position: absolute;
+  margin-top: 1px;
+  width: 100%;
+  composes: shadow-input-dropdown from '../../../../mixins.css';
+  border: 1px solid var(--ds-border-default);
+  z-index: var(--ds-z-index-dropdown);
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  & ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.countryListDivider {
+  padding: 8px 12px 4px 12px;
+  border-bottom: 1px solid var(--ds-border-default);
+  margin-bottom: 4px;
+  list-style-type: none;
+}
+
+.noMatches {
+  padding: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+}
+
+.dropShadow {
+  composes: shadow-input-dropdown from '../../../../mixins.css';
+}
+
+.labelHidden {
+  @mixin visually-hidden;
+}

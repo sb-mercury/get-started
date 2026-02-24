@@ -1,0 +1,66 @@
+@import '../../../../mixins.css';
+
+.countryContainer {
+  padding: 0 4px;
+  scroll-margin-bottom: 4px;
+  scroll-margin-top: 4px;
+  width: 100%;
+  z-index: 1;
+
+  &.highlightedCountryContainer {
+    z-index: 2;
+  }
+}
+
+.countryListItem {
+  list-style-type: none;
+}
+
+.country {
+  padding: 4px 8px;
+  border-radius: var(--ds-border-radius-small);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  color: var(--ds-text-secondary);
+  width: 100%;
+
+  &:focus {
+    @mixin transparent-outline;
+  }
+
+  &:hover,
+  &.highlightedCountry {
+    background-color: var(--ds-background-default-hovered);
+
+    &.countryName {
+      color: var(--ds-text-emphasized);
+    }
+
+    &.countryCode {
+      color: var(--ds-text-secondary);
+    }
+  }
+
+  &.highlightedCountry {
+    @mixin focus-ring-default-background;
+  }
+}
+
+.countryName {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ds-text-secondary);
+}
+
+.countryOptionFlag {
+  width: 16px;
+  min-width: 16px;
+  margin-right: 10px;
+}
+
+.countryCode {
+  margin-left: auto;
+  color: var(--ds-text-tertiary);
+}

@@ -1,0 +1,12 @@
+.removeAccountWrapper {
+  border-top: 1px solid var(--ds-border-default);
+  text-align: center;
+  margin-left: -4px;
+  margin-right: -4px;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.icon {
+  padding-right: 8px;
+}

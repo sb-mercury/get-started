@@ -2654,6 +2654,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"country-flag-icons@npm:^1.6.14":
+  version: 1.6.14
+  resolution: "country-flag-icons@npm:1.6.14"
+  checksum: 10/1cc8070c7b7c3872d2f74b1963db6a633b57fee7ad460cf581a20f8486cb083b9c58dd1769e9d133da237839bc40ec2d4d68355f708a071c97ccb10cc354da58
+  languageName: node
+  linkType: hard
+
 "cross-spawn@npm:^7.0.5, cross-spawn@npm:^7.0.6":
   version: 7.0.6
   resolution: "cross-spawn@npm:7.0.6"
@@ -4987,6 +4994,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"libphonenumber-js@npm:^1.12.37":
+  version: 1.12.37
+  resolution: "libphonenumber-js@npm:1.12.37"
+  checksum: 10/f1276453e12724bf5fdff85e4ce762524a3cb8ce2bc732412b68f540bca40b37ca3595d13e54afc016adc142754157c385298cf928df063035466e0c7cbdaadd
+  languageName: node
+  linkType: hard
+
 "lines-and-columns@npm:^1.1.6":
   version: 1.2.4
   resolution: "lines-and-columns@npm:1.2.4"
@@ -5179,6 +5193,7 @@ __metadata:
     agentation-mcp: "npm:^1.2.0"
     classnames: "npm:^2.5.1"
     cleave.js: "npm:^1.6.0"
+    country-flag-icons: "npm:^1.6.14"
     d3: "npm:^7.9.0"
     date-fns: "npm:^4.1.0"
     date-fns-tz: "npm:^3.2.0"
@@ -5189,6 +5204,7 @@ __metadata:
     eslint-plugin-react-refresh: "npm:^0.4.24"
     globals: "npm:^16.5.0"
     husky: "npm:^9.1.7"
+    libphonenumber-js: "npm:^1.12.37"
     lint-staged: "npm:^16.2.7"
     motion: "npm:^12.34.3"
     postcss-custom-media: "npm:^12.0.1"

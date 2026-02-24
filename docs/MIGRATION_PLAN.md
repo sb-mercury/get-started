@@ -7,7 +7,7 @@
 
 | | Done | Remaining | Skipped | Total |
 |---|---|---|---|---|
-| Components | 51 | 2 | — | 53 |
+| Components | 57 | 2 | — | 59 |
 | Shared helpers | 8 | — | 2 | 10 |
 | Token sets | 7 | — | — | 7 |
 | Utils | 6 | — | — | 6 |
@@ -439,13 +439,13 @@ Migrate last. Most depend on nearly the entire DS.
 
 | # | Component | LOC | Key DS Deps |
 |---|-----------|-----|-------------|
-| b | DSAccountSelector | 3,440 | DSModal, DSTooltip |
+| b | **DSAccountSelector** | 3,440 | DSModal, DSTooltip | ✅ **DONE** — Simplified API (value + onAccountSelected vs ProvideForm). Ariakit Select. Bank avatar with DSAvatar. Link/Remove account options. |
 | c | **DSPaymentCard** | 4,844 | DSTooltip | ✅ **DONE** — Local-state rewrite (~300 LOC vs 4,844). CSS gradients instead of PNGs. Reveal/copy via useState, no Redux. Replaced hand-rolled card in Cards.tsx. |
-| d | DSFoyer | 2,233 | DSDropdown |
-| e | DSPhoneInput | 2,449 | DSTextInput, DSTooltip |
-| f | DSAddressInput | 1,196 | DSCombobox |
-| g | DSConsolidateToDropdown | 579 | DSDropdown |
-| h | DSSubNav | 668 | DSCheckboxGroup, DSSelect |
+| d | **DSFoyer** | 2,233 | DSDropdown | ✅ **DONE** — DSFoyerCard + DSFoyerCardButtonContainer + DSFoyerBackground. Removed WebGL gradient (CSS-only background). Simplified NavigationMenu to DSDropdown composition. |
+| e | **DSPhoneInput** | 2,449 | DSTextInput, DSTooltip | ✅ **DONE** — Full country picker with libphonenumber-js + country-flag-icons. Inlined country data via Intl.DisplayNames. Stripped analyticsEvent, ForForm. |
+| f | **DSAddressInput** | 1,196 | DSCombobox | ✅ **DONE** — Replaced Google Maps API with mock address suggestions via DSCombobox. Client-side filtering over sample addresses. |
+| g | **DSConsolidateToDropdown** | 579 | DSDropdown | ✅ **DONE** — ResizeObserver-based overflow consolidation into DSDropdown "More" menu. |
+| h | **DSSubNav** | 668 | DSCheckboxGroup, DSSelect | ✅ **DONE** — Generic typed nav with DSSubNavItem. NavLink-based routing. Preserved disabled link accessibility pattern. |
 
 **Doc update per component**: Same checklist — registry + demo,
 `ds-migration` skill, `figma.mdc`. Remove old entries if applicable.

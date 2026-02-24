@@ -1,0 +1,43 @@
+.subNavItem {
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--ds-text-secondary);
+  padding: 8px;
+  border-radius: var(--ds-border-radius-medium);
+
+  &.selected {
+    color: var(--ds-text-emphasized);
+    background: var(--ds-background-default-hovered);
+  }
+
+  &:hover:not(.disabled) {
+    color: var(--ds-text-default);
+    background: var(--ds-background-default-hovered);
+  }
+
+  &.disabled {
+    color: var(--ds-text-disabled);
+  }
+
+  & > .subNavItemCount {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 20px;
+    height: 20px;
+    border-radius: var(--ds-border-radius-small);
+    background: var(--ds-background-secondary);
+
+    &:hover,
+    &.disabled {
+      background: var(--ds-background-secondary);
+    }
+
+    &.selected:not(.disabled) {
+      background: var(--ds-background-secondary-hovered);
+    }
+  }
+}

@@ -833,12 +833,9 @@ a {
   text-decoration: none;
 }
 
-/* FontAwesome icon sizing - ensure icons respect inline style dimensions */
+/* FontAwesome icon sizing */
 svg[data-icon] {
   flex-shrink: 0;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
 }
 
 /* Focus outline utility */
