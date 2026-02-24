@@ -1,5 +1,5 @@
-import type {ComboboxOption} from '@/components/ui/ds-combobox'
 import DSBadge from '@/design-system/DSBadge/DSBadge'
+import type {IDSComboboxOption} from '@/design-system/DSCombobox/types'
 import type {Transaction} from '@/types'
 
 /** Local column type for old-style table demos (kept for sample data). */
@@ -223,7 +223,7 @@ export function getMethod(transaction: Transaction): string {
 }
 
 // Category options for transaction detail panel
-export const transactionCategoryOptions: ComboboxOption[] = [
+export const transactionCategoryOptions: IDSComboboxOption<string>[] = [
   {value: 'Software', label: 'Software'},
   {value: 'Income', label: 'Income'},
   {value: 'Office Supplies', label: 'Office Supplies'},

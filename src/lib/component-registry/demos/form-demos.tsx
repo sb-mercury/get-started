@@ -1,5 +1,5 @@
-import {DSCombobox} from '@/components/ui/ds-combobox'
 import DSCheckbox from '@/design-system/DSCheckbox/DSCheckbox'
+import DSCombobox from '@/design-system/DSCombobox/DSCombobox'
 import DSRadioButton from '@/design-system/DSRadioGroup/DSRadioButton/DSRadioButton'
 import DSRadioGroup from '@/design-system/DSRadioGroup/DSRadioGroup'
 import {useState} from 'react'
@@ -49,7 +49,8 @@ export function DSComboboxClearableDemo() {
         options={categoryDemoOptions}
         value={value}
         onChange={setValue}
-        clearable
+        showClearButtonOnHover
+        onClear={() => setValue('')}
       />
     </div>
   )
@@ -65,7 +66,6 @@ export function DSComboboxErrorDemo() {
         options={categoryDemoOptions}
         value={value}
         onChange={setValue}
-        error
         errorMessage="Error message"
       />
     </div>

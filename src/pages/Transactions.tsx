@@ -1,4 +1,3 @@
-import {DSCombobox} from '@/components/ui/ds-combobox'
 import {
   defaultDisplaySettings,
   DSTableToolbar,
@@ -20,6 +19,7 @@ import {MonthlySummary} from '@/components/ui/monthly-summary'
 import {SaveViewDialog} from '@/components/ui/save-view-dialog'
 import {useToast} from '@/context/ToastContext'
 import DSButton from '@/design-system/DSButton/DSButton'
+import DSCombobox from '@/design-system/DSCombobox/DSCombobox'
 import DSModalButtonContainer from '@/design-system/DSModal/DSModalButtonContainer/DSModalButtonContainer'
 import DSModalForm from '@/design-system/DSModal/DSModalForm/DSModalForm'
 import DSPageHeader from '@/design-system/DSPageHeader/DSPageHeader'
@@ -1057,12 +1057,13 @@ export function Transactions() {
               <DSTable.Cell.Text>{getMethod(row)}</DSTable.Cell.Text>
               <DSTable.Cell.Custom onClick={e => e.stopPropagation()}>
                 <DSCombobox
-                  variant="inline"
+                  label=""
+                  hideLabel
                   value={categoryValues[row.id] || row.category}
                   options={categoryOptions}
                   onChange={newValue => handleCategoryChange(row.id, newValue)}
                   placeholder="Select category"
-                  triggerClassName="w-full"
+                  className="w-full"
                 />
               </DSTable.Cell.Custom>
               <DSTable.Cell.Custom alignment="center" width={100}>

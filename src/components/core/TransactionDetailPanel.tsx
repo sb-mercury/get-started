@@ -1,8 +1,9 @@
 'use client'
 
-import {DSCombobox, type ComboboxOption} from '@/components/ui/ds-combobox'
 import {Icon} from '@/components/ui/icon'
 import DSButton from '@/design-system/DSButton/DSButton'
+import DSCombobox from '@/design-system/DSCombobox/DSCombobox'
+import type {IDSComboboxOption} from '@/design-system/DSCombobox/types'
 import {faCircleCheck, faFile, faLink} from '@/icons'
 import type {Transaction} from '@/types'
 import classnames from 'classnames'
@@ -13,7 +14,7 @@ import {OverlayPanel} from './OverlayPanel'
 // Option Data
 // ============================================================================
 
-const categoryOptions: ComboboxOption[] = [
+const categoryOptions: IDSComboboxOption<string>[] = [
   {value: 'grocery', label: 'Grocery'},
   {value: 'software', label: 'Software'},
   {value: 'marketing', label: 'Marketing'},
@@ -43,7 +44,7 @@ export interface TransactionDetailPanelProps {
   /** Method type mapping function */
   getMethod?: (transaction: Transaction) => string
   /** Category options to use in the combobox */
-  categoryOptions?: ComboboxOption[]
+  categoryOptions?: IDSComboboxOption<string>[]
   /** Current category value for the transaction */
   categoryValue?: string
   /** Callback when category changes */
