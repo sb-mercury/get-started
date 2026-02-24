@@ -7535,7 +7535,7 @@ body.ds-panel-open-side.ds-panel-resizing
 }
 
 /* ================================================================
-   DSCurrencyInput — suffix with flag + currency code
+   CurrencySuffix — suffix with flag + currency code
    ================================================================ */
 
 .ds-currency-suffix {

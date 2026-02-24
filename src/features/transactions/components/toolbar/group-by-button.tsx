@@ -1,6 +1,5 @@
 'use client'
 
-import {InlineCombobox, type ComboboxOption} from '@/components/ui/inline-combobox'
 import DSButton from '@/design-system/DSButton/DSButton'
 import {faLayerGroup} from '@/icons'
 import {
@@ -11,6 +10,7 @@ import {
   useStoreState,
 } from '@ariakit/react'
 import classnames from 'classnames'
+import {InlineCombobox, type ComboboxOption} from './inline-combobox'
 
 // ============================================================================
 // Types

@@ -29,26 +29,4 @@ test.describe('Table Components Visual Tests', () => {
       await expect(container).toHaveScreenshot('ds-table-all-variants.png')
     })
   })
-
-  test.describe('GroupedTable', () => {
-    test('grouped table default', async ({page}) => {
-      await page.goto('/test-components/grouped-table/all')
-
-      const container = page.locator('[data-testid="visual-test-container"]')
-      await expect(container).toBeVisible()
-
-      await expect(container).toHaveScreenshot('grouped-table-default.png')
-    })
-  })
-
-  test.describe('DSTableToolbar', () => {
-    test('table toolbar', async ({page}) => {
-      await page.goto('/test-components/ds-table-toolbar/all')
-
-      const container = page.locator('[data-testid="visual-test-container"]')
-      await expect(container).toBeVisible()
-
-      await expect(container).toHaveScreenshot('ds-table-toolbar.png')
-    })
-  })
 })

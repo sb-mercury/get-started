@@ -9,20 +9,11 @@ import {
   DSTableDSSortableDemo,
 } from '@/lib/component-registry/demos/ds-table-ds-demos'
 import {
-  FilterMenuDefaultDemo,
-  InlineComboboxDefaultDemo,
-} from '@/lib/component-registry/demos/filter-demos'
-import {
   DSCheckboxDefaultDemo,
   DSComboboxDefaultDemo,
   DSRadioGroupDefaultDemo,
 } from '@/lib/component-registry/demos/form-demos'
-import {GroupedTableDefaultDemo} from '@/lib/component-registry/demos/grouped-table-demos'
 import {DSTextInputDefaultDemo} from '@/lib/component-registry/demos/text-input-ds-demos'
-import {
-  DSTableToolbarTransactionsDemo,
-  MonthlySummaryDefaultDemo,
-} from '@/lib/component-registry/demos/toolbar-demos'
 import {useParams} from 'react-router-dom'
 
 // Map of component IDs to their demo components for visual tests
@@ -62,26 +53,6 @@ const demoComponentMap: Record<string, Record<string, React.ComponentType>> = {
         <DSTableDSSortableDemo />
       </div>
     ),
-  },
-  'grouped-table': {
-    default: GroupedTableDefaultDemo,
-    all: GroupedTableDefaultDemo,
-  },
-  'filter-menu': {
-    default: FilterMenuDefaultDemo,
-    all: FilterMenuDefaultDemo,
-  },
-  'inline-combobox': {
-    default: InlineComboboxDefaultDemo,
-    all: InlineComboboxDefaultDemo,
-  },
-  'ds-table-toolbar': {
-    default: DSTableToolbarTransactionsDemo,
-    all: DSTableToolbarTransactionsDemo,
-  },
-  'monthly-summary': {
-    default: MonthlySummaryDefaultDemo,
-    all: MonthlySummaryDefaultDemo,
   },
   badge: {
     all: () => (

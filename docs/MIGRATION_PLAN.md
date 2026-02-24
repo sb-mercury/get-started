@@ -7,10 +7,11 @@
 
 | | Done | Remaining | Skipped | Total |
 |---|---|---|---|---|
-| Components | 57 | 2 | — | 59 |
+| Components | 59 | 0 | — | 59 |
 | Shared helpers | 8 | — | 2 | 10 |
 | Token sets | 7 | — | — | 7 |
 | Utils | 6 | — | — | 6 |
+| Old prototype cleanup | ✅ | 0 | 2 kept | — |
 
 ---
 
@@ -452,48 +453,31 @@ Migrate last. Most depend on nearly the entire DS.
 
 ---
 
-## Old Prototype Component Inventory
+## Old Prototype Component Inventory — COMPLETE
 
-These `src/components/ui/` files are independent implementations
-(not wrappers) that will be deleted as their DS replacements land.
+All old prototype files have been resolved. Only 2 intentionally-kept
+app-level files remain in `src/components/ui/`:
 
-| Old file | LOC | Imports | Replacement | Blocked by |
-|----------|-----|---------|-------------|-----------|
-| `icon.tsx` | — | 41 | _(keep — app-level wrapper)_ | — |
-| ~~`ds-button.tsx`~~ | 173 | 25 | DSButton | ~~Step 1b~~ ✅ |
-| ~~`dropdown-menu.tsx`~~ | 229 | 15 | Ariakit Menu | ~~Cleanup~~ ✅ |
-| ~~`badge.tsx`~~ | ~100 | 13 | DSBadge | ~~Step 1a~~ ✅ |
-| ~~`ds-table.tsx`~~ | 1,311 | 9 | DSTable | ~~Step 7a~~ ✅ |
-| ~~`ds-combobox.tsx`~~ | 285 | 8 | DSCombobox | ~~Step 5c~~ ✅ |
-| ~~`card.tsx`~~ | ~100 | 8 | DSCard | ~~Step 1c~~ ✅ |
-| ~~`chip.tsx`~~ | ~200 | 7 | DSChip | ~~Step 2c~~ ✅ |
-| ~~`ds-avatar.tsx`~~ | 352 | 6 | DSAvatar | ~~Step 1d~~ ✅ |
-| ~~`ds-split-button.tsx`~~ | ~150 | 4 | DSSplitButton | ~~Step 6 #2~~ ✅ |
-| ~~`ds-money-amount.tsx`~~ | ~100 | 4 | DSMoneyAmount | ~~Step 1d~~ ✅ |
-| `inline-combobox.tsx` | ~100 | 4 | DSTable sub | Step 7a |
-| ~~`ds-tab-bar.tsx`~~ | ~100 | 3 | DSTabBar | ~~Step 1d~~ ✅ |
-| ~~`toast.tsx`~~ | ~50 | 2 | DSToast | ~~Step 1d~~ ✅ |
-| ~~`ds-radio-group.tsx`~~ | 234 | 2 | DSRadioGroup | ~~Step 3a~~ ✅ |
-| ~~`ds-checkbox.tsx`~~ | 202 | 2 | DSCheckbox | ~~Step 1d~~ ✅ |
-| ~~`ds-link.tsx`~~ | ~50 | 2 | DSLink | ~~Step 1d~~ ✅ |
-| ~~`ds-text-input.tsx`~~ | ~100 | 1 | DSTextInput | ~~Step 3c~~ ✅ |
-| ~~`toggle-switch.tsx`~~ | ~80 | 1 | DSToggleSwitch | ~~Step 1d~~ ✅ |
-| ~~`dialog.tsx`~~ | ~80 | 2 | DSModal | ~~Step 4a~~ ✅ |
-| `filter-menu.tsx` | 1,544 | 2 | DSTable sub | Step 7a |
-| `ds-table-toolbar.tsx` | 1,117 | 2 | DSTable sub | Step 7a |
-| ~~`ds-table-detail-panel.tsx`~~ | 482 | 2 | DSTable sub | ~~Step 7a~~ ✅ |
-| `grouped-table.tsx` | 300 | 2 | DSTable sub | Step 7a |
-| `sort-button.tsx` | 212 | 2 | DSTable sub | Step 7a |
-| `monthly-summary.tsx` | 166 | 2 | DSTable sub | Step 7a |
-| `group-by-button.tsx` | ~100 | 2 | DSTable sub | Step 7a |
-| `display-settings-menu.tsx` | 466 | ~1 | DSTable sub | Step 7a |
-| ~~`ds-toolbar.tsx`~~ | 664 | ~1 | DSTable sub | ~~Step 7a~~ ✅ |
-| `date-filter-dropdown.tsx` | 669 | 1 | DSTable sub | Step 7a |
-| `amount-filter-dropdown.tsx` | 390 | ~1 | DSTable sub | Step 7a |
-| `keyword-filter-dropdown.tsx` | 450 | ~1 | DSTable sub | Step 7a |
-| `save-view-dialog.tsx` | ~100 | 1 | DSTable sub | Step 7a |
-| `bulk-action-bar.tsx` | ~100 | ~1 | DSTable sub | Step 7a |
-| `mercury-pro-badge.tsx` | ~50 | 2 | _(app-specific, keep)_ | — |
+| File | Status |
+|------|--------|
+| `icon.tsx` | **Keep** — app-level wrapper, 30+ consumers |
+| `mercury-pro-badge.tsx` | **Keep** — app-specific, 2 consumers |
+
+### Cleanup History
+
+All other old prototype files have been either deleted or relocated:
+
+- **Deleted** (replaced by DS equivalents): ds-button, dropdown-menu, badge,
+  ds-table, ds-combobox, card, chip, ds-avatar, ds-split-button,
+  ds-money-amount, ds-tab-bar, toast, ds-radio-group, ds-checkbox,
+  ds-link, ds-text-input, toggle-switch, dialog, ds-table-detail-panel,
+  ds-toolbar, ds-currency-input, input, table, text, ShimmerIconButton
+- **Relocated to `features/transactions/components/toolbar/`**
+  (Transactions-page-specific): ds-table-toolbar, filter-menu, sort-button,
+  group-by-button, inline-combobox, display-settings-menu,
+  date-filter-dropdown, amount-filter-dropdown, keyword-filter-dropdown
+- **Relocated to `features/transactions/components/`**: grouped-table,
+  monthly-summary, save-view-dialog
 
 ---
 

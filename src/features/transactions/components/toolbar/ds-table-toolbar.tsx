@@ -1,5 +1,6 @@
 'use client'
 
+import {Icon} from '@/components/ui/icon'
 import DSButton from '@/design-system/DSButton/DSButton'
 import {DSChip} from '@/design-system/DSChip/DSChip'
 import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
@@ -34,7 +35,6 @@ import {
 } from './display-settings-menu'
 import {FilterMenuButton, type FilterValues} from './filter-menu'
 import {GroupByButton, type GroupByOption} from './group-by-button'
-import {Icon} from './icon'
 import {KeywordFilter, type KeywordOption} from './keyword-filter-dropdown'
 import {SortButton, type SortValue} from './sort-button'
 

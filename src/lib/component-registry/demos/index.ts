@@ -4,17 +4,8 @@ export * from './button-demos'
 // Split button demos
 export * from './split-button-demos'
 
-// Toolbar demos (includes GroupBy, Sort, MonthlySummary)
-export * from './toolbar-demos'
-
-// Filter demos (includes InlineCombobox, FilterMenu)
-export * from './filter-demos'
-
 // Form demos (includes DSTextInput, DSCombobox, DSCheckbox, DSRadioGroup)
 export * from './form-demos'
-
-// Grouped table demos
-export * from './grouped-table-demos'
 
 // Icon demos
 export * from './icon-demos'
