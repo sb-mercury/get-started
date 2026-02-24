@@ -1,4 +1,3 @@
-import {DSCurrencyInput} from '@/components/ui/ds-currency-input'
 import {DSAccountSelector} from '@/design-system/DSAccountSelector/DSAccountSelector'
 import type {AccountSelectorAccount} from '@/design-system/DSAccountSelector/types'
 import DSText from '@/design-system/DSText/DSText'
@@ -7,6 +6,7 @@ import DSToggleSwitch from '@/design-system/DSToggleSwitch/DSToggleSwitch'
 import {FlowPageNavigation, FlowPageWrapper} from '@/features/flows/components'
 import type {FlowStepProps} from '@/features/flows/types'
 import {useAccounts} from '@/hooks'
+import type {ReactNode} from 'react'
 import {useCallback, useMemo, useState} from 'react'
 
 const EXCHANGE_RATES: Record<string, number> = {
@@ -30,6 +30,26 @@ const EXCHANGE_RATES: Record<string, number> = {
 }
 
 const FEE_RATE = 0.01
+
+function countryCodeToFlagEmoji(code: string): string {
+  const upper = code.toUpperCase()
+  return String.fromCodePoint(
+    upper.charCodeAt(0) + 0x1f1a5,
+    upper.charCodeAt(1) + 0x1f1a5,
+  )
+}
+
+function CurrencySuffix({currencyCode}: {currencyCode: string}): ReactNode {
+  const countryCode = currencyCode.slice(0, 2)
+  return (
+    <span className="ds-currency-suffix">
+      <span className="ds-currency-suffix-flag" aria-hidden="true">
+        {countryCodeToFlagEmoji(countryCode)}
+      </span>
+      <span className="ds-currency-suffix-code text-label">{currencyCode}</span>
+    </span>
+  )
+}
 
 function formatUsd(value: number): string {
   return `$${value.toFixed(2)}`
@@ -151,22 +171,24 @@ export function AmountAndSource({payload, onBack, onNext}: FlowStepProps) {
       <div className="flow-form-stack">
         {showExchange ? (
           <>
-            <DSCurrencyInput
+            <DSTextInput
               label="Recipient gets exactly"
               placeholder="0.00"
               value={displayRecipientAmount}
               onChange={handleRecipientChange}
-              variant="international"
-              currencyCode={currency}
+              prefix="$"
+              suffix={<CurrencySuffix currencyCode={currency} />}
+              noWrapperMargin
             />
 
-            <DSCurrencyInput
+            <DSTextInput
               label="You send approximately"
               placeholder="0.00"
               value={displayUsdAmount}
               onChange={handleUsdChange}
-              variant="international"
-              currencyCode="USD"
+              prefix="$"
+              suffix={<CurrencySuffix currencyCode="USD" />}
+              noWrapperMargin
             />
 
             <div className="flow-exchange-summary">
@@ -191,13 +213,14 @@ export function AmountAndSource({payload, onBack, onNext}: FlowStepProps) {
             </div>
           </>
         ) : (
-          <DSCurrencyInput
+          <DSTextInput
             label="Recipient gets"
             placeholder="0.00"
             value={recipientAmount}
             onChange={handleRecipientChange}
-            variant={isIntlWire ? 'international' : 'plain'}
-            currencyCode="USD"
+            prefix="$"
+            suffix={isIntlWire ? <CurrencySuffix currencyCode="USD" /> : undefined}
+            noWrapperMargin
           />
         )}
 

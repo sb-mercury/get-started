@@ -1,5 +1,6 @@
 'use client'
 
+import {Icon} from '@/components/ui/icon'
 import DSCheckbox from '@/design-system/DSCheckbox/DSCheckbox'
 import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
 import DSDateRangeSelector from '@/design-system/DSDateRangeSelector/DSDateRangeSelector'
@@ -27,7 +28,6 @@ import {
 } from '@/icons'
 import classnames from 'classnames'
 import React, {useEffect, useRef, useState} from 'react'
-import {Icon} from './icon'
 
 // ============================================================================
 // Icon Components (using Icon design system component)

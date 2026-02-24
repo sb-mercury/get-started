@@ -1,10 +1,5 @@
 'use client'
 
-import {
-  groupByOptions as groupByOptionsFromButton,
-  type GroupByOption,
-} from '@/components/ui/group-by-button'
-import {InlineCombobox, type ComboboxOption} from '@/components/ui/inline-combobox'
 import DSButton from '@/design-system/DSButton/DSButton'
 import DSToggleSwitch from '@/design-system/DSToggleSwitch/DSToggleSwitch'
 import {faSliders} from '@/icons'
@@ -17,6 +12,11 @@ import {
 } from '@ariakit/react'
 import classnames from 'classnames'
 import React from 'react'
+import {
+  groupByOptions as groupByOptionsFromButton,
+  type GroupByOption,
+} from './group-by-button'
+import {InlineCombobox, type ComboboxOption} from './inline-combobox'
 
 function LineChartIcon({
   className,

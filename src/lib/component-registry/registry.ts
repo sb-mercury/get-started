@@ -51,13 +51,11 @@ import {DSTextAreaDefaultDemo} from './demos/ds-textarea-demos'
 import {DSTimezoneTooltipDefaultDemo} from './demos/ds-timezone-tooltip-demos'
 import {DSToastDefaultDemo} from './demos/ds-toast-demos'
 import {DSToggleSwitchDefaultDemo} from './demos/ds-toggle-switch-demos'
-import {FilterMenuDefaultDemo, InlineComboboxDefaultDemo} from './demos/filter-demos'
 import {
   DSCheckboxDefaultDemo,
   DSComboboxDefaultDemo,
   DSRadioGroupDefaultDemo,
 } from './demos/form-demos'
-import {GroupedTableDefaultDemo} from './demos/grouped-table-demos'
 import {IconDefaultDemo} from './demos/icon-demos'
 import {DSLinkAllStatesDemo} from './demos/link-demos'
 import {DSModalSizesDemo} from './demos/modal-demos'
@@ -66,10 +64,6 @@ import {
   DSTextInputDefaultDemo,
   dsTextInputVariantComponents,
 } from './demos/text-input-ds-demos'
-import {
-  DSTableToolbarTransactionsDemo,
-  MonthlySummaryDefaultDemo,
-} from './demos/toolbar-demos'
 import {DSTooltipDefaultDemo} from './demos/tooltip-demos'
 import type {ComponentInfo} from './types'
 
@@ -296,62 +290,6 @@ export const componentRegistry: ComponentInfo[] = [
     component: IconDefaultDemo,
   },
   {
-    name: 'DSTableToolbar',
-    category: 'ui',
-    description:
-      'Table toolbar with filters, sorting, grouping, and export actions.',
-    usedIn: ['Transactions.tsx'],
-    variants: [
-      {
-        name: 'Transactions Page',
-        description:
-          'Full toolbar with view menu, filters, quick filters (Date, Keyword, Amount), and all table actions',
-        props: {variant: 'transactions'},
-      },
-      {
-        name: 'Minimal',
-        description:
-          'Simplified toolbar with just view menu, filters, and display button',
-        props: {variant: 'minimal'},
-      },
-      {
-        name: 'With Active Filters',
-        description: 'Toolbar showing active filter count and grouping indicator',
-        props: {variant: 'activeFilters'},
-      },
-    ],
-    component: DSTableToolbarTransactionsDemo,
-  },
-  {
-    name: 'InlineCombobox',
-    category: 'ui',
-    description: 'Inline dropdown for selecting values in table cells.',
-    usedIn: ['Transactions.tsx', 'ComponentGallery.tsx'],
-    variants: [
-      {
-        name: 'Default',
-        description: 'Combobox with a selected value',
-        props: {},
-      },
-      {
-        name: 'Placeholder',
-        description: 'Combobox with no value selected, showing placeholder',
-        props: {variant: 'placeholder'},
-      },
-      {
-        name: 'Error State',
-        description: 'Combobox in error state with red styling',
-        props: {variant: 'error'},
-      },
-      {
-        name: 'Disabled',
-        description: 'Combobox in disabled state, not interactive',
-        props: {variant: 'disabled'},
-      },
-    ],
-    component: InlineComboboxDefaultDemo,
-  },
-  {
     name: 'DSTable',
     category: 'ui',
     description:
@@ -483,79 +421,6 @@ export const componentRegistry: ComponentInfo[] = [
       },
     ],
     component: DSDropdownDefaultDemo,
-  },
-  {
-    name: 'MonthlySummary',
-    category: 'ui',
-    description:
-      'Financial summary showing net change, money in/out with expand/collapse.',
-    usedIn: ['Transactions.tsx'],
-    variants: [
-      {
-        name: 'Default (Positive)',
-        description: 'Summary with positive net change shown in green',
-        props: {},
-      },
-      {
-        name: 'Negative Net Change',
-        description: 'Summary with negative net change shown in default text color',
-        props: {variant: 'negative'},
-      },
-      {
-        name: 'Custom Period Label',
-        description: 'Summary with a custom period label and no toggle button',
-        props: {variant: 'customPeriod'},
-      },
-    ],
-    component: MonthlySummaryDefaultDemo,
-  },
-  {
-    name: 'GroupedTable',
-    category: 'ui',
-    description:
-      'Grouped table view with expand/collapse and transaction summaries.',
-    usedIn: ['Transactions.tsx'],
-    variants: [
-      {
-        name: 'Default',
-        description:
-          'Grouped table view with expandable groups, showing transaction counts and money totals',
-        props: {},
-      },
-    ],
-    component: GroupedTableDefaultDemo,
-  },
-  {
-    name: 'FilterMenu',
-    category: 'ui',
-    description:
-      'Multi-category filter popover with date picker, search, and filter modes.',
-    usedIn: ['Transactions.tsx', 'ds-toolbar.tsx', 'ds-table-toolbar.tsx'],
-    variants: [
-      {
-        name: 'Default',
-        description:
-          'Filter menu button with popover in default state (no filters active)',
-        props: {},
-      },
-      {
-        name: 'With Date Filter',
-        description: 'Filter menu with date filter preset active',
-        props: {variant: 'dateFilter'},
-      },
-      {
-        name: 'With Multiple Filters',
-        description: 'Filter menu with multiple filters active (date + amount)',
-        props: {variant: 'multipleFilters'},
-      },
-      {
-        name: 'With Categories Filter',
-        description:
-          'Filter menu with categories filter active showing search, filter modes, and category checkboxes',
-        props: {variant: 'categoriesFilter'},
-      },
-    ],
-    component: FilterMenuDefaultDemo,
   },
   {
     name: 'DSTextInput',

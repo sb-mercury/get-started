@@ -1,11 +1,11 @@
 'use client'
 
-import {InlineCombobox, type ComboboxOption} from '@/components/ui/inline-combobox'
 import DSButton from '@/design-system/DSButton/DSButton'
 import {faArrowDownArrowUp} from '@/icons'
 import {Menu, MenuButton, MenuProvider, useMenuStore} from '@ariakit/react'
 import classnames from 'classnames'
 import React from 'react'
+import {InlineCombobox, type ComboboxOption} from './inline-combobox'
 
 // ============================================================================
 // Types

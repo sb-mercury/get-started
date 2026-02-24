@@ -1,22 +1,3 @@
-import {
-  defaultDisplaySettings,
-  DSTableToolbar,
-  type AmountFilterValues,
-  type DataView,
-  type DatePreset,
-  type DateRange,
-  type DisplaySettings,
-  type FilterValues,
-  type GroupByOption,
-  type SortValue,
-} from '@/components/ui/ds-table-toolbar'
-import {
-  GroupedTable,
-  groupTransactions,
-  type GroupedData,
-} from '@/components/ui/grouped-table'
-import {MonthlySummary} from '@/components/ui/monthly-summary'
-import {SaveViewDialog} from '@/components/ui/save-view-dialog'
 import {useToast} from '@/context/ToastContext'
 import DSButton from '@/design-system/DSButton/DSButton'
 import DSCombobox from '@/design-system/DSCombobox/DSCombobox'
@@ -24,14 +5,30 @@ import DSModalButtonContainer from '@/design-system/DSModal/DSModalButtonContain
 import DSModalForm from '@/design-system/DSModal/DSModalForm/DSModalForm'
 import DSPageHeader from '@/design-system/DSPageHeader/DSPageHeader'
 import DSTable from '@/design-system/DSTable'
-// Import from features module
 import {
   AttachmentButton,
   categoryOptions,
+  defaultDisplaySettings,
+  DSTableToolbar,
   getAccountType,
   getMethod,
+  GroupedTable,
+  groupTransactions,
   hasAttachment,
+  MonthlySummary,
   quickFilters,
+  SaveViewDialog,
+} from '@/features/transactions'
+import type {
+  AmountFilterValues,
+  DataView,
+  DatePreset,
+  DateRange,
+  DisplaySettings,
+  FilterValues,
+  GroupByOption,
+  GroupedData,
+  SortValue,
 } from '@/features/transactions'
 import {useTransactions} from '@/hooks'
 import type {Transaction} from '@/types'

@@ -18,7 +18,6 @@ import {
   dsSelectVariantComponents,
   dsTabBarVariantComponents,
   dsTableDSVariantComponents,
-  dsTableToolbarVariantComponents,
   dsTextAreaVariantComponents,
   dsTextInputVariantComponents,
   dsTextVariantComponents,
@@ -26,8 +25,6 @@ import {
   dsTooltipVariantComponents,
   getComponentById,
   iconVariantComponents,
-  inlineComboboxVariantComponents,
-  monthlySummaryVariantComponents,
   type ComponentInfo,
 } from '@/lib/component-registry'
 import {Link, useParams} from 'react-router-dom'
@@ -113,17 +110,8 @@ export function ComponentDetail() {
             if (info.name === 'DSTable') {
               VariantComponent =
                 dsTableDSVariantComponents[variant.name] || Component
-            } else if (info.name === 'InlineCombobox') {
-              VariantComponent =
-                inlineComboboxVariantComponents[variant.name] || Component
-            } else if (info.name === 'DSTableToolbar') {
-              VariantComponent =
-                dsTableToolbarVariantComponents[variant.name] || Component
             } else if (info.name === 'DSButton') {
               VariantComponent = dsButtonVariantComponents[variant.name] || Component
-            } else if (info.name === 'MonthlySummary') {
-              VariantComponent =
-                monthlySummaryVariantComponents[variant.name] || Component
             } else if (info.name === 'DSTextInput') {
               VariantComponent =
                 dsTextInputVariantComponents[variant.name] || Component
