@@ -31,6 +31,7 @@ import {DSPaymentCardIconAllDemo} from './demos/ds-payment-card-icon-demos'
 import {DSSegmentedControlDefaultDemo} from './demos/ds-segmented-control-demos'
 import {DSSelectDefaultDemo} from './demos/ds-select-demos'
 import {DSTabBarDefaultDemo} from './demos/ds-tab-bar-demos'
+import {DSTableDSDefaultDemo} from './demos/ds-table-ds-demos'
 import {DSTagDefaultDemo} from './demos/ds-tag-demos'
 import {DSTagInputDefaultDemo} from './demos/ds-tag-input-demos'
 import {
@@ -52,16 +53,13 @@ import {IconDefaultDemo} from './demos/icon-demos'
 import {DSLinkAllStatesDemo} from './demos/link-demos'
 import {DSModalSizesDemo} from './demos/modal-demos'
 import {DSSplitButtonDemo} from './demos/split-button-demos'
-import {DSTableDefaultDemo, DSTableDetailPanelBasicDemo} from './demos/table-demos'
 import {
   DSTextInputDefaultDemo,
   dsTextInputVariantComponents,
 } from './demos/text-input-ds-demos'
 import {
   DSTableToolbarTransactionsDemo,
-  GroupByButtonDefaultDemo,
   MonthlySummaryDefaultDemo,
-  SortButtonDefaultDemo,
 } from './demos/toolbar-demos'
 import {DSTooltipDefaultDemo} from './demos/tooltip-demos'
 import type {ComponentInfo} from './types'
@@ -348,104 +346,53 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSTable',
     category: 'ui',
     description:
-      'Data table with sorting, selection, loading states, and detail panels.',
-    usedIn: ['Transactions.tsx', 'ComponentGallery.tsx'],
+      'Data table with compound subcomponents, sortable headers, typed cell variants (text, amount, badge, date, avatar, checkbox, icon, link, button, name), row selection, and loading/empty status overlays.',
+    usedIn: [
+      'Transactions.tsx',
+      'AccountDetail.tsx',
+      'Cards.tsx',
+      'BillPay.tsx',
+      'Recipients.tsx',
+      'Invoicing.tsx',
+      'TaxesFiling.tsx',
+    ],
     variants: [
       {
-        name: 'Default with Sorting',
-        description: 'Basic table with sortable columns - click headers to sort',
+        name: 'Default',
+        description: 'Basic 4-column table with Text cells and no sorting',
         props: {},
       },
       {
-        name: 'Interactive Rows',
-        description: 'Clickable rows with selection highlighting',
-        props: {variant: 'interactive'},
+        name: 'Sortable (TanStack)',
+        description:
+          'Sortable columns using TanStack React Table and DSTable.HeadCell.Sortable',
+        props: {variant: 'sortable'},
       },
       {
-        name: 'Small Size',
-        description: 'Compact table with smaller text and padding',
-        props: {variant: 'small'},
+        name: 'Cell Types',
+        description:
+          'Showcase of cell variants: Text with subLabel, Amount, Date, Badge, IconText',
+        props: {variant: 'cellTypes'},
       },
       {
-        name: 'Large Size',
-        description: 'Spacious table with larger text and padding',
-        props: {variant: 'large'},
+        name: 'Selection',
+        description:
+          'Checkbox column with select-all behavior using HeadCell.Checkbox and Cell.Checkbox',
+        props: {variant: 'selection'},
       },
       {
-        name: 'Striped Rows',
-        description: 'Alternating row backgrounds for better readability',
-        props: {variant: 'striped'},
-      },
-      {
-        name: 'Bordered',
-        description: 'Table with border and rounded corners',
-        props: {variant: 'bordered'},
-      },
-      {
-        name: 'Loading State',
-        description: 'Skeleton loading animation',
+        name: 'Loading',
+        description: 'Table with status="pending" showing loading cell skeletons',
         props: {variant: 'loading'},
       },
       {
-        name: 'Empty State',
-        description: 'Message shown when no data is available',
+        name: 'Empty',
+        description: 'Table with status="noData" showing the empty state overlay',
         props: {variant: 'empty'},
       },
-      {
-        name: 'Full Width',
-        description:
-          'Table spans the full width of its container (default behavior)',
-        props: {variant: 'fullWidth'},
-      },
-      {
-        name: 'Centered',
-        description: 'Table centered with max-width of 968px',
-        props: {variant: 'centered'},
-      },
-      {
-        name: 'Full Width with Detail Panel',
-        description:
-          'Full width table with transaction detail panel - click any row to see details',
-        props: {variant: 'fullWidthWithPanel'},
-      },
-      {
-        name: 'Centered with Detail Panel',
-        description:
-          'Centered table with transaction detail panel - click any row to see details',
-        props: {variant: 'centeredWithPanel'},
-      },
     ],
-    component: DSTableDefaultDemo,
+    component: DSTableDSDefaultDemo,
   },
-  {
-    name: 'DSTableDetailPanel',
-    category: 'ui',
-    description:
-      'Configurable detail panel component for DSTable rows. Supports text fields, comboboxes, textareas, file attachments, and custom content. Used as a subcomponent of DSTable via the renderDetailPanel prop.',
-    usedIn: ['Transactions.tsx', 'ds-table.tsx'],
-    variants: [
-      {
-        name: 'Basic',
-        description:
-          'Detail panel with hero section (money amount), timeline, and various field types (text, combobox, textarea)',
-        props: {variant: 'basic'},
-      },
-      {
-        name: 'With File Attachment',
-        description:
-          'Detail panel showing file attachment component with upload status',
-        props: {variant: 'withFile'},
-      },
-      {
-        name: 'Minimal',
-        description:
-          'Simple detail panel with only text fields, no hero or timeline',
-        props: {variant: 'minimal'},
-      },
-    ],
-    component: DSTableDetailPanelBasicDemo,
-  },
-
   {
     name: 'TopNav',
     category: 'core',
@@ -552,47 +499,6 @@ export const componentRegistry: ComponentInfo[] = [
       },
     ],
     component: MonthlySummaryDefaultDemo,
-  },
-  {
-    name: 'GroupByButton',
-    category: 'ui',
-    description:
-      'Button with dropdown for grouping table data with active indicator.',
-    usedIn: ['Transactions.tsx', 'ds-toolbar.tsx', 'ds-table-toolbar.tsx'],
-    variants: [
-      {
-        name: 'Default (No Grouping)',
-        description: 'Button in default state with no active grouping',
-        props: {},
-      },
-      {
-        name: 'With Active Grouping',
-        description: 'Button showing indicator dot when grouping is enabled',
-        props: {variant: 'active'},
-      },
-    ],
-    component: GroupByButtonDefaultDemo,
-  },
-  {
-    name: 'SortButton',
-    category: 'ui',
-    description: 'Button with dropdown for sorting by field and direction.',
-    usedIn: ['Transactions.tsx', 'ds-toolbar.tsx', 'ds-table-toolbar.tsx'],
-    variants: [
-      {
-        name: 'Default (Date Sort)',
-        description:
-          'Button with date sorting showing New to Old / Old to New options',
-        props: {},
-      },
-      {
-        name: 'Amount Sort',
-        description:
-          'Button with amount sorting showing High to Low / Low to High options',
-        props: {variant: 'amount'},
-      },
-    ],
-    component: SortButtonDefaultDemo,
   },
   {
     name: 'GroupedTable',

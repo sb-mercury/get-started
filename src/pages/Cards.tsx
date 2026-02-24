@@ -1,8 +1,3 @@
-import {
-  DSTable,
-  type DSTableColumn,
-  type DSTableDetailPanelRenderContext,
-} from '@/components/ui/ds-table'
 import {Icon} from '@/components/ui/icon'
 import DSButton from '@/design-system/DSButton/DSButton'
 import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
@@ -11,6 +6,7 @@ import DSPageHeader from '@/design-system/DSPageHeader/DSPageHeader'
 import DSPaymentCard from '@/design-system/DSPaymentCard/DSPaymentCard'
 import type {TDSPaymentCardVariant} from '@/design-system/DSPaymentCard/types'
 import DSTabBar from '@/design-system/DSTabBar/DSTabBar'
+import DSTable from '@/design-system/DSTable'
 import {
   faBarsFilter,
   faChevronDown,
@@ -23,7 +19,7 @@ import {
   faXmark,
 } from '@/icons'
 import classnames from 'classnames'
-import {useRef, useState} from 'react'
+import {useMemo, useRef, useState} from 'react'
 
 // Card data type with additional fields for the detail panel
 interface Card {
@@ -49,52 +45,9 @@ interface Card {
   }
 }
 
-// Column definitions
-const columns: DSTableColumn<Card>[] = [
-  {
-    id: 'cardholder',
-    header: 'Cardholder',
-    accessor: 'cardholder',
-    sortable: true,
-  },
-  {
-    id: 'card',
-    header: 'Card',
-    accessor: 'card',
-    sortable: true,
-    cell: (value, row) => (
-      <span className="text-body">
-        <span style={{color: 'var(--ds-text-default)'}}>{value as string}</span>
-        {row.nickname && (
-          <span style={{color: 'var(--ds-text-secondary)'}}> · {row.nickname}</span>
-        )}
-      </span>
-    ),
-  },
-  {
-    id: 'spentThisMonth',
-    header: 'Spent this month',
-    accessor: 'spentThisMonth',
-    sortable: true,
-    cell: value => {
-      // This column represents spend, so always display as a negative amount.
-      // DSTable will render this using the shared DS money formatter.
-      return -Math.abs(value as number)
-    },
-  },
-  {
-    id: 'type',
-    header: 'Type',
-    accessor: 'type',
-    sortable: true,
-  },
-  {
-    id: 'account',
-    header: 'Account',
-    accessor: 'account',
-    sortable: true,
-  },
-]
+// Sort types
+type SortColumn = 'cardholder' | 'card' | 'spentThisMonth' | 'type' | 'account'
+type SortDirection = 'asc' | 'desc' | false
 
 // Sample card data - accounts match sidebar (Ops / Payroll, AP, Checking ••0297)
 const cardsData: Card[] = [
@@ -311,8 +264,12 @@ const cardTypeToVariant = (type: string): TDSPaymentCardVariant => {
 
 export function Cards() {
   const lastRowRef = useRef<Card | null>(null)
+  const [selectedCard, setSelectedCard] = useState<Card | null>(null)
+  const [activeTab, setActiveTab] = useState<'manage' | 'subscriptions'>('manage')
+  const [sortColumn, setSortColumn] = useState<SortColumn>('cardholder')
+  const [sortDirection, setSortDirection] = useState<SortDirection>(false)
 
-  const filteredCards = cardsData
+  const panelOpen = selectedCard !== null
 
   // Format currency for display
   const formatCurrency = (amount: number, showCents = true) => {
@@ -333,291 +290,68 @@ export function Cards() {
       '0px 0px 2px 0px rgba(175, 178, 206, 0.65), 0px 0px 3px 0px rgba(0, 0, 0, 0.09), 0px 12px 16px 0px rgba(0, 0, 0, 0.01), 0px 22px 28px 0px rgba(0, 0, 0, 0.04)',
   }
 
-  const renderCardDetailPanel = ({
-    row,
-    isOpen,
-    close,
-  }: DSTableDetailPanelRenderContext<Card>) => {
-    // Keep the last opened row around so we can animate the panel out while still showing content.
-    if (row) lastRowRef.current = row
-    const displayRow = row ?? lastRowRef.current
-
-    const available = displayRow
-      ? displayRow.monthlyLimit - displayRow.spentThisMonth
-      : 0
-    const spendPercentage = displayRow
-      ? (displayRow.spentThisMonth / displayRow.monthlyLimit) * 100
-      : 0
-
-    const transformValue = isOpen ? 'translateX(0)' : 'translateX(calc(100% + 32px))'
-
-    return (
-      <div
-        className={classnames(
-          'detail-panel flex flex-col overflow-hidden rounded-lg',
-          !isOpen ? 'pointer-events-none' : '',
-        )}
-        style={{
-          position: 'fixed',
-          top: 'calc(var(--ds-top-nav-height) + 16px)',
-          bottom: 16,
-          right: 16,
-          width: 400,
-          zIndex: 60,
-          backgroundColor: 'var(--ds-background-default)',
-          transform: transformValue,
-          ...shadowStyle,
-        }}
-      >
-        {displayRow && (
-          <>
-            {/* Close button row */}
-            <div className="flex justify-end" style={{padding: '8px 8px 0'}}>
-              <DSButton
-                variant={{
-                  style: 'tertiary',
-                  size: 'small',
-                  icon: {icon: faXmark, side: 'center'},
-                }}
-                onClick={close}
-                aria-label="Close panel"
-              >
-                Close panel
-              </DSButton>
-            </div>
-
-            {/* Scrollable content */}
-            <div className="flex-1 overflow-y-auto">
-              {/* Header section */}
-              <div style={{padding: '0 24px 16px'}}>
-                {/* Card name and amount row */}
-                <div className="flex items-start justify-between mb-1">
-                  <span
-                    className="text-body-lg-demi"
-                    style={{color: 'var(--ds-text-default)'}}
-                  >
-                    {displayRow.cardName}
-                  </span>
-                  <span
-                    className="text-body-lg-demi tabular-nums"
-                    style={{color: 'var(--ds-text-default)'}}
-                  >
-                    {formatCurrency(displayRow.spentThisMonth)}
-                  </span>
-                </div>
-
-                {/* Cardholder and label row */}
-                <div className="flex items-center justify-between mb-3">
-                  <span
-                    className="text-body"
-                    style={{color: 'var(--ds-text-secondary)'}}
-                  >
-                    {displayRow.cardholder}
-                  </span>
-                  <span
-                    className="text-body"
-                    style={{color: 'var(--ds-text-secondary)'}}
-                  >
-                    Spent this month
-                  </span>
-                </div>
-
-                {/* Progress bar */}
-                <div
-                  className="w-full rounded-sm mb-2 overflow-hidden"
-                  style={{height: 12, backgroundColor: 'var(--ds-neutral-base-200)'}}
-                >
-                  <div
-                    className="rounded-sm"
-                    style={{
-                      width: `${Math.min(spendPercentage, 100)}%`,
-                      minWidth: spendPercentage > 0 ? 6 : 0,
-                      height: '100%',
-                      backgroundColor: 'var(--ds-icon-primary)',
-                    }}
-                  />
-                </div>
-
-                {/* Show details and available */}
-                <div className="flex items-center justify-between">
-                  <DSLink
-                    variant="secondary"
-                    icon={{definition: faChevronRight, position: 'left'}}
-                  >
-                    Show details
-                  </DSLink>
-                  <span
-                    className="text-body"
-                    style={{color: 'var(--ds-text-secondary)'}}
-                  >
-                    {formatCurrency(available, false)} available ·{' '}
-                    {formatCurrency(displayRow.monthlyLimit, false)} limit
-                  </span>
-                </div>
-              </div>
-
-              {/* Card visual */}
-              <div className="flex justify-center px-6 pb-4">
-                <DSPaymentCard
-                  variant={cardTypeToVariant(displayRow.type)}
-                  lastFour={displayRow.card.slice(-4)}
-                  status="active"
-                  revealData={{
-                    fullNumber: displayRow.fullNumber,
-                    expiryMonth: displayRow.expiryMonth,
-                    expiryYear: displayRow.expiryYear,
-                    cvc: displayRow.cvc,
-                  }}
-                />
-              </div>
-
-              {/* Action buttons */}
-              <div className="px-6 pb-4">
-                <div className="flex items-center gap-2">
-                  <DSButton
-                    variant={{
-                      style: 'secondary',
-                      size: 'small',
-                      icon: {icon: faSnowflake, side: 'left'},
-                    }}
-                  >
-                    Freeze
-                  </DSButton>
-                  <DSButton
-                    variant={{
-                      style: 'secondary',
-                      size: 'small',
-                      icon: {icon: faList, side: 'left'},
-                    }}
-                  >
-                    Transactions
-                  </DSButton>
-                  <DSButton
-                    variant={{
-                      style: 'secondary',
-                      size: 'small',
-                      icon: {icon: faChevronDown, side: 'right'},
-                    }}
-                  >
-                    More
-                  </DSButton>
-                </div>
-              </div>
-
-              {/* Separator */}
-              <div
-                className="mx-6"
-                style={{height: 1, backgroundColor: 'var(--ds-border-default)'}}
-              />
-
-              {/* Details section */}
-              <div className="p-6 flex flex-col gap-4">
-                {/* Monthly spend limit */}
-                <div className="flex items-center justify-between">
-                  <span
-                    className="text-body"
-                    style={{color: 'var(--ds-text-default)'}}
-                  >
-                    Monthly spend limit
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <Icon
-                      icon={faPencil}
-                      size="small"
-                      style={{color: 'var(--ds-icon-secondary)'}}
-                    />
-                    <span
-                      className="text-body tabular-nums"
-                      style={{color: 'var(--ds-text-default)'}}
-                    >
-                      {formatCurrency(displayRow.monthlyLimit)}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Account */}
-                <div className="flex items-center justify-between">
-                  <span
-                    className="text-body"
-                    style={{color: 'var(--ds-text-default)'}}
-                  >
-                    Account
-                  </span>
-                  <span
-                    className="text-body"
-                    style={{
-                      color: 'var(--ds-text-default)',
-                      textDecoration: 'underline',
-                      textUnderlineOffset: '2px',
-                    }}
-                  >
-                    {displayRow.account}
-                    {displayRow.accountNumber ? ` ${displayRow.accountNumber}` : ''}
-                  </span>
-                </div>
-
-                {/* Card type */}
-                <div className="flex items-center justify-between">
-                  <span
-                    className="text-body"
-                    style={{color: 'var(--ds-text-default)'}}
-                  >
-                    Card type
-                  </span>
-                  <span
-                    className="text-body"
-                    style={{color: 'var(--ds-text-default)'}}
-                  >
-                    {displayRow.type}
-                  </span>
-                </div>
-              </div>
-
-              {/* Separator */}
-              <div
-                className="mx-6"
-                style={{height: 1, backgroundColor: 'var(--ds-border-default)'}}
-              />
-
-              {/* Billing address section */}
-              <div className="p-6">
-                <div className="flex items-center gap-2 mb-2">
-                  <span
-                    className="text-body"
-                    style={{color: 'var(--ds-text-secondary)'}}
-                  >
-                    Billing address
-                  </span>
-                  <Icon
-                    icon={faCopy}
-                    size="small"
-                    style={{color: 'var(--ds-icon-secondary)'}}
-                  />
-                </div>
-                <div className="flex flex-col">
-                  <span
-                    className="text-body"
-                    style={{color: 'var(--ds-text-default)'}}
-                  >
-                    {displayRow.billingAddress.street}
-                  </span>
-                  <span
-                    className="text-body"
-                    style={{color: 'var(--ds-text-default)'}}
-                  >
-                    {displayRow.billingAddress.city},{' '}
-                    {displayRow.billingAddress.state} {displayRow.billingAddress.zip}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </>
-        )}
-      </div>
-    )
+  // --- Sort helpers ---
+  const handleSort = (column: SortColumn) => (mode: 'asc' | 'desc' | false) => {
+    setSortColumn(column)
+    setSortDirection(mode)
   }
 
-  const [activeTab, setActiveTab] = useState<'manage' | 'subscriptions'>('manage')
+  const sortedFor = (column: SortColumn): 'asc' | 'desc' | false => {
+    return sortColumn === column ? sortDirection : false
+  }
+
+  // Sort data
+  const sortedCards = useMemo(() => {
+    if (sortDirection === false) {
+      return cardsData
+    }
+
+    return [...cardsData].sort((a, b) => {
+      let comparison = 0
+
+      switch (sortColumn) {
+        case 'cardholder':
+          comparison = a.cardholder.localeCompare(b.cardholder)
+          break
+        case 'card':
+          comparison = a.card.localeCompare(b.card)
+          break
+        case 'spentThisMonth':
+          comparison = a.spentThisMonth - b.spentThisMonth
+          break
+        case 'type':
+          comparison = a.type.localeCompare(b.type)
+          break
+        case 'account':
+          comparison = a.account.localeCompare(b.account)
+          break
+        default:
+          comparison = 0
+      }
+
+      return sortDirection === 'asc' ? comparison : -comparison
+    })
+  }, [sortColumn, sortDirection])
+
+  // --- Detail panel ---
+  const closePanel = () => setSelectedCard(null)
+
+  // Keep last row for exit animation
+  if (selectedCard) {
+    lastRowRef.current = selectedCard
+  }
+  const displayRow = selectedCard ?? lastRowRef.current
+
+  const available = displayRow
+    ? displayRow.monthlyLimit - displayRow.spentThisMonth
+    : 0
+  const spendPercentage = displayRow
+    ? (displayRow.spentThisMonth / displayRow.monthlyLimit) * 100
+    : 0
+
+  const transformValue = panelOpen
+    ? 'translateX(0)'
+    : 'translateX(calc(100% + 32px))'
 
   return (
     <div className="h-full flex flex-col items-center">
@@ -665,15 +399,381 @@ export function Cards() {
 
         {/* Table */}
         <div className="flex-1 overflow-auto">
-          <DSTable
-            columns={columns}
-            data={filteredCards}
-            getRowKey={row => row.id}
-            variant="fullWidth"
-            emptyMessage="No cards found"
-            renderDetailPanel={renderCardDetailPanel}
-          />
+          <DSTable caption="Cards">
+            <DSTable.Head>
+              <DSTable.HeadCell.Sortable
+                sorted={sortedFor('cardholder')}
+                onSort={handleSort('cardholder')}
+              >
+                Cardholder
+              </DSTable.HeadCell.Sortable>
+              <DSTable.HeadCell.Sortable
+                sorted={sortedFor('card')}
+                onSort={handleSort('card')}
+              >
+                Card
+              </DSTable.HeadCell.Sortable>
+              <DSTable.HeadCell.Sortable
+                alignment="end"
+                sorted={sortedFor('spentThisMonth')}
+                onSort={handleSort('spentThisMonth')}
+              >
+                Spent this month
+              </DSTable.HeadCell.Sortable>
+              <DSTable.HeadCell.Sortable
+                sorted={sortedFor('type')}
+                onSort={handleSort('type')}
+              >
+                Type
+              </DSTable.HeadCell.Sortable>
+              <DSTable.HeadCell.Sortable
+                sorted={sortedFor('account')}
+                onSort={handleSort('account')}
+              >
+                Account
+              </DSTable.HeadCell.Sortable>
+            </DSTable.Head>
+
+            <DSTable.Body>
+              {sortedCards.length === 0 ? (
+                <DSTable.Row id="empty-row">
+                  <DSTable.Cell alignment="center">
+                    <span className="text-body">No cards found</span>
+                  </DSTable.Cell>
+                </DSTable.Row>
+              ) : (
+                sortedCards.map(card => (
+                  <DSTable.Row
+                    key={card.id}
+                    id={`card-${card.id}`}
+                    type="dialog"
+                    selected={selectedCard?.id === card.id}
+                    onClick={() => setSelectedCard(card)}
+                  >
+                    <DSTable.Cell.Text>{card.cardholder}</DSTable.Cell.Text>
+                    <DSTable.Cell.Text subLabel={card.nickname}>
+                      {card.card}
+                    </DSTable.Cell.Text>
+                    <DSTable.Cell.Amount
+                      alignment="end"
+                      dollars={-Math.abs(card.spentThisMonth)}
+                    />
+                    <DSTable.Cell.Text>{card.type}</DSTable.Cell.Text>
+                    <DSTable.Cell.Text>{card.account}</DSTable.Cell.Text>
+                  </DSTable.Row>
+                ))
+              )}
+            </DSTable.Body>
+          </DSTable>
         </div>
+      </div>
+
+      {/* Custom detail panel (fixed position, page-level) */}
+      <div
+        className={classnames(
+          'detail-panel flex flex-col overflow-hidden rounded-lg',
+          !panelOpen ? 'pointer-events-none' : '',
+        )}
+        style={{
+          position: 'fixed',
+          top: 'calc(var(--ds-top-nav-height) + 16px)',
+          bottom: 16,
+          right: 16,
+          width: 400,
+          zIndex: 60,
+          backgroundColor: 'var(--ds-background-default)',
+          transform: transformValue,
+          ...shadowStyle,
+        }}
+      >
+        {displayRow && (
+          <>
+            {/* Close button row */}
+            <div className="flex justify-end" style={{padding: '8px 8px 0'}}>
+              <DSButton
+                variant={{
+                  style: 'tertiary',
+                  size: 'small',
+                  icon: {icon: faXmark, side: 'center'},
+                }}
+                onClick={closePanel}
+                aria-label="Close panel"
+              >
+                Close panel
+              </DSButton>
+            </div>
+
+            {/* Scrollable content */}
+            <div className="flex-1 overflow-y-auto">
+              {/* Header section */}
+              <div style={{padding: '0 24px 16px'}}>
+                {/* Card name and amount row */}
+                <div className="flex items-start justify-between mb-1">
+                  <span
+                    className="text-body-lg-demi"
+                    style={{color: 'var(--ds-text-default)'}}
+                  >
+                    {displayRow.cardName}
+                  </span>
+                  <span
+                    className="text-body-lg-demi tabular-nums"
+                    style={{color: 'var(--ds-text-default)'}}
+                  >
+                    {formatCurrency(displayRow.spentThisMonth)}
+                  </span>
+                </div>
+
+                {/* Cardholder and label row */}
+                <div className="flex items-center justify-between mb-3">
+                  <span
+                    className="text-body"
+                    style={{
+                      color: 'var(--ds-text-secondary)',
+                    }}
+                  >
+                    {displayRow.cardholder}
+                  </span>
+                  <span
+                    className="text-body"
+                    style={{
+                      color: 'var(--ds-text-secondary)',
+                    }}
+                  >
+                    Spent this month
+                  </span>
+                </div>
+
+                {/* Progress bar */}
+                <div
+                  className="w-full rounded-sm mb-2 overflow-hidden"
+                  style={{
+                    height: 12,
+                    backgroundColor: 'var(--ds-neutral-base-200)',
+                  }}
+                >
+                  <div
+                    className="rounded-sm"
+                    style={{
+                      width: `${Math.min(spendPercentage, 100)}%`,
+                      minWidth: spendPercentage > 0 ? 6 : 0,
+                      height: '100%',
+                      backgroundColor: 'var(--ds-icon-primary)',
+                    }}
+                  />
+                </div>
+
+                {/* Show details and available */}
+                <div className="flex items-center justify-between">
+                  <DSLink
+                    variant="secondary"
+                    icon={{
+                      definition: faChevronRight,
+                      position: 'left',
+                    }}
+                  >
+                    Show details
+                  </DSLink>
+                  <span
+                    className="text-body"
+                    style={{
+                      color: 'var(--ds-text-secondary)',
+                    }}
+                  >
+                    {formatCurrency(available, false)} available ·{' '}
+                    {formatCurrency(displayRow.monthlyLimit, false)} limit
+                  </span>
+                </div>
+              </div>
+
+              {/* Card visual */}
+              <div className="flex justify-center px-6 pb-4">
+                <DSPaymentCard
+                  variant={cardTypeToVariant(displayRow.type)}
+                  lastFour={displayRow.card.slice(-4)}
+                  status="active"
+                  revealData={{
+                    fullNumber: displayRow.fullNumber,
+                    expiryMonth: displayRow.expiryMonth,
+                    expiryYear: displayRow.expiryYear,
+                    cvc: displayRow.cvc,
+                  }}
+                />
+              </div>
+
+              {/* Action buttons */}
+              <div className="px-6 pb-4">
+                <div className="flex items-center gap-2">
+                  <DSButton
+                    variant={{
+                      style: 'secondary',
+                      size: 'small',
+                      icon: {
+                        icon: faSnowflake,
+                        side: 'left',
+                      },
+                    }}
+                  >
+                    Freeze
+                  </DSButton>
+                  <DSButton
+                    variant={{
+                      style: 'secondary',
+                      size: 'small',
+                      icon: {icon: faList, side: 'left'},
+                    }}
+                  >
+                    Transactions
+                  </DSButton>
+                  <DSButton
+                    variant={{
+                      style: 'secondary',
+                      size: 'small',
+                      icon: {
+                        icon: faChevronDown,
+                        side: 'right',
+                      },
+                    }}
+                  >
+                    More
+                  </DSButton>
+                </div>
+              </div>
+
+              {/* Separator */}
+              <div
+                className="mx-6"
+                style={{
+                  height: 1,
+                  backgroundColor: 'var(--ds-border-default)',
+                }}
+              />
+
+              {/* Details section */}
+              <div className="p-6 flex flex-col gap-4">
+                {/* Monthly spend limit */}
+                <div className="flex items-center justify-between">
+                  <span
+                    className="text-body"
+                    style={{
+                      color: 'var(--ds-text-default)',
+                    }}
+                  >
+                    Monthly spend limit
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <Icon
+                      icon={faPencil}
+                      size="small"
+                      style={{
+                        color: 'var(--ds-icon-secondary)',
+                      }}
+                    />
+                    <span
+                      className="text-body tabular-nums"
+                      style={{
+                        color: 'var(--ds-text-default)',
+                      }}
+                    >
+                      {formatCurrency(displayRow.monthlyLimit)}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Account */}
+                <div className="flex items-center justify-between">
+                  <span
+                    className="text-body"
+                    style={{
+                      color: 'var(--ds-text-default)',
+                    }}
+                  >
+                    Account
+                  </span>
+                  <span
+                    className="text-body"
+                    style={{
+                      color: 'var(--ds-text-default)',
+                      textDecoration: 'underline',
+                      textUnderlineOffset: '2px',
+                    }}
+                  >
+                    {displayRow.account}
+                    {displayRow.accountNumber ? ` ${displayRow.accountNumber}` : ''}
+                  </span>
+                </div>
+
+                {/* Card type */}
+                <div className="flex items-center justify-between">
+                  <span
+                    className="text-body"
+                    style={{
+                      color: 'var(--ds-text-default)',
+                    }}
+                  >
+                    Card type
+                  </span>
+                  <span
+                    className="text-body"
+                    style={{
+                      color: 'var(--ds-text-default)',
+                    }}
+                  >
+                    {displayRow.type}
+                  </span>
+                </div>
+              </div>
+
+              {/* Separator */}
+              <div
+                className="mx-6"
+                style={{
+                  height: 1,
+                  backgroundColor: 'var(--ds-border-default)',
+                }}
+              />
+
+              {/* Billing address section */}
+              <div className="p-6">
+                <div className="flex items-center gap-2 mb-2">
+                  <span
+                    className="text-body"
+                    style={{
+                      color: 'var(--ds-text-secondary)',
+                    }}
+                  >
+                    Billing address
+                  </span>
+                  <Icon
+                    icon={faCopy}
+                    size="small"
+                    style={{
+                      color: 'var(--ds-icon-secondary)',
+                    }}
+                  />
+                </div>
+                <div className="flex flex-col">
+                  <span
+                    className="text-body"
+                    style={{
+                      color: 'var(--ds-text-default)',
+                    }}
+                  >
+                    {displayRow.billingAddress.street}
+                  </span>
+                  <span
+                    className="text-body"
+                    style={{
+                      color: 'var(--ds-text-default)',
+                    }}
+                  >
+                    {displayRow.billingAddress.city},{' '}
+                    {displayRow.billingAddress.state} {displayRow.billingAddress.zip}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </div>
   )

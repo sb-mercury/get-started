@@ -1,6 +1,3 @@
-// Table demos
-export * from './table-demos'
-
 // Button demos
 export * from './button-demos'
 
@@ -108,6 +105,9 @@ export * from './ds-page-header-demos'
 
 // DS PaymentCard demos
 export * from './ds-payment-card-demos'
+
+// DS Table (design-system compound) demos
+export * from './ds-table-ds-demos'
 
 // Re-exports from misc
 export {TopNav} from './misc-demos'

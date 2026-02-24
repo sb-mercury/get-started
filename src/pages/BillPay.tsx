@@ -1,13 +1,10 @@
-import {
-  DSTable,
-  type DSTableColumn,
-  type SortDirection,
-} from '@/components/ui/ds-table'
 import {Icon} from '@/components/ui/icon'
-import DSBadge from '@/design-system/DSBadge/DSBadge'
+import type {TDSBadgeType} from '@/design-system/DSBadge/DSBadge'
 import DSButton from '@/design-system/DSButton/DSButton'
+import type {TChecked} from '@/design-system/DSCheckbox/DSCheckbox'
 import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
 import DSTabBar from '@/design-system/DSTabBar/DSTabBar'
+import DSTable from '@/design-system/DSTable'
 import {
   faArrowUpFromBracket,
   faCircleUp,
@@ -16,7 +13,7 @@ import {
   faMessage,
   faPaperPlane,
 } from '@/icons'
-import {useMemo, useState} from 'react'
+import {useCallback, useMemo, useState} from 'react'
 
 // ============================================================================
 // Types
@@ -34,6 +31,8 @@ interface Bill {
 }
 
 type TabId = 'inbox' | 'needs_approval' | 'scheduled' | 'paid'
+type SortColumn = 'dueDate' | 'recipient' | 'amount' | 'lastUpdated'
+type SortDirection = 'asc' | 'desc' | false
 
 // ============================================================================
 // Mock Data
@@ -83,36 +82,25 @@ const tabsConfig = [
 // Helper Functions
 // ============================================================================
 
-function formatDueDate(dateString: string): string {
-  const date = new Date(dateString)
-  const now = new Date()
-  const currentYear = now.getFullYear()
-  const dateYear = date.getFullYear()
-
-  // If it's this year and within the same month, show just the day
-  if (dateYear === currentYear && date.getMonth() === now.getMonth()) {
-    return date.toLocaleDateString('en-US', {month: 'short', day: 'numeric'})
-  }
-
-  // If it's this year, show month and day
-  if (dateYear === currentYear) {
-    return date.toLocaleDateString('en-US', {month: 'short', day: 'numeric'})
-  }
-
-  // Otherwise show month and year
-  return date.toLocaleDateString('en-US', {month: 'short', year: 'numeric'})
-}
-
-function formatLastUpdated(dateString: string): string {
-  const date = new Date(dateString)
-  return date.toLocaleDateString('en-US', {month: 'short', day: 'numeric'})
-}
-
 function formatAmount(amount: number): {dollars: string; cents: string} {
   const totalCents = Math.round(amount * 100)
   const dollars = Math.floor(totalCents / 100).toLocaleString('en-US')
   const cents = String(totalCents % 100).padStart(2, '0')
   return {dollars, cents}
+}
+
+const STATUS_BADGE_MAP: Record<Bill['status'], TDSBadgeType> = {
+  overdue: 'warning',
+  pending: 'neutral',
+  scheduled: 'highlight',
+  paid: 'success',
+}
+
+const STATUS_LABEL_MAP: Record<Bill['status'], string> = {
+  overdue: 'Overdue',
+  pending: 'Pending',
+  scheduled: 'Scheduled',
+  paid: 'Paid',
 }
 
 // ============================================================================
@@ -186,37 +174,14 @@ function RecipientCell({recipient, type}: RecipientCellProps) {
 }
 
 // ============================================================================
-// Amount Cell Component
-// ============================================================================
-
-interface AmountCellProps {
-  amount: number
-}
-
-function AmountCell({amount}: AmountCellProps) {
-  const {dollars, cents} = formatAmount(amount)
-
-  return (
-    <span className="text-body tabular-nums">
-      ${dollars}.<span style={{color: 'var(--ds-text-tertiary)'}}>{cents}</span>
-    </span>
-  )
-}
-
-// ============================================================================
 // Bill Pay Page Component
 // ============================================================================
 
 export function BillPay() {
   const [activeTab, setActiveTab] = useState<TabId>('inbox')
-  const [selectedRowKeys, setSelectedRowKeys] = useState<Set<string>>(new Set())
-  const [sortState, setSortState] = useState<{
-    columnId: string
-    direction: SortDirection
-  }>({
-    columnId: 'lastUpdated',
-    direction: 'desc',
-  })
+  const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
+  const [sortColumn, setSortColumn] = useState<SortColumn>('lastUpdated')
+  const [sortDirection, setSortDirection] = useState<SortDirection>('desc')
   const [statusFilterOpen, setStatusFilterOpen] = useState(false)
 
   // Calculate summary values
@@ -265,12 +230,14 @@ export function BillPay() {
 
   // Sort bills
   const sortedBills = useMemo(() => {
-    if (!sortState.direction) return filteredBills
+    if (sortDirection === false) {
+      return filteredBills
+    }
 
     return [...filteredBills].sort((a, b) => {
       let comparison = 0
 
-      switch (sortState.columnId) {
+      switch (sortColumn) {
         case 'dueDate':
           comparison = new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime()
           break
@@ -288,83 +255,51 @@ export function BillPay() {
           comparison = 0
       }
 
-      return sortState.direction === 'asc' ? comparison : -comparison
+      return sortDirection === 'asc' ? comparison : -comparison
     })
-  }, [filteredBills, sortState])
+  }, [filteredBills, sortColumn, sortDirection])
 
-  // Table columns
-  const columns: DSTableColumn<Bill>[] = [
-    {
-      id: 'dueDate',
-      header: 'Due date',
-      accessor: 'dueDate',
-      sortable: true,
-      align: 'left',
-      width: '100px',
-      cell: value => (
-        <span className="text-body">{formatDueDate(value as string)}</span>
-      ),
-    },
-    {
-      id: 'status',
-      header: 'Status',
-      accessor: 'status',
-      width: '100px',
-      cell: value => {
-        const status = value as Bill['status']
-        if (status === 'overdue') {
-          return <DSBadge badgeType="warning" label="Overdue" />
-        }
-        if (status === 'pending') {
-          return <DSBadge badgeType="neutral" label="Pending" />
-        }
-        if (status === 'scheduled') {
-          return <DSBadge badgeType="highlight" label="Scheduled" />
-        }
-        return <DSBadge badgeType="success" label="Paid" />
-      },
-    },
-    {
-      id: 'recipient',
-      header: 'Recipient',
-      accessor: 'recipient',
-      sortable: true,
-      cell: (_, row) => (
-        <RecipientCell recipient={row.recipient} type={row.recipientType} />
-      ),
-    },
-    {
-      id: 'amount',
-      header: 'Amount',
-      accessor: 'amount',
-      align: 'right',
-      sortable: true,
-      width: '120px',
-      cell: value => <AmountCell amount={value as number} />,
-    },
-    {
-      id: 'invoiceNo',
-      header: 'Invoice no.',
-      accessor: 'invoiceNo',
-      width: '120px',
-      cell: value => <span className="text-body">{value as string}</span>,
-    },
-    {
-      id: 'lastUpdated',
-      header: 'Last updated',
-      accessor: 'lastUpdated',
-      sortable: true,
-      width: '120px',
-      align: 'right',
-      cell: value => (
-        <span className="text-body">{formatLastUpdated(value as string)}</span>
-      ),
-    },
-  ]
-
-  const handleSort = (columnId: string, direction: SortDirection) => {
-    setSortState({columnId, direction})
+  // --- Sort helpers ---
+  const handleSort = (column: SortColumn) => (mode: 'asc' | 'desc' | false) => {
+    setSortColumn(column)
+    setSortDirection(mode)
   }
+
+  const sortedFor = (column: SortColumn): 'asc' | 'desc' | false => {
+    return sortColumn === column ? sortDirection : false
+  }
+
+  // --- Selection helpers ---
+  const allKeys = useMemo(() => sortedBills.map(b => b.id), [sortedBills])
+
+  const allSelected = allKeys.length > 0 && allKeys.every(k => selectedKeys.has(k))
+  const someSelected = !allSelected && allKeys.some(k => selectedKeys.has(k))
+
+  const headCheckboxChecked: TChecked = allSelected
+    ? true
+    : someSelected
+      ? 'indeterminate'
+      : false
+
+  const handleHeadCheckboxChange = useCallback(() => {
+    if (allSelected) {
+      setSelectedKeys(new Set())
+    } else {
+      setSelectedKeys(new Set(allKeys))
+    }
+  }, [allSelected, allKeys])
+
+  const toggleRowSelection = useCallback((rowId: string) => {
+    setSelectedKeys(prev => {
+      const next = new Set(prev)
+      if (next.has(rowId)) {
+        next.delete(rowId)
+      } else {
+        next.add(rowId)
+      }
+      return next
+    })
+  }, [])
 
   return (
     <div className="h-full flex flex-col items-center">
@@ -485,18 +420,91 @@ export function BillPay() {
 
         {/* Table */}
         <div className="flex-1 overflow-auto">
-          <DSTable
-            columns={columns}
-            data={sortedBills}
-            getRowKey={row => row.id}
-            sortState={sortState}
-            onSort={handleSort}
-            variant="centered"
-            selectable
-            selectedRowKeys={selectedRowKeys}
-            onSelectionChange={setSelectedRowKeys}
-            emptyMessage="No bills found"
-          />
+          <DSTable caption="Bill pay">
+            <DSTable.Head>
+              <DSTable.HeadCell.Checkbox
+                checked={headCheckboxChecked}
+                onChange={handleHeadCheckboxChange}
+              />
+              <DSTable.HeadCell.Sortable
+                width={100}
+                sorted={sortedFor('dueDate')}
+                onSort={handleSort('dueDate')}
+              >
+                Due date
+              </DSTable.HeadCell.Sortable>
+              <DSTable.HeadCell width={100}>Status</DSTable.HeadCell>
+              <DSTable.HeadCell.Sortable
+                sorted={sortedFor('recipient')}
+                onSort={handleSort('recipient')}
+              >
+                Recipient
+              </DSTable.HeadCell.Sortable>
+              <DSTable.HeadCell.Sortable
+                alignment="end"
+                width={120}
+                sorted={sortedFor('amount')}
+                onSort={handleSort('amount')}
+              >
+                Amount
+              </DSTable.HeadCell.Sortable>
+              <DSTable.HeadCell width={120}>Invoice no.</DSTable.HeadCell>
+              <DSTable.HeadCell.Sortable
+                alignment="end"
+                width={120}
+                sorted={sortedFor('lastUpdated')}
+                onSort={handleSort('lastUpdated')}
+              >
+                Last updated
+              </DSTable.HeadCell.Sortable>
+            </DSTable.Head>
+
+            <DSTable.Body>
+              {sortedBills.length === 0 ? (
+                <DSTable.Row id="empty-row">
+                  <DSTable.Cell alignment="center">
+                    <span className="text-body">No bills found</span>
+                  </DSTable.Cell>
+                </DSTable.Row>
+              ) : (
+                sortedBills.map(bill => (
+                  <DSTable.Row
+                    key={bill.id}
+                    id={`bill-${bill.id}`}
+                    selected={selectedKeys.has(bill.id)}
+                  >
+                    <DSTable.Cell.Checkbox
+                      checkboxProps={{
+                        checked: selectedKeys.has(bill.id),
+                        onClick: () => toggleRowSelection(bill.id),
+                        'aria-label': `Select ${bill.recipient}`,
+                      }}
+                    />
+                    <DSTable.Cell.Date format="MMM d, yyyy">
+                      {bill.dueDate}
+                    </DSTable.Cell.Date>
+                    <DSTable.Cell.Badge
+                      badgeProps={{
+                        badgeType: STATUS_BADGE_MAP[bill.status],
+                        label: STATUS_LABEL_MAP[bill.status],
+                      }}
+                    />
+                    <DSTable.Cell.Custom>
+                      <RecipientCell
+                        recipient={bill.recipient}
+                        type={bill.recipientType}
+                      />
+                    </DSTable.Cell.Custom>
+                    <DSTable.Cell.Amount alignment="end" dollars={bill.amount} />
+                    <DSTable.Cell.Text>{bill.invoiceNo}</DSTable.Cell.Text>
+                    <DSTable.Cell.Date alignment="end" format="MMM d">
+                      {bill.lastUpdated}
+                    </DSTable.Cell.Date>
+                  </DSTable.Row>
+                ))
+              )}
+            </DSTable.Body>
+          </DSTable>
         </div>
       </div>
     </div>

@@ -1,0 +1,49 @@
+@import '../../../../../mixins.css';
+
+.sortableHeader {
+  cursor: pointer;
+  font-size: inherit;
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 5px;
+  margin: -5px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+
+  &:focus,
+  &:focus-visible {
+    @mixin transparent-outline;
+  }
+
+  &:focus-visible {
+    @mixin focus-ring-default-background;
+  }
+
+  &:focus-visible,
+  &:hover {
+    color: var(--ds-text-emphasized);
+    background-color: var(--ds-background-default-hovered);
+  }
+}
+
+.sortIcon {
+  width: 20px;
+  font-size: 11px;
+  display: none;
+}
+
+.sortableHeader:focus-visible .sortIcon,
+.sortableHeader:hover .sortIcon,
+.sortIcon.sortIconVisible {
+  display: inline-block;
+}
+
+.visuallyHidden {
+  @mixin visually-hidden;
+}

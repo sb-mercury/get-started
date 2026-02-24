@@ -1,0 +1,97 @@
+.filterMenuChip {
+  flex-shrink: 0;
+}
+
+.filterMenu {
+  position: absolute;
+  display: flex;
+  min-width: 600px;
+  background-color: var(--ds-background-surface-floating);
+  border: 1px solid var(--ds-border-default);
+  border-radius: var(--ds-border-radius-medium);
+  box-shadow: var(--ds-shadow-L3);
+  z-index: var(--ds-z-index-dropdown);
+  overflow: hidden;
+}
+
+.filterMenuLeftContent {
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--ds-border-default);
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.filterMenuTab {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+  position: relative;
+  font-family: var(--ds-font-family-text);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--ds-text-default);
+
+  &:hover {
+    background-color: var(--ds-background-default-hovered);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ds-border-focused);
+    outline-offset: -2px;
+    border-radius: var(--ds-border-radius-small);
+  }
+}
+
+.filterMenuTabActive {
+  background-color: var(--ds-background-emphasized);
+  color: var(--ds-text-emphasized);
+  font-weight: 480;
+}
+
+.filterMenuTabIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  font-size: 13px;
+  color: var(--ds-icon-tertiary);
+  flex-shrink: 0;
+}
+
+.filterMenuTabActive .filterMenuTabIcon {
+  color: var(--ds-icon-emphasized);
+}
+
+.filterMenuTabLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.appliedDot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--ds-border-radius-round);
+  background-color: var(--ds-background-primary);
+  flex-shrink: 0;
+}
+
+.filterTabPanelContainer {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}

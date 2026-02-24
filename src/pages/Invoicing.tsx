@@ -1,17 +1,13 @@
-import {
-  DSTable,
-  type DSTableColumn,
-  type SortDirection,
-} from '@/components/ui/ds-table'
 import {Icon} from '@/components/ui/icon'
 import {MercuryProBadge} from '@/components/ui/mercury-pro-badge'
 import DSButton from '@/design-system/DSButton/DSButton'
+import type {TChecked} from '@/design-system/DSCheckbox/DSCheckbox'
 import {DSBooleanChip} from '@/design-system/DSChip/Variants/DSBooleanChip/DSBooleanChip'
 import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
-import DSMoneyAmount from '@/design-system/DSMoneyAmount/DSMoneyAmount'
 import DSPageHeader from '@/design-system/DSPageHeader/DSPageHeader'
+import DSTable from '@/design-system/DSTable'
 import {faArrowDownToLine, faBarsFilter, faCircleInfo, faGear, faPlus} from '@/icons'
-import {useMemo, useState} from 'react'
+import {useCallback, useMemo, useState} from 'react'
 
 interface InvoiceRow {
   id: string
@@ -139,154 +135,112 @@ function formatRelativeTime(dateStr: string): string {
   return `${months} month${months !== 1 ? 's' : ''} ago`
 }
 
+type SortColumn =
+  | 'dueDate'
+  | 'status'
+  | 'customer'
+  | 'amount'
+  | 'invoiceNo'
+  | 'invoiceDate'
+  | 'type'
+
+type SortDirection = 'asc' | 'desc' | false
+
+function StatusBadge({status}: {status: InvoiceRow['status']}) {
+  if (status === 'overdue') {
+    return (
+      <span
+        className="text-label-demi"
+        style={{
+          display: 'inline-block',
+          padding: '2px 10px',
+          borderRadius: 4,
+          backgroundColor: 'var(--ds-orange-magic-600-alpha-3)',
+          color: 'var(--ds-text-warning)',
+        }}
+      >
+        Overdue
+      </span>
+    )
+  }
+  if (status === 'paid') {
+    return <span className="text-body">Paid</span>
+  }
+  return <span className="text-body">Open</span>
+}
+
 export function Invoicing() {
-  const [selectedRowKeys, setSelectedRowKeys] = useState<Set<string>>(new Set())
-  const [sortState, setSortState] = useState<{
-    columnId: string
-    direction: SortDirection
-  }>({
-    columnId: 'status',
-    direction: 'asc',
-  })
+  const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
+  const [sortColumn, setSortColumn] = useState<SortColumn>('status')
+  const [sortDirection, setSortDirection] = useState<SortDirection>('asc')
 
   const sortedInvoices = useMemo(() => {
     const sorted = [...INVOICES]
-    const {columnId, direction} = sortState
-    if (!direction) return sorted
+    if (sortDirection === false) {
+      return sorted
+    }
     sorted.sort((a, b) => {
       let cmp = 0
-      if (columnId === 'dueDate')
+      if (sortColumn === 'dueDate') {
         cmp = new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime()
-      else if (columnId === 'status') cmp = a.status.localeCompare(b.status)
-      else if (columnId === 'customer') cmp = a.customer.localeCompare(b.customer)
-      else if (columnId === 'amount') cmp = a.amount - b.amount
-      else if (columnId === 'invoiceNo') cmp = a.invoiceNo.localeCompare(b.invoiceNo)
-      else if (columnId === 'invoiceDate')
+      } else if (sortColumn === 'status') {
+        cmp = a.status.localeCompare(b.status)
+      } else if (sortColumn === 'customer') {
+        cmp = a.customer.localeCompare(b.customer)
+      } else if (sortColumn === 'amount') {
+        cmp = a.amount - b.amount
+      } else if (sortColumn === 'invoiceNo') {
+        cmp = a.invoiceNo.localeCompare(b.invoiceNo)
+      } else if (sortColumn === 'invoiceDate') {
         cmp = new Date(a.invoiceDate).getTime() - new Date(b.invoiceDate).getTime()
-      else if (columnId === 'type') cmp = a.type.localeCompare(b.type)
-      return direction === 'asc' ? cmp : -cmp
+      } else if (sortColumn === 'type') {
+        cmp = a.type.localeCompare(b.type)
+      }
+      return sortDirection === 'asc' ? cmp : -cmp
     })
     return sorted
-  }, [sortState])
+  }, [sortColumn, sortDirection])
 
-  const columns: DSTableColumn<InvoiceRow>[] = [
-    {
-      id: 'dueDate',
-      header: 'Due date',
-      accessor: 'dueDate',
-      sortable: true,
-      align: 'left',
-      width: '120px',
-      cell: value => (
-        <div className="flex flex-col">
-          <span className="text-body">{formatDate(value as string)}</span>
-          <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
-            {formatRelativeTime(value as string)}
-          </span>
-        </div>
-      ),
-    },
-    {
-      id: 'status',
-      header: 'Status',
-      accessor: 'status',
-      sortable: true,
-      width: '100px',
-      cell: value => {
-        const status = value as string
-        if (status === 'overdue') {
-          return (
-            <span
-              className="text-label-demi"
-              style={{
-                display: 'inline-block',
-                padding: '2px 10px',
-                borderRadius: 4,
-                backgroundColor: 'var(--ds-orange-magic-600-alpha-3)',
-                color: 'var(--ds-text-warning)',
-              }}
-            >
-              Overdue
-            </span>
-          )
-        }
-        if (status === 'paid') {
-          return <span className="text-body">Paid</span>
-        }
-        return <span className="text-body">Open</span>
-      },
-    },
-    {
-      id: 'customer',
-      header: 'Customer',
-      accessor: 'customer',
-      sortable: true,
-      cell: (_, row) => (
-        <div className="flex flex-col">
-          <span className="text-body">{row.customer}</span>
-          <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
-            {row.email}
-          </span>
-        </div>
-      ),
-    },
-    {
-      id: 'amount',
-      header: 'Amount',
-      accessor: 'amount',
-      sortable: true,
-      align: 'right',
-      width: '100px',
-      cell: value => <DSMoneyAmount dollars={value as number} />,
-    },
-    {
-      id: 'invoiceNo',
-      header: 'Invoice no.',
-      accessor: 'invoiceNo',
-      sortable: true,
-      width: '140px',
-      cell: value => (
-        <span
-          className="text-body"
-          style={{
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap',
-            display: 'block',
-          }}
-        >
-          {value as string}
-        </span>
-      ),
-    },
-    {
-      id: 'invoiceDate',
-      header: 'Invoice date',
-      accessor: 'invoiceDate',
-      sortable: true,
-      width: '110px',
-      cell: value => (
-        <span className="text-body">{formatDate(value as string)}</span>
-      ),
-    },
-    {
-      id: 'type',
-      header: 'Type',
-      accessor: 'type',
-      sortable: true,
-      width: '130px',
-      cell: (value, row) => (
-        <div className="flex flex-col">
-          <span className="text-body">{value as string}</span>
-          {row.typeSubtitle && (
-            <span className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
-              {row.typeSubtitle}
-            </span>
-          )}
-        </div>
-      ),
-    },
-  ]
+  const handleSort = (column: SortColumn) => (mode: 'asc' | 'desc' | false) => {
+    setSortColumn(column)
+    setSortDirection(mode)
+  }
+
+  const sortedFor = (column: SortColumn): 'asc' | 'desc' | false => {
+    return sortColumn === column ? sortDirection : false
+  }
+
+  // --- Selection helpers ---
+  const allKeys = useMemo(() => sortedInvoices.map(r => r.id), [sortedInvoices])
+
+  const allSelected = allKeys.length > 0 && allKeys.every(k => selectedKeys.has(k))
+  const someSelected = !allSelected && allKeys.some(k => selectedKeys.has(k))
+
+  const headCheckboxChecked: TChecked = allSelected
+    ? true
+    : someSelected
+      ? 'indeterminate'
+      : false
+
+  const handleHeadCheckboxChange = useCallback(() => {
+    if (allSelected) {
+      setSelectedKeys(new Set())
+    } else {
+      setSelectedKeys(new Set(allKeys))
+    }
+  }, [allSelected, allKeys])
+
+  const toggleRowSelection = useCallback((rowId: string) => {
+    setSelectedKeys(prev => {
+      const next = new Set(prev)
+      if (next.has(rowId)) {
+        next.delete(rowId)
+      } else {
+        next.add(rowId)
+      }
+      return next
+    })
+  }, [])
 
   return (
     <div className="relative h-full overflow-x-hidden">
@@ -334,7 +288,10 @@ export function Invoicing() {
           >
             <div
               className="text-title-main"
-              style={{color: 'var(--ds-text-title)', marginBottom: 2}}
+              style={{
+                color: 'var(--ds-text-title)',
+                marginBottom: 2,
+              }}
             >
               $175K
             </div>
@@ -367,13 +324,19 @@ export function Invoicing() {
           >
             <div
               className="text-title-main"
-              style={{color: 'var(--ds-icon-warning)', marginBottom: 2}}
+              style={{
+                color: 'var(--ds-icon-warning)',
+                marginBottom: 2,
+              }}
             >
               $98K
             </div>
             <div
               className="text-body"
-              style={{color: 'var(--ds-text-secondary)', marginBottom: 4}}
+              style={{
+                color: 'var(--ds-text-secondary)',
+                marginBottom: 4,
+              }}
             >
               Overdue
             </div>
@@ -393,13 +356,19 @@ export function Invoicing() {
           >
             <div
               className="text-title-main"
-              style={{color: 'var(--ds-text-title)', marginBottom: 2}}
+              style={{
+                color: 'var(--ds-text-title)',
+                marginBottom: 2,
+              }}
             >
               $108K
             </div>
             <div
               className="text-body"
-              style={{color: 'var(--ds-text-secondary)', marginBottom: 4}}
+              style={{
+                color: 'var(--ds-text-secondary)',
+                marginBottom: 4,
+              }}
             >
               Paid
             </div>
@@ -433,18 +402,115 @@ export function Invoicing() {
 
         {/* Table */}
         <div className="flex-1 overflow-auto">
-          <DSTable
-            columns={columns}
-            data={sortedInvoices}
-            getRowKey={row => row.id}
-            selectable
-            selectedRowKeys={selectedRowKeys}
-            onSelectionChange={setSelectedRowKeys}
-            sortState={sortState}
-            onSort={(columnId, direction) => setSortState({columnId, direction})}
-            variant="centered"
-            emptyMessage="No invoices found."
-          />
+          <DSTable caption="Invoices">
+            <DSTable.Head>
+              <DSTable.HeadCell.Checkbox
+                checked={headCheckboxChecked}
+                onChange={handleHeadCheckboxChange}
+              />
+              <DSTable.HeadCell.Sortable
+                width={120}
+                sorted={sortedFor('dueDate')}
+                onSort={handleSort('dueDate')}
+              >
+                Due date
+              </DSTable.HeadCell.Sortable>
+              <DSTable.HeadCell.Sortable
+                width={100}
+                sorted={sortedFor('status')}
+                onSort={handleSort('status')}
+              >
+                Status
+              </DSTable.HeadCell.Sortable>
+              <DSTable.HeadCell.Sortable
+                sorted={sortedFor('customer')}
+                onSort={handleSort('customer')}
+              >
+                Customer
+              </DSTable.HeadCell.Sortable>
+              <DSTable.HeadCell.Sortable
+                alignment="end"
+                width={100}
+                sorted={sortedFor('amount')}
+                onSort={handleSort('amount')}
+              >
+                Amount
+              </DSTable.HeadCell.Sortable>
+              <DSTable.HeadCell.Sortable
+                width={140}
+                sorted={sortedFor('invoiceNo')}
+                onSort={handleSort('invoiceNo')}
+              >
+                Invoice no.
+              </DSTable.HeadCell.Sortable>
+              <DSTable.HeadCell.Sortable
+                width={110}
+                sorted={sortedFor('invoiceDate')}
+                onSort={handleSort('invoiceDate')}
+              >
+                Invoice date
+              </DSTable.HeadCell.Sortable>
+              <DSTable.HeadCell.Sortable
+                width={130}
+                sorted={sortedFor('type')}
+                onSort={handleSort('type')}
+              >
+                Type
+              </DSTable.HeadCell.Sortable>
+            </DSTable.Head>
+
+            <DSTable.Body>
+              {sortedInvoices.length === 0 ? (
+                <DSTable.Row id="empty-row">
+                  <DSTable.Cell alignment="center">
+                    <span className="text-body">No invoices found.</span>
+                  </DSTable.Cell>
+                </DSTable.Row>
+              ) : (
+                sortedInvoices.map(row => (
+                  <DSTable.Row
+                    key={row.id}
+                    id={`invoice-${row.id}`}
+                    selected={selectedKeys.has(row.id)}
+                  >
+                    <DSTable.Cell.Checkbox
+                      checkboxProps={{
+                        checked: selectedKeys.has(row.id),
+                        onClick: () => toggleRowSelection(row.id),
+                        'aria-label': `Select invoice ${row.invoiceNo}`,
+                      }}
+                    />
+                    <DSTable.Cell.Text
+                      subLabel={formatRelativeTime(row.dueDate)}
+                      width={120}
+                    >
+                      {formatDate(row.dueDate)}
+                    </DSTable.Cell.Text>
+                    <DSTable.Cell.Custom width={100}>
+                      <StatusBadge status={row.status} />
+                    </DSTable.Cell.Custom>
+                    <DSTable.Cell.Text subLabel={row.email}>
+                      {row.customer}
+                    </DSTable.Cell.Text>
+                    <DSTable.Cell.Amount
+                      alignment="end"
+                      width={100}
+                      dollars={row.amount}
+                    />
+                    <DSTable.Cell.Text width={140} textProps={{ellipsis: true}}>
+                      {row.invoiceNo}
+                    </DSTable.Cell.Text>
+                    <DSTable.Cell.Date width={110} format="MM/dd/yy">
+                      {row.invoiceDate}
+                    </DSTable.Cell.Date>
+                    <DSTable.Cell.Text width={130} subLabel={row.typeSubtitle}>
+                      {row.type}
+                    </DSTable.Cell.Text>
+                  </DSTable.Row>
+                ))
+              )}
+            </DSTable.Body>
+          </DSTable>
         </div>
       </div>
     </div>

@@ -129,6 +129,14 @@ Already-migrated shared helpers available for use:
 - `DSPageHeader` — `@/design-system/DSPageHeader/DSPageHeader` (page header with title, badge, up to 2 action controls, editable title support)
 - `DSPaymentCard` — `@/design-system/DSPaymentCard/DSPaymentCard` (payment card with local-state reveal/copy, CSS gradient backgrounds)
 - `DSPaymentCardUI` — `@/design-system/DSPaymentCard/DSPaymentCardUI` (stateless card visual, forwardRef)
+- `DSTable` — `@/design-system/DSTable` (compound data table with TanStack React Table, sorting, selection, loading states)
+- `DSTableHead` — `@/design-system/DSTable/Subcomponents/DSTableHead` (table header with sortable + checkbox head cells)
+- `DSTableBody` — `@/design-system/DSTable/Subcomponents/DSTableBody` (table body with row rendering)
+- `DSTableRow` — `@/design-system/DSTable/Subcomponents/DSTableRow` (table row with hover context, selectable, clickable)
+- `DSTableCell` — `@/design-system/DSTable/Subcomponents/DSTableCell` (typed cell with 13 variants: Text, Name, Amount, Date, Badge, Link, Button, AvatarText, IconText, Checkbox, Custom, Loading, Empty)
+- `DSTableDetailPanel` — `@/design-system/DSTable/Subcomponents/DSTableDetailPanel` (expandable detail panel with header)
+- `DSTableStatusOverlay` — `@/design-system/DSTable/Subcomponents/DSTableStatusOverlay` (loading/empty/error overlays)
+- `DSTableToolbar` — `@/design-system/DSTable/Subcomponents/DSTableToolbar` (toolbar with quick filters, filter menu, chip dropdowns)
 
 All token sets (colors, fonts, spacing, shadows, borderRadius, mediaQueries, loading) are migrated.
 

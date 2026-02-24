@@ -1,0 +1,17 @@
+.statusOverlay {
+  isolation: isolate;
+  z-index: 1;
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.statusMessage {
+  text-align: center;
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+  color: var(--ds-text-secondary);
+}
