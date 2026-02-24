@@ -1144,7 +1144,7 @@ export function Transactions() {
         </div>
 
         {/* Table Toolbar */}
-        <div className="px-4 mb-4 border-b border-border">
+        <div className="px-4 border-b border-border">
           <DSTableToolbar
             className="h-auto py-3"
             viewMenuLabel="Data Views"

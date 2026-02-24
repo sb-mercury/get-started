@@ -1,9 +1,12 @@
+/* Last synced with mercury-web: 2026-02-24 */
 @import '../../../../mixins.css';
 
 .tableData {
-  padding: 12px 16px;
-  color: var(--ds-text-default);
+  padding: 8px 16px 8px 0px;
   vertical-align: middle;
+  /* Border on <td> because <tr> borders don't render with
+     border-collapse: separate (native <table> layout) */
+  border-top: 1px solid var(--ds-border-default);
 }
 
 .alignmentStart {
@@ -40,6 +43,10 @@
   margin-left: 8px;
 }
 
+.cardIcon {
+  margin-inline-end: 8px;
+}
+
 .nameCell {
   display: flex;
   align-items: center;
@@ -48,6 +55,19 @@
 
 .linkCell {
   font-size: 15px;
+}
+
+.hidden {
+  & .nameCell {
+    opacity: 0;
+    cursor: default;
+  }
+
+  &:hover {
+    & .nameCell {
+      opacity: 1;
+    }
+  }
 }
 
 .checkboxCell {

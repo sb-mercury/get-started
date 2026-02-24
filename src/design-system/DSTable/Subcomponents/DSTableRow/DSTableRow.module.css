@@ -1,16 +1,25 @@
+/* Last synced with mercury-web: 2026-02-24
+ *
+ * Adapted for native <table> layout (border-collapse: separate).
+ * Upstream uses display:grid on rows where margins, borders, and
+ * pseudo-elements all work. In native tables:
+ *   - <tr> borders don't paint (only <td>/<th> borders render)
+ *   - <tr> margins are ignored by table layout
+ *   - <tr> pseudo-elements render but can't extend past the row
+ * Row divider borders are on <td> in DSTableCell.module.css instead.
+ * Hover/focus background still works on <tr> via inheritance.
+ */
 @import '../../../../mixins.css';
 
 .tableRow {
   position: relative;
-  border-top: 1px solid var(--ds-border-default);
-  transition: background-color 150ms ease;
 
   & > td {
-    height: 49px;
+    height: 48px;
   }
 
   &.large > td {
-    height: 65px;
+    height: 64px;
   }
 }
 
