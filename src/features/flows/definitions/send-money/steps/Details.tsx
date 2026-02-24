@@ -1,9 +1,10 @@
-import DSCombobox from '@/design-system/DSCombobox/DSCombobox'
 import DSCheckbox from '@/design-system/DSCheckbox/DSCheckbox'
+import DSCombobox from '@/design-system/DSCombobox/DSCombobox'
 import DSExpandable from '@/design-system/DSExpandable/DSExpandable'
 import DSFileUpload from '@/design-system/DSFileUpload/DSFileUpload'
 import type {TDSFileUploadFile} from '@/design-system/DSFileUpload/types'
 import DSTagInput from '@/design-system/DSTagInput/DSTagInput'
+import DSText from '@/design-system/DSText/DSText'
 import DSTextArea from '@/design-system/DSTextArea/DSTextArea'
 import DSTextInput from '@/design-system/DSTextInput/DSTextInput'
 import {FlowPageNavigation, FlowPageWrapper} from '@/features/flows/components'
@@ -108,16 +109,17 @@ export function Details({payload, onBack, onNext}: FlowStepProps) {
           labelSize="body-default"
           iconProps={{placement: 'right'}}
         >
-          <p
-            className="text-label"
+          <DSText
+            tag="p"
+            size="label"
+            color="text-tertiary"
             style={{
-              color: 'var(--ds-text-tertiary)',
               paddingTop: 4,
               paddingBottom: 8,
             }}
           >
             Add an invoice number or due date to your payment.
-          </p>
+          </DSText>
         </DSExpandable>
 
         <DSCombobox

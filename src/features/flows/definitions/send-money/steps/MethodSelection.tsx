@@ -3,6 +3,7 @@ import DSAvatar from '@/design-system/DSAvatar/DSAvatar'
 import DSBanner from '@/design-system/DSBanner/DSBanner'
 import DSButton from '@/design-system/DSButton/DSButton'
 import DSCombobox from '@/design-system/DSCombobox/DSCombobox'
+import DSText from '@/design-system/DSText/DSText'
 import {FlowPageNavigation, FlowPageWrapper} from '@/features/flows/components'
 import type {FlowStepProps} from '@/features/flows/types'
 import {faBolt, faBuildingColumns, faEllipsis, faLocationDot} from '@/icons'
@@ -58,6 +59,9 @@ export function MethodSelection({payload, onBack, onNext}: FlowStepProps) {
     typeof payload.currency === 'string' ? payload.currency : '',
   )
 
+  const showBankDetails =
+    method === 'ach' || method === 'wire' || (method === 'intl-wire' && currency)
+
   return (
     <FlowPageWrapper title="Recipient">
       <div className="flow-form-stack">
@@ -70,42 +74,20 @@ export function MethodSelection({payload, onBack, onNext}: FlowStepProps) {
                 <DSAvatar size="large" name={recipientName} />
                 <div className="flow-rmc-info">
                   <div className="flow-rmc-name-row">
-                    <span
-                      className="text-body"
-                      style={{
-                        color: 'var(--ds-text-default)',
-                      }}
-                    >
-                      {recipientName}
-                    </span>
+                    <DSText size="body-default">{recipientName}</DSText>
                   </div>
                   <div className="flow-rmc-subtitle-row">
-                    <span
-                      className="text-label"
-                      style={{
-                        color: 'var(--ds-text-secondary)',
-                      }}
-                    >
+                    <DSText size="label" color="text-secondary">
                       Vendor
-                    </span>
+                    </DSText>
                     <span className="flow-rmc-dot" />
-                    <span
-                      className="text-label"
-                      style={{
-                        color: 'var(--ds-text-secondary)',
-                      }}
-                    >
+                    <DSText size="label" color="text-secondary">
                       contact@example.com
-                    </span>
+                    </DSText>
                   </div>
-                  <span
-                    className="text-label"
-                    style={{
-                      color: 'var(--ds-text-tertiary)',
-                    }}
-                  >
+                  <DSText size="label" color="text-tertiary">
                     Last paid on Jan 7, 2024
-                  </span>
+                  </DSText>
                 </div>
               </div>
               <DSButton
@@ -133,30 +115,11 @@ export function MethodSelection({payload, onBack, onNext}: FlowStepProps) {
               />
             </div>
             <div className="flow-rmc-address-info">
-              <span
-                className="text-tiny"
-                style={{
-                  color: 'var(--ds-text-tertiary)',
-                }}
-              >
+              <DSText size="tiny" color="text-tertiary">
                 Recipient address
-              </span>
-              <span
-                className="text-label"
-                style={{
-                  color: 'var(--ds-text-default)',
-                }}
-              >
-                8108 Tomlinson Avenue
-              </span>
-              <span
-                className="text-label"
-                style={{
-                  color: 'var(--ds-text-default)',
-                }}
-              >
-                Brooklyn, New York
-              </span>
+              </DSText>
+              <DSText size="label">8108 Tomlinson Avenue</DSText>
+              <DSText size="label">Brooklyn, New York</DSText>
             </div>
           </div>
         </div>
@@ -188,13 +151,11 @@ export function MethodSelection({payload, onBack, onNext}: FlowStepProps) {
           />
         )}
 
-        {method === 'ach' ||
-        method === 'wire' ||
-        (method === 'intl-wire' && currency) ? (
+        {showBankDetails ? (
           <div className="flow-bank-details">
-            <span className="text-label" style={{color: 'var(--ds-text-secondary)'}}>
+            <DSText size="label" color="text-secondary">
               Recipient bank details
-            </span>
+            </DSText>
             <div className="flow-bank-details-card">
               <div className="flow-bank-details-icon">
                 <Icon
@@ -203,18 +164,10 @@ export function MethodSelection({payload, onBack, onNext}: FlowStepProps) {
                 />
               </div>
               <div className="flow-bank-details-info">
-                <span
-                  className="text-body-demi"
-                  style={{color: 'var(--ds-text-default)'}}
-                >
-                  COLUMN NA MERCURY
-                </span>
-                <span
-                  className="text-label"
-                  style={{color: 'var(--ds-text-secondary)'}}
-                >
+                <DSText size="body-default-demi">COLUMN NA MERCURY</DSText>
+                <DSText size="label" color="text-secondary">
                   Account ••7722 · Routing ••5433
-                </span>
+                </DSText>
               </div>
               <button type="button" className="flow-bank-details-edit text-body">
                 Edit
@@ -223,29 +176,14 @@ export function MethodSelection({payload, onBack, onNext}: FlowStepProps) {
           </div>
         ) : method === 'check' ? (
           <div className="flow-check-address">
-            <span className="text-label" style={{color: 'var(--ds-text-secondary)'}}>
+            <DSText size="label" color="text-secondary">
               Check mailing address
-            </span>
+            </DSText>
             <div className="flow-check-address-card">
               <div className="flow-check-address-info">
-                <span
-                  className="text-body"
-                  style={{color: 'var(--ds-text-default)'}}
-                >
-                  1 Letterman Drive, Suite A4-700
-                </span>
-                <span
-                  className="text-body"
-                  style={{color: 'var(--ds-text-default)'}}
-                >
-                  San Francisco, CA 94129
-                </span>
-                <span
-                  className="text-body"
-                  style={{color: 'var(--ds-text-default)'}}
-                >
-                  United States
-                </span>
+                <DSText size="body-default">1 Letterman Drive, Suite A4-700</DSText>
+                <DSText size="body-default">San Francisco, CA 94129</DSText>
+                <DSText size="body-default">United States</DSText>
               </div>
               <button type="button" className="flow-check-address-edit text-body">
                 Edit

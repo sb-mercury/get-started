@@ -4,6 +4,7 @@ import DSButton from '@/design-system/DSButton/DSButton'
 import DSCombobox from '@/design-system/DSCombobox/DSCombobox'
 import DSFileUpload from '@/design-system/DSFileUpload/DSFileUpload'
 import type {TDSFileUploadFile} from '@/design-system/DSFileUpload/types'
+import DSText from '@/design-system/DSText/DSText'
 import {FlowPageWrapper} from '@/features/flows/components'
 import type {FlowStepProps} from '@/features/flows/types'
 import {useRecipients} from '@/hooks'
@@ -52,9 +53,9 @@ export function SelectRecipient({payload, onNext}: FlowStepProps) {
         <div className="flow-start-section">
           <div className="flow-start-section-header">
             <h3 className="text-title-minor">Upload a bill</h3>
-            <p className="text-tiny" style={{color: 'var(--ds-text-tertiary)'}}>
+            <DSText tag="p" size="tiny" color="text-tertiary">
               Use this to automatically pre-fill your recipient's payment details.
-            </p>
+            </DSText>
           </div>
           <DSFileUpload
             hideLabel
@@ -125,22 +126,10 @@ export function SelectRecipient({payload, onNext}: FlowStepProps) {
                     <div className="flow-recipient-row-left">
                       <DSAvatar size="large" name={recipient.name} />
                       <div className="flow-recipient-row-info">
-                        <span
-                          className="text-body"
-                          style={{
-                            color: 'var(--ds-text-default)',
-                          }}
-                        >
-                          {recipient.name}
-                        </span>
-                        <span
-                          className="text-label"
-                          style={{
-                            color: 'var(--ds-text-secondary)',
-                          }}
-                        >
+                        <DSText size="body-default">{recipient.name}</DSText>
+                        <DSText size="label" color="text-secondary">
                           Last paid {recipient.lastPaid ?? 'N/A'}
-                        </span>
+                        </DSText>
                       </div>
                     </div>
                     <Icon

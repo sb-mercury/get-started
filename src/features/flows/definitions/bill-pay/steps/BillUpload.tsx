@@ -1,14 +1,24 @@
-import DSText from '@/design-system/DSText/DSText'
-import {DSFlowFileDropzone} from '@/design-system/flow'
+import DSFileUpload from '@/design-system/DSFileUpload/DSFileUpload'
+import type {TDSFileUploadFile} from '@/design-system/DSFileUpload/types'
 import {FlowPageNavigation, FlowPageWrapper} from '@/features/flows/components'
 import type {FlowStepProps} from '@/features/flows/types'
-import {useEffect, useRef, useState} from 'react'
+import {useCallback, useEffect, useRef, useState} from 'react'
 
 export function BillUpload({payload, onBack, onNext, previewPanel}: FlowStepProps) {
-  const [fileName, setFileName] = useState(
-    typeof payload.billFileName === 'string' ? payload.billFileName : '',
-  )
-  const [isProcessing, setIsProcessing] = useState(false)
+  const [files, setFiles] = useState<TDSFileUploadFile[]>(() => {
+    if (typeof payload.billFileName === 'string' && payload.billFileName) {
+      return [
+        {
+          name: payload.billFileName,
+          uuid: 'restored',
+          uploaded: 'previousSession',
+          url: '',
+          uploadStatus: 'success',
+        },
+      ]
+    }
+    return []
+  })
   const blobUrlRef = useRef<string | null>(null)
 
   useEffect(() => {
@@ -19,20 +29,58 @@ export function BillUpload({payload, onBack, onNext, previewPanel}: FlowStepProp
     }
   }, [])
 
-  const handleFileSelected = (file: File) => {
+  const handleFilesAccepted = useCallback(
+    (accepted: File[]) => {
+      const file = accepted[0]
+      if (!file) {
+        return
+      }
+
+      if (blobUrlRef.current) {
+        URL.revokeObjectURL(blobUrlRef.current)
+      }
+      const previewUrl = URL.createObjectURL(file)
+      blobUrlRef.current = previewUrl
+      previewPanel?.setContent(previewUrl)
+
+      const uuid = crypto.randomUUID()
+
+      const uploadingFile: TDSFileUploadFile = {
+        name: file.name,
+        uuid,
+        uploaded: 'currentSession',
+        fileObj: file,
+        uploadStatus: 'uploading',
+        uploadPercent: 0,
+      }
+      setFiles([uploadingFile])
+
+      window.setTimeout(() => {
+        setFiles([
+          {
+            name: file.name,
+            uuid,
+            uploaded: 'currentSession',
+            fileObj: file,
+            uploadStatus: 'success',
+          },
+        ])
+      }, 700)
+    },
+    [previewPanel],
+  )
+
+  const handleFileRemoved = useCallback(async () => {
+    setFiles([])
     if (blobUrlRef.current) {
       URL.revokeObjectURL(blobUrlRef.current)
+      blobUrlRef.current = null
     }
-    const previewUrl = URL.createObjectURL(file)
-    blobUrlRef.current = previewUrl
-    previewPanel?.setContent(previewUrl)
-    setFileName(file.name)
-    setIsProcessing(true)
+    previewPanel?.setContent(null)
+  }, [previewPanel])
 
-    window.setTimeout(() => {
-      setIsProcessing(false)
-    }, 700)
-  }
+  const fileName = files[0]?.name ?? ''
+  const isProcessing = files[0]?.uploadStatus === 'uploading'
 
   return (
     <FlowPageWrapper
@@ -40,19 +88,15 @@ export function BillUpload({payload, onBack, onNext, previewPanel}: FlowStepProp
       title="Upload bill"
       subtitle="Add the bill you want to pay. OCR is not enabled yet."
     >
-      <DSFlowFileDropzone onFileSelected={handleFileSelected} />
-      {fileName ? (
-        <div className="flow-upload-meta">
-          <DSText tag="p" size="body-default">
-            File: {fileName}
-          </DSText>
-          {isProcessing ? (
-            <DSText tag="p" size="body-secondary" color="text-secondary">
-              Processing document...
-            </DSText>
-          ) : null}
-        </div>
-      ) : null}
+      <DSFileUpload
+        files={files}
+        accept={['.pdf', '.png', '.jpg', '.jpeg']}
+        onFilesAccepted={handleFilesAccepted}
+        onFileRemoved={handleFileRemoved}
+        uploadText="Upload invoice"
+        uploadHelpText="PDF, JPG, or PNG"
+        width="100%"
+      />
       <FlowPageNavigation
         onBack={onBack}
         onContinue={() => onNext({billFileName: fileName})}
