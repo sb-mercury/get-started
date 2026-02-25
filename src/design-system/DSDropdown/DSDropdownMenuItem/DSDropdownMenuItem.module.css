@@ -1,4 +1,4 @@
-@import '../../../mixins.css';
+@import '@/mixins.css';
 
 .icon {
   font-size: var(--DSDropdownMenuItem-icon-size);

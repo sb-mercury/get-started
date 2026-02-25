@@ -1,4 +1,4 @@
-@import '../../mixins.css';
+@import '@/mixins.css';
 
 .tag {
   outline: 2px solid transparent;

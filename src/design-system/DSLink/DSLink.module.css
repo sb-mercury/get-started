@@ -1,4 +1,4 @@
-@import '../DSText/mixins.css';
+@import '@/design-system/DSText/mixins.css';
 
 .link {
   color: inherit;

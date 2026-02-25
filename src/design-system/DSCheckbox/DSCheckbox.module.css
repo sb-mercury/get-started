@@ -1,5 +1,5 @@
-@import '../../mixins.css';
-@import '../DSText/mixins.css';
+@import '@/mixins.css';
+@import '@/design-system/DSText/mixins.css';
 
 /*
  * This file merges mercury-web's two CSS modules:

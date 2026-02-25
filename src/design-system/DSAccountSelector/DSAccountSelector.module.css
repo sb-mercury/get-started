@@ -1,4 +1,4 @@
-@import '../../mixins.css';
+@import '@/mixins.css';
 
 .accountSelectorWrapper {
   display: block;

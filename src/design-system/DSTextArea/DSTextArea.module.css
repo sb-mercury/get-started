@@ -1,5 +1,5 @@
-@import '../../design-system/DSText/mixins.css';
-@import '../../mixins.css';
+@import '@/design-system/DSText/mixins.css';
+@import '@/mixins.css';
 
 .textareaBoundingWrapper {
   position: relative;

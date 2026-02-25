@@ -1,4 +1,4 @@
-@import '../../DSText/mixins.css';
+@import '@/design-system/DSText/mixins.css';
 
 /**
  * Base styles for input labels in the DS
