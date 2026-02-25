@@ -16,6 +16,7 @@ A few things worth calling out:
 - **Realignment is low-effort work.** Syncing tokens, updating a component's visuals, or porting a behavioral fix should be doable by anyone (product engineers, FEDUx, non-engineers) with the help of existing agent tooling. It doesn't require dedicated ownership.
 - **Scope will follow use cases.** This repo exists to serve the prototyping workflows people actually need. It may grow, but only in response to real demand — not preemptive architecture.
 - **Accessibility is not in scope here.** Correct accessible behavior matters in production. In a visual prototype, contributors and agents can make their own judgments about a11y without it being a gating concern.
+- **We'll learn as we go.** The hypothesis that drift has minimal impact will be tested by our actual experiences with it. If we find that drift causes real problems, we'll address that then — not by over-engineering preventive measures now.
 
 ## 🚀 Quick Start
 
