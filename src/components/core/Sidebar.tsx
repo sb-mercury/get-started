@@ -55,9 +55,12 @@ export function Sidebar() {
     isActive('/colors') ||
     isActive('/typography') ||
     isActive('/border-radius') ||
-    isActive('/icons')
+    isActive('/icons') ||
+    isActive('/designer-guide')
 
   const [componentsExpanded, setComponentsExpanded] = useState(true)
+  const [colorsExpanded, setColorsExpanded] = useState(false)
+  const [typographyExpanded, setTypographyExpanded] = useState(false)
 
   type ExpandableSection = 'payments' | 'accounts' | 'invoicing'
   const getSectionForPath = (pathname: string): ExpandableSection | null => {
@@ -83,6 +86,12 @@ export function Sidebar() {
       isActive('/components/list')
     ) {
       setComponentsExpanded(true)
+    }
+    if (isActive('/colors')) {
+      setColorsExpanded(true)
+    }
+    if (isActive('/typography')) {
+      setTypographyExpanded(true)
     }
   }, [location.pathname])
 
@@ -170,27 +179,159 @@ export function Sidebar() {
             </button>
           </Link>
 
-          <Link to="/colors" onClick={handleNavClick}>
+          <Link to="/designer-guide" onClick={handleNavClick}>
             <button
-              className={`ds-sidebar-btn ${isActive('/colors') ? 'active' : ''}`}
+              className={`ds-sidebar-btn ${isActive('/designer-guide') ? 'active' : ''}`}
             >
               <div className="ds-sidebar-btn-content">
-                <Icon icon={faPalette} />
-                <span className="ds-sidebar-btn-label">Colors</span>
+                <Icon icon={faBookOpenCover} />
+                <span className="ds-sidebar-btn-label">Designer Guide</span>
               </div>
             </button>
           </Link>
 
-          <Link to="/typography" onClick={handleNavClick}>
-            <button
-              className={`ds-sidebar-btn ${isActive('/typography') ? 'active' : ''}`}
+          <div>
+            <div
+              className={`ds-sidebar-btn ds-sidebar-btn-split ${
+                isActive('/colors') ? 'active' : ''
+              }`}
             >
-              <div className="ds-sidebar-btn-content">
-                <Icon icon={faFont} />
-                <span className="ds-sidebar-btn-label">Typography</span>
+              <Link
+                to="/colors"
+                onClick={handleNavClick}
+                className="ds-sidebar-btn-link-area"
+              >
+                <div className="ds-sidebar-btn-content">
+                  <Icon icon={faPalette} />
+                  <span className="ds-sidebar-btn-label">Colors</span>
+                </div>
+              </Link>
+              <button
+                className="ds-sidebar-chevron-toggle"
+                onClick={e => {
+                  e.stopPropagation()
+                  setColorsExpanded(!colorsExpanded)
+                }}
+              >
+                <Icon
+                  icon={colorsExpanded ? faChevronUp : faChevronDown}
+                  size="small"
+                />
+              </button>
+            </div>
+
+            {colorsExpanded && (
+              <div className="ds-sidebar-submenu">
+                {[
+                  {hash: '#primary-colors', label: 'Primary'},
+                  {hash: '#status-colors', label: 'Status'},
+                  {hash: '#text-colors', label: 'Text'},
+                  {
+                    hash: '#general-backgrounds',
+                    label: 'Backgrounds',
+                  },
+                  {hash: '#icon-colors', label: 'Icons'},
+                  {hash: '#border-colors', label: 'Borders'},
+                  {
+                    hash: '#data-visualization-colors',
+                    label: 'Data Viz',
+                  },
+                  {
+                    hash: '#foundational',
+                    label: 'Foundational',
+                  },
+                  {
+                    hash: '#usage-guidelines',
+                    label: 'Guidelines',
+                  },
+                ].map(item => (
+                  <Link
+                    key={item.hash}
+                    to={`/colors${item.hash}`}
+                    onClick={handleNavClick}
+                  >
+                    <button
+                      className={`ds-sidebar-btn ${
+                        isActive('/colors') && location.hash === item.hash
+                          ? 'active'
+                          : ''
+                      }`}
+                      style={{
+                        fontFamily: 'var(--ds-font-family-text)',
+                        padding: '4px 8px',
+                      }}
+                    >
+                      <span className="ds-sidebar-btn-label">{item.label}</span>
+                    </button>
+                  </Link>
+                ))}
               </div>
-            </button>
-          </Link>
+            )}
+          </div>
+
+          <div>
+            <div
+              className={`ds-sidebar-btn ds-sidebar-btn-split ${
+                isActive('/typography') ? 'active' : ''
+              }`}
+            >
+              <Link
+                to="/typography"
+                onClick={handleNavClick}
+                className="ds-sidebar-btn-link-area"
+              >
+                <div className="ds-sidebar-btn-content">
+                  <Icon icon={faFont} />
+                  <span className="ds-sidebar-btn-label">Typography</span>
+                </div>
+              </Link>
+              <button
+                className="ds-sidebar-chevron-toggle"
+                onClick={e => {
+                  e.stopPropagation()
+                  setTypographyExpanded(!typographyExpanded)
+                }}
+              >
+                <Icon
+                  icon={typographyExpanded ? faChevronUp : faChevronDown}
+                  size="small"
+                />
+              </button>
+            </div>
+
+            {typographyExpanded && (
+              <div className="ds-sidebar-submenu">
+                {[
+                  {hash: '#titles', label: 'Titles'},
+                  {hash: '#body', label: 'Body'},
+                  {hash: '#labels', label: 'Labels & Small'},
+                  {hash: '#underlined', label: 'Underlined'},
+                  {hash: '#example', label: 'Example'},
+                  {hash: '#usage', label: 'Usage Guide'},
+                ].map(item => (
+                  <Link
+                    key={item.hash}
+                    to={`/typography${item.hash}`}
+                    onClick={handleNavClick}
+                  >
+                    <button
+                      className={`ds-sidebar-btn ${
+                        isActive('/typography') && location.hash === item.hash
+                          ? 'active'
+                          : ''
+                      }`}
+                      style={{
+                        fontFamily: 'var(--ds-font-family-text)',
+                        padding: '4px 8px',
+                      }}
+                    >
+                      <span className="ds-sidebar-btn-label">{item.label}</span>
+                    </button>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
 
           <Link to="/border-radius" onClick={handleNavClick}>
             <button
@@ -215,41 +356,40 @@ export function Sidebar() {
           </Link>
 
           <div>
-            <button
-              onClick={() => setComponentsExpanded(!componentsExpanded)}
-              className={`ds-sidebar-btn ${
+            <div
+              className={`ds-sidebar-btn ds-sidebar-btn-split ${
                 location.pathname.startsWith('/components/') ||
                 isActive('/components/list')
                   ? 'active'
                   : ''
               }`}
             >
-              <div className="ds-sidebar-btn-content">
-                <Icon icon={faLayerGroup} />
-                <span className="ds-sidebar-btn-label">Components</span>
-              </div>
-              <span
-                className={`ds-sidebar-chevron ${componentsExpanded ? 'expanded' : ''}`}
+              <Link
+                to="/components/list"
+                onClick={handleNavClick}
+                className="ds-sidebar-btn-link-area"
               >
-                <Icon icon={faChevronDown} size="small" />
-              </span>
-            </button>
+                <div className="ds-sidebar-btn-content">
+                  <Icon icon={faLayerGroup} />
+                  <span className="ds-sidebar-btn-label">Components</span>
+                </div>
+              </Link>
+              <button
+                className="ds-sidebar-chevron-toggle"
+                onClick={e => {
+                  e.stopPropagation()
+                  setComponentsExpanded(!componentsExpanded)
+                }}
+              >
+                <Icon
+                  icon={componentsExpanded ? faChevronUp : faChevronDown}
+                  size="small"
+                />
+              </button>
+            </div>
 
             {componentsExpanded && (
               <div className="ds-sidebar-submenu">
-                <Link to="/components/list" onClick={handleNavClick}>
-                  <button
-                    className={`ds-sidebar-btn ${isActive('/components/list') ? 'active' : ''}`}
-                    style={{
-                      fontFamily: 'var(--ds-font-family-text)',
-                      fontSize: '13px',
-                      lineHeight: '20px',
-                      padding: '4px 8px',
-                    }}
-                  >
-                    <span className="ds-sidebar-btn-label">All Components</span>
-                  </button>
-                </Link>
                 {designSystemComponents.map(component => {
                   const isComponentActive =
                     location.pathname === `/components/${component.id}`
@@ -283,7 +423,7 @@ export function Sidebar() {
 
   return (
     <aside className="ds-sidebar">
-      <div className="ds-sidebar-header" style={{height: '64px'}}>
+      <div className="ds-sidebar-header">
         <div className="ds-sidebar-header-row">
           <MenuProvider placement="bottom-start">
             <MenuButton className="ds-company-selector">

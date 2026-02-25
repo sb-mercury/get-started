@@ -101,7 +101,7 @@ export function VisualTestPage() {
             <li key={id}>
               <a
                 href={`/test-components/${id}/all`}
-                className="text-primary hover:underline"
+                className="text-primary ds-link-hover-underline"
               >
                 {id}
               </a>

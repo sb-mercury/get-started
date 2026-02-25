@@ -85,6 +85,9 @@ export * from './ds-toast-demos'
 // DS Modal demos
 export * from './modal-demos'
 
+// DS FullScreenModal demos
+export * from './ds-full-screen-modal-demos'
+
 // DS Tooltip demos
 export * from './tooltip-demos'
 

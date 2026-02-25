@@ -8,9 +8,15 @@ interface LoadingCellProps extends Omit<
   'children' | 'loading'
 > {
   pulse?: boolean
+  /** Width of the skeleton bar (e.g. '60%', '80%'). Defaults to '100%'. */
+  width?: string
 }
 
-const LoadingCell = ({pulse = true, ...baseCellProps}: LoadingCellProps) => {
+const LoadingCell = ({
+  pulse = true,
+  width = '100%',
+  ...baseCellProps
+}: LoadingCellProps) => {
   return (
     <DSTableCell {...baseCellProps}>
       <div
@@ -18,6 +24,7 @@ const LoadingCell = ({pulse = true, ...baseCellProps}: LoadingCellProps) => {
           styles.loadingCell,
           pulse && styles.loadingCellPulsing,
         )}
+        style={{width}}
       >
         <span className={styles.visuallyHidden}>Loading</span>
       </div>

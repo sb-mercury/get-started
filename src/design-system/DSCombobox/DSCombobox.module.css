@@ -46,21 +46,33 @@
   }
 
   &.textboxWrapperOpen {
+    position: relative;
+    z-index: 11;
     border-radius: var(--ds-border-radius-medium) var(--ds-border-radius-medium) 0 0;
     border-bottom: none;
     padding-bottom: 1px;
     background: var(--ds-background-input-focused);
 
-    &:not(.textboxWrapperError) {
-      box-shadow: 0px 2px 0px var(--ds-border-input-focused-underline);
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 12;
+    }
+
+    &:not(.textboxWrapperError)::after {
+      background: var(--ds-border-input-focused-underline);
     }
   }
 
   &.textboxWrapperError {
     border-color: var(--ds-border-input-error);
 
-    &.textboxWrapperOpen {
-      box-shadow: 0px 2px 0px var(--ds-border-input-error-underline);
+    &.textboxWrapperOpen::after {
+      background: var(--ds-border-input-error-underline);
     }
   }
 

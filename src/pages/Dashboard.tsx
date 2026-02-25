@@ -708,7 +708,7 @@ export function Dashboard() {
 
   if (userLoading) {
     return (
-      <div className="flex items-center justify-center min-h-[400px]">
+      <div className="flex items-center justify-center" style={{minHeight: 400}}>
         <div className="animate-pulse text-body text-muted-foreground">
           Loading...
         </div>
@@ -734,7 +734,7 @@ export function Dashboard() {
 
             {/* Time Period Tabs */}
             <div className="flex items-center overflow-clip">
-              <div className="flex items-center gap-[2px]">
+              <div className="flex items-center" style={{gap: 2}}>
                 {TIME_PERIODS.map(period => (
                   <button
                     key={period}
@@ -804,8 +804,9 @@ export function Dashboard() {
 
           {/* Data Summary Header (Insights) */}
           <div
-            className="flex flex-col items-center w-full z-[30]"
+            className="flex flex-col items-center w-full"
             style={{
+              zIndex: 30,
               borderTop: '1px solid var(--ds-border-default)',
               position: 'relative',
               backgroundColor: 'var(--ds-background-default)',
@@ -856,8 +857,8 @@ export function Dashboard() {
                         <div className="flex items-center gap-4">
                           {/* Money In */}
                           <div
-                            className="flex items-center gap-[6px]"
-                            style={{height: 24}}
+                            className="flex items-center"
+                            style={{gap: 6, height: 24}}
                           >
                             <Icon
                               icon={faArrowUpRight}
@@ -878,8 +879,8 @@ export function Dashboard() {
                           </div>
                           {/* Money Out */}
                           <div
-                            className="flex items-center gap-[6px]"
-                            style={{height: 24}}
+                            className="flex items-center"
+                            style={{gap: 6, height: 24}}
                           >
                             <Icon
                               icon={faArrowDownRight}
@@ -963,8 +964,9 @@ export function Dashboard() {
 
           {/* X-Axis Labels */}
           <div
-            className="z-[5] relative"
+            className="relative"
             style={{
+              zIndex: 5,
               width: 1026,
               padding: '8px 0',
               borderBottomLeftRadius: 12,
@@ -983,8 +985,8 @@ export function Dashboard() {
                 {displayValues.xAxisLabels.map(label => (
                   <div
                     key={label}
-                    className="flex flex-col items-center gap-[3px] relative"
-                    style={{width: 38}}
+                    className="flex flex-col items-center relative"
+                    style={{gap: 3, width: 38}}
                   >
                     <span
                       className="text-label text-center"
@@ -1019,8 +1021,9 @@ export function Dashboard() {
           {/* Chart Area - extends from left edge to Today marker */}
           <div
             ref={chartRef}
-            className="absolute z-[2]"
+            className="absolute"
             style={{
+              zIndex: 2,
               left: 0,
               right: 'calc(50% - 513px)',
               top: 167,

@@ -1,4 +1,8 @@
 import {useToast} from '@/context/ToastContext'
+import DSFullScreenModal from '@/design-system/DSFullScreenModal/DSFullScreenModal'
+import DSFullScreenModalSidebar from '@/design-system/DSFullScreenModal/DSFullScreenModalSidebar'
+import DSFullScreenModalSuccess from '@/design-system/DSFullScreenModal/DSFullScreenModalSuccess'
+import DSTabBar from '@/design-system/DSTabBar/DSTabBar'
 import {flowRegistry} from '@/features/flows/definitions'
 import type {
   FlowDefinition,
@@ -6,8 +10,6 @@ import type {
   FlowStep,
   FlowStepChrome,
 } from '@/features/flows/types'
-import {FlowSidebar} from '@/layouts/FlowSidebar'
-import {FullScreenFlowLayout} from '@/layouts/FullScreenFlowLayout'
 import {SplitPreviewFlowLayout} from '@/layouts/SplitPreviewFlowLayout'
 import React, {createContext, useContext, useState} from 'react'
 import {useNavigate} from 'react-router-dom'
@@ -158,53 +160,47 @@ export function FlowProvider({children}: {children: React.ReactNode}) {
             />
           </SplitPreviewFlowLayout>
         ) : chrome === 'none' ? (
-          <FullScreenFlowLayout sidebar={null} onClose={close}>
+          <DSFullScreenModal onRequestClose={close}>
             <currentStep.component
               payload={payload}
               onBack={goBack}
               onNext={goNext}
             />
-          </FullScreenFlowLayout>
+          </DSFullScreenModal>
         ) : chrome === 'success' ? (
-          <div
-            className="flow-overlay flow-success-bg"
-            role="dialog"
-            aria-modal="true"
-          >
-            <div className="flow-success-layout">
-              <div className="flow-success-close-area">
-                <button
-                  type="button"
-                  className="flow-success-close-button"
-                  onClick={close}
-                  aria-label="Close flow"
-                >
-                  <span className="flow-success-close-x">&times;</span>
-                  <span className="flow-success-close-esc text-tiny">esc</span>
-                </button>
-              </div>
-              <div className="flow-success-content">
-                <currentStep.component
-                  payload={payload}
-                  onBack={goBack}
-                  onNext={goNext}
-                />
-              </div>
-            </div>
-          </div>
+          <DSFullScreenModalSuccess onRequestClose={close}>
+            <currentStep.component
+              payload={payload}
+              onBack={goBack}
+              onNext={goNext}
+            />
+          </DSFullScreenModalSuccess>
         ) : (
-          <FullScreenFlowLayout
+          <DSFullScreenModal
+            onRequestClose={close}
             sidebar={
-              <FlowSidebar steps={progressSteps} selectedStepId={currentStep.id} />
+              <DSFullScreenModalSidebar>
+                <DSTabBar
+                  orderedHumanChoices={progressSteps.reduce<Record<string, string>>(
+                    (acc, step) => {
+                      acc[step.id] = step.label
+                      return acc
+                    },
+                    {},
+                  )}
+                  selected={currentStep.id}
+                  vertical
+                  sequential
+                />
+              </DSFullScreenModalSidebar>
             }
-            onClose={close}
           >
             <currentStep.component
               payload={payload}
               onBack={goBack}
               onNext={goNext}
             />
-          </FullScreenFlowLayout>
+          </DSFullScreenModal>
         )
       ) : null}
     </FlowContext.Provider>

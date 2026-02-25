@@ -23,6 +23,7 @@ import {DSEditableTextDefaultDemo} from './demos/ds-editable-text-demos'
 import {DSExpandableDefaultDemo} from './demos/ds-expandable-demos'
 import {DSFileUploadDefaultDemo} from './demos/ds-file-upload-demos'
 import {DSFoyerCardDemo} from './demos/ds-foyer-demos'
+import {DSFullScreenModalStandardDemo} from './demos/ds-full-screen-modal-demos'
 import {DSIconListDefaultDemo} from './demos/ds-icon-list-demos'
 import {DSInlineTextInputDefaultDemo} from './demos/ds-inline-text-input-demos'
 import {DSKeyboardKeyDefaultDemo} from './demos/ds-keyboard-key-demos'
@@ -72,7 +73,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSAvatar',
     category: 'ui',
     description:
-      'Avatar component with multiple types (transaction initials, roles, image, Mercury, merchant, financial institution) and two sizes (small 28px, large 40px). Transaction avatars use color-coded backgrounds based on the first letter of the name.',
+      'Avatar component with multiple types and two sizes (28px, 40px). Supports transaction initials, roles, image, Mercury, merchant, and financial institution variants.',
     usedIn: [
       'Transactions.tsx',
       'AccountDetail.tsx',
@@ -113,7 +114,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSLink',
     category: 'ui',
     description:
-      'Standalone link component with variants, sizes, icon positions, and full interactive states (hover, focus, disabled).',
+      'Standalone link with variants, sizes, and icon positions. Includes hover, focus, and disabled states.',
     usedIn: ['Cards.tsx'],
     variants: [
       {
@@ -129,7 +130,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSBadge',
     category: 'ui',
     description:
-      'Badge component for status indicators with 11 types (neutral, pearl, highlight, success, warning, error, pending, failed, cancelled, user-role, locked), optional icon, hovered states, and text truncation.',
+      'Status indicator badge with 11 types and optional icon. Supports hovered states and text truncation.',
     usedIn: ['Transactions.tsx', 'Cards.tsx'],
     variants: [
       {
@@ -145,7 +146,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSMoneyAmount',
     category: 'ui',
     description:
-      'Formatted dollar amount with superscript cents, abbreviation (K/M/B/T), sign control, green-positive coloring, and strikethrough.',
+      'Formatted dollar amount with superscript cents and abbreviation. Supports sign control, positive coloring, and strikethrough.',
     usedIn: ['Transactions.tsx', 'Dashboard.tsx', 'ds-table-detail-panel.tsx'],
     variants: [
       {
@@ -161,7 +162,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSModal',
     category: 'ui',
     description:
-      'Modal dialog component with overlay, focus management, and scroll locking. Supports Dialog (confirm/destructive), Form (title + close icon), and SplitForm (two-tone background) variants.',
+      'Modal dialog with overlay, focus management, and scroll locking. Supports Dialog, Form, and SplitForm variants.',
     usedIn: [],
     variants: [
       {
@@ -195,10 +196,36 @@ export const componentRegistry: ComponentInfo[] = [
     component: DSModalSizesDemo,
   },
   {
+    name: 'DSFullScreenModal',
+    category: 'ui',
+    description:
+      'Full-viewport overlay for multi-step flows and focused tasks. Supports standard, chromeless, and success variants.',
+    usedIn: ['FlowContext.tsx'],
+    variants: [
+      {
+        name: 'Standard',
+        description: 'Three-column layout with sidebar progress and close button',
+        props: {variant: 'standard'},
+      },
+      {
+        name: 'Chromeless',
+        description: 'Full-screen overlay with floating logo bar and no sidebar',
+        props: {variant: 'chromeless'},
+      },
+      {
+        name: 'Success',
+        description:
+          'Celebration screen with centered content and minimal close control',
+        props: {variant: 'success'},
+      },
+    ],
+    component: DSFullScreenModalStandardDemo,
+  },
+  {
     name: 'DSPageHeader',
     category: 'ui',
     description:
-      'Page-level header with title, optional badge, and up to two action controls. Supports editable titles via DSEditableText.',
+      'Page-level header with title, optional badge, and action controls. Supports editable titles via DSEditableText.',
     usedIn: [
       'Cards.tsx',
       'Recipients.tsx',
@@ -231,7 +258,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSPaymentCard',
     category: 'ui',
     description:
-      'Visual representation of a Mercury payment card with optional click-to-reveal and click-to-copy functionality. Supports debit/credit variants, physical/virtual, status indicators, and a shiny 3D hover effect.',
+      'Visual Mercury payment card with reveal and copy interactions. Supports debit/credit, physical/virtual, and status variants.',
     usedIn: ['Cards.tsx'],
     variants: [
       {
@@ -256,7 +283,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSPaymentCardIcon',
     category: 'ui',
     description:
-      'Small icon-sized representation of a Mercury card. Supports debit/credit types, physical/virtual realms, and two sizes.',
+      'Small icon-sized Mercury card representation. Supports debit/credit, physical/virtual, and two sizes.',
     usedIn: ['Cards.tsx'],
     variants: [
       {
@@ -271,7 +298,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'Icon',
     category: 'ui',
     description:
-      'Standardized Font Awesome icon wrapper with consistent sizing (default and small).',
+      'Font Awesome icon wrapper with consistent sizing. Supports default (24px) and small (20px) containers.',
     usedIn: [],
     variants: [
       {
@@ -293,7 +320,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSTable',
     category: 'ui',
     description:
-      'Data table with compound subcomponents, sortable headers, typed cell variants (text, amount, badge, date, avatar, checkbox, icon, link, button, name), row selection, and loading/empty status overlays.',
+      'Data table with sortable headers and typed cell variants. Supports row selection, compound subcomponents, and status overlays.',
     usedIn: [
       'Transactions.tsx',
       'AccountDetail.tsx',
@@ -358,8 +385,7 @@ export const componentRegistry: ComponentInfo[] = [
   {
     name: 'DSButton',
     category: 'ui',
-    description:
-      'Button component with 5 variants, 2 sizes, icons, and loading states.',
+    description: 'Button with 5 style variants, 2 sizes, icons, and loading states.',
     usedIn: [],
     variants: [
       {
@@ -381,7 +407,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSSplitButton',
     category: 'ui',
     description:
-      'Split button combining a primary action with a dropdown trigger for secondary actions. Supports an optional leading icon.',
+      'Primary action button with a dropdown trigger for secondary actions. Supports an optional leading icon.',
     usedIn: [],
     variants: [
       {
@@ -396,7 +422,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSDropdown',
     category: 'ui',
     description:
-      'Menu button that triggers a dropdown menu of action items. Supports icons, dangerous actions, disabled items, and configurable placement.',
+      'Menu button that triggers a dropdown of action items. Supports icons, dangerous actions, and disabled items.',
     usedIn: ['Sidebar.tsx', 'TopNav.tsx'],
     variants: [
       {
@@ -426,7 +452,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSTextInput',
     category: 'ui',
     description:
-      'Design-system text input with label, error/help text, prefix/suffix, hidden label, and dollar variant.',
+      'Text input with label, error/help text, and prefix/suffix. Includes hidden label and dollar variant.',
     usedIn: [],
     variants: [
       {
@@ -534,7 +560,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSCheckboxGroup',
     category: 'ui',
     description:
-      'Checkbox group with fieldset/legend semantics, column/row/none layouts, selection limit, block style, and error state.',
+      'Checkbox group with fieldset/legend semantics and multiple layouts. Supports selection limit, block style, and error state.',
     usedIn: [],
     variants: [
       {
@@ -550,7 +576,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSCheckboxGroupWithHeader',
     category: 'ui',
     description:
-      'Checkbox group header with Select All / Deselect All / Inverse controls, block style support, and error state.',
+      'Checkbox group header with Select All / Deselect All / Inverse controls. Supports block style and error state.',
     usedIn: [],
     variants: [
       {
@@ -565,7 +591,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSFileUpload',
     category: 'ui',
     description:
-      'File upload with drag-and-drop, compact button variant, upload states (uploading/success/failed), and multi-file support.',
+      'File upload with drag-and-drop and compact button variant. Supports upload states and multi-file selection.',
     usedIn: [],
     variants: [
       {
@@ -580,7 +606,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSSelect',
     category: 'ui',
     description:
-      'Select dropdown built on Ariakit with label, error/help text, sub-labels, and keyboard navigation.',
+      'Select dropdown built on Ariakit with label and error/help text. Supports sub-labels and keyboard navigation.',
     usedIn: [],
     variants: [
       {
@@ -620,7 +646,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSSegmentedControl',
     category: 'ui',
     description:
-      'Linear set of 2-4 segment buttons with selected state, dividers, clip-path borders, and two sizes. Supports text and icon content.',
+      'Linear set of 2-4 segment buttons with selected state and dividers. Supports two sizes and text or icon content.',
     usedIn: [],
     variants: [
       {
@@ -650,7 +676,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSChip',
     category: 'ui',
     description:
-      'Compact chip component with active/inactive states, decorative and control icons. Includes DSBooleanChip (toggle) and DSDropdownChip (menu trigger with chevron/remove) variants.',
+      'Compact chip with active/inactive states and icon support. Includes boolean toggle and dropdown menu trigger variants.',
     usedIn: [],
     variants: [
       {
@@ -680,7 +706,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSTextArea',
     category: 'ui',
     description:
-      'Multiline text input with auto-resize, row-based or fill-height sizing, character limit progress bar, error/help text, and accessible labelling.',
+      'Multiline text input with auto-resize and character limit progress bar. Supports row-based and fill-height sizing.',
     usedIn: [],
     variants: [
       {
@@ -730,7 +756,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSText',
     category: 'ui',
     description:
-      'Typography component with 18 text sizes, 25 semantic colours, and modifiers (bold, italic, underline, ellipsis). Polymorphic tag prop.',
+      'Typography component with 18 sizes, 25 colours, and style modifiers. Polymorphic tag prop for semantic HTML.',
     usedIn: ['DSSelect.tsx', 'DSDefaultInputError.tsx'],
     variants: [
       {
@@ -854,7 +880,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSBanner',
     category: 'ui',
     description:
-      'Displays a prominent message with optional icon and action. Used for alerts, warnings, and informational banners.',
+      'Prominent message banner with optional icon and action. Used for alerts, warnings, and informational notices.',
     usedIn: ['Dashboard.tsx'],
     variants: [
       {
@@ -884,7 +910,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSLoadingIndicator',
     category: 'ui',
     description:
-      'Animated loading indicators: dots, spinner, and circular progress bar. Each supports dark-background mode.',
+      'Animated loading indicators in three styles: dots, spinner, and circular progress. Supports dark-background mode.',
     usedIn: [],
     variants: [
       {
@@ -939,7 +965,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSCard',
     category: 'ui',
     description:
-      'Elevated surface for grouping related content. Supports shadow, border, transparent background, and renders as div, button, or anchor depending on props.',
+      'Elevated surface for grouping related content. Renders as div, button, or anchor with shadow and border options.',
     usedIn: [],
     variants: [
       {
@@ -969,7 +995,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSToggleSwitch',
     category: 'ui',
     description:
-      'On/off toggle switch with label, label positioning, hidden label for accessibility, and disabled states.',
+      'On/off toggle switch with label positioning and accessibility support. Includes disabled states.',
     usedIn: [],
     variants: [
       {
@@ -984,7 +1010,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSExpandable',
     category: 'ui',
     description:
-      'Disclosure widget that collapses/expands content with animation. Supports extra labels, icon placement, and disabled state.',
+      'Disclosure widget that collapses/expands content with animation. Supports extra labels and icon placement.',
     usedIn: [],
     variants: [
       {
@@ -999,7 +1025,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSFoyer',
     category: 'ui',
     description:
-      'Foyer layout components for onboarding and sign-up flows. Includes DSFoyerCard (content card with heading, subheading, toast, right pane), DSFoyerCardButtonContainer (responsive button layout), and DSFoyerBackground (full-page background with Mercury logo and navigation bar).',
+      'Foyer layout for onboarding and sign-up flows. Includes card, button container, and full-page background components.',
     usedIn: [],
     variants: [
       {
@@ -1014,7 +1040,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSKeyboardKey',
     category: 'ui',
     description:
-      'Renders a keyboard key visual for text keys (Escape, Enter, etc.) and icon keys (arrows, command, option, etc.). Supports inverted backgrounds.',
+      'Keyboard key visual for text and icon keys. Supports standard and inverted backgrounds.',
     usedIn: [],
     variants: [
       {
@@ -1039,7 +1065,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSTag',
     category: 'ui',
     description:
-      'Inline tag/chip for labelling items. Supports clickable, removable, disabled, and truncated text states.',
+      'Inline tag for labelling items. Supports clickable, removable, disabled, and truncated states.',
     usedIn: [],
     variants: [
       {
@@ -1055,7 +1081,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSTagInput',
     category: 'ui',
     description:
-      'Tag input for entering and managing string tags with suggestions dropdown, keyboard navigation, validation, and paste support.',
+      'Tag input for entering and managing string tags. Supports suggestions dropdown, keyboard navigation, and paste.',
     usedIn: [],
     variants: [
       {
@@ -1081,7 +1107,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSTabBar',
     category: 'ui',
     description:
-      'Horizontal or vertical tab bar for switching between views. Supports sequential mode, disabled tabs, and hidden tabs.',
+      'Horizontal or vertical tab bar for switching between views. Supports sequential mode and disabled tabs.',
     usedIn: [],
     variants: [
       {
@@ -1111,7 +1137,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSSubNav',
     category: 'ui',
     description:
-      'Vertical sub-navigation for switching between sections within a page. Supports item counts, disabled items, and accessible labelling.',
+      'Vertical sub-navigation for switching between page sections. Supports item counts and disabled items.',
     usedIn: [],
     variants: [
       {
@@ -1136,7 +1162,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSToast',
     category: 'ui',
     description:
-      'Notification toast with fade-in/out animation. Supports success, error, and loading icons plus an optional action button.',
+      'Notification toast with fade-in/out animation. Supports success, error, and loading icons with optional action.',
     usedIn: [],
     variants: [
       {
@@ -1161,7 +1187,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSAddressInput',
     category: 'ui',
     description:
-      'Address autocomplete input that suggests full addresses as the user types. Wraps DSCombobox with mock address data (replaces Google Maps API in prototype).',
+      'Address autocomplete input that suggests addresses as the user types. Wraps DSCombobox with mock address data.',
     usedIn: [],
     variants: [
       {
@@ -1186,7 +1212,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSAccordion',
     category: 'ui',
     description:
-      'Vertically stacked set of interactive headings that each reveal or hide associated content. Supports numbered, icon, and custom headers with expand/collapse animation.',
+      'Vertically stacked disclosure headings with expand/collapse animation. Supports numbered, icon, and custom headers.',
     usedIn: [],
     variants: [
       {
@@ -1201,7 +1227,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSBreadcrumbs',
     category: 'ui',
     description:
-      'Navigation breadcrumbs showing nested page structure. Supports link and button types, read-only mode, and automatic elision of long paths.',
+      'Navigation breadcrumbs showing nested page structure. Supports link/button types and automatic elision.',
     usedIn: [],
     variants: [
       {
@@ -1216,7 +1242,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSBulkActionIsland',
     category: 'ui',
     description:
-      'Floating action bar that appears when items are selected. Shows selection count, action buttons, and optional clear selection. Slides in/out with animation.',
+      'Floating action bar that appears when items are selected. Shows selection count with action buttons and slide animation.',
     usedIn: [],
     variants: [
       {
@@ -1231,7 +1257,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSCopyableText',
     category: 'ui',
     description:
-      'Input-styled value with a copy-to-clipboard button. Supports plain text and link values, with tooltip status feedback (idle/copied/error).',
+      'Input-styled value with a copy-to-clipboard button. Supports plain text and link values with tooltip feedback.',
     usedIn: [],
     variants: [
       {
@@ -1246,7 +1272,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSConsolidateToDropdown',
     category: 'ui',
     description:
-      'Dynamically displays menu items inline or collapses overflow items into a "More" dropdown when container space is limited. Uses ResizeObserver to recalculate on resize.',
+      'Displays menu items inline and collapses overflow into a "More" dropdown. Recalculates on container resize.',
     usedIn: [],
     variants: [
       {
@@ -1262,7 +1288,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSDateRangeSelector',
     category: 'ui',
     description:
-      'Date range picker with named presets combobox, From/To text inputs, and calendar month picker. Supports clamping, named date range inference, and keyboard navigation.',
+      'Date range picker with named presets, From/To inputs, and calendar. Supports clamping and keyboard navigation.',
     usedIn: [],
     variants: [
       {
@@ -1277,7 +1303,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSEditableText',
     category: 'ui',
     description:
-      'Inline editable text field. Appears as regular text until hovered/focused, then becomes editable. Supports heading styles, multiline, error state, and secondary text.',
+      'Inline editable text that becomes editable on hover/focus. Supports heading styles, multiline, and error state.',
     usedIn: [],
     variants: [
       {
@@ -1293,7 +1319,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSTooltip',
     category: 'ui',
     description:
-      'Tooltip component with arrow, portal rendering, and z-index management. Includes Hint (icon/underlined text) and Copyable (click-to-copy) variants.',
+      'Tooltip with arrow and portal rendering. Includes Hint and Copyable (click-to-copy) variants.',
     usedIn: [],
     variants: [
       {
@@ -1318,7 +1344,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSInlineTextInput',
     category: 'ui',
     description:
-      'Inline text input styled to sit within text. Supports labels, error states with popovers, prefix/suffix, and blur-on-enter. Dollar and Percentage variants with Cleave.js formatting.',
+      'Inline text input styled to sit within text. Supports dollar and percentage formatting with Cleave.js.',
     usedIn: [],
     variants: [
       {
@@ -1333,7 +1359,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSPasswordInput',
     category: 'ui',
     description:
-      'Password input with show/hide toggle button. Built on DSTextInput with a visibility toggle subcomponent and tooltip.',
+      'Password input with show/hide toggle button. Built on DSTextInput with visibility toggle and tooltip.',
     usedIn: [],
     variants: [
       {
@@ -1348,7 +1374,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSTimezoneTooltip',
     category: 'ui',
     description:
-      'Displays a datetime with a tooltip showing timezone conversions. Supports device time, UTC, additional timezones, and relative time.',
+      'Datetime display with tooltip showing timezone conversions. Supports device time, UTC, and relative time.',
     usedIn: [],
     variants: [
       {
@@ -1364,7 +1390,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSAccountSelector',
     category: 'ui',
     description:
-      'Account picker dropdown with bank avatars, balance display, and link/remove account options. Built on Ariakit Select.',
+      'Account picker dropdown with bank avatars and balance display. Built on Ariakit Select.',
     usedIn: ['bill-pay/AmountAndSource.tsx', 'send-money/AmountAndSource.tsx'],
     variants: [
       {
@@ -1380,7 +1406,7 @@ export const componentRegistry: ComponentInfo[] = [
     name: 'DSPhoneInput',
     category: 'ui',
     description:
-      'Phone number input with country code picker, as-you-type formatting, and flag display. Supports international numbers, NANP formatting, and country search.',
+      'Phone number input with country code picker and as-you-type formatting. Supports international numbers and country search.',
     usedIn: [],
     variants: [
       {

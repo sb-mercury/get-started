@@ -1,0 +1,36 @@
+.sidebar {
+  min-width: 323px;
+  max-width: 420px;
+  padding-left: 48px;
+}
+
+.logoRow {
+  display: flex;
+  align-items: center;
+  margin-top: 48px;
+}
+
+.logo {
+  height: 24px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.logoDivider {
+  width: 1px;
+  height: 24px;
+  flex-shrink: 0;
+  margin-left: 24px;
+  background: var(--ds-border-default);
+}
+
+.orgName {
+  margin-left: 16px;
+  color: var(--ds-text-default);
+  white-space: nowrap;
+}
+
+.progress {
+  margin-top: 48px;
+  margin-left: 48px;
+}

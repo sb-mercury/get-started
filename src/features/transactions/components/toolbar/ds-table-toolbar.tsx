@@ -4,11 +4,12 @@ import {Icon} from '@/components/ui/icon'
 import DSButton from '@/design-system/DSButton/DSButton'
 import {DSChip} from '@/design-system/DSChip/DSChip'
 import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
+import DSTooltip from '@/design-system/DSTooltip/DSTooltip'
 import {
   faBarsFilter,
   faBookmark,
   faCheck,
-  faDownload,
+  faArrowDownToLine,
   faLayerGroup,
   faPencil,
   faPlus,
@@ -1000,52 +1001,56 @@ export function DSTableToolbar({
                 (onGroupByChange ? (
                   <GroupByButton value={groupByValue} onChange={onGroupByChange} />
                 ) : (
-                  <div className="relative">
-                    <DSButton
-                      variant={{
-                        style: 'tertiary',
-                        size: 'small',
-                        icon: {
-                          icon: faLayerGroup,
-                          side: 'center',
-                        },
-                      }}
-                      aria-label="Group by"
-                    >
-                      Group by
-                    </DSButton>
-                    {groupByValue && groupByValue !== 'none' && (
-                      <div
-                        className="absolute rounded-full"
-                        style={{
-                          top: 7,
-                          right: 7,
-                          width: 6,
-                          height: 6,
-                          backgroundColor: 'var(--ds-background-primary)',
+                  <DSTooltip tooltipText="Group" tooltipPlacement="top">
+                    <div className="relative">
+                      <DSButton
+                        variant={{
+                          style: 'tertiary',
+                          size: 'small',
+                          icon: {
+                            icon: faLayerGroup,
+                            side: 'center',
+                          },
                         }}
-                      />
-                    )}
-                  </div>
+                        aria-label="Group by"
+                      >
+                        Group by
+                      </DSButton>
+                      {groupByValue && groupByValue !== 'none' && (
+                        <div
+                          className="absolute rounded-full"
+                          style={{
+                            top: 7,
+                            right: 7,
+                            width: 6,
+                            height: 6,
+                            backgroundColor: 'var(--ds-background-primary)',
+                          }}
+                        />
+                      )}
+                    </div>
+                  </DSTooltip>
                 ))}
 
               {showSortButton &&
                 (onSortValueChange ? (
                   <SortButton value={sortValue} onChange={onSortValueChange} />
                 ) : (
-                  <DSButton
-                    variant={{
-                      style: 'tertiary',
-                      size: 'small',
-                      icon: {
-                        icon: faSort,
-                        side: 'center',
-                      },
-                    }}
-                    aria-label="Sort"
-                  >
-                    Sort
-                  </DSButton>
+                  <DSTooltip tooltipText="Sort" tooltipPlacement="top">
+                    <DSButton
+                      variant={{
+                        style: 'tertiary',
+                        size: 'small',
+                        icon: {
+                          icon: faSort,
+                          side: 'center',
+                        },
+                      }}
+                      aria-label="Sort"
+                    >
+                      Sort
+                    </DSButton>
+                  </DSTooltip>
                 ))}
 
               {showDisplayButton &&
@@ -1070,20 +1075,22 @@ export function DSTableToolbar({
                     Display
                   </DSButton>
                 ) : (
-                  <DSButton
-                    variant={{
-                      style: 'tertiary',
-                      size: 'small',
-                      icon: {
-                        icon: faSliders,
-                        side: 'center',
-                      },
-                    }}
-                    onClick={onDisplayClick}
-                    aria-label="Display settings"
-                  >
-                    Display settings
-                  </DSButton>
+                  <DSTooltip tooltipText="Settings" tooltipPlacement="top">
+                    <DSButton
+                      variant={{
+                        style: 'tertiary',
+                        size: 'small',
+                        icon: {
+                          icon: faSliders,
+                          side: 'center',
+                        },
+                      }}
+                      onClick={onDisplayClick}
+                      aria-label="Display settings"
+                    >
+                      Display settings
+                    </DSButton>
+                  </DSTooltip>
                 ))}
             </div>
 
@@ -1094,7 +1101,7 @@ export function DSTableToolbar({
                   style: 'tertiary',
                   size: 'small',
                   icon: {
-                    icon: faDownload,
+                    icon: faArrowDownToLine,
                     side: 'left',
                   },
                 }}

@@ -13,6 +13,7 @@ import {
   faGlobe,
   faList,
   faMagnifyingGlass,
+  faPalette,
   faPaperPlane,
   faPlus,
   faUniversity,
@@ -20,6 +21,8 @@ import {
   faUserCircle,
   faXmark,
 } from '@/icons'
+import {getComponentId} from '@/lib/component-registry/helpers'
+import {componentRegistry} from '@/lib/component-registry/registry'
 import {
   Menu,
   MenuButton,
@@ -29,7 +32,7 @@ import {
 } from '@ariakit/react'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
 import {useDeferredValue, useEffect, useMemo, useRef, useState} from 'react'
-import {useNavigate} from 'react-router-dom'
+import {useLocation, useNavigate} from 'react-router-dom'
 
 interface KeyboardKeyProps {
   children: React.ReactNode
@@ -99,32 +102,43 @@ function UpdatesButton({hasUpdates = true}: UpdatesButtonProps) {
 interface FilterChipProps {
   icon: IconDefinition
   label: string
+  active?: boolean
 }
 
-function FilterChip({icon, label}: FilterChipProps) {
+function FilterChip({icon, label, active = false}: FilterChipProps) {
   return (
     <button
       className="flex items-center gap-1 rounded-sm transition-colors"
       style={{
         height: 24,
         padding: '2px 6px',
-        backgroundColor: 'rgba(112,115,147,0.1)',
+        backgroundColor: active ? 'rgba(77,104,235,0.12)' : 'rgba(112,115,147,0.1)',
       }}
       onMouseEnter={e =>
-        (e.currentTarget.style.backgroundColor = 'rgba(112,115,147,0.16)')
+        (e.currentTarget.style.backgroundColor = active
+          ? 'rgba(77,104,235,0.18)'
+          : 'rgba(112,115,147,0.16)')
       }
       onMouseLeave={e =>
-        (e.currentTarget.style.backgroundColor = 'rgba(112,115,147,0.1)')
+        (e.currentTarget.style.backgroundColor = active
+          ? 'rgba(77,104,235,0.12)'
+          : 'rgba(112,115,147,0.1)')
       }
     >
-      <Icon icon={icon} size="small" style={{color: 'var(--ds-neutral-base-500)'}} />
+      <Icon
+        icon={icon}
+        size="small"
+        style={{
+          color: active ? 'var(--ds-blue-magic-600)' : 'var(--ds-neutral-base-500)',
+        }}
+      />
       <span
         style={{
           fontFamily: 'var(--ds-font-family-text)',
           fontSize: 12,
           lineHeight: '20px',
           letterSpacing: '0.2px',
-          color: 'var(--ds-neutral-base-700)',
+          color: active ? 'var(--ds-blue-magic-600)' : 'var(--ds-neutral-base-700)',
         }}
       >
         {label}
@@ -199,10 +213,21 @@ function ResultItem({
   )
 }
 
+const DS_ROUTE_PREFIXES = [
+  '/components',
+  '/typography',
+  '/colors',
+  '/border-radius',
+  '/icons',
+  '/designer-guide',
+]
+
 export function TopNav() {
   const {user, fullName} = useUser()
   const {open} = useFlow()
   const navigate = useNavigate()
+  const location = useLocation()
+  const isOnDSPage = DS_ROUTE_PREFIXES.some(p => location.pathname.startsWith(p))
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [activeResultIndex, setActiveResultIndex] = useState(0)
@@ -210,59 +235,15 @@ export function TopNav() {
   const inputRef = useRef<HTMLInputElement>(null)
   const deferredQuery = useDeferredValue(searchQuery)
 
-  const normalizeSearchToken = (s: string) =>
-    s.toLowerCase().replace(/[^a-z0-9]/g, '')
-
   type SearchItem = {
     id: string
-    group: 'Pages' | 'Actions'
+    group: 'Pages' | 'Actions' | 'Design System'
     icon: IconDefinition
     title: string
     keywords: string[]
     jumpLabel?: string
+    category?: 'core' | 'ui'
     onSelect: () => void
-  }
-
-  function fuzzyScore(needleRaw: string, haystackRaw: string) {
-    const needle = normalizeSearchToken(needleRaw)
-    const hay = normalizeSearchToken(haystackRaw)
-    if (!needle) return 0
-    if (!hay) return 0
-    if (needle.length > hay.length) return 0
-
-    if (hay === needle) return 10000
-    if (hay.startsWith(needle)) return 9000 - Math.min(hay.length, 100)
-
-    let score = 0
-    let lastMatch = -1
-    let consecutive = 0
-    for (let i = 0, j = 0; i < needle.length; i++) {
-      const ch = needle[i]!
-      let found = -1
-      while (j < hay.length) {
-        if (hay[j] === ch) {
-          found = j
-          break
-        }
-        j++
-      }
-      if (found === -1) return 0
-
-      if (found === lastMatch + 1) {
-        consecutive++
-        score += 40 + consecutive * 10
-      } else {
-        consecutive = 0
-        score += 20
-      }
-
-      score += Math.max(0, 15 - found)
-
-      lastMatch = found
-      j = found + 1
-    }
-
-    return 1000 + score
   }
 
   const searchItems = useMemo<SearchItem[]>(() => {
@@ -494,17 +475,108 @@ export function TopNav() {
       },
     ]
 
-    return [...pages, ...actions]
+    const dsComponents: SearchItem[] = componentRegistry.map(comp => ({
+      id: `ds:${getComponentId(comp.name)}`,
+      group: 'Design System',
+      icon: faPalette,
+      title: comp.name,
+      keywords: [
+        comp.description,
+        comp.category,
+        ...comp.name.split(/(?=[A-Z])/).filter(Boolean),
+      ].filter(Boolean) as string[],
+      jumpLabel: `ds/${getComponentId(comp.name)}`,
+      category: comp.category,
+      onSelect: () => closeAndNavigate(`/components/${getComponentId(comp.name)}`),
+    }))
+
+    return [...pages, ...actions, ...dsComponents]
   }, [navigate, open])
 
   const visibleResults = useMemo(() => {
+    const normalizeSearchToken = (s: string) =>
+      s.toLowerCase().replace(/[^a-z0-9]/g, '')
+
+    function fuzzyScore(needleRaw: string, haystackRaw: string) {
+      const needle = normalizeSearchToken(needleRaw)
+      const hay = normalizeSearchToken(haystackRaw)
+      if (!needle) return 0
+      if (!hay) return 0
+      if (needle.length > hay.length) return 0
+
+      if (hay === needle) return 10000
+      if (hay.startsWith(needle)) return 9000 - Math.min(hay.length, 100)
+
+      let score = 0
+      let lastMatch = -1
+      let consecutive = 0
+      for (let i = 0, j = 0; i < needle.length; i++) {
+        const ch = needle[i]!
+        let found = -1
+        while (j < hay.length) {
+          if (hay[j] === ch) {
+            found = j
+            break
+          }
+          j++
+        }
+        if (found === -1) return 0
+
+        if (found === lastMatch + 1) {
+          consecutive++
+          score += 40 + consecutive * 10
+        } else {
+          consecutive = 0
+          score += 20
+        }
+
+        score += Math.max(0, 15 - found)
+
+        lastMatch = found
+        j = found + 1
+      }
+
+      return 1000 + score
+    }
+
     const raw = deferredQuery.trim()
-    const isJump = raw.startsWith('/')
-    const needle = raw.replace(/^\/+/, '').trim()
+    const isDSMode = raw.startsWith('/ds')
+    const needle = isDSMode
+      ? raw.replace(/^\/ds\s*/, '').trim()
+      : raw.replace(/^\/+/, '').trim()
+    const isJump = !isDSMode && raw.startsWith('/')
+
+    if (isDSMode) {
+      const dsPool = searchItems.filter(i => i.group === 'Design System')
+      if (!needle) {
+        return {
+          isJump: false,
+          isDSMode: true,
+          needle: '',
+          results: dsPool.slice(0, 12),
+        }
+      }
+      const scored = dsPool
+        .map(item => {
+          const fields = [
+            item.title,
+            ...(item.jumpLabel ? [item.jumpLabel] : []),
+            ...item.keywords,
+          ]
+          let best = 0
+          for (const f of fields) best = Math.max(best, fuzzyScore(needle, f))
+          return {item, score: best}
+        })
+        .filter(x => x.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 12)
+        .map(x => x.item)
+      return {isJump: false, isDSMode: true, needle, results: scored}
+    }
 
     if (!needle) {
       const suggested = searchItems.filter(i => i.group === 'Pages').slice(0, 6)
-      return {isJump, needle, results: suggested}
+      return {isJump, isDSMode: false, needle, results: suggested}
     }
 
     const pool = isJump ? searchItems.filter(i => i.group === 'Pages') : searchItems
@@ -525,7 +597,7 @@ export function TopNav() {
       .slice(0, 12)
       .map(x => x.item)
 
-    return {isJump, needle, results: scored}
+    return {isJump, isDSMode: false, needle, results: scored}
   }, [deferredQuery, searchItems])
 
   function closeSearch() {
@@ -560,6 +632,7 @@ export function TopNav() {
             setActiveResultIndex(0)
             return false
           }
+          setSearchQuery(isOnDSPage ? '/ds ' : '')
           return true
         })
       }
@@ -567,7 +640,7 @@ export function TopNav() {
 
     document.addEventListener('keydown', handleKeyDown)
     return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [])
+  }, [isOnDSPage])
 
   useEffect(() => {
     if (isSearchOpen && inputRef.current) {
@@ -578,7 +651,13 @@ export function TopNav() {
   return (
     <header
       className="flex w-full items-center justify-between bg-white px-6"
-      style={{height: 64, borderBottom: '1px solid rgba(112,115,147,0.1)'}}
+      style={{
+        height: 64,
+        borderBottom: '1px solid rgba(112,115,147,0.1)',
+        position: 'sticky',
+        top: 0,
+        zIndex: 40,
+      }}
     >
       <div className="flex flex-1 items-center justify-between min-h-px min-w-0">
         {/* Omnisearch Bar */}
@@ -602,7 +681,7 @@ export function TopNav() {
               aria-label="Search or jump to"
               onClick={() => {
                 setIsSearchOpen(true)
-                setSearchQuery('')
+                setSearchQuery(isOnDSPage ? '/ds ' : '')
               }}
             >
               <div className="flex items-center gap-3" style={{height: 32}}>
@@ -752,17 +831,23 @@ export function TopNav() {
                       color: 'var(--ds-neutral-base-500)',
                     }}
                   >
-                    Searching for
+                    {visibleResults.isDSMode ? 'Design System' : 'Searching for'}
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2 px-4">
-                  <FilterChip icon={faGlobe} label="Pages" />
-                  <FilterChip icon={faList} label="Transactions" />
-                  <FilterChip icon={faUniversity} label="Accounts" />
-                  <FilterChip icon={faCreditCard} label="Cards" />
-                  <FilterChip icon={faUser} label="Recipients" />
-                  <FilterChip icon={faUserCircle} label="Team" />
-                  <FilterChip icon={faFile} label="Statements" />
+                  {visibleResults.isDSMode ? (
+                    <FilterChip icon={faPalette} label="Design System" active />
+                  ) : (
+                    <>
+                      <FilterChip icon={faGlobe} label="Pages" />
+                      <FilterChip icon={faList} label="Transactions" />
+                      <FilterChip icon={faUniversity} label="Accounts" />
+                      <FilterChip icon={faCreditCard} label="Cards" />
+                      <FilterChip icon={faUser} label="Recipients" />
+                      <FilterChip icon={faUserCircle} label="Team" />
+                      <FilterChip icon={faFile} label="Statements" />
+                    </>
+                  )}
                 </div>
               </div>
 
@@ -795,9 +880,11 @@ export function TopNav() {
                       icon={item.icon}
                       text={item.title}
                       rightText={
-                        visibleResults.isJump && item.jumpLabel
-                          ? `/${item.jumpLabel}`
-                          : undefined
+                        visibleResults.isDSMode && item.category
+                          ? item.category
+                          : visibleResults.isJump && item.jumpLabel
+                            ? `/${item.jumpLabel}`
+                            : undefined
                       }
                       isActive={idx === activeResultIndex}
                       onMouseEnter={() => setActiveResultIndex(idx)}
@@ -830,6 +917,20 @@ export function TopNav() {
                 }}
               >
                 <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-1">
+                    <KeyboardKey>/ds</KeyboardKey>
+                    <span
+                      style={{
+                        fontFamily: 'var(--ds-font-family-text)',
+                        fontSize: 12,
+                        lineHeight: '20px',
+                        letterSpacing: '0.2px',
+                        color: 'var(--ds-neutral-base-500)',
+                      }}
+                    >
+                      DS Components
+                    </span>
+                  </div>
                   <div className="flex items-center gap-1">
                     <KeyboardKey>/</KeyboardKey>
                     <span

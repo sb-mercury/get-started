@@ -17,7 +17,7 @@
 
 ## Already Migrated
 
-### Components (48)
+### Components (49)
 
 DSAvatar, DSBadge, DSBanner, DSButton, DSButtonGroup, DSCard,
 DSCheckbox, DSChip (DSBooleanChip, DSDropdownChip),
@@ -42,7 +42,8 @@ DSDateRangeSelector (DSCalendarMonthPicker), DSEditableText,
 DSInlineTextInput (DSInlineTextInputBase, DSInlineTextInputCleave,
 DSInlineTextInputDollar, DSInlineTextInputPercentage),
 DSPasswordInput (DSInputValueVisibilityToggleButton),
-DSTimezoneTooltip (DSTimezoneTooltipTable)
+DSTimezoneTooltip (DSTimezoneTooltipTable),
+DSFullScreenModal (DSFullScreenModalSidebar, DSFullScreenModalSuccess)
 
 ### Shared Helpers (8)
 

@@ -1,0 +1,79 @@
+@import '../../mixins.css';
+
+.overlay {
+  @mixin transparent-outline;
+  position: fixed;
+  inset: 0;
+  z-index: var(--ds-z-index-overlay);
+  background: var(--ds-background-default);
+}
+
+.layoutStandard {
+  display: grid;
+  grid-template-columns: minmax(min-content, 1fr) auto minmax(130px, 1fr);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.layoutChromeless {
+  display: grid;
+  grid-template-columns: minmax(min-content, 1fr) auto minmax(130px, 1fr);
+  height: 100vh;
+  overflow: hidden;
+
+  & .closeColumn {
+    pointer-events: none;
+  }
+}
+
+.sidebarColumn {
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+}
+
+.contentColumn {
+  width: 560px;
+  overflow: auto;
+  padding-bottom: 160px;
+}
+
+.closeColumn {
+  /* Grid spacer that balances the close button area */
+}
+
+.closeButton {
+  position: absolute;
+  right: 54px;
+  top: 46px;
+  z-index: 1;
+}
+
+.logoBar {
+  position: fixed;
+  top: 48px;
+  left: 48px;
+  display: flex;
+  align-items: center;
+  z-index: 1;
+}
+
+.logo {
+  height: 24px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.logoDivider {
+  width: 1px;
+  height: 24px;
+  flex-shrink: 0;
+  margin-left: 24px;
+  background: var(--ds-border-default);
+}
+
+.orgName {
+  margin-left: 16px;
+  color: var(--ds-text-default);
+  white-space: nowrap;
+}

@@ -367,12 +367,18 @@ export function DSTableDSLoadingDemo() {
         <DSTable.HeadCell>Department</DSTable.HeadCell>
       </DSTable.Head>
       <DSTable.Body>
-        {['row-a', 'row-b', 'row-c', 'row-d', 'row-e'].map(id => (
-          <DSTable.Row key={id} id={id}>
-            <DSTable.Cell loading />
-            <DSTable.Cell loading />
-            <DSTable.Cell loading />
-            <DSTable.Cell loading />
+        {[
+          ['72%', '90%', '55%', '80%'],
+          ['58%', '75%', '68%', '45%'],
+          ['85%', '60%', '78%', '65%'],
+          ['45%', '82%', '50%', '90%'],
+          ['68%', '55%', '85%', '60%'],
+        ].map((widths, i) => (
+          <DSTable.Row key={`row-${i}`} id={`row-${i}`}>
+            <DSTable.Cell loading loadingWidth={widths[0]} />
+            <DSTable.Cell loading loadingWidth={widths[1]} />
+            <DSTable.Cell loading loadingWidth={widths[2]} />
+            <DSTable.Cell loading loadingWidth={widths[3]} />
           </DSTable.Row>
         ))}
       </DSTable.Body>
