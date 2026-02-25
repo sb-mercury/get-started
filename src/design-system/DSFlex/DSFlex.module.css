@@ -1,0 +1,116 @@
+/* Flex container base */
+.flex {
+  display: flex;
+}
+
+/* Justify content */
+.justifyContent-flex-start {
+  justify-content: flex-start;
+}
+.justifyContent-flex-end {
+  justify-content: flex-end;
+}
+.justifyContent-center {
+  justify-content: center;
+}
+.justifyContent-space-between {
+  justify-content: space-between;
+}
+.justifyContent-space-around {
+  justify-content: space-around;
+}
+.justifyContent-space-evenly {
+  justify-content: space-evenly;
+}
+
+/* Align items */
+.alignItems-flex-start {
+  align-items: flex-start;
+}
+.alignItems-flex-end {
+  align-items: flex-end;
+}
+.alignItems-center {
+  align-items: center;
+}
+.alignItems-baseline {
+  align-items: baseline;
+}
+.alignItems-stretch {
+  align-items: stretch;
+}
+
+/* Flex direction */
+.flexDirection-row {
+  flex-direction: row;
+}
+.flexDirection-row-reverse {
+  flex-direction: row-reverse;
+}
+.flexDirection-column {
+  flex-direction: column;
+}
+.flexDirection-column-reverse {
+  flex-direction: column-reverse;
+}
+
+/* Flex wrap */
+.flexWrap-nowrap {
+  flex-wrap: nowrap;
+}
+.flexWrap-wrap {
+  flex-wrap: wrap;
+}
+.flexWrap-wrap-reverse {
+  flex-wrap: wrap-reverse;
+}
+
+/* Gap using spacing tokens */
+.gap-space-25 {
+  gap: var(--space-25);
+}
+.gap-space-50 {
+  gap: var(--space-50);
+}
+.gap-space-75 {
+  gap: var(--space-75);
+}
+.gap-space-100 {
+  gap: var(--space-100);
+}
+.gap-space-125 {
+  gap: var(--space-125);
+}
+.gap-space-150 {
+  gap: var(--space-150);
+}
+.gap-space-200 {
+  gap: var(--space-200);
+}
+.gap-space-250 {
+  gap: var(--space-250);
+}
+.gap-space-300 {
+  gap: var(--space-300);
+}
+.gap-space-350 {
+  gap: var(--space-350);
+}
+.gap-space-400 {
+  gap: var(--space-400);
+}
+.gap-space-450 {
+  gap: var(--space-450);
+}
+.gap-space-500 {
+  gap: var(--space-500);
+}
+.gap-space-600 {
+  gap: var(--space-600);
+}
+.gap-space-700 {
+  gap: var(--space-700);
+}
+.gap-space-800 {
+  gap: var(--space-800);
+}

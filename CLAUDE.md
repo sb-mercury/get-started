@@ -121,7 +121,7 @@ This project has migrated away from Tailwind CSS entirely. Never use Tailwind pa
 - No arbitrary values (`bg-[#color]`, `w-[256px]`, `rounded-[10px]`)
 
 Instead use:
-- Layout/spacing: utility classes from `src/utilities.css` (`flex`, `gap-4`, `p-4`)
+- Layout/positioning: `DSFlex`, `DSStack`, `DSHStack`, `DSVStack` layout primitives (see Layout Primitives section)
 - Text: `DSText` component with `size` and `color` props (see Typography section)
 - Hover/focus/responsive: define in CSS files (`src/components.css`)
 
@@ -247,6 +247,85 @@ Use `--ds-icon-*` CSS variables:
 <Icon icon={faCheck} style={{ color: 'var(--ds-icon-success)' }} />
 <Icon icon={faXmark} style={{ color: 'var(--ds-icon-error)' }} />
 <Icon icon={faPlus} style={{ color: 'var(--ds-icon-primary)' }} />
+```
+
+## Layout Primitives
+
+Use `DSFlex`, `DSStack`, `DSHStack`, and `DSVStack` for positioning and layout. Prefer these over raw `<div className="flex ...">` with utility classes.
+
+```tsx
+// BAD — raw div with utility classes
+<div className="flex flex-col gap-4">
+  <div className="flex items-center gap-2">...</div>
+</div>
+
+// GOOD — layout primitives
+<DSStack gap="space-100">
+  <DSHStack gap="space-50">...</DSHStack>
+</DSStack>
+```
+
+### Component Hierarchy
+
+| Component | Default Behavior | Use Case |
+|-----------|-----------------|----------|
+| `DSFlex` | `display: flex` (row) | Base flex container — full control over direction, alignment, wrapping |
+| `DSStack` | `flex-direction: column` | Vertical stacking (most common layout) |
+| `DSHStack` | `flex-direction: row` + `align-items: center` | Horizontal row with centered items (icons + text, nav bars) |
+| `DSVStack` | `flex-direction: column` + `align-items: center` | Centered vertical stack (empty states, card content) |
+
+### Props
+
+All components accept standard HTML div attributes plus:
+
+| Prop | Type | Available On |
+|------|------|-------------|
+| `gap` | `TBaseSpacingTokenName` (`space-25` ... `space-800`) | All |
+| `justifyContent` | CSS `justify-content` values | `DSFlex`, `DSStack` |
+| `alignItems` | CSS `align-items` values | `DSFlex`, `DSStack` |
+| `flexDirection` | CSS `flex-direction` values | `DSFlex` |
+| `flexWrap` | CSS `flex-wrap` values | `DSFlex`, `DSStack`, `DSHStack`, `DSVStack` |
+| `as` | `ElementType` (default `'div'`) | All |
+| `className` | `string` | All |
+
+### Gap Token Reference
+
+| Token | Value |
+|-------|-------|
+| `space-25` | 4px |
+| `space-50` | 8px |
+| `space-75` | 12px |
+| `space-100` | 16px |
+| `space-125` | 20px |
+| `space-150` | 24px |
+| `space-200` | 32px |
+
+### Examples
+
+```tsx
+// Page section with title and content
+<DSStack gap="space-150">
+  <DSText size="title-main">Settings</DSText>
+  <DSStack gap="space-100">
+    <SettingsRow />
+    <SettingsRow />
+  </DSStack>
+</DSStack>
+
+// Row with avatar, text, and action
+<DSHStack gap="space-100" justifyContent="space-between">
+  <DSHStack gap="space-75">
+    <DSAvatar />
+    <DSText size="body-default">Jane Doe</DSText>
+  </DSHStack>
+  <DSButton variant={{style: 'tertiary', size: 'small'}}>Edit</DSButton>
+</DSHStack>
+
+// Centered empty state
+<DSVStack gap="space-100">
+  <Icon icon={faInbox} />
+  <DSText size="body-default" color="text-secondary">No items yet</DSText>
+</DSVStack>
 ```
 
 ## Border Radius
