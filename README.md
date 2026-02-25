@@ -2,7 +2,21 @@
 
 A vibe-coded replica of prod for prototyping.
 
-A lightweight React prototype repository that mirrors your product's design system, allowing designers to clone, run locally, and iterate on UI without backend complexity.
+A lightweight React prototype repository that mirrors Mercury's design system, allowing designers to clone, run locally, and iterate on UI without backend complexity.
+
+## On drift from mercury-web
+
+This repo is a separate codebase from mercury-web and will drift over time. That's fine — unlike visual issues in production, drift here doesn't affect our customers' experience. The things that need parity — brand identity and how DS components look and feel — are unlikely to drift much, and if they do, the fix is straightforward (token drift, for instance, is a copy-paste of a single definition file).
+
+Implementation details like internal component structure, state management, and data fetching are explicitly **not** goals for parity. This is a visual prototyping tool, not a mirror of production architecture.
+
+A few things worth calling out:
+
+- **Drift can be generative.** When a prototype introduces new component behavior, that's a starting point for evolving the real DS — not a bug.
+- **Realignment is low-effort work.** Syncing tokens, updating a component's visuals, or porting a behavioral fix should be doable by anyone (product engineers, FEDUx, non-engineers) with the help of existing agent tooling. It doesn't require dedicated ownership.
+- **Scope will follow use cases.** This repo exists to serve the prototyping workflows people actually need. It may grow, but only in response to real demand — not preemptive architecture.
+- **Accessibility is not in scope here.** Correct accessible behavior matters in production. In a visual prototype, contributors and agents can make their own judgments about a11y without it being a gating concern.
+- **We'll learn as we go.** The hypothesis that drift has minimal impact will be tested by our actual experiences with it. If we find that drift causes real problems, we'll address that then — not by over-engineering preventive measures now.
 
 ## 🚀 Quick Start
 
