@@ -1,3 +1,4 @@
+import ThemeMenuItem from '@/components/core/ThemeMenuItem'
 import {Icon} from '@/components/ui/icon'
 import DSAvatar from '@/design-system/DSAvatar/DSAvatar'
 import DSButton from '@/design-system/DSButton/DSButton'
@@ -10,8 +11,8 @@ import {
   Menu,
   MenuButton,
   MenuItem,
-  MenuProvider,
   MenuSeparator,
+  useMenuStore,
 } from '@ariakit/react'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
 import {
@@ -223,6 +224,47 @@ const DS_ROUTE_PREFIXES = [
   '/icons',
   '/designer-guide',
 ]
+
+function UserMenu({fullName, email}: {fullName: string; email: string | undefined}) {
+  const userMenuStore = useMenuStore({placement: 'bottom-end'})
+
+  return (
+    <>
+      <MenuButton
+        store={userMenuStore}
+        className="flex items-start rounded-sm"
+        style={{backgroundColor: 'transparent'}}
+      >
+        <DSAvatar name={fullName} size="large" noHover />
+      </MenuButton>
+      <Menu
+        store={userMenuStore}
+        className="ds-dropdown-content"
+        portal
+        gutter={4}
+        style={{width: 224}}
+      >
+        <div className="ds-dropdown-label font-normal">
+          <div className="flex flex-col gap-1">
+            <p className="text-label-demi" style={{lineHeight: 1}}>
+              {fullName}
+            </p>
+            <p className="text-tiny text-muted-foreground" style={{lineHeight: 1}}>
+              {email}
+            </p>
+          </div>
+        </div>
+        <MenuSeparator className="ds-dropdown-separator" />
+        <MenuItem className="ds-dropdown-item">Profile</MenuItem>
+        <MenuItem className="ds-dropdown-item">Settings</MenuItem>
+        <MenuItem className="ds-dropdown-item">Team</MenuItem>
+        <MenuSeparator className="ds-dropdown-separator" />
+        <ThemeMenuItem onSelect={userMenuStore.hide} />
+        <MenuItem className="ds-dropdown-item">Log out</MenuItem>
+      </Menu>
+    </>
+  )
+}
 
 export function TopNav() {
   const {user, fullName} = useUser()
@@ -1057,40 +1099,7 @@ export function TopNav() {
             <UpdatesButton hasUpdates />
 
             {/* User Menu */}
-            <MenuProvider placement="bottom-end">
-              <MenuButton
-                className="flex items-start rounded-sm"
-                style={{backgroundColor: 'transparent'}}
-              >
-                <DSAvatar name={fullName} size="large" noHover />
-              </MenuButton>
-              <Menu
-                className="ds-dropdown-content"
-                portal
-                gutter={4}
-                style={{width: 224}}
-              >
-                <div className="ds-dropdown-label font-normal">
-                  <div className="flex flex-col gap-1">
-                    <p className="text-label-demi" style={{lineHeight: 1}}>
-                      {fullName}
-                    </p>
-                    <p
-                      className="text-tiny text-muted-foreground"
-                      style={{lineHeight: 1}}
-                    >
-                      {user?.email}
-                    </p>
-                  </div>
-                </div>
-                <MenuSeparator className="ds-dropdown-separator" />
-                <MenuItem className="ds-dropdown-item">Profile</MenuItem>
-                <MenuItem className="ds-dropdown-item">Settings</MenuItem>
-                <MenuItem className="ds-dropdown-item">Team</MenuItem>
-                <MenuSeparator className="ds-dropdown-separator" />
-                <MenuItem className="ds-dropdown-item">Log out</MenuItem>
-              </Menu>
-            </MenuProvider>
+            <UserMenu fullName={fullName} email={user?.email} />
           </div>
         </div>
       </div>

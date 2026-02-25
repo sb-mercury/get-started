@@ -829,9 +829,13 @@ svg[data-icon] {
 }
 
 .ds-dropdown-separator {
+  border: none;
+  border-top: 1px solid var(--ds-border-default);
   margin: 4px -4px;
-  height: 1px;
-  background-color: var(--border);
+}
+
+.theme-submenu-button {
+  justify-content: space-between;
 }
 
 .ds-dropdown-shortcut {
