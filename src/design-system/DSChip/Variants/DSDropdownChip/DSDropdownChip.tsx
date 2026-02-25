@@ -3,7 +3,10 @@
  */
 import {DSChip} from '@/design-system/DSChip/DSChip'
 import type {TDSChipProps} from '@/design-system/DSChip/types'
-import {faChevronDownRegular, faChevronUpRegular} from '@/icons'
+import {
+  faChevronDown as faChevronDownRegular,
+  faChevronUp as faChevronUpRegular,
+} from '@fortawesome/pro-regular-svg-icons'
 import React from 'react'
 import {createRemoveControlIconConfig, REMOVE_BUTTON_ARIA_LABEL} from './utils'
 

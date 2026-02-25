@@ -1,4 +1,3 @@
-import {DSTableToolbar} from '@/features/transactions/components/toolbar/ds-table-toolbar'
 import {Icon} from '@/components/ui/icon'
 import DSBadge from '@/design-system/DSBadge/DSBadge'
 import DSButton from '@/design-system/DSButton/DSButton'
@@ -6,16 +5,16 @@ import DSCard from '@/design-system/DSCard/DSCard'
 import {DSChip} from '@/design-system/DSChip/DSChip'
 import DSSegmentedControl from '@/design-system/DSSegmentedControl/DSSegmentedControl'
 import DSText from '@/design-system/DSText/DSText'
+import {DSTableToolbar} from '@/features/transactions/components/toolbar/ds-table-toolbar'
+import {componentRegistry, getComponentId} from '@/lib/component-registry'
+import {faCopy, faSort} from '@fortawesome/pro-regular-svg-icons'
 import {
   faArrowDown,
   faArrowUp,
   faCheck,
-  faCopy,
   faGrip,
   faList,
-  faSort,
-} from '@/icons'
-import {componentRegistry, getComponentId} from '@/lib/component-registry'
+} from '@fortawesome/pro-solid-svg-icons'
 import type React from 'react'
 import {useCallback, useMemo, useState} from 'react'
 import {Link, useNavigate} from 'react-router-dom'

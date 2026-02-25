@@ -1,5 +1,5 @@
 import DSLink from '@/design-system/DSLink/DSLink'
-import {faArrowUpRight} from '@/icons'
+import {faArrowUpRight} from '@fortawesome/pro-solid-svg-icons'
 import type {ReactNode} from 'react'
 
 function DemoRow({title, children}: {title: string; children: ReactNode}) {

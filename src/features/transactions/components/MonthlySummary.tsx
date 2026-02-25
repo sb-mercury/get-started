@@ -1,7 +1,7 @@
 'use client'
 
 import DSButton from '@/design-system/DSButton/DSButton'
-import {faChevronDown, faChevronUp} from '@/icons'
+import {faChevronDown, faChevronUp} from '@fortawesome/pro-solid-svg-icons'
 import classnames from 'classnames'
 
 // ============================================================================

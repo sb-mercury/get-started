@@ -11,7 +11,7 @@
 import DSTooltip from '@/design-system/DSTooltip/DSTooltip'
 import type {IDSTooltipProps} from '@/design-system/DSTooltip/types'
 import {colorNameToVar} from '@/design-system/tokens/colors/utils'
-import {faCircleInfoRegular} from '@/icons'
+import {faCircleInfo as faCircleInfoRegular} from '@fortawesome/pro-regular-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import type React from 'react'

@@ -1,7 +1,8 @@
 import {Icon} from '@/components/ui/icon'
 import DSButton from '@/design-system/DSButton/DSButton'
 import DSText from '@/design-system/DSText/DSText'
-import {faChevronLeft, faChevronRight, faFile} from '@/icons'
+import {faFile} from '@fortawesome/pro-regular-svg-icons'
+import {faChevronLeft, faChevronRight} from '@fortawesome/pro-solid-svg-icons'
 
 interface DSFlowPreviewPanelProps {
   contentUrl: string | null

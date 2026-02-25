@@ -1,5 +1,5 @@
 import {Icon} from '@/components/ui/icon'
-import {faChevronDown} from '@/icons'
+import {faChevronDown} from '@fortawesome/pro-solid-svg-icons'
 import React, {useEffect, useRef, useState} from 'react'
 import type {ComparisonMode} from '../types'
 

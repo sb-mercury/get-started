@@ -1,5 +1,5 @@
 import type {TDSChipControlIconConfig} from '@/design-system/DSChip/types'
-import {faTimesRegular} from '@/icons'
+import {faTimes as faTimesRegular} from '@fortawesome/pro-regular-svg-icons'
 
 export const REMOVE_BUTTON_ARIA_LABEL = 'Remove'
 

@@ -1,5 +1,5 @@
 import DSButton from '@/design-system/DSButton/DSButton'
-import {faArrowUp, faMicrophone, faPlus} from '@/icons'
+import {faArrowUp, faMicrophone, faPlus} from '@fortawesome/pro-solid-svg-icons'
 import {useRef, useState} from 'react'
 
 export function Command() {

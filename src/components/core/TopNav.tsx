@@ -4,23 +4,6 @@ import DSButton from '@/design-system/DSButton/DSButton'
 import DSDropdown from '@/design-system/DSDropdown/DSDropdown'
 import {useFlow} from '@/features/flows'
 import {useUser} from '@/hooks'
-import {
-  faArrowLeftToLine,
-  faArrowsLeftRight,
-  faBell,
-  faCreditCard,
-  faFile,
-  faGlobe,
-  faList,
-  faMagnifyingGlass,
-  faPalette,
-  faPaperPlane,
-  faPlus,
-  faUniversity,
-  faUser,
-  faUserCircle,
-  faXmark,
-} from '@/icons'
 import {getComponentId} from '@/lib/component-registry/helpers'
 import {componentRegistry} from '@/lib/component-registry/registry'
 import {
@@ -31,6 +14,25 @@ import {
   MenuSeparator,
 } from '@ariakit/react'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
+import {
+  faBell,
+  faCreditCard,
+  faFile,
+  faPaperPlane,
+  faUser,
+} from '@fortawesome/pro-regular-svg-icons'
+import {
+  faArrowLeftToLine,
+  faArrowsLeftRight,
+  faGlobe,
+  faList,
+  faMagnifyingGlass,
+  faPalette,
+  faPlus,
+  faUniversity,
+  faUserCircle,
+  faXmark,
+} from '@fortawesome/pro-solid-svg-icons'
 import {useDeferredValue, useEffect, useMemo, useRef, useState} from 'react'
 import {useLocation, useNavigate} from 'react-router-dom'
 

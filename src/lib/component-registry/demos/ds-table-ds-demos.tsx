@@ -1,5 +1,6 @@
 import DSTable from '@/design-system/DSTable'
-import {faBuilding, faCreditCard, faGlobe, faLandmark} from '@/icons'
+import {faBuilding, faCreditCard} from '@fortawesome/pro-regular-svg-icons'
+import {faGlobe, faLandmark} from '@fortawesome/pro-solid-svg-icons'
 import {
   flexRender,
   getCoreRowModel,

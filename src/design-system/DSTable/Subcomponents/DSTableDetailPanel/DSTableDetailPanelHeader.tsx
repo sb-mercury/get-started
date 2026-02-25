@@ -4,8 +4,8 @@
  * Renders heading text, optional action buttons, and a close button.
  */
 import DSButton from '@/design-system/DSButton/DSButton'
-import {faXmark} from '@/icons'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
+import {faXmark} from '@fortawesome/pro-regular-svg-icons'
 import React from 'react'
 import styles from './DSTableDetailPanel.module.css'
 

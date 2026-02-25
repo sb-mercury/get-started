@@ -5,7 +5,7 @@ import DSModalDialog from '@/design-system/DSModal/DSModalDialog/DSModalDialog'
 import DSModalForm from '@/design-system/DSModal/DSModalForm/DSModalForm'
 import DSModalSplitForm from '@/design-system/DSModal/DSModalSplitForm/DSModalSplitForm'
 import DSText from '@/design-system/DSText/DSText'
-import {faGear} from '@/icons'
+import {faGear} from '@fortawesome/pro-regular-svg-icons'
 import React from 'react'
 
 /* ------------------------------------------------------------------ */

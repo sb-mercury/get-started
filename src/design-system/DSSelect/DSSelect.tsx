@@ -2,7 +2,6 @@ import DSText from '@/design-system/DSText/DSText'
 import DSDefaultInputError from '@/design-system/shared/DSDefaultInputError/DSDefaultInputError'
 import DSInputHelpText from '@/design-system/shared/DSInputHelpText/DSInputHelpText'
 import DSInputLabel from '@/design-system/shared/DSInputLabel/DSInputLabel'
-import {faCaretDown, faCheck} from '@/icons'
 import type {SelectPopoverProps} from '@ariakit/react'
 import {
   Select,
@@ -12,6 +11,7 @@ import {
   SelectPopover,
   useSelectStore,
 } from '@ariakit/react'
+import {faCaretDown, faCheck} from '@fortawesome/pro-solid-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import React from 'react'

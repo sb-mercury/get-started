@@ -1,5 +1,6 @@
 import DSButton from '@/design-system/DSButton/DSButton'
-import {faCircle, faEllipsis} from '@/icons'
+import {faCircle} from '@fortawesome/pro-regular-svg-icons'
+import {faEllipsis} from '@fortawesome/pro-solid-svg-icons'
 
 export function DSButtonSmallDemo() {
   return (

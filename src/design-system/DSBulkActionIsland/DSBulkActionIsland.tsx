@@ -9,7 +9,7 @@
 import {DSUnstyledButton} from '@/design-system/DSButton/Subcomponents/DSUnstyledButton'
 import DSText from '@/design-system/DSText/DSText'
 import DSTooltip from '@/design-system/DSTooltip/DSTooltip'
-import {faClose} from '@/icons'
+import {faClose} from '@fortawesome/pro-regular-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import React, {useEffect, useState} from 'react'

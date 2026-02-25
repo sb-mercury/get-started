@@ -8,7 +8,8 @@ import DSText from '@/design-system/DSText/DSText'
 import {FlowPageWrapper} from '@/features/flows/components'
 import type {FlowStepProps} from '@/features/flows/types'
 import {useRecipients} from '@/hooks'
-import {faChevronRight, faEnvelope, faPlus} from '@/icons'
+import {faEnvelope} from '@fortawesome/pro-regular-svg-icons'
+import {faChevronRight, faPlus} from '@fortawesome/pro-solid-svg-icons'
 import {useState} from 'react'
 
 function createFileEntry(file: File): TDSFileUploadFile {

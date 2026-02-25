@@ -11,7 +11,7 @@ import {DSUnstyledButton} from '@/design-system/DSButton/Subcomponents/DSUnstyle
 import type {IDSTextInputBaseProps} from '@/design-system/DSTextInput/DSTextInputBase/DSTextInputBase'
 import DSTextInputBase from '@/design-system/DSTextInput/DSTextInputBase/DSTextInputBase'
 import DSTooltip from '@/design-system/DSTooltip/DSTooltip'
-import {faCaretDown} from '@/icons'
+import {faCaretDown} from '@fortawesome/pro-solid-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import parsePhoneNumberFromString, {getCountryCallingCode} from 'libphonenumber-js'

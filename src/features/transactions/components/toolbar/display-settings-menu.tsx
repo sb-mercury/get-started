@@ -3,7 +3,6 @@
 import DSButton from '@/design-system/DSButton/DSButton'
 import DSToggleSwitch from '@/design-system/DSToggleSwitch/DSToggleSwitch'
 import DSTooltip from '@/design-system/DSTooltip/DSTooltip'
-import {faSliders} from '@/icons'
 import {
   Menu,
   MenuButton,
@@ -11,6 +10,7 @@ import {
   useMenuStore,
   useStoreState,
 } from '@ariakit/react'
+import {faSliders} from '@fortawesome/pro-regular-svg-icons'
 import classnames from 'classnames'
 import React from 'react'
 import {

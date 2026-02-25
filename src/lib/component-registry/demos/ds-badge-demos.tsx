@@ -1,5 +1,5 @@
 import DSBadge from '@/design-system/DSBadge/DSBadge'
-import {faCircle} from '@/icons'
+import {faCircle} from '@fortawesome/pro-regular-svg-icons'
 
 export function DSBadgeAllTypesDemo() {
   return (

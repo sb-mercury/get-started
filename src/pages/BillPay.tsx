@@ -12,7 +12,7 @@ import {
   faGear,
   faMessage,
   faPaperPlane,
-} from '@/icons'
+} from '@fortawesome/pro-regular-svg-icons'
 import {useCallback, useMemo, useState} from 'react'
 
 // ============================================================================

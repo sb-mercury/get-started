@@ -2,31 +2,6 @@ import {Icon} from '@/components/ui/icon'
 import {useDataSettings} from '@/context/DataContext'
 import {useUI} from '@/context/UIContext'
 import DSBadge from '@/design-system/DSBadge/DSBadge'
-import {
-  faAnglesUpDown,
-  faArrowLeftToLine,
-  faArrowRightArrowLeft,
-  faBookOpenCover,
-  faBuildingColumnsRegular,
-  faChartLine,
-  faCheck,
-  faChevronDown,
-  faChevronLeft,
-  faChevronUp,
-  faCreditCard,
-  faEnvelopeOpenText,
-  faFileInvoiceDollar,
-  faFont,
-  faGlobe,
-  faGrip,
-  faHome,
-  faLayerGroup,
-  faList,
-  faMailboxFlagUp,
-  faMoneyBillTransfer,
-  faPalette,
-  faSquare,
-} from '@/icons'
 import {componentRegistry, getComponentId} from '@/lib/component-registry'
 import {
   Menu,
@@ -35,6 +10,33 @@ import {
   MenuProvider,
   MenuSeparator,
 } from '@ariakit/react'
+import {
+  faAnglesUpDown,
+  faBookOpenCover,
+  faBuildingColumns as faBuildingColumnsRegular,
+  faCreditCard,
+  faEnvelopeOpenText,
+  faFileInvoiceDollar,
+  faHome,
+  faLayerGroup,
+  faMailboxFlagUp,
+  faMoneyBillTransfer,
+  faSquare,
+} from '@fortawesome/pro-regular-svg-icons'
+import {
+  faArrowLeftToLine,
+  faArrowRightArrowLeft,
+  faChartLine,
+  faCheck,
+  faChevronDown,
+  faChevronLeft,
+  faChevronUp,
+  faFont,
+  faGlobe,
+  faGrip,
+  faList,
+  faPalette,
+} from '@fortawesome/pro-solid-svg-icons'
 import {useEffect, useMemo, useState} from 'react'
 import {Link, useLocation} from 'react-router-dom'
 

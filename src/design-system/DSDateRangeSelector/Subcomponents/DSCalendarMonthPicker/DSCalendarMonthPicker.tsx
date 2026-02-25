@@ -8,7 +8,7 @@
 
 import {DSUnstyledButton} from '@/design-system/DSButton/Subcomponents/DSUnstyledButton'
 import DSText from '@/design-system/DSText/DSText'
-import {faArrowLeft, faArrowRight} from '@/icons'
+import {faArrowLeft, faArrowRight} from '@fortawesome/pro-regular-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import React, {

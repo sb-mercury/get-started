@@ -1,5 +1,5 @@
 import {Icon} from '@/components/ui/icon'
-import {faEllipsisVertical} from '@/icons'
+import {faEllipsisVertical} from '@fortawesome/pro-solid-svg-icons'
 import React, {useState} from 'react'
 import type {BreakdownItem} from '../types'
 import SegmentedControl from './SegmentedControl'

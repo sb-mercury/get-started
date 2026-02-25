@@ -4,7 +4,7 @@
  * Uses the same option function signature as DSAccountSelectorBase.
  */
 import DSText from '@/design-system/DSText/DSText'
-import {faPlusRegular} from '@/icons'
+import {faPlus as faPlusRegular} from '@fortawesome/pro-regular-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import {useState} from 'react'

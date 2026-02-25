@@ -6,7 +6,12 @@ import DSCombobox from '@/design-system/DSCombobox/DSCombobox'
 import DSText from '@/design-system/DSText/DSText'
 import {FlowPageNavigation, FlowPageWrapper} from '@/features/flows/components'
 import type {FlowStepProps} from '@/features/flows/types'
-import {faBolt, faBuildingColumns, faEllipsis, faLocationDot} from '@/icons'
+import {
+  faBolt,
+  faBuildingColumns,
+  faEllipsis,
+  faLocationDot,
+} from '@fortawesome/pro-solid-svg-icons'
 import {useState} from 'react'
 
 const PAYMENT_METHODS = [

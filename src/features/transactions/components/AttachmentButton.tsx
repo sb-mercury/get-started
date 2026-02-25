@@ -1,5 +1,6 @@
 import DSButton, {type DSButtonProps} from '@/design-system/DSButton/DSButton'
-import {faPaperclip, faReceipt} from '@/icons'
+import {faPaperclip} from '@fortawesome/pro-regular-svg-icons'
+import {faReceipt} from '@fortawesome/pro-solid-svg-icons'
 
 export interface AttachmentButtonProps extends Omit<
   DSButtonProps,

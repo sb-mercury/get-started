@@ -3,7 +3,13 @@ import DSText from '@/design-system/DSText/DSText'
 import DSTooltip from '@/design-system/DSTooltip/DSTooltip'
 import type {TDSTextColorName} from '@/design-system/tokens/colors/semantic'
 import {colorNameToVar} from '@/design-system/tokens/colors/utils'
-import {faCircleCheck, faFile, faSpinner, faTrashCan, faXmark} from '@/icons'
+import {faFile} from '@fortawesome/pro-regular-svg-icons'
+import {
+  faCircleCheck,
+  faSpinner,
+  faTrashCan,
+  faXmark,
+} from '@fortawesome/pro-solid-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import React from 'react'

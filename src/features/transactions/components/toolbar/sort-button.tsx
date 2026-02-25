@@ -2,8 +2,8 @@
 
 import DSButton from '@/design-system/DSButton/DSButton'
 import DSTooltip from '@/design-system/DSTooltip/DSTooltip'
-import {faArrowDownArrowUp} from '@/icons'
 import {Menu, MenuButton, MenuProvider, useMenuStore} from '@ariakit/react'
+import {faArrowDownArrowUp} from '@fortawesome/pro-solid-svg-icons'
 import classnames from 'classnames'
 import React from 'react'
 import {InlineCombobox, type ComboboxOption} from './inline-combobox'

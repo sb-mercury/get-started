@@ -4,7 +4,6 @@
  * Uses @ariakit/react Select components for accessible dropdown behavior.
  */
 import {DSModalContext} from '@/design-system/DSModal/modalContext'
-import {faCaretDown} from '@/icons'
 import {
   Select,
   SelectItem,
@@ -12,6 +11,7 @@ import {
   useSelectStore,
   useStoreState,
 } from '@ariakit/react'
+import {faCaretDown} from '@fortawesome/pro-solid-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import React, {useContext, useId} from 'react'

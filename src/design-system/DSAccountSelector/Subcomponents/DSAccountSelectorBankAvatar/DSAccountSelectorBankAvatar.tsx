@@ -5,7 +5,7 @@
  * generic circle icon for unknown.
  */
 import DSAvatar from '@/design-system/DSAvatar/DSAvatar'
-import {faUniversityRegular} from '@/icons'
+import {faUniversity as faUniversityRegular} from '@fortawesome/pro-regular-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import React from 'react'

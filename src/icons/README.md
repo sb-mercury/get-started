@@ -1,6 +1,6 @@
 # Font Awesome Pro Icons
 
-This directory contains the Font Awesome Pro 7.1.0 icon definitions for the Mercury Design System.
+Icons are provided by Font Awesome Pro 6.7.2 packages installed from local `.tgz` files in `packages/external/`.
 
 ## License
 
@@ -8,62 +8,46 @@ Font Awesome Pro is a commercial product. See `LICENSE.txt` for details.
 
 ## Usage
 
-Import icons from `@/icons`:
+Import icons directly from the appropriate `@fortawesome` package:
 
 ```tsx
-import { faHome, faChevronDown, faCheck } from '@/icons';
-import { Icon } from '@/components/ui/icon';
+import {faHome, faChevronDown} from '@fortawesome/pro-regular-svg-icons'
+import {faCheck, faPlus} from '@fortawesome/pro-solid-svg-icons'
+import {Icon} from '@/components/ui/icon'
 
 <Icon icon={faHome} />
 <Icon icon={faChevronDown} size="small" />
 ```
 
+## Available Packages
+
+| Package | Style | Prefix |
+|---------|-------|--------|
+| `@fortawesome/pro-regular-svg-icons` | Regular | `far` |
+| `@fortawesome/pro-solid-svg-icons` | Solid | `fas` |
+| `@fortawesome/pro-light-svg-icons` | Light | `fal` |
+| `@fortawesome/pro-duotone-svg-icons` | Duotone | `fad` |
+| `@fortawesome/pro-thin-svg-icons` | Thin | `fat` |
+| `@fortawesome/free-brands-svg-icons` | Brands | `fab` |
+
 ## Adding New Icons
 
-1. Edit `generate-icons.cjs` and add the new icon to the `iconMapping` object:
-
-```js
-const iconMapping = {
-  // ... existing icons ...
-  'new-icon-name': ['faNewIconName', 'solid'], // or 'regular'
-};
-```
-
-2. Run the generator:
-
-```bash
-node src/icons/generate-icons.cjs
-```
-
-3. Import and use the new icon:
+Just import from the right package. No registry or code generation needed.
 
 ```tsx
-import { faNewIconName } from '@/icons';
+import {faRocket} from '@fortawesome/pro-regular-svg-icons'
+```
+
+## When Both Styles Are Needed
+
+Use aliased imports when the same icon is needed in multiple styles:
+
+```tsx
+import {faXmark} from '@fortawesome/pro-regular-svg-icons'
+import {faXmark as faXmarkSolid} from '@fortawesome/pro-solid-svg-icons'
 ```
 
 ## Files
 
-- `index.ts` - Auto-generated TypeScript icon definitions
-- `generate-icons.cjs` - Script to generate icon definitions from metadata
-- `icons.json` - Font Awesome Pro metadata (source data)
-- `LICENSE.txt` - Font Awesome Pro license
-
-## Available Icons
-
-See `index.ts` for the complete list of available icons.
-
-### Regular Style (far)
-- faHome, faChartBar, faCreditCard, faBuilding, faEnvelope, faFileText
-- faBookmark, faBell, faUser, faFile, faCalendar, faSquare
-- faCircle, faCircleQuestion, faClock, faPaperPlane
-
-### Solid Style (fas)
-- faInbox, faList, faArrowRightArrowLeft, faChartLine, faRotateRight
-- faBookOpen, faChevronDown, faChevronUp, faChevronLeft, faChevronRight
-- faLayerGroup, faPalette, faFont, faMagnifyingGlass, faXmark
-- faGlobe, faBuildingColumns, faUserCircle, faArrowTrendUp, faArrowTrendDown
-- faRightLeft, faPlus, faEllipsis, faSnowflake, faPencil, faCopy
-- faLink, faCircleCheck, faGreaterThanEqual, faDollarSign, faSpinner
-- faGavel, faPaperclip, faEquals, faLessThanEqual, faTag
-- faArrowUp, faSort, faSliders, faDownload, faCaretDown, faCheck
-- faUniversity (alias for faBuildingColumns)
+- `LICENSE.txt` — Font Awesome Pro license
+- `cards/` — Custom payment card SVG artwork

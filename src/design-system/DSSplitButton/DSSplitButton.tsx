@@ -7,9 +7,9 @@
  */
 import DSDropdownMenu from '@/design-system/DSDropdown/DSDropdownMenu/DSDropdownMenu'
 import type {IDSDropdownMenuItemProps} from '@/design-system/DSDropdown/DSDropdownMenuItem/DSDropdownMenuItem'
-import {faChevronDown} from '@/icons'
 import {MenuButton, MenuProvider, useMenuStore} from '@ariakit/react'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
+import {faChevronDown} from '@fortawesome/pro-regular-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import React, {forwardRef} from 'react'

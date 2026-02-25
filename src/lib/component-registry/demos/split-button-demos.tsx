@@ -1,6 +1,6 @@
 import type {IDSDropdownMenuItemProps} from '@/design-system/DSDropdown/DSDropdownMenuItem/DSDropdownMenuItem'
 import DSSplitButton from '@/design-system/DSSplitButton/DSSplitButton'
-import {faPlus} from '@/icons'
+import {faPlus} from '@fortawesome/pro-solid-svg-icons'
 
 const defaultItems: IDSDropdownMenuItemProps[] = [
   {uniqueId: 'label-1', label: 'Label', onClick: () => {}},

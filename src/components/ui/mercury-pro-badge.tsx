@@ -1,7 +1,8 @@
 import {Icon} from '@/components/ui/icon'
 import DSBadge from '@/design-system/DSBadge/DSBadge'
 import DSButton from '@/design-system/DSButton/DSButton'
-import {faCheck, faGear} from '@/icons'
+import {faGear} from '@fortawesome/pro-regular-svg-icons'
+import {faCheck} from '@fortawesome/pro-solid-svg-icons'
 import {useEffect, useRef, useState} from 'react'
 
 const FEATURES = ['Recurring invoicing', '$0/ACH debit transaction', 'Invoicing API']

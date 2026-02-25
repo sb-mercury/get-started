@@ -1,5 +1,9 @@
 import DSIconList from '@/design-system/DSIconList/DSIconList'
-import {faCircleCheck, faDollarSign, faShield} from '@/icons'
+import {
+  faCircleCheck,
+  faDollarSign,
+  faShield,
+} from '@fortawesome/pro-solid-svg-icons'
 
 export function DSIconListDefaultDemo() {
   return (

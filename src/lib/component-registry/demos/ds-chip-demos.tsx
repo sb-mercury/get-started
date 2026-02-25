@@ -1,7 +1,8 @@
 import {DSChip} from '@/design-system/DSChip/DSChip'
 import {DSBooleanChip} from '@/design-system/DSChip/Variants/DSBooleanChip/DSBooleanChip'
 import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
-import {faFilter, faTag} from '@/icons'
+import {faTag} from '@fortawesome/pro-regular-svg-icons'
+import {faFilter} from '@fortawesome/pro-solid-svg-icons'
 import {useState} from 'react'
 
 export function DSChipDefaultDemo() {

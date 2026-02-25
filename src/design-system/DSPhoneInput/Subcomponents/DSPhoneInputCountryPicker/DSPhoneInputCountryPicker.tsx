@@ -10,7 +10,7 @@
 import DSText from '@/design-system/DSText/DSText'
 import DSTextInput from '@/design-system/DSTextInput/DSTextInput'
 import {scrollIntoView} from '@/design-system/utils/ScrollIntoView'
-import {faMagnifyingGlass} from '@/icons'
+import {faMagnifyingGlass} from '@fortawesome/pro-solid-svg-icons'
 import classnames from 'classnames'
 import {
   memo,

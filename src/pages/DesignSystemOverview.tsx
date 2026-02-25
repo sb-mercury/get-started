@@ -1,8 +1,9 @@
 import {Icon} from '@/components/ui/icon'
 import DSCard from '@/design-system/DSCard/DSCard'
 import DSTable from '@/design-system/DSTable'
-import {faFont, faGrip, faLayerGroup, faPalette, faSquare} from '@/icons'
 import {componentRegistry, getComponentId} from '@/lib/component-registry'
+import {faLayerGroup, faSquare} from '@fortawesome/pro-regular-svg-icons'
+import {faFont, faGrip, faPalette} from '@fortawesome/pro-solid-svg-icons'
 import {useCallback} from 'react'
 import {Link, useNavigate} from 'react-router-dom'
 

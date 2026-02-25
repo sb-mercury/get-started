@@ -200,7 +200,38 @@ style={{ fontFamily: 'var(--ds-font-family-text)', fontSize: 15 }}
 
 ## Icons
 
-Always use the `Icon` component from `@/components/ui/icon`. Always import icons from `@/icons` — never from `@fortawesome/*` directly. Never generate inline SVGs.
+Always use the `Icon` component from `@/components/ui/icon` for app-level code. Import icons directly from `@fortawesome/pro-{style}-svg-icons`. Never generate inline SVGs.
+
+```tsx
+// App-level code: use the Icon wrapper
+import {faHome} from '@fortawesome/pro-regular-svg-icons'
+import {Icon} from '@/components/ui/icon'
+<Icon icon={faHome} />
+
+// DS components: use FontAwesomeIcon directly
+import {faXmark} from '@fortawesome/pro-solid-svg-icons'
+import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
+<FontAwesomeIcon icon={faXmark} />
+```
+
+### Available Packages
+
+| Package | Style | Prefix |
+|---------|-------|--------|
+| `@fortawesome/pro-regular-svg-icons` | Regular | `far` |
+| `@fortawesome/pro-solid-svg-icons` | Solid | `fas` |
+| `@fortawesome/pro-light-svg-icons` | Light | `fal` |
+| `@fortawesome/pro-duotone-svg-icons` | Duotone | `fad` |
+| `@fortawesome/pro-thin-svg-icons` | Thin | `fat` |
+| `@fortawesome/free-brands-svg-icons` | Brands | `fab` |
+
+Any icon in these packages is available — just import it. No registry to update.
+
+When both styles of the same icon are needed, use aliased imports:
+```tsx
+import {faXmark} from '@fortawesome/pro-regular-svg-icons'
+import {faXmark as faXmarkSolid} from '@fortawesome/pro-solid-svg-icons'
+```
 
 ### Sizes
 
@@ -208,16 +239,6 @@ Always use the `Icon` component from `@/components/ui/icon`. Always import icons
 |---|---|---|---|
 | `default` | 24x24px | 13px | Standard for most contexts |
 | `small` | 20x20px | 11px | Only when explicitly specified for compact UI |
-
-### Available Icons
-
-**Regular (far):** faHome, faChartBar, faCreditCard, faBuilding, faEnvelope, faFileText, faBookmark, faBell, faUser, faFile, faCalendar, faSquare, faCircle, faCircleQuestion, faClock, faPaperPlane, faGear, faMessage, faArrowUpFromBracket, faCircleUp, faTag
-
-**Solid (fas):** faInbox, faList, faArrowRightArrowLeft, faChartLine, faRotateRight, faBookOpen, faChevronDown, faChevronUp, faChevronLeft, faChevronRight, faLayerGroup, faPalette, faFont, faMagnifyingGlass, faXmark, faGlobe, faBuildingColumns, faUserCircle, faArrowTrendUp, faArrowTrendDown, faRightLeft, faPlus, faEllipsis, faEllipsisVertical, faSnowflake, faPencil, faCopy, faLink, faCircleCheck, faGreaterThanEqual, faDollarSign, faSpinner, faGavel, faPaperclip, faEquals, faLessThanEqual, faArrowUp, faArrowUpRight, faArrowDownRight, faSort, faSliders, faFilter, faBars, faBarsFilter, faDownload, faCaretDown, faCheck, faTerminal, faWindowMaximize, faArrowUpFromLine, faUpRightAndDownLeftFromCenter, faDownLeftAndUpRightToCenter, faMicrophone, faArrowTurnDownLeft, faCircleInfo, faEye, faEyeSlash, faArrowLeft, faArrowRight, faChartColumn, faArrowLeftToLine, faArrowsLeftRight, faTrashCan, faPenToSquare, faArrowDown, faShareNodes, faLock, faUnlock, faShield, faStar, faHeart, faCircleExclamation, faTriangleExclamation, faCircleXmark, faPrint, faReceipt, faMoneyBill, faWallet, faHandHoldingDollar, faLandmark, faPiggyBank, faMoneyBillTransfer, faClockRotateLeft, faFileInvoiceDollar, faUsers, faUserPlus, faUserMinus, faUserGear, faAddressBook, faGrip, faTableCells, faChartPie, faArrowDownArrowUp, faBolt, faWandMagicSparkles, faCode, faDatabase, faServer, faCloud, faPlug, faKey, faThumbtack, faFlag, faLocationDot, faPhone, faImage, faCamera, faVideo, faMusic, faVolumeHigh, faWifi, faBatteryFull, faThumbsUp, faThumbsDown, faUniversity
-
-**Brands (fab):** faWindows
-
-To add a missing icon: add it to `iconMapping` in `src/icons/generate-icons.cjs`, then run `node src/icons/generate-icons.cjs`.
 
 ### Icon Colors
 

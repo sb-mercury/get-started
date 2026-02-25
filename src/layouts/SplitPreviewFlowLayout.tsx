@@ -1,7 +1,7 @@
 import DSButton from '@/design-system/DSButton/DSButton'
 import DSTabBar from '@/design-system/DSTabBar/DSTabBar'
 import {DSFlowPreviewPanel} from '@/design-system/flow'
-import {faXmark} from '@/icons'
+import {faXmark} from '@fortawesome/pro-solid-svg-icons'
 
 interface SplitPreviewFlowLayoutProps {
   steps: Array<{id: string; label: string}>

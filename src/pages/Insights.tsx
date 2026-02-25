@@ -26,7 +26,12 @@ import type {
   TimePeriod,
   TimeRange,
 } from '@/features/insights'
-import {faChartBar, faChevronLeft, faChevronRight, faEllipsisVertical} from '@/icons'
+import {faChartBar} from '@fortawesome/pro-regular-svg-icons'
+import {
+  faChevronLeft,
+  faChevronRight,
+  faEllipsisVertical,
+} from '@fortawesome/pro-solid-svg-icons'
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 
 function startOfMonth(d: Date): Date {

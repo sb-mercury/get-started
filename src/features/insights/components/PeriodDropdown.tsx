@@ -1,5 +1,6 @@
 import {Icon} from '@/components/ui/icon'
-import {faCalendar, faCheck, faChevronDown} from '@/icons'
+import {faCalendar} from '@fortawesome/pro-regular-svg-icons'
+import {faCheck, faChevronDown} from '@fortawesome/pro-solid-svg-icons'
 import React, {useEffect, useRef, useState} from 'react'
 import type {TimePeriod} from '../types'
 

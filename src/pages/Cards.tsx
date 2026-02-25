@@ -7,17 +7,16 @@ import DSPaymentCard from '@/design-system/DSPaymentCard/DSPaymentCard'
 import type {TDSPaymentCardVariant} from '@/design-system/DSPaymentCard/types'
 import DSTabBar from '@/design-system/DSTabBar/DSTabBar'
 import DSTable from '@/design-system/DSTable'
+import {faBarsFilter, faCopy} from '@fortawesome/pro-regular-svg-icons'
 import {
-  faBarsFilter,
   faChevronDown,
   faChevronRight,
-  faCopy,
   faList,
   faPencil,
   faPlus,
   faSnowflake,
   faXmark,
-} from '@/icons'
+} from '@fortawesome/pro-solid-svg-icons'
 import classnames from 'classnames'
 import {useMemo, useRef, useState} from 'react'
 

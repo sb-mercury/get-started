@@ -2,7 +2,6 @@
 
 import DSButton from '@/design-system/DSButton/DSButton'
 import DSTooltip from '@/design-system/DSTooltip/DSTooltip'
-import {faGridDividers} from '@/icons'
 import {
   Menu,
   MenuButton,
@@ -10,6 +9,7 @@ import {
   useMenuStore,
   useStoreState,
 } from '@ariakit/react'
+import {faGridDividers} from '@fortawesome/pro-regular-svg-icons'
 import classnames from 'classnames'
 import {InlineCombobox, type ComboboxOption} from './inline-combobox'
 

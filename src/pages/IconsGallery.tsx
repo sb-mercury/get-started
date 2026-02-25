@@ -1,8 +1,38 @@
 import {Icon} from '@/components/ui/icon'
 import DSCard from '@/design-system/DSCard/DSCard'
 import {DSChip} from '@/design-system/DSChip/DSChip'
+import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
 import {
-  // Solid (fas)
+  faArrowUpFromBracket,
+  faBarsFilter,
+  faBell,
+  faBookmark,
+  faBuilding,
+  faCalendar,
+  faChartBar,
+  faCircle,
+  faCircleQuestion,
+  faCircleUp,
+  faClock,
+  faCopy,
+  faCreditCard,
+  faDownload,
+  faEnvelope,
+  faFile,
+  faFileText,
+  faGear,
+  faHome,
+  faLayerGroup,
+  faMessage,
+  faPaperclip,
+  faPaperPlane,
+  faSliders,
+  faSort,
+  faSquare,
+  faTag,
+  faUser,
+} from '@fortawesome/pro-regular-svg-icons'
+import {
   faArrowDown,
   faArrowDownArrowUp,
   faArrowDownRight,
@@ -15,20 +45,12 @@ import {
   faArrowTrendDown,
   faArrowTrendUp,
   faArrowUp,
-  // Regular (far)
-  faArrowUpFromBracket,
   faArrowUpFromLine,
   faArrowUpRight,
   faBars,
-  faBarsFilter,
-  faBell,
-  faBookmark,
   faBookOpen,
-  faBuilding,
   faBuildingColumns,
-  faCalendar,
   faCaretDown,
-  faChartBar,
   faChartColumn,
   faChartLine,
   faCheck,
@@ -36,62 +58,40 @@ import {
   faChevronLeft,
   faChevronRight,
   faChevronUp,
-  faCircle,
   faCircleCheck,
   faCircleInfo,
-  faCircleQuestion,
-  faCircleUp,
-  faClock,
-  faCopy,
-  faCreditCard,
   faDollarSign,
   faDownLeftAndUpRightToCenter,
-  faDownload,
   faEllipsis,
   faEllipsisVertical,
-  faEnvelope,
   faEquals,
   faEye,
   faEyeSlash,
-  faFile,
-  faFileText,
   faFont,
   faGavel,
-  faGear,
   faGlobe,
   faGreaterThanEqual,
   faGridDividers,
   faGrip,
-  faHome,
   faInbox,
-  faLayerGroup,
   faLessThanEqual,
   faLink,
   faList,
   faMagnifyingGlass,
-  faMessage,
   faMicrophone,
   faPalette,
-  faPaperclip,
-  faPaperPlane,
   faPencil,
   faPlus,
   faRotateRight,
-  faSliders,
   faSnowflake,
-  faSort,
   faSpinner,
-  faSquare,
-  faTag,
   faThumbsDown,
   faThumbsUp,
   faUniversity,
   faUpRightAndDownLeftFromCenter,
-  faUser,
   faUserCircle,
   faXmark,
-} from '@/icons'
-import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
+} from '@fortawesome/pro-solid-svg-icons'
 import {useMemo, useState} from 'react'
 
 interface IconEntry {
@@ -362,7 +362,7 @@ export function IconsGallery() {
             <h3 className="text-label-demi mb-2">Import & Render</h3>
             <pre className="ds-icon-gallery-code text-body-sm">
               {`import { Icon } from '@/components/ui/icon';
-import { faHome } from '@/icons';
+import {faHome} from '@fortawesome/pro-regular-svg-icons'
 
 <Icon icon={faHome} />           // Default (24×24)
 <Icon icon={faHome} size="small" /> // Small (20×20)`}

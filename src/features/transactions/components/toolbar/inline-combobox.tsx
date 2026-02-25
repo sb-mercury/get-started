@@ -1,8 +1,8 @@
 'use client'
 
 import {Icon} from '@/components/ui/icon'
-import {faCaretDown} from '@/icons'
 import {Menu, MenuButton, MenuItem, MenuProvider, useMenuStore} from '@ariakit/react'
+import {faCaretDown} from '@fortawesome/pro-solid-svg-icons'
 import classnames from 'classnames'
 import React from 'react'
 

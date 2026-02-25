@@ -7,8 +7,8 @@
  */
 import DSButton from '@/design-system/DSButton/DSButton'
 import DSMercuryLogo from '@/design-system/DSMercuryLogo/DSMercuryLogo'
-import {faXmark} from '@/icons'
 import {Dialog, useDialogStore} from '@ariakit/react'
+import {faXmark} from '@fortawesome/pro-solid-svg-icons'
 import classnames from 'classnames'
 import type React from 'react'
 import styles from './DSFullScreenModal.module.css'

@@ -13,7 +13,7 @@
 import DSButton from '@/design-system/DSButton/DSButton'
 import {DSChip} from '@/design-system/DSChip/DSChip'
 import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
-import {faLock} from '@/icons'
+import {faLock} from '@fortawesome/pro-regular-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import React, {useCallback, useEffect, useRef, useState} from 'react'
