@@ -10,7 +10,7 @@
  *
  * PostCSS @define-mixin / @mixin syntax, matching mercury-web.
  * Usage in component CSS modules:
- *   @import '../../mixins.css';
+ *   @import '@/mixins.css';
  *   .myClass { @mixin visually-hidden; }
  */
 

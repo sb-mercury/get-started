@@ -9,7 +9,7 @@
  * Row divider borders are on <td> in DSTableCell.module.css instead.
  * Hover/focus background still works on <tr> via inheritance.
  */
-@import '../../../../mixins.css';
+@import '@/mixins.css';
 
 .tableRow {
   position: relative;

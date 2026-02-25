@@ -1,5 +1,5 @@
 /* Last synced with mercury-web: 2026-02-24 */
-@import '../../../../../mixins.css';
+@import '@/mixins.css';
 
 .sortableHeader {
   cursor: pointer;

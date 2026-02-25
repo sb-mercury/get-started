@@ -1,4 +1,4 @@
-@import '../../mixins.css';
+@import '@/mixins.css';
 
 .tableWrapper {
   --table-row-hover-shoulder-padding: 16px;
