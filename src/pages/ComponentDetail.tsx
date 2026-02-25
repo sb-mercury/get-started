@@ -7,6 +7,7 @@ import {
   dsChipDSVariantComponents,
   dsComboboxVariantComponents,
   dsDefaultInputErrorVariantComponents,
+  dsFullScreenModalVariantComponents,
   dsInputLabelVariantComponents,
   dsKeyboardKeyVariantComponents,
   dsLoadingIndicatorVariantComponents,
@@ -41,8 +42,8 @@ export function ComponentDetail() {
             No component ID provided.
           </p>
           <Link
-            to="/components"
-            className="text-primary hover:underline mt-4 inline-block"
+            to="/components/list"
+            className="text-primary ds-link-hover-underline mt-4 inline-block"
           >
             ← Back to Components
           </Link>
@@ -62,8 +63,8 @@ export function ComponentDetail() {
             Component "{componentId}" does not exist.
           </p>
           <Link
-            to="/components"
-            className="text-primary hover:underline mt-4 inline-block"
+            to="/components/list"
+            className="text-primary ds-link-hover-underline mt-4 inline-block"
           >
             ← Back to Components
           </Link>
@@ -162,6 +163,9 @@ export function ComponentDetail() {
               VariantComponent = dsToastVariantComponents[variant.name] || Component
             } else if (info.name === 'DSModal') {
               VariantComponent = dsModalVariantComponents[variant.name] || Component
+            } else if (info.name === 'DSFullScreenModal') {
+              VariantComponent =
+                dsFullScreenModalVariantComponents[variant.name] || Component
             } else if (info.name === 'DSTooltip') {
               VariantComponent =
                 dsTooltipVariantComponents[variant.name] || Component
@@ -181,7 +185,10 @@ export function ComponentDetail() {
                 {/* Component Preview */}
                 <div className="rounded-lg border bg-background p-4 overflow-x-auto">
                   {info.name === 'TopNav' ? (
-                    <div className="scale-75 origin-top-left w-[133.33%]">
+                    <div
+                      className="scale-75 origin-top-left"
+                      style={{width: '133.33%'}}
+                    >
                       <Component {...variant.props} />
                     </div>
                   ) : info.name === 'DSTable' ||
@@ -206,6 +213,7 @@ export function ComponentDetail() {
                     info.name === 'DSTabBar' ||
                     info.name === 'DSToast' ||
                     info.name === 'DSModal' ||
+                    info.name === 'DSFullScreenModal' ||
                     info.name === 'DSTooltip' ||
                     info.name === 'DSPageHeader' ||
                     info.name === 'DSPaymentCard' ? (
@@ -233,8 +241,8 @@ export function ComponentDetail() {
         <div className="flex items-center justify-between mb-4">
           <div>
             <Link
-              to="/components"
-              className="text-body-sm text-muted-foreground hover:text-foreground mb-2 inline-block"
+              to="/components/list"
+              className="text-body-sm text-muted-foreground ds-link-hover-foreground mb-2 inline-block"
             >
               ← Back to Components
             </Link>

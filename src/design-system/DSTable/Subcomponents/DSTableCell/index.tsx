@@ -24,6 +24,8 @@ export interface DSTableCellBaseProps {
   minWidth?: TDSTableCellWidthProp
   width?: TDSTableCellWidthProp
   loading?: boolean
+  /** Width of the loading skeleton bar (e.g. '60%'). Only used when loading=true. */
+  loadingWidth?: string
   pulse?: boolean
   onClick?: (event: React.MouseEvent<HTMLTableCellElement>) => void
 }
@@ -35,6 +37,7 @@ const DSTableCell = ({
   minWidth,
   width,
   loading = false,
+  loadingWidth,
   pulse = true,
   onClick,
 }: DSTableCellBaseProps) => {
@@ -56,15 +59,26 @@ const DSTableCell = ({
       data-ds-table-row-hovered={hovered}
       onClick={onClick}
     >
-      {loading ? <InternalLoadingCell pulse={pulse} /> : children}
+      {loading ? (
+        <InternalLoadingCell pulse={pulse} width={loadingWidth} />
+      ) : (
+        children
+      )}
     </td>
   )
 }
 
-const InternalLoadingCell = ({pulse = true}: {pulse?: boolean}) => {
+const InternalLoadingCell = ({
+  pulse = true,
+  width: skeletonWidth = '100%',
+}: {
+  pulse?: boolean
+  width?: string
+}) => {
   return (
     <div
       className={classnames(styles.loadingCell, pulse && styles.loadingCellPulsing)}
+      style={{width: skeletonWidth}}
     >
       <span className={styles.visuallyHidden}>Loading</span>
     </div>

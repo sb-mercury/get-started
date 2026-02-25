@@ -1,6 +1,7 @@
 'use client'
 
 import DSButton from '@/design-system/DSButton/DSButton'
+import DSTooltip from '@/design-system/DSTooltip/DSTooltip'
 import {faArrowDownArrowUp} from '@/icons'
 import {Menu, MenuButton, MenuProvider, useMenuStore} from '@ariakit/react'
 import classnames from 'classnames'
@@ -134,25 +135,27 @@ export function SortButton({
 
   return (
     <MenuProvider store={menuStore}>
-      <div className={classnames('relative', className)} title={tooltip}>
-        <MenuButton
-          render={
-            <DSButton
-              variant={{
-                style: 'tertiary',
-                size: 'small',
-                icon: {icon: faArrowDownArrowUp, side: 'center'},
-              }}
-              preventDefault={false}
-              data-state={isOpen ? 'open' : 'closed'}
-              className="ds-menu-trigger"
-              aria-label="Sort"
-            >
-              Sort
-            </DSButton>
-          }
-        />
-      </div>
+      <DSTooltip tooltipText={tooltip} tooltipPlacement="top">
+        <div className={classnames('relative', className)}>
+          <MenuButton
+            render={
+              <DSButton
+                variant={{
+                  style: 'tertiary',
+                  size: 'small',
+                  icon: {icon: faArrowDownArrowUp, side: 'center'},
+                }}
+                preventDefault={false}
+                data-state={isOpen ? 'open' : 'closed'}
+                className="ds-menu-trigger"
+                aria-label="Sort"
+              >
+                Sort
+              </DSButton>
+            }
+          />
+        </div>
+      </DSTooltip>
       <Menu
         portal
         gutter={4}

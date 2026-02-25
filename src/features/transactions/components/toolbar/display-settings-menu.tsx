@@ -2,6 +2,7 @@
 
 import DSButton from '@/design-system/DSButton/DSButton'
 import DSToggleSwitch from '@/design-system/DSToggleSwitch/DSToggleSwitch'
+import DSTooltip from '@/design-system/DSTooltip/DSTooltip'
 import {faSliders} from '@/icons'
 import {
   Menu,
@@ -157,6 +158,8 @@ export interface DisplaySettingsMenuProps {
   buttonVariant?: 'icon' | 'button'
   /** Trigger element (for custom triggers) */
   trigger?: React.ReactElement
+  /** Tooltip text */
+  tooltip?: string
 }
 
 // ============================================================================
@@ -264,6 +267,7 @@ export function DisplaySettingsMenu({
   className,
   buttonVariant = 'icon',
   trigger,
+  tooltip = 'Settings',
 }: DisplaySettingsMenuProps) {
   const menuStore = useMenuStore({
     open,
@@ -343,7 +347,9 @@ export function DisplaySettingsMenu({
 
   return (
     <MenuProvider store={menuStore}>
-      <MenuButton render={trigger || defaultTrigger} />
+      <DSTooltip tooltipText={tooltip} tooltipPlacement="top">
+        <MenuButton render={trigger || defaultTrigger} />
+      </DSTooltip>
       <Menu
         portal
         gutter={4}

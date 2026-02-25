@@ -1,4 +1,5 @@
 import DSCard from '@/design-system/DSCard/DSCard'
+import DSText from '@/design-system/DSText/DSText'
 
 interface RadiusSampleProps {
   name: string
@@ -16,8 +17,7 @@ function RadiusSample({
   description,
 }: RadiusSampleProps) {
   return (
-    <div className="flex items-start gap-6 p-6 bg-[var(--color-bg-secondary)] rounded-lg">
-      {/* Visual sample - white container with border */}
+    <div className="flex items-start gap-6 p-6 ds-gallery-sample-card rounded-lg">
       <div
         className="w-24 h-24 flex-shrink-0 flex items-center justify-center"
         style={{
@@ -26,28 +26,33 @@ function RadiusSample({
           borderRadius: value,
         }}
       >
-        <span className="text-[var(--ds-text-secondary)] text-tiny">{value}</span>
+        <DSText size="tiny" color="text-secondary">
+          {value}
+        </DSText>
       </div>
 
-      {/* Details */}
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-3 mb-2">
           <h3 className="text-title-secondary">{name}</h3>
-          <code className="text-tiny bg-[var(--color-bg-tertiary)] px-2 py-1 rounded font-mono">
+          <code className="text-tiny ds-gallery-code-inline font-mono">
             {utilityClass}
           </code>
         </div>
-        <p className="text-body text-[var(--ds-text-secondary)] mb-3">
+        <DSText size="body-default" color="text-secondary" tag="p" className="mb-3">
           {description}
-        </p>
+        </DSText>
         <div className="flex flex-wrap gap-4 text-tiny">
           <div>
-            <span className="text-[var(--ds-text-tertiary)]">CSS Variable:</span>{' '}
-            <code className="font-mono text-[var(--ds-text-default)]">{cssVar}</code>
+            <DSText size="tiny" color="text-tertiary">
+              CSS Variable:
+            </DSText>{' '}
+            <code className="font-mono">{cssVar}</code>
           </div>
           <div>
-            <span className="text-[var(--ds-text-tertiary)]">Value:</span>{' '}
-            <code className="font-mono text-[var(--ds-text-default)]">{value}</code>
+            <DSText size="tiny" color="text-tertiary">
+              Value:
+            </DSText>{' '}
+            <code className="font-mono">{value}</code>
           </div>
         </div>
       </div>
@@ -73,46 +78,42 @@ function UtilityClassReference() {
         <div data-slot="card-title" className="ds-card-title text-title-secondary">
           Utility Class Reference
         </div>
-        <p className="text-body-sm text-[var(--ds-text-secondary)] mt-1">
+        <DSText
+          size="body-secondary"
+          color="text-secondary"
+          tag="p"
+          className="mt-1"
+        >
           Use these classes from{' '}
-          <code className="bg-[var(--color-bg-tertiary)] px-1 rounded">
-            utilities.css
-          </code>{' '}
-          for border radius
-        </p>
+          <code className="ds-gallery-code-inline">utilities.css</code> for border
+          radius
+        </DSText>
       </div>
       <div data-slot="card-content" className="ds-card-content">
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="border-b border-[var(--color-border)]">
-                <th className="text-label-demi text-[var(--ds-text-default)] py-3 pr-4">
-                  Class
-                </th>
-                <th className="text-label-demi text-[var(--ds-text-default)] py-3 pr-4">
-                  Value
-                </th>
-                <th className="text-label-demi text-[var(--ds-text-default)] py-3">
-                  Description
-                </th>
+              <tr className="ds-gallery-table-row">
+                <th className="text-label-demi py-3 pr-4">Class</th>
+                <th className="text-label-demi py-3 pr-4">Value</th>
+                <th className="text-label-demi py-3">Description</th>
               </tr>
             </thead>
             <tbody>
               {classes.map(row => (
-                <tr
-                  key={row.class}
-                  className="border-b border-[var(--color-border)] last:border-0"
-                >
+                <tr key={row.class} className="ds-gallery-table-row">
                   <td className="py-3 pr-4">
-                    <code className="text-body-sm font-mono bg-[var(--color-bg-secondary)] px-2 py-1 rounded">
+                    <code className="text-body-sm font-mono ds-gallery-code-inline">
                       {row.class}
                     </code>
                   </td>
-                  <td className="py-3 pr-4 text-body-sm text-[var(--ds-text-default)]">
-                    {row.value}
+                  <td className="py-3 pr-4">
+                    <DSText size="body-secondary">{row.value}</DSText>
                   </td>
-                  <td className="py-3 text-body-sm text-[var(--ds-text-secondary)]">
-                    {row.description}
+                  <td className="py-3">
+                    <DSText size="body-secondary" color="text-secondary">
+                      {row.description}
+                    </DSText>
                   </td>
                 </tr>
               ))}
@@ -162,16 +163,14 @@ export function BorderRadiusGallery() {
 
   return (
     <div className="ds-page-stack-loose">
-      {/* Header */}
       <div>
         <h1 className="text-title-hero mb-2">Border Radius</h1>
-        <p className="text-body-lg text-[var(--ds-text-secondary)]">
+        <DSText size="body-large" color="text-secondary" tag="p">
           A 4-tier border radius system for visual consistency. All border radius
           values should use one of these 4 defined values.
-        </p>
+        </DSText>
       </div>
 
-      {/* The 4 Radius Values */}
       <section className="ds-page-stack">
         <h2 className="text-title-secondary mb-2">The 4 Border Radius Values</h2>
         <div className="ds-page-stack-tight">
@@ -181,23 +180,23 @@ export function BorderRadiusGallery() {
         </div>
       </section>
 
-      {/* Utility Class Reference */}
       <section>
         <UtilityClassReference />
       </section>
 
-      {/* Usage Guidelines */}
-      <DSCard className="ds-card bg-[var(--ds-neutral-base-100)]" noHover>
+      <DSCard className="ds-card ds-gallery-highlight-card" noHover>
         <div data-slot="card-header" className="ds-card-header">
           <div data-slot="card-title" className="ds-card-title text-title-secondary">
             Usage Guidelines
           </div>
         </div>
         <div data-slot="card-content" className="ds-card-content space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Do's */}
+          <div className="ds-grid-responsive-2">
             <div>
-              <h3 className="text-label-demi text-[var(--ds-green-magic-600)] mb-3 flex items-center gap-2">
+              <h3
+                className="text-label-demi mb-3 flex items-center gap-2"
+                style={{color: 'var(--ds-green-magic-600)'}}
+              >
                 <svg
                   className="w-5 h-5"
                   fill="none"
@@ -213,35 +212,30 @@ export function BorderRadiusGallery() {
                 </svg>
                 Do
               </h3>
-              <ul className="space-y-2 text-body text-[var(--ds-neutral-base-600)]">
-                <li>
-                  • Use{' '}
-                  <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded">
-                    rounded-md
-                  </code>{' '}
-                  as your default choice
-                </li>
-                <li>
-                  • Use{' '}
-                  <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded">
-                    rounded-full
-                  </code>{' '}
+              <ul className="space-y-2">
+                <DSText size="body-default" color="text-secondary" tag="li">
+                  • Use <code className="ds-gallery-code-inline">rounded-md</code> as
+                  your default choice
+                </DSText>
+                <DSText size="body-default" color="text-secondary" tag="li">
+                  • Use <code className="ds-gallery-code-inline">rounded-full</code>{' '}
                   for all circular elements
-                </li>
-                <li>
-                  • Use{' '}
-                  <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded">
-                    rounded-sm
-                  </code>{' '}
+                </DSText>
+                <DSText size="body-default" color="text-secondary" tag="li">
+                  • Use <code className="ds-gallery-code-inline">rounded-sm</code>{' '}
                   for compact inline elements
-                </li>
-                <li>• Keep consistent radii on similar components</li>
+                </DSText>
+                <DSText size="body-default" color="text-secondary" tag="li">
+                  • Keep consistent radii on similar components
+                </DSText>
               </ul>
             </div>
 
-            {/* Don'ts */}
             <div>
-              <h3 className="text-label-demi text-[var(--ds-red-magic-600)] mb-3 flex items-center gap-2">
+              <h3
+                className="text-label-demi mb-3 flex items-center gap-2"
+                style={{color: 'var(--ds-red-magic-600)'}}
+              >
                 <svg
                   className="w-5 h-5"
                   fill="none"
@@ -257,43 +251,41 @@ export function BorderRadiusGallery() {
                 </svg>
                 Don't
               </h3>
-              <ul className="space-y-2 text-body text-[var(--ds-text-secondary)]">
-                <li>
+              <ul className="space-y-2">
+                <DSText size="body-default" color="text-secondary" tag="li">
                   • Don't use arbitrary values like{' '}
-                  <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded">
-                    rounded-[10px]
+                  <code className="ds-gallery-code-inline">
+                    {`rounded-${'[10px]'}`}
                   </code>
-                </li>
-                <li>
+                </DSText>
+                <DSText size="body-default" color="text-secondary" tag="li">
                   • Don't use{' '}
-                  <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded">
-                    rounded-xl
-                  </code>{' '}
-                  or{' '}
-                  <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded">
-                    rounded-2xl
-                  </code>{' '}
-                  — use{' '}
-                  <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded">
-                    rounded-lg
-                  </code>{' '}
-                  instead
-                </li>
-                <li>• Don't mix different radii on similar components</li>
+                  <code className="ds-gallery-code-inline">rounded-xl</code> or{' '}
+                  <code className="ds-gallery-code-inline">rounded-2xl</code> — use{' '}
+                  <code className="ds-gallery-code-inline">rounded-lg</code> instead
+                </DSText>
+                <DSText size="body-default" color="text-secondary" tag="li">
+                  • Don't mix different radii on similar components
+                </DSText>
               </ul>
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[var(--ds-border-default)]">
+          <div
+            className="pt-4"
+            style={{borderTop: '1px solid var(--ds-border-default)'}}
+          >
             <h3 className="text-label-demi mb-2">CSS Variables</h3>
-            <p className="text-body text-[var(--ds-text-secondary)] mb-3">
+            <DSText
+              size="body-default"
+              color="text-secondary"
+              tag="p"
+              className="mb-3"
+            >
               All border radius values are available as CSS variables in{' '}
-              <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded">
-                src/index.css
-              </code>
-              :
-            </p>
-            <pre className="bg-[var(--ds-neutral-base-900)] text-[var(--ds-neutral-base-200)] p-4 rounded-lg text-body-sm font-mono overflow-x-auto">
+              <code className="ds-gallery-code-inline">src/index.css</code>:
+            </DSText>
+            <pre className="ds-gallery-code-block-dark text-body-sm font-mono overflow-x-auto">
               {`--radius-sm: 4px;     /* Small */
 --radius-md: 8px;     /* Medium - DEFAULT */
 --radius-lg: 12px;    /* Large */

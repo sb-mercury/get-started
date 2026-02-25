@@ -13,6 +13,7 @@ import {
   ComponentDetail,
   ComponentGallery,
   Dashboard,
+  DesignerGuide,
   DesignSystemOverview,
   IconsGallery,
   Insights,
@@ -128,6 +129,14 @@ function App() {
                     element={
                       <PageContainer fullWidth={false} className="py-8">
                         <IconsGallery />
+                      </PageContainer>
+                    }
+                  />
+                  <Route
+                    path="/designer-guide"
+                    element={
+                      <PageContainer fullWidth={false} className="py-8">
+                        <DesignerGuide />
                       </PageContainer>
                     }
                   />

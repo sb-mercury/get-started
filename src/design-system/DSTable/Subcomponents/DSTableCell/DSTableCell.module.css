@@ -110,7 +110,7 @@
 .loadingCellPulsing {
   animation-name: loadingPulseAnimation;
   animation-direction: alternate;
-  animation-duration: 1s;
+  animation-duration: 0.75s;
   animation-iteration-count: infinite;
 }
 

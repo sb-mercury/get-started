@@ -1,0 +1,48 @@
+@import '../../mixins.css';
+
+.overlay {
+  @mixin transparent-outline;
+  position: fixed;
+  inset: 0;
+  z-index: var(--ds-z-index-overlay);
+  background: var(--ds-full-screen-modal-success-bg, #d3d6e7);
+}
+
+.layout {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.closeArea {
+  position: absolute;
+  top: 48px;
+  right: 64px;
+}
+
+.closeButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--ds-icon-secondary);
+}
+
+.closeX {
+  font-size: 32px;
+  line-height: 1;
+  font-weight: 300;
+  color: var(--ds-text-secondary);
+}
+
+.closeEsc {
+  color: var(--ds-text-tertiary);
+}
+
+.content {
+  width: 496px;
+  max-width: calc(100vw - 128px);
+}

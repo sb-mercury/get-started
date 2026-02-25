@@ -2,6 +2,7 @@ import DSCard from '@/design-system/DSCard/DSCard'
 import aura from '@/design-system/tokens/colors/aura'
 import type {TDSAuraColorName} from '@/design-system/tokens/colors/aura'
 import {useEffect, useMemo, useState} from 'react'
+import {useLocation} from 'react-router-dom'
 
 const COLOR_FAMILIES = [
   'neutral',
@@ -147,15 +148,24 @@ function ColorSwatch({color, name, cssVar}: ColorSwatchProps) {
         </span>
       </div>
       <div>
-        <div className="text-label-demi text-[var(--ds-neutral-base-700)]">
+        <div
+          className="text-label-demi"
+          style={{color: 'var(--ds-neutral-base-700)'}}
+        >
           {name}
         </div>
         {cssVar && (
-          <div className="text-tiny text-[var(--ds-neutral-base-500)] font-mono mt-1">
+          <div
+            className="text-tiny font-mono mt-1"
+            style={{color: 'var(--ds-neutral-base-500)'}}
+          >
             {cssVar}
           </div>
         )}
-        <div className="text-tiny text-[var(--ds-neutral-base-500)] font-mono">
+        <div
+          className="text-tiny font-mono"
+          style={{color: 'var(--ds-neutral-base-500)'}}
+        >
           {color.toUpperCase()}
         </div>
       </div>
@@ -177,17 +187,26 @@ function SemanticColorSwatch({
   return (
     <div className="space-y-2">
       <div
-        className="w-full h-20 rounded-md border border-[var(--ds-border-default)]"
-        style={{backgroundColor: value}}
+        className="w-full h-20 rounded-md border"
+        style={{borderColor: 'var(--ds-border-default)', backgroundColor: value}}
       />
       <div>
-        <div className="text-label-demi text-[var(--ds-neutral-base-700)]">
+        <div
+          className="text-label-demi"
+          style={{color: 'var(--ds-neutral-base-700)'}}
+        >
           {name}
         </div>
-        <div className="text-tiny text-[var(--ds-neutral-base-500)] font-mono mt-1">
+        <div
+          className="text-tiny font-mono mt-1"
+          style={{color: 'var(--ds-neutral-base-500)'}}
+        >
           {cssVar}
         </div>
-        <div className="text-tiny text-[var(--ds-neutral-base-500)] font-mono">
+        <div
+          className="text-tiny font-mono"
+          style={{color: 'var(--ds-neutral-base-500)'}}
+        >
           {hex ? hex.toUpperCase() : '—'}
         </div>
       </div>
@@ -214,14 +233,17 @@ function ColorFamilySection({
         <div data-slot="card-title" className="ds-card-title text-title-secondary">
           {familyName} {seriesName}
         </div>
-        <p className="text-body-sm text-[var(--ds-neutral-base-600)] mt-1">
+        <p
+          className="text-body-sm mt-1"
+          style={{color: 'var(--ds-neutral-base-600)'}}
+        >
           {series === 'magic'
             ? 'Curated variations for interactive elements and accents'
             : 'Comprehensive gradient from light to dark'}
         </p>
       </div>
       <div data-slot="card-content" className="ds-card-content">
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+        <div className="ds-color-grid-full">
           {colorEntries.map(([shade, color]) => (
             <ColorSwatch
               key={`${family}-${series}-${shade}`}
@@ -967,55 +989,79 @@ function SemanticColorsSection() {
   return (
     <div className="ds-page-stack-tight">
       {semanticColors.map(section => (
-        <DSCard key={section.category} className="ds-card" noHover>
-          <div data-slot="card-header" className="ds-card-header">
-            <div
-              data-slot="card-title"
-              className="ds-card-title text-title-secondary"
-            >
-              {section.category}
+        <div
+          key={section.category}
+          id={section.category
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/(^-|-$)/g, '')}
+        >
+          <DSCard className="ds-card" noHover>
+            <div data-slot="card-header" className="ds-card-header">
+              <div
+                data-slot="card-title"
+                className="ds-card-title text-title-secondary"
+              >
+                {section.category}
+              </div>
+              <p
+                className="text-body-sm mt-1"
+                style={{color: 'var(--ds-neutral-base-600)'}}
+              >
+                {section.description}
+              </p>
             </div>
-            <p className="text-body-sm text-[var(--ds-neutral-base-600)] mt-1">
-              {section.description}
-            </p>
-          </div>
-          <div data-slot="card-content" className="ds-card-content">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
-              {section.colors.map(color => (
-                <SemanticColorSwatch
-                  key={color.name}
-                  name={color.name}
-                  cssVar={color.cssVar}
-                  value={color.value}
-                />
-              ))}
+            <div data-slot="card-content" className="ds-card-content">
+              <div className="ds-color-grid-semantic">
+                {section.colors.map(color => (
+                  <SemanticColorSwatch
+                    key={color.name}
+                    name={color.name}
+                    cssVar={color.cssVar}
+                    value={color.value}
+                  />
+                ))}
+              </div>
             </div>
-          </div>
-        </DSCard>
+          </DSCard>
+        </div>
       ))}
     </div>
   )
 }
 
 export function ColorsGallery() {
+  const {hash} = useLocation()
+
+  useEffect(() => {
+    if (!hash) {
+      return
+    }
+    const id = hash.replace('#', '')
+    const el = document.getElementById(id)
+    if (el) {
+      el.scrollIntoView({behavior: 'smooth', block: 'start'})
+    }
+  }, [hash])
+
   return (
     <div className="ds-page-stack-loose">
       <div>
         <h1 className="text-title-hero mb-2">Color System</h1>
-        <p className="text-body-lg text-[var(--ds-neutral-base-600)]">
+        <p className="text-body-lg" style={{color: 'var(--ds-neutral-base-600)'}}>
           Complete color palette from the Figma Design System. Use foundational
           colors to create semantic colors for your application.
         </p>
       </div>
 
       {/* Semantic Colors */}
-      <section className="ds-page-stack">
+      <section id="semantic" className="ds-page-stack">
         <h2 className="text-title-secondary mb-2">Semantic Colors</h2>
         <SemanticColorsSection />
       </section>
 
       {/* Foundational Colors */}
-      <section className="ds-page-stack">
+      <section id="foundational" className="ds-page-stack">
         <h2 className="text-title-secondary mb-2">Foundational Colors</h2>
         <div className="ds-page-stack">
           {COLOR_FAMILIES.map(family => (
@@ -1028,43 +1074,46 @@ export function ColorsGallery() {
       </section>
 
       {/* Usage Guidelines */}
-      <DSCard className="ds-card bg-[var(--ds-neutral-base-100)]" noHover>
-        <div data-slot="card-header" className="ds-card-header">
-          <div data-slot="card-title" className="ds-card-title text-title-secondary">
-            Usage Guidelines
+      <div id="usage-guidelines">
+        <DSCard className="ds-card ds-gallery-highlight-card" noHover>
+          <div data-slot="card-header" className="ds-card-header">
+            <div
+              data-slot="card-title"
+              className="ds-card-title text-title-secondary"
+            >
+              Usage Guidelines
+            </div>
           </div>
-        </div>
-        <div
-          data-slot="card-content"
-          className="ds-card-content space-y-4 text-body"
-        >
-          <div>
-            <h3 className="text-label-demi mb-2">Base Series</h3>
-            <p className="text-[var(--ds-neutral-base-600)]">
-              Use for backgrounds, surfaces, and neutral elements. Provides a
-              comprehensive gradient from light to dark shades.
-            </p>
+          <div
+            data-slot="card-content"
+            className="ds-card-content space-y-4 text-body"
+          >
+            <div>
+              <h3 className="text-label-demi mb-2">Base Series</h3>
+              <p style={{color: 'var(--ds-neutral-base-600)'}}>
+                Use for backgrounds, surfaces, and neutral elements. Provides a
+                comprehensive gradient from light to dark shades.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-label-demi mb-2">Magic Series</h3>
+              <p style={{color: 'var(--ds-neutral-base-600)'}}>
+                Use for interactive elements, accents, and brand colors. Curated
+                variations optimized for UI components.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-label-demi mb-2">CSS Variables</h3>
+              <p style={{color: 'var(--ds-neutral-base-600)'}}>
+                All colors are available as CSS variables. Use semantic color
+                variables (e.g.,{' '}
+                <code className="ds-gallery-code-inline">--ds-purple-magic-600</code>
+                ) for consistent theming.
+              </p>
+            </div>
           </div>
-          <div>
-            <h3 className="text-label-demi mb-2">Magic Series</h3>
-            <p className="text-[var(--ds-neutral-base-600)]">
-              Use for interactive elements, accents, and brand colors. Curated
-              variations optimized for UI components.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-label-demi mb-2">CSS Variables</h3>
-            <p className="text-[var(--ds-neutral-base-600)]">
-              All colors are available as CSS variables. Use semantic color variables
-              (e.g.,{' '}
-              <code className="bg-[var(--ds-neutral-base-150)] px-1 rounded-md">
-                --ds-purple-magic-600
-              </code>
-              ) for consistent theming.
-            </p>
-          </div>
-        </div>
-      </DSCard>
+        </DSCard>
+      </div>
     </div>
   )
 }

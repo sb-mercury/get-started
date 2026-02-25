@@ -1,18 +1,32 @@
 import {Icon} from '@/components/ui/icon'
-import DSBadge from '@/design-system/DSBadge/DSBadge'
 import DSCard from '@/design-system/DSCard/DSCard'
+import DSTable from '@/design-system/DSTable'
 import {faFont, faGrip, faLayerGroup, faPalette, faSquare} from '@/icons'
-import {componentRegistry} from '@/lib/component-registry'
-import {Link} from 'react-router-dom'
+import {componentRegistry, getComponentId} from '@/lib/component-registry'
+import {useCallback} from 'react'
+import {Link, useNavigate} from 'react-router-dom'
 
 export function DesignSystemOverview() {
   const uiComponents = componentRegistry.filter(c => c.category === 'ui')
   const coreComponents = componentRegistry.filter(c => c.category === 'core')
+  const navigate = useNavigate()
+
+  const handleRowClick = useCallback(
+    (name: string) => {
+      navigate(`/components/${getComponentId(name)}`)
+    },
+    [navigate],
+  )
+
+  const handleCopy = useCallback((e: React.MouseEvent, name: string) => {
+    e.stopPropagation()
+    navigator.clipboard.writeText(name)
+  }, [])
 
   return (
     <div className="ds-page-stack">
       {/* Hero Section */}
-      <div className="border-b border-border pb-8">
+      <div className="pb-4">
         <h1 className="text-title-main mb-4">Design System</h1>
         <p className="text-body-lg text-muted-foreground max-w-2xl">
           A comprehensive collection of reusable components, colors, and typography
@@ -21,15 +35,12 @@ export function DesignSystemOverview() {
       </div>
 
       {/* Quick Links */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="ds-grid-responsive-3">
         <Link to="/components/list">
-          <DSCard
-            className="ds-card h-full hover:border-primary transition-colors cursor-pointer"
-            noHover
-          >
+          <DSCard className="ds-card h-full ds-card-link" noHover>
             <div data-slot="card-header" className="ds-card-header">
               <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
+                <div className="ds-icon-tile">
                   <Icon
                     icon={faLayerGroup}
                     style={{color: 'var(--ds-icon-primary)'}}
@@ -57,13 +68,10 @@ export function DesignSystemOverview() {
         </Link>
 
         <Link to="/colors">
-          <DSCard
-            className="ds-card h-full hover:border-primary transition-colors cursor-pointer"
-            noHover
-          >
+          <DSCard className="ds-card h-full ds-card-link" noHover>
             <div data-slot="card-header" className="ds-card-header">
               <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
+                <div className="ds-icon-tile">
                   <Icon icon={faPalette} style={{color: 'var(--ds-icon-primary)'}} />
                 </div>
                 <div
@@ -81,13 +89,10 @@ export function DesignSystemOverview() {
         </Link>
 
         <Link to="/typography">
-          <DSCard
-            className="ds-card h-full hover:border-primary transition-colors cursor-pointer"
-            noHover
-          >
+          <DSCard className="ds-card h-full ds-card-link" noHover>
             <div data-slot="card-header" className="ds-card-header">
               <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
+                <div className="ds-icon-tile">
                   <Icon icon={faFont} style={{color: 'var(--ds-icon-primary)'}} />
                 </div>
                 <div
@@ -105,13 +110,10 @@ export function DesignSystemOverview() {
         </Link>
 
         <Link to="/border-radius">
-          <DSCard
-            className="ds-card h-full hover:border-primary transition-colors cursor-pointer"
-            noHover
-          >
+          <DSCard className="ds-card h-full ds-card-link" noHover>
             <div data-slot="card-header" className="ds-card-header">
               <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
+                <div className="ds-icon-tile">
                   <Icon icon={faSquare} style={{color: 'var(--ds-icon-primary)'}} />
                 </div>
                 <div
@@ -129,13 +131,10 @@ export function DesignSystemOverview() {
         </Link>
 
         <Link to="/icons">
-          <DSCard
-            className="ds-card h-full hover:border-primary transition-colors cursor-pointer"
-            noHover
-          >
+          <DSCard className="ds-card h-full ds-card-link" noHover>
             <div data-slot="card-header" className="ds-card-header">
               <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-lg bg-[#f2f2f7] flex items-center justify-center">
+                <div className="ds-icon-tile">
                   <Icon icon={faGrip} style={{color: 'var(--ds-icon-primary)'}} />
                 </div>
                 <div
@@ -153,80 +152,50 @@ export function DesignSystemOverview() {
         </Link>
       </div>
 
-      {/* Component Categories */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {/* UI Components */}
-        <DSCard className="ds-card" noHover>
-          <div data-slot="card-header" className="ds-card-header">
-            <div data-slot="card-title" className="ds-card-title text-label-demi">
-              UI Components
-            </div>
-            <p className="text-body-sm text-muted-foreground mt-1">
-              Base UI primitives and reusable interface elements
-            </p>
-          </div>
-          <div data-slot="card-content" className="ds-card-content">
-            <div className="space-y-2">
-              {uiComponents.slice(0, 5).map(component => (
-                <div
-                  key={component.name}
-                  className="flex items-center justify-between py-2 border-b border-border last:border-0"
-                >
-                  <span className="text-body-sm">{component.name}</span>
-                  <DSBadge
-                    badgeType="pearl"
-                    label={`${component.variants.length} variants`}
-                  />
-                </div>
-              ))}
-              {uiComponents.length > 5 && (
-                <Link
-                  to="/components/list"
-                  className="text-body-sm text-primary hover:underline inline-block mt-2"
-                >
-                  View all {uiComponents.length} UI components →
-                </Link>
-              )}
-            </div>
-          </div>
-        </DSCard>
-
-        {/* Core Components */}
-        <DSCard className="ds-card" noHover>
-          <div data-slot="card-header" className="ds-card-header">
-            <div data-slot="card-title" className="ds-card-title text-label-demi">
-              Core Components
-            </div>
-            <p className="text-body-sm text-muted-foreground mt-1">
-              Business-specific components for Mercury Vibe
-            </p>
-          </div>
-          <div data-slot="card-content" className="ds-card-content">
-            <div className="space-y-2">
-              {coreComponents.slice(0, 5).map(component => (
-                <div
-                  key={component.name}
-                  className="flex items-center justify-between py-2 border-b border-border last:border-0"
-                >
-                  <span className="text-body-sm">{component.name}</span>
-                  <DSBadge
-                    badgeType="pearl"
-                    label={`${component.variants.length} variants`}
-                  />
-                </div>
-              ))}
-              {coreComponents.length > 5 && (
-                <Link
-                  to="/components/list"
-                  className="text-body-sm text-primary hover:underline inline-block mt-2"
-                >
-                  View all {coreComponents.length} core components →
-                </Link>
-              )}
-            </div>
-          </div>
-        </DSCard>
-      </div>
+      {/* All Components Table */}
+      <DSTable caption="All design system components">
+        <DSTable.Head>
+          <DSTable.HeadCell>Name</DSTable.HeadCell>
+          <DSTable.HeadCell>Description</DSTable.HeadCell>
+          <DSTable.HeadCell>Used In</DSTable.HeadCell>
+          <DSTable.HeadCell alignment="end">Variants</DSTable.HeadCell>
+          <DSTable.HeadCell alignment="end" />
+        </DSTable.Head>
+        <DSTable.Body>
+          {componentRegistry.map(component => (
+            <DSTable.Row
+              key={component.name}
+              id={getComponentId(component.name)}
+              onClick={() => handleRowClick(component.name)}
+            >
+              <DSTable.Cell.Text textProps={{size: 'body-default-demi'}}>
+                {component.name}
+              </DSTable.Cell.Text>
+              <DSTable.Cell.Text textProps={{color: 'text-secondary'}}>
+                {component.description}
+              </DSTable.Cell.Text>
+              <DSTable.Cell.Text textProps={{color: 'text-secondary'}}>
+                {component.usedIn.length > 0
+                  ? component.usedIn[0] +
+                    (component.usedIn.length > 1
+                      ? ` +${component.usedIn.length - 1}`
+                      : '')
+                  : '—'}
+              </DSTable.Cell.Text>
+              <DSTable.Cell.Text alignment="end">
+                {component.variants.length}
+              </DSTable.Cell.Text>
+              <DSTable.Cell.Button
+                buttonProps={{
+                  onClick: e => handleCopy(e, component.name),
+                }}
+              >
+                Copy name
+              </DSTable.Cell.Button>
+            </DSTable.Row>
+          ))}
+        </DSTable.Body>
+      </DSTable>
 
       {/* Statistics */}
       <DSCard className="ds-card" noHover>
@@ -236,7 +205,7 @@ export function DesignSystemOverview() {
           </div>
         </div>
         <div data-slot="card-content" className="ds-card-content">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+          <div className="ds-grid-responsive-2-4">
             <div>
               <div className="text-title-main">{componentRegistry.length}</div>
               <div className="text-tiny text-muted-foreground">Total Components</div>

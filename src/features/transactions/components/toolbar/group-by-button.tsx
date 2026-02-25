@@ -1,7 +1,8 @@
 'use client'
 
 import DSButton from '@/design-system/DSButton/DSButton'
-import {faLayerGroup} from '@/icons'
+import DSTooltip from '@/design-system/DSTooltip/DSTooltip'
+import {faGridDividers} from '@/icons'
 import {
   Menu,
   MenuButton,
@@ -72,39 +73,40 @@ export function GroupByButton({
 
   return (
     <MenuProvider store={menuStore}>
-      <div className={classnames('relative', className)} title={tooltip}>
-        <MenuButton
-          render={
-            <DSButton
-              variant={{
-                style: 'tertiary',
-                size: 'small',
-                icon: {icon: faLayerGroup, side: 'center'},
-              }}
-              preventDefault={false}
-              data-state={isOpen ? 'open' : 'closed'}
-              className="ds-menu-trigger"
-              aria-label="Group by"
-            >
-              Group by
-            </DSButton>
-          }
-        />
-        {/* Indicator dot when grouping is active */}
-        {hasGrouping && (
-          <div
-            className="absolute rounded-full pointer-events-none"
-            style={{
-              top: 7,
-              right: 7,
-              width: 6,
-              height: 6,
-              backgroundColor: 'var(--ds-background-primary)',
-            }}
-            aria-hidden="true"
+      <DSTooltip tooltipText={tooltip} tooltipPlacement="top">
+        <div className={classnames('relative', className)}>
+          <MenuButton
+            render={
+              <DSButton
+                variant={{
+                  style: 'tertiary',
+                  size: 'small',
+                  icon: {icon: faGridDividers, side: 'center'},
+                }}
+                preventDefault={false}
+                data-state={isOpen ? 'open' : 'closed'}
+                className="ds-menu-trigger"
+                aria-label="Group by"
+              >
+                Group by
+              </DSButton>
+            }
           />
-        )}
-      </div>
+          {hasGrouping && (
+            <div
+              className="absolute rounded-full pointer-events-none"
+              style={{
+                top: 7,
+                right: 7,
+                width: 6,
+                height: 6,
+                backgroundColor: 'var(--ds-background-primary)',
+              }}
+              aria-hidden="true"
+            />
+          )}
+        </div>
+      </DSTooltip>
       <Menu
         portal
         gutter={4}

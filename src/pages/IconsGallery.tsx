@@ -1,9 +1,12 @@
 import {Icon} from '@/components/ui/icon'
 import DSCard from '@/design-system/DSCard/DSCard'
+import {DSChip} from '@/design-system/DSChip/DSChip'
 import {
   // Solid (fas)
   faArrowDown,
+  faArrowDownArrowUp,
   faArrowDownRight,
+  faArrowDownToLine,
   faArrowLeft,
   faArrowLeftToLine,
   faArrowRight,
@@ -57,6 +60,7 @@ import {
   faGear,
   faGlobe,
   faGreaterThanEqual,
+  faGridDividers,
   faGrip,
   faHome,
   faInbox,
@@ -125,7 +129,9 @@ const USED_ICONS: IconEntry[] = [
   entry('faUser', faUser),
   // Solid (fas)
   entry('faArrowDown', faArrowDown),
+  entry('faArrowDownArrowUp', faArrowDownArrowUp),
   entry('faArrowDownRight', faArrowDownRight),
+  entry('faArrowDownToLine', faArrowDownToLine),
   entry('faArrowLeft', faArrowLeft),
   entry('faArrowLeftToLine', faArrowLeftToLine),
   entry('faArrowRight', faArrowRight),
@@ -163,6 +169,7 @@ const USED_ICONS: IconEntry[] = [
   entry('faGavel', faGavel),
   entry('faGlobe', faGlobe),
   entry('faGreaterThanEqual', faGreaterThanEqual),
+  entry('faGridDividers', faGridDividers),
   entry('faGrip', faGrip),
   entry('faInbox', faInbox),
   entry('faLayerGroup', faLayerGroup),
@@ -302,19 +309,21 @@ export function IconsGallery() {
             className="ds-icon-gallery-search-input text-body"
           />
         </div>
-        <div className="flex gap-1">
+        <div className="flex gap-2">
           {(['all', 'regular', 'solid'] as StyleFilter[]).map(f => (
-            <button
+            <DSChip
               key={f}
+              as="button"
+              label={
+                f === 'all'
+                  ? 'All'
+                  : f === 'regular'
+                    ? 'Regular (far)'
+                    : 'Solid (fas)'
+              }
+              active={styleFilter === f}
               onClick={() => setStyleFilter(f)}
-              className={`ds-icon-gallery-filter-btn text-label-demi ${styleFilter === f ? 'active' : ''}`}
-            >
-              {f === 'all'
-                ? 'All'
-                : f === 'regular'
-                  ? 'Regular (far)'
-                  : 'Solid (fas)'}
-            </button>
+            />
           ))}
         </div>
       </div>

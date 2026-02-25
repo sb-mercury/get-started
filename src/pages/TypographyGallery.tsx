@@ -1,6 +1,21 @@
 import DSText from '@/design-system/DSText/DSText'
+import {useEffect} from 'react'
+import {useLocation} from 'react-router-dom'
 
 export function TypographyGallery() {
+  const {hash} = useLocation()
+
+  useEffect(() => {
+    if (!hash) {
+      return
+    }
+    const id = hash.replace('#', '')
+    const el = document.getElementById(id)
+    if (el) {
+      el.scrollIntoView({behavior: 'smooth', block: 'start'})
+    }
+  }, [hash])
+
   return (
     <div className="space-y-12">
       <DSText size="title-hero" tag="h1" className="mb-2">
@@ -12,13 +27,13 @@ export function TypographyGallery() {
       </DSText>
 
       {/* Title Styles */}
-      <section className="mb-16">
+      <section id="titles" className="mb-16">
         <DSText size="title-secondary" tag="h2" className="mb-6">
           Title Styles
         </DSText>
 
         <div className="space-y-8">
-          <div className="border-l-4 border-[var(--ds-purple-magic-600)] pl-6 py-4 bg-[var(--ds-neutral-base-100)] rounded">
+          <div className="ds-gallery-type-sample">
             <div className="flex items-baseline justify-between mb-2">
               <span className="text-tiny-demi opacity-60">title-hero</span>
               <span className="text-tiny opacity-40">34px / 44px · Display 380</span>
@@ -28,7 +43,7 @@ export function TypographyGallery() {
             </DSText>
           </div>
 
-          <div className="border-l-4 border-[var(--ds-purple-magic-600)] pl-6 py-4 bg-[var(--ds-neutral-base-100)] rounded">
+          <div className="ds-gallery-type-sample">
             <div className="flex items-baseline justify-between mb-2">
               <span className="text-tiny-demi opacity-60">title-main</span>
               <span className="text-tiny opacity-40">28px / 36px · Display 380</span>
@@ -38,7 +53,7 @@ export function TypographyGallery() {
             </DSText>
           </div>
 
-          <div className="border-l-4 border-[var(--ds-purple-magic-600)] pl-6 py-4 bg-[var(--ds-neutral-base-100)] rounded">
+          <div className="ds-gallery-type-sample">
             <div className="flex items-baseline justify-between mb-2">
               <span className="text-tiny-demi opacity-60">title-secondary</span>
               <span className="text-tiny opacity-40">19px / 28px · Text 400</span>
@@ -48,7 +63,7 @@ export function TypographyGallery() {
             </DSText>
           </div>
 
-          <div className="border-l-4 border-[var(--ds-purple-magic-600)] pl-6 py-4 bg-[var(--ds-neutral-base-100)] rounded">
+          <div className="ds-gallery-type-sample">
             <div className="flex items-baseline justify-between mb-2">
               <span className="text-tiny-demi opacity-60">title-minor</span>
               <span className="text-tiny opacity-40">17px / 28px · Text 400</span>
@@ -58,7 +73,7 @@ export function TypographyGallery() {
             </DSText>
           </div>
 
-          <div className="border-l-4 border-[var(--ds-purple-magic-600)] pl-6 py-4 bg-[var(--ds-neutral-base-100)] rounded">
+          <div className="ds-gallery-type-sample">
             <div className="flex items-baseline justify-between mb-2">
               <span className="text-tiny-demi opacity-60">title-eyebrow</span>
               <span className="text-tiny opacity-40">
@@ -73,14 +88,14 @@ export function TypographyGallery() {
       </section>
 
       {/* Body Styles */}
-      <section className="mb-16">
+      <section id="body" className="mb-16">
         <DSText size="title-secondary" tag="h2" className="mb-6">
           Body Text Styles
         </DSText>
 
         <div className="space-y-6">
           <div className="grid grid-cols-2 gap-4">
-            <div className="border border-[var(--ds-border-default)] p-4 rounded">
+            <div className="ds-gallery-bordered-sample">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">body-large</span>
                 <span className="text-tiny opacity-40">17px / 28px · 400</span>
@@ -90,7 +105,7 @@ export function TypographyGallery() {
               </DSText>
             </div>
 
-            <div className="border border-[var(--ds-border-default)] p-4 rounded">
+            <div className="ds-gallery-bordered-sample">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">body-large-demi</span>
                 <span className="text-tiny opacity-40">17px / 28px · 480</span>
@@ -102,7 +117,7 @@ export function TypographyGallery() {
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <div className="border border-[var(--ds-border-default)] p-4 rounded bg-blue-50 dark:bg-blue-950/20">
+            <div className="ds-gallery-bordered-sample ds-gallery-type-default">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">
                   body-default (DEFAULT)
@@ -114,7 +129,7 @@ export function TypographyGallery() {
               </DSText>
             </div>
 
-            <div className="border border-[var(--ds-border-default)] p-4 rounded bg-blue-50 dark:bg-blue-950/20">
+            <div className="ds-gallery-bordered-sample ds-gallery-type-default">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">body-default-demi</span>
                 <span className="text-tiny opacity-40">15px / 24px · 480</span>
@@ -126,7 +141,7 @@ export function TypographyGallery() {
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <div className="border border-[var(--ds-border-default)] p-4 rounded">
+            <div className="ds-gallery-bordered-sample">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">body-secondary</span>
                 <span className="text-tiny opacity-40">14px / 20px · 400</span>
@@ -136,7 +151,7 @@ export function TypographyGallery() {
               </DSText>
             </div>
 
-            <div className="border border-[var(--ds-border-default)] p-4 rounded">
+            <div className="ds-gallery-bordered-sample">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">
                   body-secondary-demi
@@ -152,14 +167,14 @@ export function TypographyGallery() {
       </section>
 
       {/* Label & Small Text */}
-      <section className="mb-16">
+      <section id="labels" className="mb-16">
         <DSText size="title-secondary" tag="h2" className="mb-6">
           Labels & Small Text
         </DSText>
 
         <div className="space-y-6">
           <div className="grid grid-cols-2 gap-4">
-            <div className="border border-[var(--ds-border-default)] p-4 rounded">
+            <div className="ds-gallery-bordered-sample">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">label</span>
                 <span className="text-tiny opacity-40">
@@ -171,7 +186,7 @@ export function TypographyGallery() {
               </DSText>
             </div>
 
-            <div className="border border-[var(--ds-border-default)] p-4 rounded">
+            <div className="ds-gallery-bordered-sample">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">label-demi</span>
                 <span className="text-tiny opacity-40">
@@ -185,7 +200,7 @@ export function TypographyGallery() {
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <div className="border border-[var(--ds-border-default)] p-4 rounded">
+            <div className="ds-gallery-bordered-sample">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">tiny</span>
                 <span className="text-tiny opacity-40">
@@ -197,7 +212,7 @@ export function TypographyGallery() {
               </DSText>
             </div>
 
-            <div className="border border-[var(--ds-border-default)] p-4 rounded">
+            <div className="ds-gallery-bordered-sample">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">tiny-demi</span>
                 <span className="text-tiny opacity-40">
@@ -211,7 +226,7 @@ export function TypographyGallery() {
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <div className="border border-[var(--ds-border-default)] p-4 rounded">
+            <div className="ds-gallery-bordered-sample">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">cent</span>
                 <span className="text-tiny opacity-40">11px / 20px · 400</span>
@@ -221,7 +236,7 @@ export function TypographyGallery() {
               </DSText>
             </div>
 
-            <div className="border border-[var(--ds-border-default)] p-4 rounded">
+            <div className="ds-gallery-bordered-sample">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">cent-demi</span>
                 <span className="text-tiny opacity-40">11px / 20px · 480</span>
@@ -233,7 +248,7 @@ export function TypographyGallery() {
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <div className="border border-[var(--ds-border-default)] p-4 rounded">
+            <div className="ds-gallery-bordered-sample">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">micro</span>
                 <span className="text-tiny opacity-40">
@@ -245,7 +260,7 @@ export function TypographyGallery() {
               </DSText>
             </div>
 
-            <div className="border border-[var(--ds-border-default)] p-4 rounded">
+            <div className="ds-gallery-bordered-sample">
               <div className="flex items-baseline justify-between mb-2">
                 <span className="text-tiny-demi opacity-60">micro-demi</span>
                 <span className="text-tiny opacity-40">
@@ -261,28 +276,28 @@ export function TypographyGallery() {
       </section>
 
       {/* Underlined Variants */}
-      <section className="mb-16">
+      <section id="underlined" className="mb-16">
         <DSText size="title-secondary" tag="h2" className="mb-6">
           Underlined Variants
         </DSText>
 
         <div className="space-y-4">
-          <div className="border border-[var(--ds-border-default)] p-4 rounded">
+          <div className="ds-gallery-bordered-sample">
             <DSText size="body-large" underline tag="div">
               Body Large Underline - Great for emphasized links
             </DSText>
           </div>
-          <div className="border border-[var(--ds-border-default)] p-4 rounded">
+          <div className="ds-gallery-bordered-sample">
             <DSText size="body-default" underline tag="div">
               Body Default Underline - Standard link styling
             </DSText>
           </div>
-          <div className="border border-[var(--ds-border-default)] p-4 rounded">
+          <div className="ds-gallery-bordered-sample">
             <DSText size="body-secondary" underline tag="div">
               Body Secondary Underline - Compact links
             </DSText>
           </div>
-          <div className="border border-[var(--ds-border-default)] p-4 rounded">
+          <div className="ds-gallery-bordered-sample">
             <DSText size="label-demi" underline tag="div">
               Label Demi Underline - Strong small links
             </DSText>
@@ -291,12 +306,12 @@ export function TypographyGallery() {
       </section>
 
       {/* Real-World Example */}
-      <section className="mb-16">
+      <section id="example" className="mb-16">
         <DSText size="title-secondary" tag="h2" className="mb-6">
           Real-World Example
         </DSText>
 
-        <div className="border border-[var(--ds-border-default)] rounded-lg p-8 bg-[var(--ds-neutral-base-100)]">
+        <div className="ds-gallery-real-world">
           <DSText size="title-eyebrow" tag="p" className="mb-2">
             Premium Account
           </DSText>
@@ -327,7 +342,7 @@ export function TypographyGallery() {
             <DSText
               size="body-default"
               underline
-              className="text-[var(--ds-purple-magic-600)]"
+              style={{color: 'var(--ds-purple-magic-600)'}}
             >
               View transactions
             </DSText>
@@ -337,12 +352,15 @@ export function TypographyGallery() {
       </section>
 
       {/* Usage Guide */}
-      <section className="mb-16">
+      <section id="usage" className="mb-16">
         <DSText size="title-secondary" tag="h2" className="mb-6">
           Usage Guide
         </DSText>
 
-        <div className="bg-[var(--ds-neutral-base-100)] p-6 rounded-lg">
+        <div
+          className="p-6 rounded-lg"
+          style={{backgroundColor: 'var(--ds-neutral-base-100)'}}
+        >
           <DSText size="body-default-demi" tag="p" className="mb-4">
             Two ways to use typography:
           </DSText>
@@ -352,7 +370,7 @@ export function TypographyGallery() {
               <DSText size="label-demi" tag="p" className="mb-2">
                 1. Using CSS Classes
               </DSText>
-              <pre className="bg-[var(--ds-neutral-base-150)] p-4 rounded text-tiny overflow-x-auto">
+              <pre className="ds-gallery-code-block text-tiny overflow-x-auto">
                 {`<h1 className="text-title-hero">Welcome</h1>
 <p className="text-body-default">Standard text</p>
 <span className="text-label">Label</span>`}
@@ -363,7 +381,7 @@ export function TypographyGallery() {
               <DSText size="label-demi" tag="p" className="mb-2">
                 2. Using DSText Component
               </DSText>
-              <pre className="bg-[var(--ds-neutral-base-150)] p-4 rounded text-tiny overflow-x-auto">
+              <pre className="ds-gallery-code-block text-tiny overflow-x-auto">
                 {`import DSText from '@/design-system/DSText/DSText'
 
 <DSText size="title-hero" tag="h1">Welcome</DSText>
@@ -379,10 +397,10 @@ export function TypographyGallery() {
       </section>
 
       {/* Footer */}
-      <div className="border-t border-[var(--ds-border-default)] pt-8 mt-16">
+      <div className="ds-gallery-bordered-divider pt-8 mt-16">
         <DSText size="body-secondary" tag="p" className="opacity-60">
           For complete documentation, see{' '}
-          <code className="text-tiny-demi bg-[var(--ds-neutral-base-150)] px-2 py-1 rounded">
+          <code className="text-tiny-demi ds-gallery-code-inline">
             docs/TYPOGRAPHY.md
           </code>
         </DSText>

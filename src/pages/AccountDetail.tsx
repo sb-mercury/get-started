@@ -192,7 +192,7 @@ export function AccountDetail() {
 
   if (!account || !metadata) {
     return (
-      <div className="flex items-center justify-center min-h-[400px]">
+      <div className="flex items-center justify-center" style={{minHeight: 400}}>
         <div className="text-body text-muted-foreground">Account not found</div>
       </div>
     )

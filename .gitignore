@@ -14,6 +14,7 @@ build/
 *.swp
 *.swo
 .vscode/
+.cursor/worktrees.json
 
 # OS
 .DS_Store
