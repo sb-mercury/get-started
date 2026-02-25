@@ -7,7 +7,7 @@
 import {DSAccountSelectorBankAvatar} from '@/design-system/DSAccountSelector/Subcomponents/DSAccountSelectorBankAvatar/DSAccountSelectorBankAvatar'
 import DSMercuryLogo from '@/design-system/DSMercuryLogo/DSMercuryLogo'
 import DSText from '@/design-system/DSText/DSText'
-import {faLockRegular} from '@/icons'
+import {faLock as faLockRegular} from '@fortawesome/pro-regular-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import React from 'react'

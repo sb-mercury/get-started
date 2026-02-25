@@ -10,15 +10,13 @@ import DSMoneyAmount from '@/design-system/DSMoneyAmount/DSMoneyAmount'
 import DSSplitButton from '@/design-system/DSSplitButton/DSSplitButton'
 import DSTabBar from '@/design-system/DSTabBar/DSTabBar'
 import DSTable from '@/design-system/DSTable'
+import {faBell, faFile, faMessage} from '@fortawesome/pro-regular-svg-icons'
 import {
-  faBell,
-  faFile,
   faList,
   faMagnifyingGlass,
-  faMessage,
   faPlus,
   faRotateRight,
-} from '@/icons'
+} from '@fortawesome/pro-solid-svg-icons'
 import classnames from 'classnames'
 import {useMemo, useState} from 'react'
 

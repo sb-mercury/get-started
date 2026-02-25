@@ -1,6 +1,7 @@
 import {Icon} from '@/components/ui/icon'
 import {useDataSettings} from '@/context/DataContext'
-import {faGear, faXmark} from '@/icons'
+import {faGear} from '@fortawesome/pro-regular-svg-icons'
+import {faXmark} from '@fortawesome/pro-solid-svg-icons'
 import {useState} from 'react'
 
 export function DataMenu() {

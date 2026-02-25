@@ -1,17 +1,16 @@
 import {Icon} from '@/components/ui/icon'
 import {useUI} from '@/context/UIContext'
 import DSButton from '@/design-system/DSButton/DSButton'
+import {faCopy, faMessage} from '@fortawesome/pro-regular-svg-icons'
 import {
   faArrowDownRight,
   faArrowUpRight,
   faChevronDown,
-  faCopy,
   faEllipsisVertical,
-  faMessage,
   faSpinner,
   faThumbsDown,
   faThumbsUp,
-} from '@/icons'
+} from '@fortawesome/pro-solid-svg-icons'
 import React, {useCallback, useEffect, useRef, useState} from 'react'
 import type {Insight} from '../types'
 

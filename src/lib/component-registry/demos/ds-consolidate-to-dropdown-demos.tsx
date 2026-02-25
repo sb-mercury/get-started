@@ -1,6 +1,7 @@
 import DSButton from '@/design-system/DSButton/DSButton'
 import DSConsolidateToDropdown from '@/design-system/DSConsolidateToDropdown/DSConsolidateToDropdown'
-import {faCopy, faLink, faPencil, faPlus, faTrashCan} from '@/icons'
+import {faCopy} from '@fortawesome/pro-regular-svg-icons'
+import {faLink, faPencil, faPlus, faTrashCan} from '@fortawesome/pro-solid-svg-icons'
 import {useState} from 'react'
 
 const menuItems = [

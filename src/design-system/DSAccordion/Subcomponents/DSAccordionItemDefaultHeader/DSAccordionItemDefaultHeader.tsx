@@ -4,8 +4,9 @@
  */
 
 import DSText from '@/design-system/DSText/DSText'
-import {faChevronDown, faChevronUp, faCircleCheck} from '@/icons'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
+import {faChevronDown, faChevronUp} from '@fortawesome/pro-regular-svg-icons'
+import {faCircleCheck} from '@fortawesome/pro-solid-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import React, {useContext} from 'react'

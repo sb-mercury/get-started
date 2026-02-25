@@ -6,7 +6,12 @@ import {DSBooleanChip} from '@/design-system/DSChip/Variants/DSBooleanChip/DSBoo
 import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
 import DSPageHeader from '@/design-system/DSPageHeader/DSPageHeader'
 import DSTable from '@/design-system/DSTable'
-import {faArrowDownToLine, faBarsFilter, faCircleInfo, faGear, faPlus} from '@/icons'
+import {
+  faArrowDownToLine,
+  faBarsFilter,
+  faGear,
+} from '@fortawesome/pro-regular-svg-icons'
+import {faCircleInfo, faPlus} from '@fortawesome/pro-solid-svg-icons'
 import {useCallback, useMemo, useState} from 'react'
 
 interface InvoiceRow {

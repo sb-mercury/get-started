@@ -1,7 +1,8 @@
 import DSBadge from '@/design-system/DSBadge/DSBadge'
 import DSButton from '@/design-system/DSButton/DSButton'
 import DSPageHeader from '@/design-system/DSPageHeader/DSPageHeader'
-import {faGear, faPlus} from '@/icons'
+import {faGear} from '@fortawesome/pro-regular-svg-icons'
+import {faPlus} from '@fortawesome/pro-solid-svg-icons'
 
 export function DSPageHeaderTitleOnlyDemo() {
   return <DSPageHeader title="Transactions" />

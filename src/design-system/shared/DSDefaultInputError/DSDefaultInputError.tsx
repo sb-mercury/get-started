@@ -1,6 +1,6 @@
 import DSText from '@/design-system/DSText/DSText'
 import {colorNameToVar} from '@/design-system/tokens/colors/utils'
-import {faTriangleExclamation} from '@/icons'
+import {faTriangleExclamation} from '@fortawesome/pro-solid-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import React from 'react'

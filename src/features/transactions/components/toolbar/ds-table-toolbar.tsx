@@ -6,18 +6,6 @@ import {DSChip} from '@/design-system/DSChip/DSChip'
 import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
 import DSTooltip from '@/design-system/DSTooltip/DSTooltip'
 import {
-  faBarsFilter,
-  faBookmark,
-  faCheck,
-  faArrowDownToLine,
-  faLayerGroup,
-  faPencil,
-  faPlus,
-  faSliders,
-  faSort,
-  faXmark,
-} from '@/icons'
-import {
   Menu,
   MenuButton,
   MenuItem,
@@ -25,6 +13,15 @@ import {
   MenuSeparator,
   useMenuStore,
 } from '@ariakit/react'
+import {
+  faArrowDownToLine,
+  faBarsFilter,
+  faBookmark,
+  faLayerGroup,
+  faSliders,
+  faSort,
+} from '@fortawesome/pro-regular-svg-icons'
+import {faCheck, faPencil, faPlus, faXmark} from '@fortawesome/pro-solid-svg-icons'
 import classnames from 'classnames'
 import React, {useEffect, useMemo, useRef, useState} from 'react'
 import {AmountFilter, type AmountFilterValues} from './amount-filter-dropdown'

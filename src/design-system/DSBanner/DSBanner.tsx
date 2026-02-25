@@ -3,8 +3,8 @@
  * Migrated from mercury-web/src/design-system/DSBanner/
  */
 import DSText from '@/design-system/DSText/DSText'
-import {faCircleInfo} from '@/icons'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
+import {faCircleInfo} from '@fortawesome/pro-regular-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import React from 'react'

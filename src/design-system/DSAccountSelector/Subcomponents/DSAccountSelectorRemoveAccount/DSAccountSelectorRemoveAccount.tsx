@@ -3,7 +3,7 @@
  * Migrated from mercury-web. Stripped: TStyleableDropdownChoiceFunction type.
  */
 import DSText from '@/design-system/DSText/DSText'
-import {faTimesRegular} from '@/icons'
+import {faTimes as faTimesRegular} from '@fortawesome/pro-regular-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import type {TDSAccountSelectorBaseOptionFunction} from '../DSAccountSelectorBase/DSAccountSelectorBase'
 import styles from './DSAccountSelectorRemoveAccount.module.css'

@@ -2,7 +2,7 @@
 
 import {Icon} from '@/components/ui/icon'
 import DSMoneyAmount from '@/design-system/DSMoneyAmount/DSMoneyAmount'
-import {faChevronDown, faChevronUp} from '@/icons'
+import {faChevronDown, faChevronUp} from '@fortawesome/pro-solid-svg-icons'
 import classnames from 'classnames'
 import React from 'react'
 

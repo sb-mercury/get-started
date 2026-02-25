@@ -1,4 +1,4 @@
-import {faSlashForward} from '@/icons'
+import {faSlashForward} from '@fortawesome/pro-regular-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import styles from '../DSBreadcrumbs.module.css'
 

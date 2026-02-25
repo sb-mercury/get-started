@@ -1,6 +1,6 @@
 import {Icon} from '@/components/ui/icon'
 import {useUI} from '@/context/UIContext'
-import {faBars} from '@/icons'
+import {faBars} from '@fortawesome/pro-solid-svg-icons'
 import type {ReactNode} from 'react'
 import {Sidebar} from './Sidebar'
 import {TopNav} from './TopNav'

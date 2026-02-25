@@ -7,7 +7,7 @@
  */
 import {DSUnstyledButton} from '@/design-system/DSButton/Subcomponents/DSUnstyledButton'
 import DSTooltip from '@/design-system/DSTooltip/DSTooltip'
-import {faEye, faEyeSlash} from '@/icons'
+import {faEye, faEyeSlash} from '@fortawesome/pro-solid-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import styles from './DSInputValueVisibilityToggleButton.module.css'

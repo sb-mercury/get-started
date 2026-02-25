@@ -10,10 +10,9 @@ import {
   faClock,
   faDownload,
   faFile,
-  faList,
   faPaperPlane,
-  faPlus,
-} from '@/icons'
+} from '@fortawesome/pro-regular-svg-icons'
+import {faList, faPlus} from '@fortawesome/pro-solid-svg-icons'
 import {useCallback, useMemo, useState} from 'react'
 
 type TaxDocStatus = 'none' | 'received' | 'pending'

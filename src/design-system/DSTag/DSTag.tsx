@@ -4,7 +4,8 @@
  */
 import DSUnstyledButton from '@/design-system/DSButton/Subcomponents/DSUnstyledButton'
 import DSText from '@/design-system/DSText/DSText'
-import {faTimesRegular, faTimesSolid} from '@/icons'
+import {faTimes as faTimesRegular} from '@fortawesome/pro-regular-svg-icons'
+import {faTimes as faTimesSolid} from '@fortawesome/pro-solid-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import {isNil} from 'ramda'

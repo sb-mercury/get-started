@@ -1,6 +1,6 @@
 import DSButton from '@/design-system/DSButton/DSButton'
 import DSMercuryLogo from '@/design-system/DSMercuryLogo/DSMercuryLogo'
-import {faXmark} from '@/icons'
+import {faXmark} from '@fortawesome/pro-solid-svg-icons'
 import type React from 'react'
 
 interface FullScreenFlowLayoutProps {

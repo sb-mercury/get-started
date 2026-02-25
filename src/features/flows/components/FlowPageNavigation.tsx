@@ -1,6 +1,6 @@
 import DSButton from '@/design-system/DSButton/DSButton'
 import DSButtonGroup from '@/design-system/DSButtonGroup/DSButtonGroup'
-import {faChevronLeft, faChevronRight} from '@/icons'
+import {faChevronLeft, faChevronRight} from '@fortawesome/pro-solid-svg-icons'
 
 interface FlowPageNavigationProps {
   onBack: () => void

@@ -4,19 +4,21 @@ import DSPageHeader from '@/design-system/DSPageHeader/DSPageHeader'
 import DSSplitButton from '@/design-system/DSSplitButton/DSSplitButton'
 import DSTable from '@/design-system/DSTable'
 import {useTransactions} from '@/hooks'
+import type {Transaction} from '@/types'
 import {
-  faArrowLeft,
-  faArrowRight,
-  faChevronDownRegular,
-  faChevronRight,
+  faChevronDown as faChevronDownRegular,
   faCircleQuestion,
   faCopy,
   faCreditCard,
+} from '@fortawesome/pro-regular-svg-icons'
+import {
+  faArrowLeft,
+  faArrowRight,
+  faChevronRight,
   faEye,
   faEyeSlash,
   faPlus,
-} from '@/icons'
-import type {Transaction} from '@/types'
+} from '@fortawesome/pro-solid-svg-icons'
 import {useEffect, useMemo, useRef, useState} from 'react'
 import {Link, useParams} from 'react-router-dom'
 

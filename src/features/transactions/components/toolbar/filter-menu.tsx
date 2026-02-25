@@ -10,11 +10,15 @@ import DSRadioButton from '@/design-system/DSRadioGroup/DSRadioButton/DSRadioBut
 import DSRadioGroup from '@/design-system/DSRadioGroup/DSRadioGroup'
 import {
   faBarsFilter,
-  faBuildingColumns,
   faCalendar,
+  faCreditCard,
+  faPaperclip,
+  faTag,
+} from '@fortawesome/pro-regular-svg-icons'
+import {
+  faBuildingColumns,
   faChevronRight,
   faCircleCheck,
-  faCreditCard,
   faDollarSign,
   faEquals,
   faGavel,
@@ -22,10 +26,8 @@ import {
   faLessThanEqual,
   faList,
   faMagnifyingGlass,
-  faPaperclip,
   faSpinner,
-  faTag,
-} from '@/icons'
+} from '@fortawesome/pro-solid-svg-icons'
 import classnames from 'classnames'
 import React, {useEffect, useRef, useState} from 'react'
 

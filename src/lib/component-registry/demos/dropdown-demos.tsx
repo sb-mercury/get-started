@@ -1,5 +1,6 @@
 import DSDropdown from '@/design-system/DSDropdown/DSDropdown'
-import {faCopy, faLink, faPencil, faTrashCan} from '@/icons'
+import {faCopy} from '@fortawesome/pro-regular-svg-icons'
+import {faLink, faPencil, faTrashCan} from '@fortawesome/pro-solid-svg-icons'
 
 export function DSDropdownDefaultDemo() {
   return (

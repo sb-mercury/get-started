@@ -2,7 +2,8 @@ import {Icon} from '@/components/ui/icon'
 import DSButton from '@/design-system/DSButton/DSButton'
 import DSPageHeader from '@/design-system/DSPageHeader/DSPageHeader'
 import {useFlow} from '@/features/flows'
-import {faArrowUpFromLine, faCircleInfo, faPaperPlane} from '@/icons'
+import {faPaperPlane} from '@fortawesome/pro-regular-svg-icons'
+import {faArrowUpFromLine, faCircleInfo} from '@fortawesome/pro-solid-svg-icons'
 
 interface StatCard {
   value: string

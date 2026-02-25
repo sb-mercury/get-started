@@ -1,5 +1,9 @@
 import DSBanner from '@/design-system/DSBanner/DSBanner'
-import {faCircleCheck, faCircleExclamation, faTriangleExclamation} from '@/icons'
+import {
+  faCircleCheck,
+  faCircleExclamation,
+  faTriangleExclamation,
+} from '@fortawesome/pro-solid-svg-icons'
 
 export function DSBannerDefaultDemo() {
   return (

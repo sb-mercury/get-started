@@ -1,5 +1,9 @@
 import {Icon} from '@/components/ui/icon'
-import {faChartColumn, faChartLine, faChevronDown} from '@/icons'
+import {
+  faChartColumn,
+  faChartLine,
+  faChevronDown,
+} from '@fortawesome/pro-solid-svg-icons'
 import React, {useEffect, useRef, useState} from 'react'
 import {useAppStore} from '../store'
 

@@ -8,6 +8,11 @@ import {DSBooleanChip} from '@/design-system/DSChip/Variants/DSBooleanChip/DSBoo
 import {useFlow} from '@/features/flows'
 import {useTransactions, useUser} from '@/hooks'
 import {
+  faCircleQuestion,
+  faClock,
+  faSliders,
+} from '@fortawesome/pro-regular-svg-icons'
+import {
   faArrowDownRight,
   faArrowRightArrowLeft,
   faArrowTrendDown,
@@ -16,12 +21,9 @@ import {
   faArrowUpFromLine,
   faArrowUpRight,
   faChevronDown,
-  faCircleQuestion,
-  faClock,
   faPlus,
-  faSliders,
   faXmark,
-} from '@/icons'
+} from '@fortawesome/pro-solid-svg-icons'
 import classnames from 'classnames'
 import {useEffect, useMemo, useRef, useState} from 'react'
 import {Link, useLocation} from 'react-router-dom'

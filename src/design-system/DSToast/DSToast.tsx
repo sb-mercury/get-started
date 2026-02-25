@@ -7,8 +7,9 @@
  */
 import DSUnstyledButton from '@/design-system/DSButton/Subcomponents/DSUnstyledButton'
 import DSText from '@/design-system/DSText/DSText'
-import {faCircleCheck, faSpinnerThird, faTriangleExclamation} from '@/icons'
 import {ToastContainerContext} from '@/utils/ToastContainerProvider/containerContext'
+import {faSpinnerThird} from '@fortawesome/pro-duotone-svg-icons'
+import {faCircleCheck, faTriangleExclamation} from '@fortawesome/pro-solid-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import React from 'react'

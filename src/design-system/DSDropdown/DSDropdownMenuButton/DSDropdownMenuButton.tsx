@@ -4,8 +4,8 @@
  */
 import type {DSButtonProps} from '@/design-system/DSButton/DSButton'
 import DSButton from '@/design-system/DSButton/DSButton'
-import {faChevronDown, faChevronUp} from '@/icons'
 import {MenuButton, useMenuContext, useStoreState} from '@ariakit/react'
+import {faChevronDown, faChevronUp} from '@fortawesome/pro-regular-svg-icons'
 import React, {forwardRef} from 'react'
 
 export type TDSDropdownMenuButtonProps = DSButtonProps & {

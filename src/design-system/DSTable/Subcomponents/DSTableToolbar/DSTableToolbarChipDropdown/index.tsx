@@ -5,7 +5,6 @@
  * Used for Data Views, saved filters, and similar list selections.
  */
 import {DSDropdownChip} from '@/design-system/DSChip/Variants/DSDropdownChip/DSDropdownChip'
-import {faBookmarkSolid, faPencil, faXmark} from '@/icons'
 import {
   Menu,
   MenuButton,
@@ -14,6 +13,8 @@ import {
   useMenuStore,
   useStoreState,
 } from '@ariakit/react'
+import {faPencil, faXmark} from '@fortawesome/pro-regular-svg-icons'
+import {faBookmark as faBookmarkSolid} from '@fortawesome/pro-solid-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import styles from './DSTableToolbarChipDropdown.module.css'

@@ -4,7 +4,7 @@ import DSAccordionItemBody from '@/design-system/DSAccordion/Subcomponents/DSAcc
 import DSAccordionItemCustomHeader from '@/design-system/DSAccordion/Subcomponents/DSAccordionItemCustomHeader/DSAccordionItemCustomHeader'
 import DSAccordionItemDefaultHeader from '@/design-system/DSAccordion/Subcomponents/DSAccordionItemDefaultHeader/DSAccordionItemDefaultHeader'
 import DSText from '@/design-system/DSText/DSText'
-import {faBell, faGear, faUser} from '@/icons'
+import {faBell, faGear, faUser} from '@fortawesome/pro-regular-svg-icons'
 
 export const DSAccordionDefaultDemo = () => (
   <div style={{display: 'flex', flexDirection: 'column', gap: 32}}>

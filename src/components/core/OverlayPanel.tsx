@@ -3,7 +3,7 @@ import {
   faDownLeftAndUpRightToCenter,
   faUpRightAndDownLeftFromCenter,
   faXmark,
-} from '@/icons'
+} from '@fortawesome/pro-solid-svg-icons'
 import classnames from 'classnames'
 import {useEffect, useRef, useState, type ReactNode} from 'react'
 

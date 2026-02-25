@@ -10,7 +10,7 @@ import {
   faFileText,
   faHome,
   faUser,
-} from '@/icons'
+} from '@fortawesome/pro-regular-svg-icons'
 import React from 'react'
 
 // Default variant demo - shows default size icons (24x24px container, 13px icon)

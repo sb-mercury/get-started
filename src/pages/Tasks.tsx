@@ -1,14 +1,14 @@
 import {DSIcon} from '@/components/ui/icon'
 import {useTasks} from '@/hooks'
+import type {Task} from '@/types'
 import {
-  faChevronRight,
   faClock,
   faCreditCard,
   faEnvelope,
   faPaperPlane,
   faUser,
-} from '@/icons'
-import type {Task} from '@/types'
+} from '@fortawesome/pro-regular-svg-icons'
+import {faChevronRight} from '@fortawesome/pro-solid-svg-icons'
 import classnames from 'classnames'
 import {useMemo, useState} from 'react'
 import {Link} from 'react-router-dom'

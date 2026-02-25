@@ -1,4 +1,6 @@
 import DSText from '@/design-system/DSText/DSText'
+import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
+import {faWindows} from '@fortawesome/free-brands-svg-icons'
 import {
   faAlt,
   faAngleUp,
@@ -10,9 +12,7 @@ import {
   faCommand,
   faOption,
   faSlashForward,
-  faWindows,
-} from '@/icons'
-import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
+} from '@fortawesome/pro-regular-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import styles from './DSKeyboardKey.module.css'

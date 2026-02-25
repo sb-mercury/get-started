@@ -6,7 +6,6 @@
  * tab's page-provided filter content.
  */
 import {DSChip} from '@/design-system/DSChip/DSChip'
-import {faBarsFilter} from '@/icons'
 import {
   Menu,
   MenuButton,
@@ -20,6 +19,7 @@ import {
   useTabStore,
 } from '@ariakit/react'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
+import {faBarsFilter} from '@fortawesome/pro-regular-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
 import {useCallback, useRef} from 'react'
