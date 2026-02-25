@@ -27,6 +27,7 @@ import {DSFullScreenModalStandardDemo} from './demos/ds-full-screen-modal-demos'
 import {DSIconListDefaultDemo} from './demos/ds-icon-list-demos'
 import {DSInlineTextInputDefaultDemo} from './demos/ds-inline-text-input-demos'
 import {DSKeyboardKeyDefaultDemo} from './demos/ds-keyboard-key-demos'
+import {DSFlexDefaultDemo} from './demos/ds-layout-primitives-demos'
 import {DSLoadingIndicatorDefaultDemo} from './demos/ds-loading-indicator-demos'
 import {DSLoadingSkeletonDefaultDemo} from './demos/ds-loading-skeleton-demos'
 import {DSMercuryLogoDefaultDemo} from './demos/ds-mercury-logo-demos'
@@ -1401,6 +1402,21 @@ export const componentRegistry: ComponentInfo[] = [
       },
     ],
     component: DSAccountSelectorDefaultDemo,
+  },
+  {
+    name: 'Layout Primitives',
+    category: 'ui',
+    description:
+      'Composable layout primitives. DSFlex is the base flex container; DSStack defaults to column; DSHStack/DSVStack add center alignment for row/column.',
+    usedIn: [],
+    variants: [
+      {
+        name: 'Default',
+        description: 'All layout primitives: DSFlex, DSStack, DSHStack, DSVStack',
+        props: {},
+      },
+    ],
+    component: DSFlexDefaultDemo,
   },
   {
     name: 'DSPhoneInput',
