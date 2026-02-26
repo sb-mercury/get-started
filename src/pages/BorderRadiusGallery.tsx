@@ -289,10 +289,7 @@ export function BorderRadiusGallery() {
               {`--radius-sm: 4px;     /* Small */
 --radius-md: 8px;     /* Medium - DEFAULT */
 --radius-lg: 12px;    /* Large */
---radius-full: 9999px; /* Round */
-
-/* Alias for shadcn/ui compatibility */
---radius: 8px;`}
+--radius-full: 9999px; /* Round */`}
             </pre>
           </div>
         </div>
