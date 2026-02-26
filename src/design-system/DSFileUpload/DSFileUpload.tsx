@@ -2,8 +2,10 @@ import DSButton from '@/design-system/DSButton/DSButton'
 import DSText from '@/design-system/DSText/DSText'
 import DSInputLabel from '@/design-system/shared/DSInputLabel/DSInputLabel'
 import {colorNameToVar} from '@/design-system/tokens/colors/utils'
-import {faFileUpload as faFileUploadLight} from '@fortawesome/pro-light-svg-icons'
-import {faArrowUpFromLine} from '@fortawesome/pro-regular-svg-icons'
+import {
+  faArrowUpFromLine,
+  faFileArrowUp as faFileUploadLight,
+} from '@fortawesome/pro-regular-svg-icons'
 import {faTriangleExclamation} from '@fortawesome/pro-solid-svg-icons'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import classnames from 'classnames'
