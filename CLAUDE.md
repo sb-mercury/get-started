@@ -12,16 +12,16 @@ Mercury Vibe Design is a lightweight React prototype that mirrors Mercury's prod
 
 - `yarn dev` - Start Vite dev server (localhost:5173)
 - `yarn build` - Production build (`tsc -b && vite build`)
-- `yarn preview` - Preview production build
 
 ### Code Quality
 
 - `yarn lint` - Run ESLint on all TS/TSX files
 - `yarn lint:fix` - ESLint with auto-fix
 - `yarn lint:css` - Stylelint on CSS files
+- `yarn typecheck` - TypeScript type-checking (`tsc -b`)
 - `yarn format` - Prettier format all source files
 - `yarn format:check` - Check formatting without writing
-- `yarn fix` - Run format + lint:fix + lint:css together
+- `yarn fix` - Run format + lint:fix + lint:css + typecheck together
 
 ### Testing
 
@@ -385,12 +385,16 @@ Reference: `src/design-system/DSButton/DSButton.tsx` for canonical DS example
 ## Pre-commit Workflow
 
 A husky + lint-staged hook auto-formats staged files on commit:
-- TS/TSX files: ESLint fix + Prettier
+- TS/TSX files: ESLint fix + Prettier + TypeScript typecheck
 - CSS files: Stylelint fix + Prettier
 
 ## Task Completion
 
-After finishing work:
-1. Run `yarn build` to verify TypeScript compiles and Vite builds
-2. Run `yarn format` on changed files
-3. Treat all lint warnings as errors — resolve any warnings your changes introduce
+Run `yarn fix` **once, at the very end**, after all files have been written:
+1. Finish ALL code changes first — do not run checks between steps
+2. Run `yarn fix` (formats, lints, and typechecks in one pass)
+3. Fix any errors and re-run `yarn fix` if needed
+
+**Do NOT** run `yarn fix`, `yarn build`, `yarn lint`, `yarn typecheck`, or `yarn format` after each file edit or sub-task. These are expensive operations that add up fast. Save them for when you're done writing code. The pre-commit hook provides a safety net on commit regardless.
+
+Only run individual commands (e.g. `yarn typecheck`) when debugging a specific failure from `yarn fix`.
