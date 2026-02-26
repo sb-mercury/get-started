@@ -1,4 +1,5 @@
 import DSBadge from '@/design-system/DSBadge/DSBadge'
+import {StatusFilterDropdown} from '@/features/payments'
 // Import individual demo components for direct access
 import {
   DSButtonLargeDemo,
@@ -68,6 +69,31 @@ const demoComponentMap: Record<string, Record<string, React.ComponentType>> = {
         <DSBadge badgeType="success" label="With Icon" />
         <DSBadge badgeType="warning" label="With Icon" />
         <DSBadge badgeType="error" label="With Icon" />
+      </div>
+    ),
+  },
+  'status-filter-dropdown': {
+    default: () => (
+      <StatusFilterDropdown forceOpen selected={[]} onSelectionChange={() => {}} />
+    ),
+    open: () => (
+      <StatusFilterDropdown forceOpen selected={[]} onSelectionChange={() => {}} />
+    ),
+    withSelection: () => (
+      <StatusFilterDropdown
+        forceOpen
+        selected={['overdue', 'due_next_7']}
+        onSelectionChange={() => {}}
+      />
+    ),
+    all: () => (
+      <div style={{display: 'flex', flexDirection: 'column', gap: 24}}>
+        <StatusFilterDropdown forceOpen selected={[]} onSelectionChange={() => {}} />
+        <StatusFilterDropdown
+          forceOpen
+          selected={['overdue']}
+          onSelectionChange={() => {}}
+        />
       </div>
     ),
   },

@@ -1603,6 +1603,33 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
   font-weight: 500;
 }
 
+/* Status filter dropdown (Payments page) */
+.status-filter-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 4px;
+  z-index: 50;
+  min-width: 200px;
+  background-color: var(--ds-neutral-base-000);
+  border-radius: var(--ds-border-radius-medium);
+  border: 1px solid var(--ds-border-default);
+  box-shadow: var(--ds-shadow-L3);
+  overflow: hidden;
+}
+
+.status-filter-dropdown-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.status-filter-dropdown-item:hover {
+  background-color: var(--ds-background-default-hovered);
+}
+
 /* Filter Input */
 .ds-filter-input {
   width: 100%;
