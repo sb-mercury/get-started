@@ -297,7 +297,7 @@ Use CSS pseudo-selectors and attribute selectors in component CSS:
   cursor: not-allowed;
 }
 
-/* Data attribute states (Radix UI) */
+/* Data attribute states (Ariakit) */
 .ds-dropdown-item[data-highlighted] {
   background-color: rgba(112, 115, 147, 0.06);
 }

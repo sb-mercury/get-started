@@ -55,7 +55,7 @@ two codebases stay easy to diff.
 
 Prefer the same underlying library as the source component (e.g. Ariakit
 for Select) to keep behaviour parity high. Shared dependencies across this
-repo (Radix, FontAwesome, classnames) are fine to use in helpers.
+repo (Ariakit, FontAwesome, classnames) are fine to use in helpers.
 
 ### Gallery & documentation updates (REQUIRED)
 

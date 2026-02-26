@@ -215,7 +215,7 @@ Note:
 | `import {something} from '~/design-system/tokens/...'` | Check if token exists in `src/index.css` as a CSS variable | Most tokens are CSS vars, not TS imports |
 | `@import '~/design-system/tokens/shadows/mixins.css'` + `@mixin shadow-L1` | Use `box-shadow: var(--ds-shadow-L1)` directly | Shadow tokens are CSS vars in this repo |
 | `@import '~/styles/mixins.css'` + `@mixin focus-ring-*` / `@mixin visually-hidden` / `@mixin transparent-outline` | `@import '../../mixins.css';` then `@mixin focus-ring-default-background;` etc. | PostCSS mixins are configured — use them directly |
-| Third-party UI libraries (Ariakit, Radix, etc.) | Keep the same library | Behaviour parity. Install if not already a dependency |
+| Third-party UI libraries (Ariakit, etc.) | Keep the same library | Behaviour parity. Install if not already a dependency |
 
 ---
 
