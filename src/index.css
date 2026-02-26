@@ -488,7 +488,8 @@
   --ds-transition: all 0.08s linear;
 
   /* ============================================
-     SHADCN/UI COMPATIBILITY TOKENS
+     LEGACY COMPATIBILITY TOKENS
+     (still used by utility classes — migrate to --ds-* tokens)
      ============================================ */
   --background: var(--ds-background-default);
   --foreground: var(--ds-neutral-base-900);
@@ -652,7 +653,7 @@
   --ds-data-visualization-area-money-out-gradient-start: #d0327529;
   --ds-data-visualization-area-money-out-gradient-stop: #d0327505;
 
-  /* shadcn/ui compatibility - dark mode */
+  /* Legacy compatibility tokens - dark mode (migrate to --ds-* tokens) */
   --background: var(--ds-background-default);
   --foreground: var(--ds-neutral-base-000);
   --card: var(--ds-neutral-base-950);

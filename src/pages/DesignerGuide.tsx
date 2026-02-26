@@ -398,7 +398,7 @@ git commit -m "Updated primary button color to purple"`}
                 <TableRow
                   cells={[
                     'src/components/ui/*',
-                    'Auto-generated shadcn/ui components',
+                    'App-level wrappers (Icon, MercuryProBadge)',
                   ]}
                 />
                 <TableRow cells={['node_modules/', 'External dependencies']} />
