@@ -19,6 +19,7 @@ import {
   IconsGallery,
   Insights,
   Invoicing,
+  Onboarding,
   Payments,
   PlaceholderPage,
   Recipients,
@@ -139,6 +140,14 @@ function App() {
                       element={
                         <PageContainer fullWidth={false} className="py-8">
                           <DesignerGuide />
+                        </PageContainer>
+                      }
+                    />
+                    <Route
+                      path="/onboarding"
+                      element={
+                        <PageContainer fullWidth={false} className="py-8">
+                          <Onboarding />
                         </PageContainer>
                       }
                     />

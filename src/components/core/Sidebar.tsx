@@ -23,6 +23,7 @@ import {
   faLayerGroup,
   faMailboxFlagUp,
   faMoneyBillTransfer,
+  faRocketLaunch,
   faSquare,
 } from '@fortawesome/pro-regular-svg-icons'
 import {
@@ -105,6 +106,7 @@ export function Sidebar() {
   // Primary nav: Home, Tasks (48), Transactions, Insights (Beta) - no Command
   const primaryNavItems = [
     {path: '/home', label: 'Home', icon: faHome},
+    {path: '/onboarding', label: 'Onboarding', icon: faRocketLaunch},
     {path: '/tasks', label: 'Tasks', icon: faMailboxFlagUp, badge: 48},
     {path: '/transactions', label: 'Transactions', icon: faList},
     {
