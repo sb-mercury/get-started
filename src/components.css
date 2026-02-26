@@ -832,10 +832,40 @@ svg[data-icon] {
   border: none;
   border-top: 1px solid var(--ds-border-default);
   margin: 4px -4px;
+  height: 1px;
+  min-height: 1px;
+  max-height: 1px;
+  border: none;
+  background-color: var(--border);
 }
 
 .theme-submenu-button {
   justify-content: space-between;
+}
+
+/* User menu dropdown */
+.user-menu-dropdown {
+  padding: 8px 4px;
+}
+
+.user-menu-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 8px 8px 4px;
+}
+
+.user-menu-item-with-icon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.user-menu-appearance {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .ds-dropdown-shortcut {
@@ -2545,6 +2575,8 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
   display: flex;
   align-items: center;
   gap: 8px;
+  width: 100%;
+  flex-shrink: 0;
 }
 
 .ds-sidebar-header-row .ds-company-selector {
@@ -3111,8 +3143,10 @@ tr[data-state='selected'] .ds-table-cell-hover-layer::before {
 .ds-company-dropdown .ds-dropdown-separator {
   margin: 4px -4px;
   height: 1px;
-  background-color: var(--ds-border-default);
+  min-height: 1px;
+  max-height: 1px;
   border: none;
+  background-color: var(--ds-border-default);
 }
 
 /* Dropdown menu items */
@@ -6617,6 +6651,21 @@ body.ds-panel-open-side.ds-panel-resizing
 /* Move Money dropdown */
 .move-money-dropdown-wrapper {
   display: contents;
+}
+
+button.move-money-trigger,
+button.move-money-trigger:hover:not(:disabled) {
+  background-color: var(--ds-background-default);
+  color: var(--ds-text-emphasized);
+  border: 1px solid var(--ds-border-default);
+
+  & svg {
+    color: var(--ds-text-emphasized);
+  }
+}
+
+button.move-money-trigger:hover:not(:disabled) {
+  background-color: var(--ds-background-default-hovered);
 }
 
 /* ─── Icons Gallery ─── */

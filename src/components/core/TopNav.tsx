@@ -1,8 +1,10 @@
 import ThemeMenuItem from '@/components/core/ThemeMenuItem'
 import {Icon} from '@/components/ui/icon'
 import DSAvatar from '@/design-system/DSAvatar/DSAvatar'
+import DSBadge from '@/design-system/DSBadge/DSBadge'
 import DSButton from '@/design-system/DSButton/DSButton'
 import DSDropdown from '@/design-system/DSDropdown/DSDropdown'
+import DSText from '@/design-system/DSText/DSText'
 import {useFlow} from '@/features/flows'
 import {useUser} from '@/hooks'
 import {getComponentId} from '@/lib/component-registry/helpers'
@@ -16,6 +18,7 @@ import {
 } from '@ariakit/react'
 import type {IconDefinition} from '@fortawesome/fontawesome-svg-core'
 import {
+  faArrowUpRightFromSquare,
   faBell,
   faCreditCard,
   faFile,
@@ -225,7 +228,15 @@ const DS_ROUTE_PREFIXES = [
   '/designer-guide',
 ]
 
-function UserMenu({fullName, email}: {fullName: string; email: string | undefined}) {
+function UserMenu({
+  fullName,
+  email,
+  role,
+}: {
+  fullName: string
+  email: string | undefined
+  role: string | undefined
+}) {
   const userMenuStore = useMenuStore({placement: 'bottom-end'})
 
   return (
@@ -235,31 +246,51 @@ function UserMenu({fullName, email}: {fullName: string; email: string | undefine
         className="flex items-start rounded-sm"
         style={{backgroundColor: 'transparent'}}
       >
-        <DSAvatar name={fullName} size="large" noHover />
+        <DSAvatar name={fullName} size="large" />
       </MenuButton>
       <Menu
         store={userMenuStore}
-        className="ds-dropdown-content"
+        className="ds-dropdown-content user-menu-dropdown"
         portal
         gutter={4}
         style={{width: 224}}
       >
-        <div className="ds-dropdown-label font-normal">
-          <div className="flex flex-col gap-1">
-            <p className="text-label-demi" style={{lineHeight: 1}}>
-              {fullName}
-            </p>
-            <p className="text-tiny text-muted-foreground" style={{lineHeight: 1}}>
-              {email}
-            </p>
-          </div>
+        <div className="user-menu-header">
+          {role && <DSBadge badgeType="user-role" label={role} />}
+          <DSText size="body-default-demi">{fullName}</DSText>
+          <DSText size="tiny" color="text-secondary">
+            {email}
+          </DSText>
         </div>
         <MenuSeparator className="ds-dropdown-separator" />
         <MenuItem className="ds-dropdown-item">Profile</MenuItem>
-        <MenuItem className="ds-dropdown-item">Settings</MenuItem>
-        <MenuItem className="ds-dropdown-item">Team</MenuItem>
+        <MenuItem className="ds-dropdown-item">Notifications</MenuItem>
+        <MenuItem className="ds-dropdown-item">Security</MenuItem>
+        <MenuItem className="ds-dropdown-item user-menu-item-with-icon">
+          Privacy
+          <Icon
+            icon={faArrowUpRightFromSquare}
+            size="small"
+            style={{
+              color: 'var(--ds-icon-secondary)',
+              marginLeft: 'auto',
+            }}
+          />
+        </MenuItem>
+        <MenuItem className="ds-dropdown-item user-menu-item-with-icon">
+          Perks
+          <Icon
+            icon={faArrowUpRightFromSquare}
+            size="small"
+            style={{
+              color: 'var(--ds-icon-secondary)',
+              marginLeft: 'auto',
+            }}
+          />
+        </MenuItem>
         <MenuSeparator className="ds-dropdown-separator" />
         <ThemeMenuItem onSelect={userMenuStore.hide} />
+        <MenuSeparator className="ds-dropdown-separator" />
         <MenuItem className="ds-dropdown-item">Log out</MenuItem>
       </Menu>
     </>
@@ -1099,7 +1130,7 @@ export function TopNav() {
             <UpdatesButton hasUpdates />
 
             {/* User Menu */}
-            <UserMenu fullName={fullName} email={user?.email} />
+            <UserMenu fullName={fullName} email={user?.email} role={user?.role} />
           </div>
         </div>
       </div>

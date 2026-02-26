@@ -1,7 +1,9 @@
 import {Icon} from '@/components/ui/icon'
 import {useDataSettings} from '@/context/DataContext'
 import {useUI} from '@/context/UIContext'
+import DSAvatar from '@/design-system/DSAvatar/DSAvatar'
 import DSBadge from '@/design-system/DSBadge/DSBadge'
+import DSText from '@/design-system/DSText/DSText'
 import {componentRegistry, getComponentId} from '@/lib/component-registry'
 import {
   Menu,
@@ -32,7 +34,6 @@ import {
   faChevronLeft,
   faChevronUp,
   faFont,
-  faGlobe,
   faGrip,
   faList,
   faPalette,
@@ -426,8 +427,8 @@ export function Sidebar() {
   return (
     <aside className="ds-sidebar">
       <div className="ds-sidebar-header">
-        <div className="ds-sidebar-header-row">
-          <MenuProvider placement="bottom-start">
+        <MenuProvider placement="bottom-start">
+          <div className="ds-sidebar-header-row">
             <MenuButton className="ds-company-selector">
               <div className="ds-company-logo">
                 <img src="/logo.svg" alt="Company" className="ds-company-logo-img" />
@@ -439,117 +440,106 @@ export function Sidebar() {
                 style={{color: 'var(--ds-icon-secondary)'}}
               />
             </MenuButton>
-            <Menu
-              className="ds-dropdown-content ds-company-dropdown"
-              portal
-              gutter={4}
-            >
-              <MenuItem className="ds-dropdown-menu-item">Settings</MenuItem>
-              <MenuItem className="ds-dropdown-menu-item">Users</MenuItem>
-              <MenuItem className="ds-dropdown-menu-item">Documents & Data</MenuItem>
-              <MenuItem className="ds-dropdown-menu-item">Plan & Billing</MenuItem>
-              <MenuItem className="ds-dropdown-menu-item">
-                Referrals
-                <span className="org-referral-badge">
-                  <Icon icon={faGrip} size="small" />
-                  Earn $250
-                </span>
-              </MenuItem>
+            {isMobileViewport && (
+              <button
+                type="button"
+                className="sidebar-close-btn"
+                onClick={() => setIsMobileSidebarOpen(false)}
+                aria-label="Close sidebar"
+              >
+                <Icon icon={faArrowLeftToLine} />
+              </button>
+            )}
+          </div>
+          <Menu
+            className="ds-dropdown-content ds-company-dropdown"
+            portal
+            gutter={4}
+          >
+            <MenuItem className="ds-dropdown-menu-item">Settings</MenuItem>
+            <MenuItem className="ds-dropdown-menu-item">Users</MenuItem>
+            <MenuItem className="ds-dropdown-menu-item">Documents & Data</MenuItem>
+            <MenuItem className="ds-dropdown-menu-item">Plan & Billing</MenuItem>
+            <MenuItem className="ds-dropdown-menu-item">
+              Referrals
+              <span className="org-referral-badge">
+                <Icon icon={faGrip} size="small" />
+                Earn $250
+              </span>
+            </MenuItem>
 
-              <div className="org-section-label">Switch accounts</div>
+            <div className="org-section-label">Switch accounts</div>
 
-              <MenuItem className="ds-dropdown-menu-item org-account-row">
-                <Icon icon={faGrip} style={{color: 'var(--ds-icon-default)'}} />
-                View All Accounts
-              </MenuItem>
+            <MenuItem className="ds-dropdown-menu-item org-account-row">
+              <Icon icon={faGrip} style={{color: 'var(--ds-icon-default)'}} />
+              View All Accounts
+            </MenuItem>
 
-              <MenuItem className="ds-dropdown-menu-item org-account-row">
-                <div className="org-avatar" style={{backgroundColor: '#FFD60A'}}>
-                  <img src="/logo.svg" alt="MTS LLC" className="org-avatar-img" />
-                </div>
-                <span className="org-account-name">MTS LLC</span>
-                <Icon
-                  icon={faCheck}
-                  size="small"
-                  style={{
-                    color: 'var(--ds-icon-primary)',
-                    marginLeft: 'auto',
-                  }}
-                />
-              </MenuItem>
+            <MenuItem className="ds-dropdown-menu-item org-account-row">
+              <DSAvatar avatarSrc="/logo.svg" name="MTS LLC" size="small" orgStyle />
+              <DSText className="org-account-name" size="body-default">
+                MTS LLC
+              </DSText>
+              <Icon
+                icon={faCheck}
+                size="small"
+                style={{
+                  color: 'var(--ds-icon-primary)',
+                  marginLeft: 'auto',
+                }}
+              />
+            </MenuItem>
 
-              <MenuItem className="ds-dropdown-menu-item org-account-row">
-                <div className="org-avatar" style={{backgroundColor: '#E8927C'}}>
-                  <span className="org-avatar-initial">E</span>
-                </div>
+            <MenuItem className="ds-dropdown-menu-item org-account-row">
+              <DSAvatar name="Eddie" size="small" orgStyle />
+              <DSText className="org-account-name" size="body-default">
                 Eddie
-              </MenuItem>
+              </DSText>
+            </MenuItem>
 
-              <MenuItem className="ds-dropdown-menu-item org-account-row">
-                <div className="org-avatar" style={{backgroundColor: '#1E3A5F'}}>
-                  <span className="org-avatar-initial">IS</span>
-                </div>
+            <MenuItem className="ds-dropdown-menu-item org-account-row">
+              <DSAvatar name="Intimate Scenes" size="small" orgStyle />
+              <DSText className="org-account-name" size="body-default">
                 Intimate Scenes
-              </MenuItem>
+              </DSText>
+            </MenuItem>
 
-              <MenuItem className="ds-dropdown-menu-item org-account-row">
-                <div
-                  className="org-avatar"
-                  style={{
-                    backgroundColor: 'var(--ds-neutral-base-100)',
-                  }}
-                >
-                  <Icon
-                    icon={faGlobe}
-                    style={{
-                      color: 'var(--ds-icon-secondary)',
-                      fontSize: '18px',
-                    }}
-                  />
-                </div>
+            <MenuItem className="ds-dropdown-menu-item org-account-row">
+              <DSAvatar name="Mercury" size="small" orgStyle />
+              <DSText className="org-account-name" size="body-default">
                 Mercury
-              </MenuItem>
+              </DSText>
+            </MenuItem>
 
-              <MenuItem className="ds-dropdown-menu-item org-account-row">
-                <div className="org-avatar" style={{backgroundColor: '#7C5CFC'}}>
-                  <span className="org-avatar-initial">T</span>
-                </div>
+            <MenuItem className="ds-dropdown-menu-item org-account-row">
+              <DSAvatar name="Tinker Studio Labs" size="small" orgStyle />
+              <DSText className="org-account-name" size="body-default">
                 Tinker Studio Labs
-              </MenuItem>
+              </DSText>
+            </MenuItem>
 
-              <MenuSeparator className="ds-dropdown-separator" />
-              <MenuItem className="ds-dropdown-menu-item">
-                Apply for a new account
+            <MenuSeparator className="ds-dropdown-separator" />
+            <MenuItem className="ds-dropdown-menu-item">
+              Apply for a new account
+            </MenuItem>
+            <MenuItem className="ds-dropdown-menu-item">
+              Link an existing account
+            </MenuItem>
+            <MenuSeparator className="ds-dropdown-separator" />
+            <MenuProvider>
+              <MenuItem render={<MenuButton />} className="ds-dropdown-menu-item">
+                Internal Tools
               </MenuItem>
-              <MenuItem className="ds-dropdown-menu-item">
-                Link an existing account
-              </MenuItem>
-              <MenuSeparator className="ds-dropdown-separator" />
-              <MenuProvider>
-                <MenuItem render={<MenuButton />} className="ds-dropdown-menu-item">
-                  Internal Tools
+              <Menu className="ds-dropdown-content" portal gutter={4}>
+                <MenuItem className="ds-dropdown-menu-item">
+                  Developer Console
                 </MenuItem>
-                <Menu className="ds-dropdown-content" portal gutter={4}>
-                  <MenuItem className="ds-dropdown-menu-item">
-                    Developer Console
-                  </MenuItem>
-                  <MenuItem className="ds-dropdown-menu-item">API Logs</MenuItem>
-                </Menu>
-              </MenuProvider>
-              <MenuItem className="ds-dropdown-menu-item">Log out</MenuItem>
-            </Menu>
-          </MenuProvider>
-          {isMobileViewport && (
-            <button
-              type="button"
-              className="sidebar-close-btn"
-              onClick={() => setIsMobileSidebarOpen(false)}
-              aria-label="Close sidebar"
-            >
-              <Icon icon={faArrowLeftToLine} />
-            </button>
-          )}
-        </div>
+                <MenuItem className="ds-dropdown-menu-item">API Logs</MenuItem>
+              </Menu>
+            </MenuProvider>
+            <MenuItem className="ds-dropdown-menu-item">Log out</MenuItem>
+          </Menu>
+        </MenuProvider>
       </div>
 
       <nav className="ds-sidebar-nav">
