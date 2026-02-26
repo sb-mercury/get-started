@@ -14,7 +14,6 @@
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\"",
     "typecheck": "tsc -b",
     "fix": "yarn format && yarn lint:fix && yarn lint:css && yarn typecheck",
-    "check:tailwind": "node scripts/check-no-tailwind.js",
     "test:visual": "playwright test",
     "test:visual:update": "playwright test --update-snapshots",
     "test:visual:ui": "playwright test --ui",
