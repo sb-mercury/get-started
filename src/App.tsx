@@ -9,6 +9,7 @@ import {
   BillPay,
   BorderRadiusGallery,
   Cards,
+  CardsForTeams,
   ColorsGallery,
   Command,
   ComponentDetail,
@@ -180,6 +181,14 @@ function App() {
                       element={
                         <PageContainer fullWidth={false} className="py-8">
                           <Cards />
+                        </PageContainer>
+                      }
+                    />
+                    <Route
+                      path="/cards/teams"
+                      element={
+                        <PageContainer fullWidth={false} className="py-8">
+                          <CardsForTeams />
                         </PageContainer>
                       }
                     />

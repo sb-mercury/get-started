@@ -15,10 +15,12 @@ import {
   faPencil,
   faPlus,
   faSnowflake,
+  faUsers,
   faXmark,
 } from '@fortawesome/pro-solid-svg-icons'
 import classnames from 'classnames'
 import {useMemo, useRef, useState} from 'react'
+import {useNavigate} from 'react-router-dom'
 
 // Card data type with additional fields for the detail panel
 interface Card {
@@ -262,6 +264,7 @@ const cardTypeToVariant = (type: string): TDSPaymentCardVariant => {
 }
 
 export function Cards() {
+  const navigate = useNavigate()
   const lastRowRef = useRef<Card | null>(null)
   const [selectedCard, setSelectedCard] = useState<Card | null>(null)
   const [activeTab, setActiveTab] = useState<'manage' | 'subscriptions'>('manage')
@@ -359,6 +362,18 @@ export function Cards() {
         <div style={{paddingTop: 24, paddingBottom: 4}}>
           <DSPageHeader
             title="Cards"
+            alternateControl={
+              <DSButton
+                variant={{
+                  style: 'tertiary',
+                  size: 'small',
+                  icon: {icon: faUsers, side: 'left'},
+                }}
+                onClick={() => navigate('/cards/teams')}
+              >
+                Cards for Teams
+              </DSButton>
+            }
             mainControl={
               <DSButton
                 variant={{

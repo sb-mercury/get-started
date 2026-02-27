@@ -1,0 +1,262 @@
+/* Cards for Teams Gallery */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-200);
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-50);
+}
+
+/* Toolbar: search + filters + custom CTA */
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+}
+
+.toolbarTop {
+  display: flex;
+  align-items: center;
+  gap: var(--space-100);
+}
+
+.searchWrapper {
+  flex: 1;
+  min-width: 0;
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-50);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-150);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ================================================================
+   Template card — larger, more readable
+   ================================================================ */
+
+.templateCard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition:
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+.templateCard:hover {
+  box-shadow: var(--ds-shadow-L2);
+  transform: translateY(-2px);
+}
+
+/* Hero area — colored background with card UI + logos */
+.cardHero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-75);
+  padding: var(--space-150) var(--space-150);
+  border-bottom: 1px solid var(--ds-border-default);
+}
+
+/* Payment card preview — fills most of the card width */
+.cardPreview {
+  transform: scale(0.82);
+  transform-origin: center center;
+  pointer-events: none;
+  margin: -16px 0;
+}
+
+/* Merchant logo row */
+.logoRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoCircle {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--ds-border-radius-round);
+  background-color: var(--ds-background-default);
+  border: 2px solid var(--ds-background-default);
+  box-shadow: 0 0 0 1px var(--ds-border-default);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -6px;
+  position: relative;
+}
+
+.logoCircle:first-child {
+  margin-left: 0;
+}
+
+.logoImage {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+/* Card body — more padding for readability */
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-125);
+  flex: 1;
+  gap: var(--space-100);
+}
+
+.primaryInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-25);
+}
+
+/* Spending limit — amount + frequency */
+.spendingLine {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: var(--space-75) var(--space-100);
+  border-radius: var(--ds-border-radius-medium);
+  background-color: var(--ds-background-surface-sunken);
+}
+
+.limitAmount {
+  font-family: var(--ds-font-family-display);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--ds-text-default);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.limitFrequency {
+  font-family: var(--ds-font-family-text);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ds-text-tertiary);
+}
+
+/* Restriction section */
+.restrictionSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-25);
+}
+
+.restrictionHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.restrictionIcon {
+  font-size: 12px;
+  color: var(--ds-text-tertiary);
+}
+
+.restrictionList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.merchantTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--ds-border-radius-small);
+  background-color: var(--ds-background-surface-sunken);
+  font-family: var(--ds-font-family-text);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ds-text-secondary);
+  white-space: nowrap;
+}
+
+.merchantTagLogo {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  border-radius: 2px;
+}
+
+.categoryTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--ds-border-radius-small);
+  border: 1px solid var(--ds-border-default);
+  font-family: var(--ds-font-family-text);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ds-text-secondary);
+  white-space: nowrap;
+}
+
+/* Card footer */
+.cardFooter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-75);
+  padding: var(--space-75) var(--space-125) var(--space-125);
+  margin-top: auto;
+}
+
+.socialProof {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: var(--space-75);
+  border-top: 1px solid var(--ds-border-default);
+}
+
+.socialProofIcon {
+  color: var(--ds-text-tertiary);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* Empty state */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-75);
+  padding: var(--space-300) var(--space-100);
+  text-align: center;
+}
