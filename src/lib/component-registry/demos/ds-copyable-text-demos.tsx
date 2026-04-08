@@ -39,10 +39,7 @@ export const DSCopyableTextDefaultDemo = () => (
         Long text (truncated)
       </DSText>
       <div style={{marginTop: 8}}>
-        <DSCopyableText
-          label="API Key"
-          text="key_example_a1b2c3d4e5f6g7h8i9j0"
-        />
+        <DSCopyableText label="API Key" text="key_example_a1b2c3d4e5f6g7h8i9j0" />
       </div>
     </div>
   </div>
