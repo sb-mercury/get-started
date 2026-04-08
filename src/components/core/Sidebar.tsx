@@ -1,5 +1,6 @@
 import {Icon} from '@/components/ui/icon'
 import {useDataSettings} from '@/context/DataContext'
+import {useOnboarding} from '@/context/OnboardingContext'
 import {useUI} from '@/context/UIContext'
 import DSAvatar from '@/design-system/DSAvatar/DSAvatar'
 import DSBadge from '@/design-system/DSBadge/DSBadge'
@@ -45,6 +46,7 @@ import {Link, useLocation} from 'react-router-dom'
 export function Sidebar() {
   const location = useLocation()
   const {isMobileViewport, setIsMobileSidebarOpen} = useUI()
+  const {completedCount, totalCount} = useOnboarding()
 
   const handleNavClick = () => {
     if (isMobileViewport) {
@@ -106,7 +108,12 @@ export function Sidebar() {
   // Primary nav: Home, Tasks (48), Transactions, Insights (Beta) - no Command
   const primaryNavItems = [
     {path: '/home', label: 'Home', icon: faHome},
-    {path: '/onboarding', label: 'Onboarding', icon: faRocketLaunch},
+    {
+      path: '/onboarding',
+      label: 'Get Started',
+      icon: faRocketLaunch,
+      progress: `${completedCount} / ${totalCount}`,
+    },
     {path: '/tasks', label: 'Tasks', icon: faMailboxFlagUp, badge: 48},
     {path: '/transactions', label: 'Transactions', icon: faList},
     {
@@ -136,6 +143,7 @@ export function Sidebar() {
   ]
 
   const invoicingSubmenuItems = [
+    {path: '/workflows/invoicing/get-started', label: 'Get Started'},
     {path: '/workflows/invoicing/recurring', label: 'Recurring'},
     {path: '/workflows/invoicing/catalog', label: 'Catalog'},
     {path: '/workflows/invoicing/customers', label: 'Customers'},
@@ -567,6 +575,18 @@ export function Sidebar() {
                   label={item.badgeLabel}
                   className="ds-sidebar-btn-badge"
                 />
+              )}
+              {item.progress && (
+                <DSText
+                  size="tiny-demi"
+                  color="text-secondary"
+                  style={{
+                    marginLeft: 'auto',
+                    fontVariantNumeric: 'tabular-nums',
+                  }}
+                >
+                  {item.progress}
+                </DSText>
               )}
             </button>
           </Link>
